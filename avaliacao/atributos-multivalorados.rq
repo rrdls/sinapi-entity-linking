@@ -1,0 +1,39 @@
+PREFIX kg: <https://example.org/sinapi-kg/ontology/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?code ?attrPred ?cid ?gid ?nl (COUNT(DISTINCT STR(?valueLabel)) as ?n)
+WHERE {
+ VALUES ?cl { "PARE" "PISO" "REVE" "PINT" "ESQV" "IMPE" "COBE" "PAVI" "DROP" "INHI" "INEL" }
+ ?service a kg:ServicoSinapi ; kg:classeSinapiCodigo ?cl ; kg:codigoSinapi ?code ;
+   kg:pertenceAoCaderno ?caderno ; kg:pertenceAGrupoFuncional ?group ; kg:COMPONENTE ?component ; ?attrPred ?v .
+ ?component kg:normalizadoComo ?normalized .
+ ?normalized kg:pertenceAoCaderno ?caderno ; rdfs:label ?nl .
+ ?caderno kg:cadernoId ?cid .
+ ?group kg:grupoFuncionalId ?gid .
+ ?v rdfs:label ?valueLabel .
+ FILTER(STR(?valueLabel) != "")
+ FILTER(STRSTARTS(STR(?attrPred), "https://example.org/sinapi-kg/ontology/"))
+ FILTER(?attrPred NOT IN (
+    kg:codigoSinapi,
+    kg:descricao,
+    kg:paginaPdf,
+    kg:imagem,
+    kg:classeSinapiCodigo,
+    kg:fonteSinapi,
+    kg:macroclasseSinapi,
+    kg:macroclasseSinapiDescricao,
+    kg:grupoSinapi,
+    kg:grupoFuncionalId,
+    kg:grupoFuncionalLabel,
+    kg:agrupaGrupoSinapi,
+    kg:numeroRevisaoSinapi,
+    kg:itemComposicaoDescricao,
+    kg:normalizedComponentId,
+    kg:COMPONENTE,
+    kg:normalizadoComo,
+    kg:pertenceAoCaderno,
+    kg:pertenceAClasseSinapi,
+    kg:pertenceAGrupoFuncional
+  ))
+}
+GROUP BY ?code ?attrPred ?cid ?gid ?nl
+HAVING (COUNT(DISTINCT STR(?valueLabel)) > 1)

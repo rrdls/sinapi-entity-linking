@@ -1,0 +1,55 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "schema": {
+      "$defs": {
+        "BaselineCandidateChoice": {
+          "properties": {
+            "code": {
+              "description": "Código SINAPI do candidato escolhido",
+              "title": "Code",
+              "type": "string"
+            },
+            "description": {
+              "description": "Descrição completa do candidato escolhido",
+              "title": "Description",
+              "type": "string"
+            },
+            "justification": {
+              "description": "Justificativa técnica curta",
+              "title": "Justification",
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "description",
+            "justification"
+          ],
+          "title": "BaselineCandidateChoice",
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "properties": {
+        "candidates": {
+          "description": "Até 1 serviço(s) SINAPI escolhido(s) entre os candidatos recuperados",
+          "items": {
+            "$ref": "#/$defs/BaselineCandidateChoice"
+          },
+          "maxItems": 1,
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "candidates"
+      ],
+      "title": "BaselineRerankResultTop1",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "name": "BaselineRerankResultTop1",
+    "strict": true
+  }
+}

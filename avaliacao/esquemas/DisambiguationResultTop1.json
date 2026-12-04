@@ -1,0 +1,55 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "schema": {
+      "$defs": {
+        "DisambiguationCandidate": {
+          "properties": {
+            "code": {
+              "description": "Código SINAPI do ServiçoSinapi escolhido",
+              "title": "Code",
+              "type": "string"
+            },
+            "description": {
+              "description": "Descrição completa do ServiçoSinapi",
+              "title": "Description",
+              "type": "string"
+            },
+            "justification": {
+              "description": "Justificativa curta da escolha",
+              "title": "Justification",
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "description",
+            "justification"
+          ],
+          "title": "DisambiguationCandidate",
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "properties": {
+        "candidates": {
+          "description": "Até 1 Serviço(s) SINAPI mais compatível(is)",
+          "items": {
+            "$ref": "#/$defs/DisambiguationCandidate"
+          },
+          "maxItems": 1,
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "candidates"
+      ],
+      "title": "DisambiguationResultTop1",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "name": "DisambiguationResultTop1",
+    "strict": true
+  }
+}

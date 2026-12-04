@@ -1,0 +1,36 @@
+report_id,record_id,title,year,doi
+RPT-SM85cfb5f09ee159f32148c70e,SM85cfb5f09ee159f32148c70e,Automated Item Matching and Pricing (IMP) for Wood Building Elements to Support BIM-Based Wood Construction Cost Estimation,2019,10.1061/9780784482421.051
+RPT-SM0a5e8a3ea78bf645dddd7783,SM0a5e8a3ea78bf645dddd7783,BIM-based material property enrichment using text-based and ontology-based semantic similarity matching,2025,10.1088/1755-1315/1554/1/012043
+RPT-SM0d7c34a72aaaecd139a6915a,SM0d7c34a72aaaecd139a6915a,Urban Circularity Exchange: A BIM-linked Marketplace for Reclaimed Building Materials Powered by AI,2026,10.52842/conf.ecaade.2026.3.097
+RPT-SM06d73bec1c5836f0baeb3fda,SM06d73bec1c5836f0baeb3fda,Interactive visualization of uncertain embodied GHG emissions for design decision support in early stages using open BIM,2023,10.1201/9781003323020-445
+RPT-SM1cd975a6ffc636de43c77f8c,SM1cd975a6ffc636de43c77f8c,Web-based construction project specification system,2010,10.1061/(ASCE)0887-3801(2010)24:2(212)
+RPT-SM18309766759a500b2837d29c,SM18309766759a500b2837d29c,BIMSeek++: Retrieving BIM components using similarity measurement of attributes,2020,10.1016/j.compind.2020.103186
+RPT-SM1d69d10a9965266f26bf1d26,SM1d69d10a9965266f26bf1d26,Calculation of embodied GHG emissions in early building design stages using BIM and NLP-based semantic model healing,2023,
+RPT-SM280d2ed5d66c96d9931ed445,SM280d2ed5d66c96d9931ed445,Content-Based Recommendation System for Building Materials using IndoBERT and Word2Vec,2025,
+RPT-SM2906bcc76a0eba9f3f2ebdfe,SM2906bcc76a0eba9f3f2ebdfe,CECA: An intelligent large-language-model-enabled method for accounting embodied carbon in buildings,2025,10.1016/j.buildenv.2025.112694
+RPT-SM2aa9e5f01c2f4b1804b0aaad,SM2aa9e5f01c2f4b1804b0aaad,Design information extraction from construction specifications to support cost estimation,2021,10.1016/j.autcon.2021.103835
+RPT-SM374e9505a2c1ec781300fc09,SM374e9505a2c1ec781300fc09,An Integrated BIM–NLP Framework for Design-Informed Automated Construction Schedule Generation,2026,10.3390/designs10020043
+RPT-SM478910d8bea985b6796f4074,SM478910d8bea985b6796f4074,Holistic Framework for Highway Construction Cost Index Development Based on Inconsistent Pay Items,2021,10.1061/(asce)co.1943-7862.0002080
+RPT-SM42685947b195310d1c4a021b,SM42685947b195310d1c4a021b,Intelligent Processing of Design Notices in Engineering Procurement Construction Projects,2025,10.3390/buildings15050805
+RPT-SM60b63f9c0d4064e5e5d3e8a8,SM60b63f9c0d4064e5e5d3e8a8,Knowledge-driven automated prefabricated bridge modeling from natural language using LLM and RAG,2026,10.1038/s41598-026-53765-0
+RPT-SM4bad4acec89bcbba203e46e9,SM4bad4acec89bcbba203e46e9,Natural-language-based intelligent retrieval engine for BIM object database,2019,10.1016/j.compind.2019.02.016
+RPT-SM5d3692628c06bc563230bdda,SM5d3692628c06bc563230bdda,BIM and procurement data integration in industrialized construction using artificial intelligence,2024,10.7764/RIC.00113.21
+RPT-SM6b85ccd962ad3d12ec507394,SM6b85ccd962ad3d12ec507394,Text-based algorithms for automating life cycle inventory analysis in building sector life cycle assessment studies,2025,10.1016/j.jclepro.2024.144448
+RPT-SM945e1854e1f8dbf433eaee58,SM945e1854e1f8dbf433eaee58,A data-driven workflow for automated life cycle assessment in building refurbishment,2026,10.1016/j.enbuild.2026.117460
+RPT-SM9510c6966c42cfe1e5abf629,SM9510c6966c42cfe1e5abf629,A large language model-driven framework for automated bridge specification generation and simulation validation,2026,10.1016/j.cacaie.2026.100014
+RPT-SM9a93425abdba9f1eb8a8913a,SM9a93425abdba9f1eb8a8913a,Automated conversion and semantic gap filling of material layer annotations from CAD drawings to semantically rich BIM objects,2026,10.1016/j.aei.2025.104199
+RPT-SMac9893b6de174c3f2c2152c8,SMac9893b6de174c3f2c2152c8,Automatic Classification of Construction Work Codes in Bill of Quantities of National Roadway Based on Text Analysis,2023,10.1061/jcemd4.coeng-12730
+RPT-SMb34e17daaca2f8216a6b747c,SMb34e17daaca2f8216a6b747c,A Multimodal Model- and Retrieval-Guided Framework for BIM Model Cost Estimation,2026,10.3390/buildings16112103
+RPT-SMba2f57ac860f11adc82230ae,SMba2f57ac860f11adc82230ae,Building retrofit hurdle rates and risk aversion in energy efficiency investments,2022,10.1016/j.apenergy.2021.118048
+RPT-SMd5dff2078594bd398ff40a0f,SMd5dff2078594bd398ff40a0f,LLM-Based Semantic Transformation for Construction Cost-Revenue,2025,10.1109/icaiem66060.2025.11139311
+RPT-SMc3434834492b0a65b733ac3d,SMc3434834492b0a65b733ac3d,Domain-Specific Fine-Tuning of LLM for Material Matching of BIM Elements and Material Passports,2024,10.1061/9780784486122.064
+RPT-SMce60bf8e07546d42c2420a3c,SMce60bf8e07546d42c2420a3c,Towards Interactive AI-assisted Material Selection for Sustainable Building Design,2025,10.1145/3715668.3736354
+RPT-SMdb42933012f7235f1c650acc,SMdb42933012f7235f1c650acc,Semantic property enrichment for circularity assessments using BIM and labeled property graphs,2026,10.1016/j.jobe.2026.115417
+RPT-SMdbc883e1d62fee51d6e27e20,SMdbc883e1d62fee51d6e27e20,AI-augmented construction cost estimation: an ensemble Natural Language Processing (NLP) model to align quantity take-offs with cost indexes,2026,10.1080/15623599.2025.2558070
+RPT-SMdcf0a47d913c70d421a28df4,SMdcf0a47d913c70d421a28df4,NLP-based semantic model healing for calculating LCA in early building design stages,2023,10.1201/9781003354222-10
+RPT-SMf3ecbb34d6f479bf01f55a23,SMf3ecbb34d6f479bf01f55a23,AI-Driven Automation of Construction Cost Estimation: Integrating BIM with Large Language Models,2026,10.3390/buildings16030485
+RPT-SMf71d5c9f0a7e1607c73d8e04,SMf71d5c9f0a7e1607c73d8e04,Semantic enrichment for BIM-based building energy performance simulations using semantic textual similarity and fine-tuning multilingual LLM,2024,10.1016/j.jobe.2024.110312
+RPT-SM0424baf4bd5cb5f8304163cd,SM0424baf4bd5cb5f8304163cd,Contextual Data Modeling for Recommender System in Building and Construction Materials Business,2022,10.1109/icsec56337.2022.10049329
+RPT-SM6f249f25af4c812b4ac8b32d,SM6f249f25af4c812b4ac8b32d,Toward Information Cognition and Knowledge Reasoning: Research on the General Architecture of Intelligent Autonomous Design for Power Grid Engineering,2025,10.1109/icpes68632.2025.11371953
+RPT-SMa924ad462051ef5778aaf6be,SMa924ad462051ef5778aaf6be,Developing Case-Based Reasoning for Structural Design,1996,10.1109/64.506753
+RPT-SMc8093e27064be5bde729c9c6,SMc8093e27064be5bde729c9c6,Interpretable Methods for Identifying Product Variants,2020,10.1145/3366424.3386196

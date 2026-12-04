@@ -1,0 +1,103 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "schema": {
+      "$defs": {
+        "CadernoClassification": {
+          "properties": {
+            "caderno": {
+              "description": "Identificador exato do caderno técnico SINAPI. Deve ser somente o valor do campo caderno listado no contexto, sem classe, grupo_funcional_id, grupo_funcional_label, separadores ou metadados.",
+              "pattern": "^[^|=]+$",
+              "title": "Caderno",
+              "type": "string"
+            },
+            "classe": {
+              "anyOf": [
+                {
+                  "pattern": "^[^|=]+$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código exato da classe SINAPI listado no contexto; não inclua outros campos.",
+              "title": "Classe"
+            },
+            "grupo_funcional_id": {
+              "anyOf": [
+                {
+                  "pattern": "^[^|=]+$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identificador exato do grupo funcional quando listado na entrada; não inclua rótulo, classe ou outros metadados.",
+              "title": "Grupo Funcional Id"
+            },
+            "grupo_funcional_label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Rótulo do grupo funcional quando listado na entrada",
+              "title": "Grupo Funcional Label"
+            },
+            "trecho": {
+              "description": "Trecho do texto original que descreve o item",
+              "title": "Trecho",
+              "type": "string"
+            },
+            "rationale": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Justificativa curta",
+              "title": "Rationale"
+            }
+          },
+          "required": [
+            "caderno",
+            "classe",
+            "grupo_funcional_id",
+            "grupo_funcional_label",
+            "trecho",
+            "rationale"
+          ],
+          "title": "CadernoClassification",
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "properties": {
+        "items": {
+          "description": "Itens classificados por caderno",
+          "items": {
+            "$ref": "#/$defs/CadernoClassification"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "CadernoClassificationResult",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "name": "CadernoClassificationResult",
+    "strict": true
+  }
+}

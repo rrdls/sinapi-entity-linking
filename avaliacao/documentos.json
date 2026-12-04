@@ -1,0 +1,692 @@
+[
+  {
+    "arquivo_zip": "arapei-cem/9d808a3d9f2b-memorial.pdf",
+    "sha256_documento": "9d808a3d9f2bc51f029cd7f96975aa0cb6a9f968245944d7f2ae929a1d2fd682",
+    "bytes_documento": 327911,
+    "documento": "memorial.pdf",
+    "obras": [
+      "arapei-cem"
+    ],
+    "url_documento": "https://www.arapei.sp.gov.br/editais/memorial_descritivo_centro_saude_10023546.pdf"
+  },
+  {
+    "arquivo_zip": "arapei-cem/15f2390a31a9-projeto.pdf",
+    "sha256_documento": "15f2390a31a9428e81a75d972932d1fd71afbe71ceb50fc40d5353081f6a93a5",
+    "bytes_documento": 2954406,
+    "documento": "projeto.pdf",
+    "obras": [
+      "arapei-cem"
+    ],
+    "url_documento": "https://www.arapei.sp.gov.br/editais/projeto_pre_executivo_centro_especialidades_10023549.pdf"
+  },
+  {
+    "arquivo_zip": "avanhandava-galpao/717d5c6f0633-memorial-correto.pdf",
+    "sha256_documento": "717d5c6f0633d1d8f729200c74fd8b8db65c4e470991acd36d642e4892da4b6b",
+    "bytes_documento": 1545704,
+    "documento": "memorial-correto.pdf",
+    "obras": [
+      "avanhandava-galpao"
+    ],
+    "url_documento": "https://www.avanhandava.sp.gov.br/editais/40022_MEMORIAL.pdf"
+  },
+  {
+    "arquivo_zip": "avanhandava-galpao/1232bef86756-proposta.xlsx",
+    "sha256_documento": "1232bef867564bfdadf7f1611da07daa78ead9dced21a45d7d405544356c8aef",
+    "bytes_documento": 41337,
+    "documento": "proposta.xlsx",
+    "obras": [
+      "avanhandava-galpao"
+    ],
+    "url_documento": "https://www.avanhandava.sp.gov.br/editais/17518_PLANILHA%20PROPOSTA.xlsx"
+  },
+  {
+    "arquivo_zip": "baianopolis-forum/568765749f43-documento.pdf",
+    "sha256_documento": "568765749f431229415121b2b331de3503ffb22d8b8e8228ddcecd7a1d1e3e49",
+    "bytes_documento": 49210833,
+    "documento": "documento.pdf",
+    "obras": [
+      "baianopolis-forum"
+    ],
+    "url_documento": "https://www7.tjba.jus.br/secao/licitacao/esclarecimentos/30643/ANEXO%20II%20-%20MEMORIAL%20DESCRITIVO%20E%20PROJETOS%20-%20BAIANOPOLIS%20-%20CP004-2023.pdf"
+  },
+  {
+    "arquivo_zip": "baianopolis-forum/9486d0361df9-med06.xlsx",
+    "sha256_documento": "9486d0361df99f2a1c3df3fb0c6d216e7ce2f79155779a7796654afcb1badfaf",
+    "bytes_documento": 220065,
+    "documento": "med06.xlsx",
+    "obras": [
+      "baianopolis-forum"
+    ],
+    "url_documento": "https://www.tjba.jus.br/transparencia/wp-content/uploads/2023/12/BAIANOPOLIS-MED-06-REV0.xlsx"
+  },
+  {
+    "arquivo_zip": "belterra-galpao-triagem/b0581b91efd8-anexos-engenharia.pdf",
+    "sha256_documento": "b0581b91efd8df7f6c7d43a31948224ef301676cb0c547724b36bcac53674169",
+    "bytes_documento": 4877343,
+    "documento": "anexos-engenharia.pdf",
+    "obras": [
+      "belterra-galpao-triagem"
+    ],
+    "url_documento": "https://belterra.pa.gov.br/popups/concorrencia/26-90013/13bfe48eafaabff6d75771c240df0428.pdf"
+  },
+  {
+    "arquivo_zip": "cafelandia-industrial/913f8de9ba22-memorial.pdf",
+    "sha256_documento": "913f8de9ba228f8f116d33460abdf13fb4232778739464553f170a974b6c1666",
+    "bytes_documento": 363858,
+    "documento": "memorial.pdf",
+    "obras": [
+      "cafelandia-industrial"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/78121878000172/compras/2026/132/arquivos/3"
+  },
+  {
+    "arquivo_zip": "cafelandia-industrial/5c7d0b30da52-pncp-9.pdf",
+    "sha256_documento": "5c7d0b30da526860af55a4bb8188bd0c70a1bff1b4bae57fe2f7c53f2c968fe4",
+    "bytes_documento": 2903417,
+    "documento": "Projeto Estrutural - MET. - Barracao Industrial (2025) - P02_02.pdf",
+    "obras": [
+      "cafelandia-industrial"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "cafelandia-industrial/e4ad3c09d9ca-eletrica01.pdf",
+    "sha256_documento": "e4ad3c09d9ca767c3c156e3d112e38aa48123fe84b57db6717c3e322fa722d5c",
+    "bytes_documento": 3086076,
+    "documento": "eletrica01.pdf",
+    "obras": [
+      "cafelandia-industrial"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/78121878000172/compras/2026/132/arquivos/1"
+  },
+  {
+    "arquivo_zip": "cafelandia-industrial/9b3b5c1d33ed-hidro.pdf",
+    "sha256_documento": "9b3b5c1d33edd732fd3aa1080ed89862cb11dc719b47ed49999071c9ca4d0532",
+    "bytes_documento": 18025375,
+    "documento": "hidro.pdf",
+    "obras": [
+      "cafelandia-industrial"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/78121878000172/compras/2026/132/arquivos/13"
+  },
+  {
+    "arquivo_zip": "campo-grande-usf-lar/e6f7c2220e9e-memorial.pdf",
+    "sha256_documento": "e6f7c2220e9e94b728031df4c8336519e97f4dc24bb9595ee7052c85a10ad3e9",
+    "bytes_documento": 5485918,
+    "documento": "memorial.pdf",
+    "obras": [
+      "campo-grande-usf-lar"
+    ],
+    "url_documento": "https://sig-transparencia.campogrande.ms.gov.br/licitacoes/download/Tzo4OiJzdGRDbGFzcyI6MTY6e3M6NjoiY29kYXJxIjtpOjMyNDkyO3M6NjoidGl0YXJxIjtzOjQwOiIwMjEgLSBBTkVYTyBJSSAtIEQgLSBNRU1PUklBTCBERVNDUklUSVZPIjtzOjY6ImV4dGFycSI7czozOiJwZGYiO3M6NjoidGlwYXJxIjtzOjE1OiJhcHBsaWNhdGlvbi9wZGYiO3M6NjoidGFtYXJxIjtpOjU0ODU5MTg7czo2OiJkYXJhcnEiO3M6MjY6IjIwMjUtMDgtMTMgMDc6NTU6MjUuMDY0MjgyIjtzOjY6Im5vcmFycSI7czozODoiQW5leG8gSUkgLSBEIC0gTWVtb3JpYWwgRGVzY3JpdGl2by5wZGYiO3M6NjoiY29kZ2VjIjtpOjE7czo2OiJhbm9vcmMiO2k6MjAyNTtzOjY6ImNvZHRsaSI7czoyOiJDUCI7czo2OiJudW1jb20iO2k6NDtzOjY6InVzdWFsdCI7czo2OiI0MjcyMDEiO3M6NjoiZGF0YWx0IjtzOjI2OiIyMDI1LTA4LTEzIDA3OjU1OjI1LjA2NDI4MiI7czo2OiJjb2RjYWMiO3M6MjoiTUUiO3M6NjoicGp1Y3RmIjtOO3M6NjoiY29uYXJxIjtiOjA7fQ"
+  },
+  {
+    "arquivo_zip": "campo-grande-usf-lar/7cbdd8bac97e-eletrica.pdf",
+    "sha256_documento": "7cbdd8bac97e04b519c6108be4b3edffb112e3b01ff6edbef0603d9544e56e23",
+    "bytes_documento": 4726801,
+    "documento": "eletrica.pdf",
+    "obras": [
+      "campo-grande-usf-lar"
+    ],
+    "url_documento": "https://sig-transparencia.campogrande.ms.gov.br/licitacoes/download/Tzo4OiJzdGRDbGFzcyI6MTY6e3M6NjoiY29kYXJxIjtpOjMyNDc5O3M6NjoidGl0YXJxIjtzOjQ1OiIwMDggLSBBTkVYTyBJSSAtIEEgLSBQUk9KRVRPIEVMw4lUUklDTyBFIFNQREEiO3M6NjoiZXh0YXJxIjtzOjM6InBkZiI7czo2OiJ0aXBhcnEiO3M6MTU6ImFwcGxpY2F0aW9uL3BkZiI7czo2OiJ0YW1hcnEiO2k6NDcyNjgwMTtzOjY6ImRhcmFycSI7czoyNjoiMjAyNS0wOC0xMyAwNzo0OTo0Ni4xNjg3MTMiO3M6Njoibm9yYXJxIjtzOjQyOiJBbmV4byBJSSAtIEEgLSBQcm9qZXRvIEVsZXRyaWNvIGUgU1BEQS5wZGYiO3M6NjoiY29kZ2VjIjtpOjE7czo2OiJhbm9vcmMiO2k6MjAyNTtzOjY6ImNvZHRsaSI7czoyOiJDUCI7czo2OiJudW1jb20iO2k6NDtzOjY6InVzdWFsdCI7czo2OiI0MjcyMDEiO3M6NjoiZGF0YWx0IjtzOjI2OiIyMDI1LTA4LTEzIDA3OjQ5OjQ2LjE2ODcxMyI7czo2OiJjb2RjYWMiO3M6MjoiUEoiO3M6NjoicGp1Y3RmIjtOO3M6NjoiY29uYXJxIjtiOjA7fQ"
+  },
+  {
+    "arquivo_zip": "cardeal-casas/440716c0917b-memorial.pdf",
+    "sha256_documento": "440716c0917b642a7c88cb77bda389870aa695f7c1f5e9979762d1f7ee15ae84",
+    "bytes_documento": 1250332,
+    "documento": "memorial.pdf",
+    "obras": [
+      "cardeal-casas"
+    ],
+    "url_documento": "https://pncp.gov.br/pncp-api/v1/orgaos/14126254000165/compras/2026/23/arquivos/1"
+  },
+  {
+    "arquivo_zip": "cardeal-casas/5a77b87f5b92-prancha-ele.pdf",
+    "sha256_documento": "5a77b87f5b92b3f70bfff158b3e52c0bbbcc5d8552624260c6aa4e438dff71cb",
+    "bytes_documento": 983333,
+    "documento": "prancha-ele.pdf",
+    "obras": [
+      "cardeal-casas"
+    ],
+    "url_documento": "https://pncp.gov.br/pncp-api/v1/orgaos/14126254000165/compras/2026/23/arquivos/1"
+  },
+  {
+    "arquivo_zip": "cardeal-casas/7fc62d9f1a5b-prancha-hid.pdf",
+    "sha256_documento": "7fc62d9f1a5b23bed938339485569197dd58a76212f7164ce213800f5cfd9f25",
+    "bytes_documento": 511278,
+    "documento": "prancha-hid.pdf",
+    "obras": [
+      "cardeal-casas"
+    ],
+    "url_documento": "https://pncp.gov.br/pncp-api/v1/orgaos/14126254000165/compras/2026/23/arquivos/1"
+  },
+  {
+    "arquivo_zip": "castanheira-feira/00cd88f0ea77-memorial.pdf",
+    "sha256_documento": "00cd88f0ea77700b90c157debf58fa9c1b3984973132298307d818cd6f6d4fb6",
+    "bytes_documento": 7936566,
+    "documento": "memorial.pdf",
+    "obras": [
+      "castanheira-feira"
+    ],
+    "url_documento": "https://www.castanheira.mt.gov.br/uploads/licitacao/20221202131621-7BSr.pdf"
+  },
+  {
+    "arquivo_zip": "castanheira-feira/cc61659c2a92-4jlH.pdf",
+    "sha256_documento": "cc61659c2a921efce73a5a5bcf94faba86621e416acd704678a8df407020dced",
+    "bytes_documento": 7215451,
+    "documento": "4jlH.pdf",
+    "obras": [
+      "castanheira-feira"
+    ],
+    "url_documento": "https://www.castanheira.mt.gov.br/uploads/licitacao/20221202131621-4jlH.pdf"
+  },
+  {
+    "arquivo_zip": "criciuma-escola/366219680c39-memorial.pdf",
+    "sha256_documento": "366219680c39aef1cfb844a71dc839441ce7dc53f74fd6e1b5200547ff94b4be",
+    "bytes_documento": 8818538,
+    "documento": "memorial.pdf",
+    "obras": [
+      "criciuma-escola"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/82916818000113/compras/2026/214/arquivos/8"
+  },
+  {
+    "arquivo_zip": "criciuma-escola/e5c087a9c6de-anexo-9.pdf",
+    "sha256_documento": "e5c087a9c6de718c51256f7eda0b06dcd006b56f1bf871c49c1a9b87c8930372",
+    "bytes_documento": 14239041,
+    "documento": "anexo-9.pdf",
+    "obras": [
+      "criciuma-escola"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/82916818000113/compras/2026/214/arquivos/9"
+  },
+  {
+    "arquivo_zip": "curitiba-ceasa-flores/e146d66ea10d-edital.pdf",
+    "sha256_documento": "e146d66ea10dcb02065eb75066f19f5a66a8b16316d8517901332580ef7f1377",
+    "bytes_documento": 1110778,
+    "documento": "edital.pdf",
+    "obras": [
+      "curitiba-ceasa-flores"
+    ],
+    "url_documento": "https://www.ceasa.pr.gov.br/sites/ceasa/files/documento/2025-12/pl_009-2025_-_edital_-_novo_pavilhao_flores.pdf"
+  },
+  {
+    "arquivo_zip": "curitiba-ceasa-flores/08a07aff40af-quantitativo-eletrica.pdf",
+    "sha256_documento": "08a07aff40af1992c86bbc4ffbe64b601581226782ab134c2fc9b3fd9ac1f26a",
+    "bytes_documento": 531362,
+    "documento": "quantitativo-eletrica.pdf",
+    "obras": [
+      "curitiba-ceasa-flores"
+    ],
+    "url_documento": "https://www.ceasa.pr.gov.br/sites/ceasa/files/documento/2025-12/anexo_iii_projeto_eletrico.zip"
+  },
+  {
+    "arquivo_zip": "curitiba-ceasa-flores/9264d656fe66-quantitativo-apoio.pdf",
+    "sha256_documento": "9264d656fe66a5009bd459075af7b325c9d32d6aaf3ed003d823b005e5a3b0ea",
+    "bytes_documento": 601654,
+    "documento": "quantitativo-apoio.pdf",
+    "obras": [
+      "curitiba-ceasa-flores"
+    ],
+    "url_documento": "https://www.ceasa.pr.gov.br/sites/ceasa/files/documento/2025-12/anexo_iii_projeto_eletrico.zip"
+  },
+  {
+    "arquivo_zip": "gentio-do-ouro-mercado/0b934cbbd973-documento.pdf",
+    "sha256_documento": "0b934cbbd9736b1e3bdafcfe1125b33181fc00a8b012a9eda73a35edcb0aa858",
+    "bytes_documento": 317421,
+    "documento": "documento.pdf",
+    "obras": [
+      "gentio-do-ouro-mercado"
+    ],
+    "url_documento": "https://www.ba.gov.br/car/sites/site-car/files/migracao_2024/arquivos/files/2025-05/MEMORIAL%20DESCRITIVO%20NOVO.pdf"
+  },
+  {
+    "arquivo_zip": "itapuranga-casas/3e6a27d7af7d-memorial.pdf",
+    "sha256_documento": "3e6a27d7af7d921141d205686427707bf17eb6f70e1a754971f2f5a7d64e777c",
+    "bytes_documento": 1399126,
+    "documento": "memorial.pdf",
+    "obras": [
+      "itapuranga-casas"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/01146604000103/compras/2026/17/arquivos/4"
+  },
+  {
+    "arquivo_zip": "itapuranga-casas/ef9f97d56671-hidro.pdf",
+    "sha256_documento": "ef9f97d566715a3f1be76d9af7a068b18965f0eb2cf0a7abcc939520176d9bce",
+    "bytes_documento": 453602,
+    "documento": "hidro.pdf",
+    "obras": [
+      "itapuranga-casas"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/01146604000103/compras/2026/17/arquivos/30"
+  },
+  {
+    "arquivo_zip": "itapuranga-casas/f2a69381b1e4-eletrica.pdf",
+    "sha256_documento": "f2a69381b1e4401d24e5fa1b2a47bba7c89e8da6aae0563c362ee6acd30c24d9",
+    "bytes_documento": 671175,
+    "documento": "eletrica.pdf",
+    "obras": [
+      "itapuranga-casas"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/01146604000103/compras/2026/17/arquivos/21"
+  },
+  {
+    "arquivo_zip": "jaragua-sede/60ee3058debc-memorial.pdf",
+    "sha256_documento": "60ee3058debcef50e88f1939d32f348d4d585411f9925c9948f3be412f09d7a3",
+    "bytes_documento": 11610298,
+    "documento": "memorial.pdf",
+    "obras": [
+      "jaragua-sede"
+    ],
+    "url_documento": "https://www.jaraguadosul.sc.leg.br/wp-content/uploads/2025/10/Anexo-XI-Memorial-Descritivo.pdf"
+  },
+  {
+    "arquivo_zip": "jaragua-sede/7ed4d978d254-planilha.pdf",
+    "sha256_documento": "7ed4d978d254a3e409b87de81f03c4a22f39d93f7fbe611e960bb2dd8eb0c13a",
+    "bytes_documento": 3264922,
+    "documento": "planilha.pdf",
+    "obras": [
+      "jaragua-sede"
+    ],
+    "url_documento": "https://www.jaraguadosul.sc.leg.br/wp-content/uploads/2025/10/Anexo-IX-Planilha-orcamentaria-sintetica.pdf"
+  },
+  {
+    "arquivo_zip": "joinville-cubatao-ubs/5b47e78d8710-memorial.pdf",
+    "sha256_documento": "5b47e78d87105c3ddedd5b6c4a3da87787b762f16acb29af144529bcd66a9f39",
+    "bytes_documento": 12077637,
+    "documento": "memorial.pdf",
+    "obras": [
+      "joinville-cubatao-ubs"
+    ],
+    "url_documento": "https://www.joinville.sc.gov.br/public/edital/anexo/5c56d0fb77375812d72f1db9c02955bb.zip"
+  },
+  {
+    "arquivo_zip": "joinville-cubatao-ubs/97cfbc0e63a2-prancha-1.pdf",
+    "sha256_documento": "97cfbc0e63a2780075975b8a0671c81acd41c9918d2bbfaeb443e33b7596dd69",
+    "bytes_documento": 18070415,
+    "documento": "prancha-1.pdf",
+    "obras": [
+      "joinville-cubatao-ubs"
+    ],
+    "url_documento": "https://www.joinville.sc.gov.br/public/edital/anexo/5c56d0fb77375812d72f1db9c02955bb.zip"
+  },
+  {
+    "arquivo_zip": "leme-paco/d631cb977fe9-memorial.pdf",
+    "sha256_documento": "d631cb977fe9f6b2a5b2961508848b89338f32e489001c41f3b2430bc2f19fe2",
+    "bytes_documento": 852810,
+    "documento": "memorial.pdf",
+    "obras": [
+      "leme-paco"
+    ],
+    "url_documento": "https://www.leme.sp.gov.br/assets/files/licitacoesarquivos/8c1a36937eb5aee99e6af32140910c92.pdf"
+  },
+  {
+    "arquivo_zip": "lins-escola/896abcb924f9-MEMORIAL DESCRITIVO.pdf",
+    "sha256_documento": "896abcb924f932330f5125d77d84818517a0242a66060a6d91bdfc845132eb21",
+    "bytes_documento": 538911,
+    "documento": "MEMORIAL DESCRITIVO.pdf",
+    "obras": [
+      "lins-escola"
+    ],
+    "url_documento": "https://www.lins.sp.gov.br/editais/cc_007-2023_30103257.rar"
+  },
+  {
+    "arquivo_zip": "lins-escola/4e4f829d29aa-PROJETO REVISADO.pdf",
+    "sha256_documento": "4e4f829d29aa6de057b8f4d25bbe1ff823a3988518cf37043ee7f744ce8f12b7",
+    "bytes_documento": 1140158,
+    "documento": "PROJETO REVISADO.pdf",
+    "obras": [
+      "lins-escola"
+    ],
+    "url_documento": "https://www.lins.sp.gov.br/editais/projeto_revisado_28093602.pdf"
+  },
+  {
+    "arquivo_zip": "magalhaes-feira-memorial/8b24e8d1fc68-documento.pdf",
+    "sha256_documento": "8b24e8d1fc6878bfe553a974bda48ccfd0face690a0ddbc3d70849474d0ceecb",
+    "bytes_documento": 942782,
+    "documento": "documento.pdf",
+    "obras": [
+      "magalhaes-feira-memorial"
+    ],
+    "url_documento": "https://magalhaesbarata.pa.gov.br/wp-content/uploads/2022/08/MEMORIAL-DESCRITIVO-FEIRA-COBERTA-1.pdf"
+  },
+  {
+    "arquivo_zip": "magalhaes-feira-memorial/18574412d4a1-planilha.pdf",
+    "sha256_documento": "18574412d4a1d91b5e558924aaf2bf8f62025ea7af306e0f7f507804a2991d78",
+    "bytes_documento": 2758934,
+    "documento": "planilha.pdf",
+    "obras": [
+      "magalhaes-feira-memorial"
+    ],
+    "url_documento": "https://magalhaesbarata.pa.gov.br/wp-content/uploads/2022/08/PLANILHA-MULTIPLAS-ORCAMENTARIA-CFF-CPU-ENCARGOS-BDI-_2-2022-00007-1.pdf"
+  },
+  {
+    "arquivo_zip": "moju-hospital/31fde2344e58-documento.pdf",
+    "sha256_documento": "31fde2344e5867aadcb96bcacd3625c52c5732f91947bfdc0bd6c6be120abd02",
+    "bytes_documento": 49527054,
+    "documento": "documento.pdf",
+    "obras": [
+      "moju-hospital"
+    ],
+    "url_documento": "https://moju.pa.gov.br/wp-content/uploads/2022/04/EDITAL-CP202204010002-HOSPITAL-GERAL.pdf"
+  },
+  {
+    "arquivo_zip": "moncoes-casas/db5d4230b054-memorial.pdf",
+    "sha256_documento": "db5d4230b054ea6ebbef8a8d0320e4f241b41b1cc58e0fb935995146886989b9",
+    "bytes_documento": 229400,
+    "documento": "memorial.pdf",
+    "obras": [
+      "moncoes-casas"
+    ],
+    "url_documento": "https://www.moncoes.sp.gov.br/editais/memorial_descritivo_projeto_unidades_habitacional_21035217.pdf"
+  },
+  {
+    "arquivo_zip": "moncoes-casas/644aec030120-eletrica.pdf",
+    "sha256_documento": "644aec03012047b0c52e2b398d0e56e55d3c95792ce7d3fba417760dc794510a",
+    "bytes_documento": 1047051,
+    "documento": "eletrica.pdf",
+    "obras": [
+      "moncoes-casas"
+    ],
+    "url_documento": "https://www.moncoes.sp.gov.br/editais/projeto_elEtrico_21035246.pdf"
+  },
+  {
+    "arquivo_zip": "navirai-upmr/c85c0482bb0d-memorial.pdf",
+    "sha256_documento": "c85c0482bb0db5fae330dce43e381ef7443fc1c591b7b782ecd00b256a35aea1",
+    "bytes_documento": 390900,
+    "documento": "memorial.pdf",
+    "obras": [
+      "navirai-upmr"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/03155934000190/compras/2026/142/arquivos/17"
+  },
+  {
+    "arquivo_zip": "navirai-upmr/a5455f478763-26.pdf",
+    "sha256_documento": "a5455f478763758614cb7c7cdcb66fd3cd55570f0197c6d78f9c4c28e5ec3898",
+    "bytes_documento": 6958481,
+    "documento": "26.pdf",
+    "obras": [
+      "navirai-upmr"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/03155934000190/compras/2026/142/arquivos/26"
+  },
+  {
+    "arquivo_zip": "navirai-upmr/bb669087c815-40.pdf",
+    "sha256_documento": "bb669087c81585f9674904c5c7936e89b73404da35d3025d9051142e8abc31f7",
+    "bytes_documento": 3579322,
+    "documento": "40.pdf",
+    "obras": [
+      "navirai-upmr"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/03155934000190/compras/2026/142/arquivos/40"
+  },
+  {
+    "arquivo_zip": "navirai-upmr/6bfddeca37d0-59.pdf",
+    "sha256_documento": "6bfddeca37d05794a92a5447b849eed65e038d7c71d30295d6cc7ca1ee709b69",
+    "bytes_documento": 942427,
+    "documento": "59.pdf",
+    "obras": [
+      "navirai-upmr"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/03155934000190/compras/2026/142/arquivos/59"
+  },
+  {
+    "arquivo_zip": "navirai-upmr/bd21e6243f60-41.pdf",
+    "sha256_documento": "bd21e6243f60a9889aaf6cc6d015bb0ce4dd189400ea32fead02336aaf5d8895",
+    "bytes_documento": 3640095,
+    "documento": "41.pdf",
+    "obras": [
+      "navirai-upmr"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/03155934000190/compras/2026/142/arquivos/41"
+  },
+  {
+    "arquivo_zip": "nova-santa-rita-casas/cd296e11cdfa-7.pdf",
+    "sha256_documento": "cd296e11cdfa21247c6072a051743116eaa9245773aae9b790a5c62da2db0918",
+    "bytes_documento": 526807,
+    "documento": "7.pdf",
+    "obras": [
+      "nova-santa-rita-casas"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/94309291000148/compras/2026/177/arquivos/7"
+  },
+  {
+    "arquivo_zip": "nova-santa-rita-casas/1f436b62425d-33.pdf",
+    "sha256_documento": "1f436b62425d99c78ae23cd1f7fb350324fb94af24e08b0716d96f403ee95609",
+    "bytes_documento": 264833,
+    "documento": "33.pdf",
+    "obras": [
+      "nova-santa-rita-casas"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/94309291000148/compras/2026/177/arquivos/33"
+  },
+  {
+    "arquivo_zip": "novaitarana-galpao/609be49ba9fb-doc3.pdf",
+    "sha256_documento": "609be49ba9fb343d699758c9e3412781ea4ca0abcc2ac8dc956ee4c5fe518b07",
+    "bytes_documento": 18784503,
+    "documento": "doc3.pdf",
+    "obras": [
+      "novaitarana-galpao"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/13892187000127/compras/2026/57/arquivos/3"
+  },
+  {
+    "arquivo_zip": "novo-gama-escola/dfa741132023-memorial.pdf",
+    "sha256_documento": "dfa7411320239c135f06724084b47af51d7e26f6d306a5f2244f3b2018bf15f4",
+    "bytes_documento": 451807,
+    "documento": "memorial.pdf",
+    "obras": [
+      "novo-gama-escola"
+    ],
+    "url_documento": "https://www.educacao.go.gov.br/documentos/pregao2022/concorrencia36/ANEXOS%20CP%20036.2022.zip"
+  },
+  {
+    "arquivo_zip": "novo-gama-escola/5e1ba6de6035-ELE_MEM_52047172-SРC XXI_MAR22.pdf",
+    "sha256_documento": "5e1ba6de60351581d07d39169879d254dd207d44c5ca0482181ef597646dcc4d",
+    "bytes_documento": 628191,
+    "documento": "ELE_MEM_52047172-SРC XXI_MAR22.pdf",
+    "obras": [
+      "novo-gama-escola"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "novo-gama-escola/9dfdb3c69a36-INC_52047172-SРC XXI_2D5_FEV22.pdf",
+    "sha256_documento": "9dfdb3c69a36d5ff3e10e484a6b9745414a4ea7bebd52fca3db36ac2f15347a9",
+    "bytes_documento": 1996409,
+    "documento": "INC_52047172-SРC XXI_2D5_FEV22.pdf",
+    "obras": [
+      "novo-gama-escola"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "novo-gama-escola/cbe58e8290f6-CENTRAL DE G╡S 4XP45-INSTALAАхES.pdf",
+    "sha256_documento": "cbe58e8290f653d28f4cbb853429f6ddd007d87bc2563f706aa9be91b5c15fee",
+    "bytes_documento": 207834,
+    "documento": "CENTRAL DE G╡S 4XP45-INSTALAАхES.pdf",
+    "obras": [
+      "novo-gama-escola"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "novo-gama-escola/34c1e3ba70a1-hidro.pdf",
+    "sha256_documento": "34c1e3ba70a135d4d0f8029d9da7ec732f5c9ae0ea55134047abea75f271919d",
+    "bytes_documento": 1356490,
+    "documento": "hidro.pdf",
+    "obras": [
+      "novo-gama-escola"
+    ],
+    "url_documento": "https://www.educacao.go.gov.br/documentos/pregao2022/concorrencia36/ANEXOS%20CP%20036.2022.zip"
+  },
+  {
+    "arquivo_zip": "parnaiba-joaz-rabelo/8606ba495270-memorial.pdf",
+    "sha256_documento": "8606ba4952701137a703ca0ebb5d9d8f97ee97d43cad84a9f599ad3ba5881243",
+    "bytes_documento": 1339254,
+    "documento": "memorial.pdf",
+    "obras": [
+      "parnaiba-joaz-rabelo"
+    ],
+    "url_documento": "https://seduc.pi.gov.br/download/licitacoes/licitacao_406121876.zip"
+  },
+  {
+    "arquivo_zip": "parnaiba-joaz-rabelo/341934d1a71b-hidro.pdf",
+    "sha256_documento": "341934d1a71bd4c3c7b62776f814c18883e2df51638907863ae01dfa9c84d4cf",
+    "bytes_documento": 1828941,
+    "documento": "hidro.pdf",
+    "obras": [
+      "parnaiba-joaz-rabelo"
+    ],
+    "url_documento": "https://seduc.pi.gov.br/download/licitacoes/licitacao_757700926.zip"
+  },
+  {
+    "arquivo_zip": "redencao-centro/8c9b8e88e216-memorial.pdf",
+    "sha256_documento": "8c9b8e88e21617c33e2ef720042b5bb33c2dfc7d0dde7e667d77d6308889aae7",
+    "bytes_documento": 6625893,
+    "documento": "memorial.pdf",
+    "obras": [
+      "redencao-centro"
+    ],
+    "url_documento": "https://pncp.gov.br/api/pncp/v1/orgaos/06554380000192/compras/2026/10/arquivos/2"
+  },
+  {
+    "arquivo_zip": "rio-branco-forum-civel/6ed81e169505-memorial.pdf",
+    "sha256_documento": "6ed81e169505c9627bbd44ccf7af516673baee68a363c8af9f5d9e478b717dcc",
+    "bytes_documento": 185146,
+    "documento": "memorial.pdf",
+    "obras": [
+      "rio-branco-forum-civel"
+    ],
+    "url_documento": "https://www.tjac.jus.br/wp-content/uploads/2024/08/1.2.-2024-184-ANEXO-I-A-MEMORIAL-E-PROJETO-BASICO-1-20-cc-1-2024-tjac.pdf"
+  },
+  {
+    "arquivo_zip": "rio-branco-forum-civel/5b22c6494d07-eletrica.pdf",
+    "sha256_documento": "5b22c6494d07aebe7dab8dbc933984f0155a8941f97d3076cdbbeb966bf59a80",
+    "bytes_documento": 3841119,
+    "documento": "eletrica.pdf",
+    "obras": [
+      "rio-branco-forum-civel"
+    ],
+    "url_documento": "https://www.tjac.jus.br/wp-content/uploads/2024/08/1.9.-ANEXO-I-B-PROJETO-DE-INSTALACOES-ELETRICAS_compressed.pdf"
+  },
+  {
+    "arquivo_zip": "rio-branco-forum-civel/9bd324563f8a-hidro.pdf",
+    "sha256_documento": "9bd324563f8a5bcf6373cd7aed288eda612ba4fa3ac33e2563b4222e8e08275e",
+    "bytes_documento": 296918,
+    "documento": "hidro.pdf",
+    "obras": [
+      "rio-branco-forum-civel"
+    ],
+    "url_documento": "https://www.tjac.jus.br/wp-content/uploads/2024/08/1.10.1.-2024-184-ANEXO-I-B-PROJETO-DE-INSTALACOES-HIDRAULICAS-1-30-cc-1-2024-tjac.pdf"
+  },
+  {
+    "arquivo_zip": "rio-branco-forum-civel/5cf7e005a52e-orcamento.pdf",
+    "sha256_documento": "5cf7e005a52e2361db5c9495c32d69a1adb31923c8779db3d7e2fb2259dafb24",
+    "bytes_documento": 2344328,
+    "documento": "orcamento.pdf",
+    "obras": [
+      "rio-branco-forum-civel"
+    ],
+    "url_documento": "https://www.tjac.jus.br/wp-content/uploads/2024/08/1.19.-2024-184-ANEXO-I-D-ORCAMENTO-REFERENCIAL-cc-1-2024-tjac.pdf"
+  },
+  {
+    "arquivo_zip": "sao-bento-to-20-uh/966114fe7966-memorial.pdf",
+    "sha256_documento": "966114fe7966ce1a2ca503d8e7635f1811bae04e6235ba8d01a3b93cfb4bfcb7",
+    "bytes_documento": 636821,
+    "documento": "memorial.pdf",
+    "obras": [
+      "sao-bento-to-20-uh"
+    ],
+    "url_documento": "https://www.saobentodotocantins.to.gov.br/storage/documentos/100937202605196a0c61112b5bc.pdf"
+  },
+  {
+    "arquivo_zip": "sao-bento-to-20-uh/815ee24b2835-san.pdf",
+    "sha256_documento": "815ee24b2835ac12d69c23d6aa5d9e4eb653763a4ee43232ce2ba404bbf4ed33",
+    "bytes_documento": 2700340,
+    "documento": "san.pdf",
+    "obras": [
+      "sao-bento-to-20-uh"
+    ],
+    "url_documento": "https://www.saobentodotocantins.to.gov.br/storage/documentos/101623202605196a0c62a743ab6.pdf"
+  },
+  {
+    "arquivo_zip": "senador-porfirio-escola/5821b19ced55-memorial.pdf",
+    "sha256_documento": "5821b19ced5508a44075998aaa290e244d5edd3f880866ab634c8df39e122cbb",
+    "bytes_documento": 2321552,
+    "documento": "memorial.pdf",
+    "obras": [
+      "senador-porfirio-escola"
+    ],
+    "url_documento": "https://joseporfirio.pa.gov.br/wp-content/uploads/2023/05/00-Memorial-Descritivobom-pastor-escola-ass-1.pdf"
+  },
+  {
+    "arquivo_zip": "senador-porfirio-escola/4b862ace6d9a-et.pdf",
+    "sha256_documento": "4b862ace6d9aff61bc9d0ce9215781b15dfc831b461ff63b5949b779244861f8",
+    "bytes_documento": 9569108,
+    "documento": "et.pdf",
+    "obras": [
+      "senador-porfirio-escola"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "senador-porfirio-escola/07cb7287fa77-eletrica.pdf",
+    "sha256_documento": "07cb7287fa777962e34ae42a0e4f8ea3a96b09fde4d60d9d0b843d8aa4518dfc",
+    "bytes_documento": 419482,
+    "documento": "eletrica.pdf",
+    "obras": [
+      "senador-porfirio-escola"
+    ],
+    "url_documento": "https://joseporfirio.pa.gov.br/wp-content/uploads/2023/05/ELETRICO-escola-bom-pastor-ass.pdf"
+  },
+  {
+    "arquivo_zip": "senador-porfirio-escola/004d4b8bf4ed-hidraulico.pdf",
+    "sha256_documento": "004d4b8bf4ed5fd78bd90194cdc8ab42b0370c923274f3876e54710e7d0e322a",
+    "bytes_documento": 2153766,
+    "documento": "hidraulico.pdf",
+    "obras": [
+      "senador-porfirio-escola"
+    ],
+    "url_documento": "https://joseporfirio.pa.gov.br/wp-content/uploads/2023/05/HIDRAULICO-bom-pastor-ASS.pdf"
+  },
+  {
+    "arquivo_zip": "tce-go-nova-sede/53730468c9a3-memorial.pdf",
+    "sha256_documento": "53730468c9a342511328e90f23142691d945017be4214529ccd9fcb5cce11db2",
+    "bytes_documento": 3248753,
+    "documento": "memorial.pdf",
+    "obras": [
+      "tce-go-nova-sede"
+    ],
+    "url_documento": "https://tcenet.tce.go.gov.br/Downloads/Arquivos/002169/CADERNO%20DE%20ENCARGOS%20TCE%20GERAL.pdf"
+  },
+  {
+    "arquivo_zip": "varginha-mercado/278344b41396-memorial.pdf",
+    "sha256_documento": "278344b4139684e3a8aad5abf9f12463b53ab86837e10f51148f4b3438325783",
+    "bytes_documento": 514790,
+    "documento": "memorial.pdf",
+    "obras": [
+      "varginha-mercado"
+    ],
+    "url_documento": "https://www.varginha.mg.gov.br/editais/11_-_memorial_descritivo_-_mercado_produtor_27102848.pdf"
+  },
+  {
+    "arquivo_zip": "varginha-mercado/22efafa25d40-hidro.pdf",
+    "sha256_documento": "22efafa25d40e49d692e88c2dddf985dbb78c1142ef1200c8959d732f394e0ef",
+    "bytes_documento": 26787331,
+    "documento": "hidro.pdf",
+    "obras": [
+      "varginha-mercado"
+    ],
+    "url_documento": "https://www.varginha.mg.gov.br/editais/4_-_projeto_hidrossanitArio_-_mercado_produtor_27102503.pdf"
+  },
+  {
+    "arquivo_zip": "varginha-mercado/463fec318c03-eletrica.pdf",
+    "sha256_documento": "463fec318c0357a76f9a801086ec8650202dabd2cfae169a923e6144e5f6ebb9",
+    "bytes_documento": 38835364,
+    "documento": "eletrica.pdf",
+    "obras": [
+      "varginha-mercado"
+    ],
+    "url_documento": "https://www.varginha.mg.gov.br/editais/5_-_projeto_elEtrico_-_mercado_produtor_27102752.pdf"
+  }
+]

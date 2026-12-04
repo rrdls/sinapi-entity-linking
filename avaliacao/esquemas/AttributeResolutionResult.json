@@ -1,0 +1,67 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "schema": {
+      "$defs": {
+        "ResolvedAttribute": {
+          "properties": {
+            "name": {
+              "description": "Nome exato do atributo na referência",
+              "title": "Name",
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Valor exato da referência, ou null quando não houver evidência",
+              "title": "Value"
+            }
+          },
+          "required": [
+            "name",
+            "value"
+          ],
+          "title": "ResolvedAttribute",
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "properties": {
+        "attributes": {
+          "items": {
+            "$ref": "#/$defs/ResolvedAttribute"
+          },
+          "title": "Attributes",
+          "type": "array"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Justificativa curta",
+          "title": "Rationale"
+        }
+      },
+      "title": "AttributeResolutionResult",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attributes",
+        "rationale"
+      ]
+    },
+    "name": "AttributeResolutionResult",
+    "strict": true
+  }
+}

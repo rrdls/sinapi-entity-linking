@@ -1,0 +1,20 @@
+[
+  {
+    "arquivo": "obras-desenvolvimento-originais.zip",
+    "documentos": 51,
+    "bytes_zip": 294428859,
+    "sha256_zip": "9ad5704aa96483a510a0fddcf240b2b0eace159356a051f535c728f5a9c14dcd"
+  },
+  {
+    "arquivo": "obras-avaliacao-independente-originais.zip",
+    "documentos": 69,
+    "bytes_zip": 311169559,
+    "sha256_zip": "1ac6d7cc0a3d45e86080eac1d6943b0239c2ba9b232c9043b4886f55b0c86fa1"
+  },
+  {
+    "arquivo": "cadernos-sinapi-11-classes.zip",
+    "documentos": 96,
+    "bytes_zip": 228438874,
+    "sha256_zip": "f928e8d812fce75eee96e88e9f3eca40019a775e649e00052aa926c702aead38"
+  }
+]

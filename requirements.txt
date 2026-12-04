@@ -1,0 +1,15 @@
+numpy==2.4.6
+httpx==0.28.1
+pandas==3.0.3
+openpyxl==3.1.5
+rdflib==7.6.0
+requests==2.34.2
+pydantic==2.13.4
+python-dotenv==1.2.2
+langchain-core==1.4.0
+langchain-openai==1.2.2
+langchain-ollama==1.1.0
+langchain-qdrant==1.1.0
+qdrant-client==1.18.0
+fastembed==0.8.0
+langfuse==4.7.0

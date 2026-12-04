@@ -1,0 +1,82 @@
+{
+  "atributos": {
+    "ACESSORIO": 6,
+    "ACESSO_EXECUCAO": 47,
+    "AMBIENTE_DE_APLICACAO": 24,
+    "ANGULACAO": 6,
+    "APLICACAO": 3,
+    "AREA": 10,
+    "AREA_E_ESPESSURA": 5,
+    "BITOLA": 17,
+    "COBERTURA": 10,
+    "COMPOSICAO_PREPARO": 20,
+    "CONFIGURACAO": 1,
+    "DIAMETRO": 261,
+    "DIAMETRO_NOMINAL": 69,
+    "DIMENSAO": 43,
+    "DIMENSOES_GEOMETRICAS": 4,
+    "ESPACAMENTO": 4,
+    "ESPESSURA": 27,
+    "FAIXA_DE_EXTENSAO": 7,
+    "FAIXA_DE_VAO": 2,
+    "FERRAMENTA": 5,
+    "FORMATO": 17,
+    "LOCALIZACAO": 10,
+    "MATERIAL": 177,
+    "NUMERO_DE_AGUAS": 44,
+    "NUMERO_DE_CONTRIBUINTES": 9,
+    "PADRAO": 117,
+    "PE_DIREITO": 22,
+    "RESISTENCIA": 10,
+    "SECAO_NOMINAL": 2,
+    "SISTEMA_CONSTRUTIVO": 17,
+    "TIPO": 37,
+    "TIPO_DE_DISPOSITIVO": 3,
+    "TIPO_DE_FAIXA": 3,
+    "TIPO_DE_MATERIAL": 1,
+    "TIPO_DE_PECA": 15,
+    "TIPO_DE_ROSCA": 37,
+    "TIPO_DE_TELHA": 20,
+    "TIPO_DE_TINTA": 8,
+    "TIPO_DE_TUBO": 8,
+    "TIPO_ENCHIMENTO": 14,
+    "TIPO_EXECUCAO": 5,
+    "TIPO_INSTALACAO": 4,
+    "TIPO_TUBO": 9,
+    "TIPO_TUBO_COM_ISOLAMENTO": 12
+  },
+  "codigos_no_recorte": 1050,
+  "pares_codigo_atributo": 1172,
+  "por_modelo_k15": {
+    "gemini": {
+      "com_ramo": 845,
+      "ramos": 1130,
+      "ramos_com_multivalor": 442,
+      "servicos": 862,
+      "servicos_com_multivalor": 385
+    },
+    "inkling": {
+      "com_ramo": 845,
+      "ramos": 972,
+      "ramos_com_multivalor": 392,
+      "servicos": 862,
+      "servicos_com_multivalor": 360
+    },
+    "nano": {
+      "com_ramo": 704,
+      "ramos": 818,
+      "ramos_com_multivalor": 310,
+      "servicos": 862,
+      "servicos_com_multivalor": 288
+    },
+    "qwen": {
+      "com_ramo": 840,
+      "ramos": 974,
+      "ramos_com_multivalor": 384,
+      "servicos": 862,
+      "servicos_com_multivalor": 351
+    }
+  },
+  "servicos_expostos_em_algum_modelo": 410,
+  "sha256_graphdb": "d3e1176943c2911edec351b47cc596a015d82c801ae1b7461a4c0db59f79af84"
+}

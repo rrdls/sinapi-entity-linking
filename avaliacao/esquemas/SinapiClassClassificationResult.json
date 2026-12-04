@@ -1,0 +1,74 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "schema": {
+      "$defs": {
+        "SinapiClassCandidate": {
+          "properties": {
+            "codigo": {
+              "description": "Código da classe SINAPI, por exemplo PARE ou FUES",
+              "title": "Codigo",
+              "type": "string"
+            },
+            "descricao": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Descrição da classe SINAPI",
+              "title": "Descricao"
+            },
+            "trecho": {
+              "description": "Trecho que sustenta a escolha da classe",
+              "title": "Trecho",
+              "type": "string"
+            },
+            "rationale": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Justificativa curta",
+              "title": "Rationale"
+            }
+          },
+          "required": [
+            "codigo",
+            "descricao",
+            "trecho",
+            "rationale"
+          ],
+          "title": "SinapiClassCandidate",
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "properties": {
+        "classes": {
+          "description": "Classes SINAPI necessárias para cobrir o texto",
+          "items": {
+            "$ref": "#/$defs/SinapiClassCandidate"
+          },
+          "title": "Classes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "classes"
+      ],
+      "title": "SinapiClassClassificationResult",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "name": "SinapiClassClassificationResult",
+    "strict": true
+  }
+}

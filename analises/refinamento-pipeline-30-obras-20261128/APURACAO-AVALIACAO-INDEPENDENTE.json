@@ -1,0 +1,48 @@
+{
+  "condicoes": 80,
+  "avaliacoes": 68960,
+  "copias_versionadas": [
+    {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/dados-avaliacao-independente/estatisticas.json.gz",
+      "bytes": 254059,
+      "sha256": "0dcfd01d87e18a1234c91f402ed8bc2b1b954a06524af387f26435866bea5333",
+      "sha256_origem": "6cba3d108a74eef96bea55955f991a5989e486684e0c156364c2b045de20e8fe",
+      "compactacao_adicional": true
+    },
+    {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/dados-avaliacao-independente/servicos.json.gz",
+      "bytes": 120411,
+      "sha256": "925faf2071227ce260664045fc974110f832f20a60fb688dbccce1c1dbd20998",
+      "sha256_origem": "30675ec39548b267b211a3c2c964fa5480912acf7c595a17f5d9362454e26c01",
+      "compactacao_adicional": true
+    },
+    {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/dados-avaliacao-independente/avaliacoes.jsonl.gz",
+      "bytes": 3114776,
+      "sha256": "729deaae01ca9b4dbe6288ef5c3db4a6a1b29a12a36de5108e0c9ff7812b2d3e",
+      "sha256_origem": "729deaae01ca9b4dbe6288ef5c3db4a6a1b29a12a36de5108e0c9ff7812b2d3e",
+      "compactacao_adicional": false
+    },
+    {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/dados-avaliacao-independente/caminhos-por-servico.jsonl.gz",
+      "bytes": 2993913,
+      "sha256": "9413b6885986588f799459c6014c63218a30928b26862a48cbf28c0c525bdca6",
+      "sha256_origem": "9413b6885986588f799459c6014c63218a30928b26862a48cbf28c0c525bdca6",
+      "compactacao_adicional": false
+    },
+    {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/dados-avaliacao-independente/repeticoes.json.gz",
+      "bytes": 10507,
+      "sha256": "7fd422bdcd022c671a3b0602a5a88633036d24917332a52f923abcb51d55c001",
+      "sha256_origem": "e602943fffe33389d65b13f4cfa4842dc9bce087e30d7223f982fb3a86315968",
+      "compactacao_adicional": true
+    },
+    {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/dados-avaliacao-independente/recortes.json.gz",
+      "bytes": 26843,
+      "sha256": "e250e68ecc09e0671df1e281ec46c6c0aa802ab824d7fddbc4fbc25476eaab36",
+      "sha256_origem": "2b8dd767642477da301fd20d39a2b526994ce2e27776a1852a7d36eff930e30d",
+      "compactacao_adicional": true
+    }
+  ]
+}

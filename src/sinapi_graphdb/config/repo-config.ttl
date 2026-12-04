@@ -1,0 +1,35 @@
+#
+# GraphDB repository config used by scripts/seed.sh.
+# The repository id is rewritten from sinapi-kg when GRAPHDB_REPOSITORY differs.
+#
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix rep: <http://www.openrdf.org/config/repository#>.
+@prefix sr: <http://www.openrdf.org/config/repository/sail#>.
+@prefix sail: <http://www.openrdf.org/config/sail#>.
+@prefix graphdb: <http://www.ontotext.com/config/graphdb#>.
+
+[] a rep:Repository ;
+  rep:repositoryID "sinapi-kg" ;
+  rdfs:label "SINAPI Knowledge Graph" ;
+  rep:repositoryImpl [
+    rep:repositoryType "graphdb:SailRepository" ;
+    sr:sailImpl [
+      sail:sailType "graphdb:Sail" ;
+      graphdb:repository-type "file-repository" ;
+      graphdb:ruleset "rdfsplus-optimized" ;
+      graphdb:disable-sameAs "true" ;
+      graphdb:enable-context-index "false" ;
+      graphdb:enablePredicateList "true" ;
+      graphdb:enable-literal-index "true" ;
+      graphdb:entity-index-size "10000000" ;
+      graphdb:entity-id-size "32" ;
+      graphdb:imports "" ;
+      graphdb:defaultNS "" ;
+      graphdb:base-URL "http://example.org/owlim#" ;
+      graphdb:throw-QueryEvaluationException-on-timeout "true" ;
+      graphdb:query-timeout "0" ;
+      graphdb:query-limit-results "0" ;
+      graphdb:read-only "false"
+    ]
+  ] .

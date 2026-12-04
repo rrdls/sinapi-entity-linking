@@ -1,0 +1,101 @@
+{
+  "registro": "REGISTRO-AVALIACAO-INDEPENDENTE.json#catalogo_e_indice.graphdb",
+  "sparql_prefix": "PREFIX kg: <https://example.org/sinapi-kg/ontology/>",
+  "infer": true,
+  "observacao": "Contagens do repositório da campanha. O snapshot foi comparado com o registro antes e depois das consultas. Um caderno pode aparecer em mais de uma classe.",
+  "graphdb_snapshot_sha256": "d3e1176943c2911edec351b47cc596a015d82c801ae1b7461a4c0db59f79af84",
+  "statements": 271512,
+  "classes_experiment": [
+    {
+      "class": "COBE",
+      "services": "165",
+      "codes": "165",
+      "notebooks": "2"
+    },
+    {
+      "class": "DROP",
+      "services": "632",
+      "codes": "632",
+      "notebooks": "18"
+    },
+    {
+      "class": "ESQV",
+      "services": "255",
+      "codes": "255",
+      "notebooks": "6"
+    },
+    {
+      "class": "IMPE",
+      "services": "26",
+      "codes": "26",
+      "notebooks": "1"
+    },
+    {
+      "class": "INEL",
+      "services": "831",
+      "codes": "831",
+      "notebooks": "12"
+    },
+    {
+      "class": "INHI",
+      "services": "2343",
+      "codes": "2343",
+      "notebooks": "24"
+    },
+    {
+      "class": "PARE",
+      "services": "136",
+      "codes": "136",
+      "notebooks": "6"
+    },
+    {
+      "class": "PAVI",
+      "services": "522",
+      "codes": "522",
+      "notebooks": "11"
+    },
+    {
+      "class": "PINT",
+      "services": "154",
+      "codes": "154",
+      "notebooks": "5"
+    },
+    {
+      "class": "PISO",
+      "services": "165",
+      "codes": "165",
+      "notebooks": "5"
+    },
+    {
+      "class": "REVE",
+      "services": "306",
+      "codes": "306",
+      "notebooks": "11"
+    }
+  ],
+  "scope_total": {
+    "services": "5535",
+    "codes": "5535",
+    "notebooks": "96"
+  },
+  "full": {
+    "services": "9864",
+    "codes": "9864",
+    "notebooks": "169",
+    "classes": "26"
+  },
+  "absence_by_predicate": {
+    "descricao": 0,
+    "pertenceAoCaderno": 0,
+    "COMPONENTE": 0,
+    "pertenceAGrupoFuncional": 0,
+    "paginaPdf": 0,
+    "fonteSinapi": 0
+  },
+  "components_without_single_normalized_destination": 0,
+  "query_identity": "SELECT DISTINCT ?s ?code ?class WHERE {\n?s a kg:ServicoSinapi .\nOPTIONAL { ?s kg:codigoSinapi ?code }\nOPTIONAL { ?s kg:pertenceAClasseSinapi/kg:classeSinapiCodigo ?class }\n}",
+  "identity_verified_services": 9864,
+  "query_class_distribution": "SELECT ?class (COUNT(DISTINCT ?s) AS ?services) (COUNT(DISTINCT ?code) AS ?codes) (COUNT(DISTINCT ?notebook) AS ?notebooks) WHERE { ?s a kg:ServicoSinapi ;\nkg:codigoSinapi ?code ;\nkg:pertenceAClasseSinapi/kg:classeSinapiCodigo ?class .\nOPTIONAL { ?s kg:pertenceAoCaderno ?notebook } VALUES ?class { \"PARE\" \"PISO\" \"REVE\" \"PINT\" \"ESQV\" \"IMPE\" \"COBE\" \"PAVI\" \"DROP\" \"INHI\" \"INEL\" } } GROUP BY ?class ORDER BY ?class",
+  "query_coverage": "SELECT ?p (COUNT(DISTINCT ?s) AS ?missing) WHERE { ?s a kg:ServicoSinapi ;\nkg:codigoSinapi ?code ;\nkg:pertenceAClasseSinapi/kg:classeSinapiCodigo ?class .\nOPTIONAL { ?s kg:pertenceAoCaderno ?notebook } VALUES ?class { \"PARE\" \"PISO\" \"REVE\" \"PINT\" \"ESQV\" \"IMPE\" \"COBE\" \"PAVI\" \"DROP\" \"INHI\" \"INEL\" } VALUES ?p { kg:descricao kg:pertenceAoCaderno kg:COMPONENTE kg:pertenceAGrupoFuncional kg:paginaPdf kg:fonteSinapi } FILTER NOT EXISTS { ?s ?p ?value } } GROUP BY ?p",
+  "query_normalization": "SELECT (COUNT(*) AS ?invalid) WHERE {\n{ SELECT ?component WHERE {\n?s a kg:ServicoSinapi ;\nkg:codigoSinapi ?code ;\nkg:pertenceAClasseSinapi/kg:classeSinapiCodigo ?class .\nOPTIONAL { ?s kg:pertenceAoCaderno ?notebook } VALUES ?class { \"PARE\" \"PISO\" \"REVE\" \"PINT\" \"ESQV\" \"IMPE\" \"COBE\" \"PAVI\" \"DROP\" \"INHI\" \"INEL\" }\n?s kg:COMPONENTE ?component .\nOPTIONAL { ?component kg:normalizadoComo ?normal }\n} GROUP BY ?component HAVING (COUNT(DISTINCT ?normal) != 1) }\n}"
+}

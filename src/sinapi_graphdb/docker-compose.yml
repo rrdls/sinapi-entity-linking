@@ -1,0 +1,41 @@
+services:
+  graphdb:
+    image: ${GRAPHDB_IMAGE:-ontotext/graphdb:10.8.14}
+    container_name: sinapi-graphdb
+    restart: unless-stopped
+    ports:
+      - "${GRAPHDB_PORT:-7200}:7200"
+    volumes:
+      - graphdb_data:/opt/graphdb/home
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - >
+          bash -c 'exec 3<>/dev/tcp/127.0.0.1/7200
+          && printf "GET / HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3
+          && grep -q "GraphDB" <&3'
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+
+  seed:
+    image: curlimages/curl:8.8.0
+    container_name: sinapi-graphdb-seed
+    profiles:
+      - seed
+    depends_on:
+      graphdb:
+        condition: service_healthy
+    environment:
+      GRAPHDB_URL: http://graphdb:7200
+      GRAPHDB_REPOSITORY: ${GRAPHDB_REPOSITORY:-sinapi-kg}
+      SINAPI_KG_TTL: /kg/sinapi_kg.ttl
+    volumes:
+      - ./config:/config:ro
+      - ./scripts:/scripts:ro
+      - ${SINAPI_KG_DIR:-./kg}:/kg:ro
+    entrypoint: ["/bin/sh", "/scripts/seed.sh"]
+
+volumes:
+  graphdb_data:

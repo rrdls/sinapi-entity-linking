@@ -1,0 +1,3004 @@
+[
+  {
+    "record_id": "SM03dda6f1683b3c9a826550c8",
+    "report_id": "RPT-SM03dda6f1683b3c9a826550c8",
+    "study_id": null,
+    "metadata": {
+      "title": "Natural language processing model for managing maintenance requests in buildings",
+      "authors": [
+        "Yassine Bouabdallaoui",
+        "Zoubeir Lafhaj",
+        "Pascal Yim",
+        "Laure Ducoulombier",
+        "Belkacem Bennadji"
+      ],
+      "year": 2020,
+      "venue": "Buildings",
+      "doi": "10.3390/BUILDINGS10090160",
+      "editorial_type": "Article"
+    },
+    "origins": {
+      "title": "/records/0/fields/F01/value",
+      "authors": "/records/0/fields/F01/value",
+      "year": "/records/0/fields/F01/value",
+      "venue": "/records/0/fields/F01/value",
+      "doi": "/records/0/fields/F01/value",
+      "editorial_type": "/records/0/fields/F01/value"
+    },
+    "source": {
+      "sha256": "6e03d6e33195860f456b1e112b4742b310d5682b57ad842ecf61e0157c633764"
+    }
+  },
+  {
+    "record_id": "SM85cfb5f09ee159f32148c70e",
+    "report_id": "RPT-SM85cfb5f09ee159f32148c70e",
+    "study_id": null,
+    "metadata": {
+      "title": "Automated Item Matching and Pricing (IMP) for Wood Building Elements to Support BIM-Based Wood Construction Cost Estimation",
+      "authors": [
+        "Temitope Akanbi",
+        "Jiansong Zhang",
+        "Yong-Cheol Lee"
+      ],
+      "year": 2019,
+      "venue": "2019 ASCE International Conference on Computing in Civil Engineering",
+      "doi": "10.1061/9780784482421.051",
+      "editorial_type": "conference paper"
+    },
+    "origins": {
+      "title": "/records/1/fields/F01/value",
+      "authors": "/records/1/fields/F01/value",
+      "year": "/records/1/fields/F01/value",
+      "venue": "/records/1/fields/F01/value",
+      "doi": "/records/1/fields/F01/value",
+      "editorial_type": "/records/1/fields/F01/value"
+    },
+    "source": {
+      "sha256": "c35cb203119d4051cdebe2d54872327cd1668c37efc06d7708ab10a0c28e44c2"
+    }
+  },
+  {
+    "record_id": "SM6519bdd6d704a75d2771dd94",
+    "report_id": "RPT-SM6519bdd6d704a75d2771dd94",
+    "study_id": null,
+    "metadata": {
+      "title": "PORTUGUESE CONSTRUCTION DATASET FOR AI: BOQ TEXT EXTRACTION AND SYNTHETIC DATA AUGMENTATION USING LLMS",
+      "authors": [
+        "Luís Jacques de Sousa",
+        "João Poças Martins",
+        "Luís Sanhudo",
+        "João Miguel Silva"
+      ],
+      "year": 2025,
+      "venue": "2025 European Conference on Computing in Construction / CIB W78 Conference on IT in Construction",
+      "publication_type": "conference_paper",
+      "doi": "10.35490/EC3.2025.454"
+    },
+    "origins": {
+      "title": "/records/2/fields/F01/value",
+      "authors": "/records/2/fields/F01/value",
+      "year": "/records/2/fields/F01/value",
+      "venue": "/records/2/fields/F01/value",
+      "publication_type": "/records/2/fields/F01/value",
+      "doi": "/records/2/fields/F01/value"
+    },
+    "source": {
+      "sha256": "304a1988ed89e1acb0a2c30ed1f55f0a5cfcca7af54b462937427945bf37e8c3"
+    }
+  },
+  {
+    "record_id": "SM0365ae0aad5339489f0e4eea",
+    "report_id": "RPT-SM0365ae0aad5339489f0e4eea",
+    "study_id": null,
+    "metadata": {
+      "title": "Language-guided semantic editing in single-view 3D reconstruction",
+      "authors": [
+        "Maoyang Xu",
+        "Guanglei Qi",
+        "Nana He",
+        "Fujiao Ju"
+      ],
+      "year": 2026,
+      "venue": "The Visual Computer",
+      "doi": "10.1007/s00371-025-04349-y",
+      "type": "research_article"
+    },
+    "origins": {
+      "title": "/records/3/fields/F01/value",
+      "authors": "/records/3/fields/F01/value",
+      "year": "/records/3/fields/F01/value",
+      "venue": "/records/3/fields/F01/value",
+      "doi": "/records/3/fields/F01/value",
+      "type": "/records/3/fields/F01/value"
+    },
+    "source": {
+      "sha256": "00101a44d0fefe86a2230837cf0446b23cb4eca5a7f794ffc291d0082f9a9513"
+    }
+  },
+  {
+    "record_id": "SM0a5e8a3ea78bf645dddd7783",
+    "report_id": "RPT-SM0a5e8a3ea78bf645dddd7783",
+    "study_id": null,
+    "metadata": {
+      "title": "BIM-based material property enrichment using text-based and ontology-based semantic similarity matching",
+      "authors": [
+        "K Forth",
+        "J Kaltenegger",
+        "E Petrova",
+        "C De Wolf"
+      ],
+      "year": 2025,
+      "venue": "IOP Conference Series:Earth and Environmental Science;Sustainable Built Environment Conference2025 Zurich",
+      "doi": "10.1088/1755-1315/1554/1/012043",
+      "editorial_type": "conference_paper"
+    },
+    "origins": {
+      "title": "/records/4/fields/F01/value",
+      "authors": "/records/4/fields/F01/value",
+      "year": "/records/4/fields/F01/value",
+      "venue": "/records/4/fields/F01/value",
+      "doi": "/records/4/fields/F01/value",
+      "editorial_type": "/records/4/fields/F01/value"
+    },
+    "source": {
+      "sha256": "69b59605f99204c6790adf3c90ea57c6164c1960bfae206034e8573f434f0a8c"
+    }
+  },
+  {
+    "record_id": "SM0d7c34a72aaaecd139a6915a",
+    "report_id": "RPT-SM0d7c34a72aaaecd139a6915a",
+    "study_id": null,
+    "metadata": {
+      "title": "Urban Circularity Exchange: A BIM-linked Marketplace for Reclaimed Building Materials Powered by AI",
+      "authors": [
+        "Zeynep Sena Oktar",
+        "Ozan Önder Özener"
+      ],
+      "year": 2026,
+      "venue": "eCAADe44,Circular Design & Material Systems",
+      "doi": "10.52842/conf.ecaade.2026.3.097",
+      "editorial_type": "conference_paper"
+    },
+    "origins": {
+      "title": "/records/5/fields/F01/value",
+      "authors": "/records/5/fields/F01/value",
+      "year": "/records/5/fields/F01/value",
+      "venue": "/records/5/fields/F01/value",
+      "doi": "/records/5/fields/F01/value",
+      "editorial_type": "/records/5/fields/F01/value"
+    },
+    "source": {
+      "sha256": "55fbf878ba85eed4097dd7e5c10c9697a5add1419e58c3c0b366135c95b56206"
+    }
+  },
+  {
+    "record_id": "SM04d670d21dcfd193ce74ca4d",
+    "report_id": "RPT-SM04d670d21dcfd193ce74ca4d",
+    "study_id": null,
+    "metadata": {
+      "title": "Dynamic integration of unstructured data with BIM using a no-model approach based on machine learning and concept networks",
+      "authors": [
+        "Soroush Sobhkhiz",
+        "Tamer El-Diraby"
+      ],
+      "year": 2023,
+      "venue": "Automation in Construction",
+      "doi": "10.1016/j.autcon.2023.104859",
+      "publication_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/6/fields/F01/value",
+      "authors": "/records/6/fields/F01/value",
+      "year": "/records/6/fields/F01/value",
+      "venue": "/records/6/fields/F01/value",
+      "doi": "/records/6/fields/F01/value",
+      "publication_type": "/records/6/fields/F01/value"
+    },
+    "source": {
+      "sha256": "8e82cd77148de5dce3c9cd868460a1c69161efc0f9d7cdcb34c0107ff0f8140d"
+    }
+  },
+  {
+    "record_id": "SM0c9c7b3e0b0fd848d17882d8",
+    "report_id": "RPT-SM0c9c7b3e0b0fd848d17882d8",
+    "study_id": null,
+    "metadata": {
+      "title": "An intelligent system for the acquisition and management of information from bill of quantities in building projects",
+      "authors": [
+        "María Martínez-Rojas",
+        "Nicolás Marín",
+        "M. Amparo Vila Miranda"
+      ],
+      "year": 2016,
+      "venue": "Expert Systems with Applications",
+      "doi": "10.1016/j.eswa.2016.07.011",
+      "publication_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/7/fields/F01/value",
+      "authors": "/records/7/fields/F01/value",
+      "year": "/records/7/fields/F01/value",
+      "venue": "/records/7/fields/F01/value",
+      "doi": "/records/7/fields/F01/value",
+      "publication_type": "/records/7/fields/F01/value"
+    },
+    "source": {
+      "sha256": "28198d587f54a18fbb45305fe8181c5b00f8a0556015281c9808fdbc9a2c5165"
+    }
+  },
+  {
+    "record_id": "SM14a7554334d6e39d57b88ccf",
+    "report_id": "RPT-SM14a7554334d6e39d57b88ccf",
+    "study_id": null,
+    "metadata": {
+      "title": "Context-aware semantic normalization in heterogeneous BIM data",
+      "authors": [
+        "Marlena A. Cerny",
+        "Johannes Schneider"
+      ],
+      "year": 2027,
+      "venue": "Automation in Construction",
+      "doi": "10.1016/j.autcon.2026.107303",
+      "publication_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/8/fields/F01/value",
+      "authors": "/records/8/fields/F01/value",
+      "year": "/records/8/fields/F01/value",
+      "venue": "/records/8/fields/F01/value",
+      "doi": "/records/8/fields/F01/value",
+      "publication_type": "/records/8/fields/F01/value"
+    },
+    "source": {
+      "sha256": "65226d4aa72530111a9d8d3372ed37b8f7e1505591fb3035d5419daa160df5b1"
+    }
+  },
+  {
+    "record_id": "SM06d73bec1c5836f0baeb3fda",
+    "report_id": "RPT-SM06d73bec1c5836f0baeb3fda",
+    "study_id": null,
+    "metadata": {
+      "title": "Interactive visualization of uncertain embodied GHG emissions for design decision support in early stages using open BIM",
+      "authors": [
+        "K. Forth",
+        "A. Borrmann",
+        "A. Hollberg"
+      ],
+      "year": 2023,
+      "venue": "not_reported in supplied submitted-version PDF",
+      "publication_type": "conference_or_proceedings_chapter",
+      "doi": "10.1201/9781003323020-445"
+    },
+    "origins": {
+      "title": "/records/9/fields/F01/value",
+      "authors": "/records/9/fields/F01/value",
+      "year": "/records/9/fields/F01/value",
+      "venue": "/records/9/fields/F01/value",
+      "publication_type": "/records/9/fields/F01/value",
+      "doi": "/records/9/fields/F01/value"
+    },
+    "source": {
+      "sha256": "d70d1669b4f1c0b78c2ac16257a27d88743b73d9041aa3939f352d4e223cde31"
+    }
+  },
+  {
+    "record_id": "SM0cc53ab1f859d872f56c87fd",
+    "report_id": "RPT-SM0cc53ab1f859d872f56c87fd",
+    "study_id": null,
+    "metadata": {
+      "title": "Benchmarking methods for classifying space functions and access elements in multi-unit apartment buildings",
+      "authors": [
+        "Amir Ziaee",
+        "Georg Suter"
+      ],
+      "year": 2025,
+      "venue": "not_reported_in_consulted_capture",
+      "doi": "10.1016/j.autcon.2025.106237",
+      "publication_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/10/fields/F01/value",
+      "authors": "/records/10/fields/F01/value",
+      "year": "/records/10/fields/F01/value",
+      "venue": "/records/10/fields/F01/value",
+      "doi": "/records/10/fields/F01/value",
+      "publication_type": "/records/10/fields/F01/value"
+    },
+    "source": {
+      "sha256": "3bad8e972d887585b18de4ebbaf33559b662d7d7f5237f01fa19176003d2df12"
+    }
+  },
+  {
+    "record_id": "SM1798ca6b73e559bfa43b398a",
+    "report_id": "RPT-SM1798ca6b73e559bfa43b398a",
+    "study_id": null,
+    "metadata": {
+      "title": "FILLING IN MISSING MATERIAL LAYER INFORMATION FOR GENERATING WALL AND SLAB OBJECT LIBRARIES FROM DRAWING",
+      "authors": [
+        "Sungkyu Lee",
+        "Miyoung Uhm",
+        "Ghang Lee"
+      ],
+      "year": 2025,
+      "venue": "European Conference on Computing in Construction / CIB W78 Conference on IT in Construction",
+      "publication_type": "conference_paper",
+      "doi": "10.35490/EC3.2025.321"
+    },
+    "origins": {
+      "title": "/records/11/fields/F01/value",
+      "authors": "/records/11/fields/F01/value",
+      "year": "/records/11/fields/F01/value",
+      "venue": "/records/11/fields/F01/value",
+      "publication_type": "/records/11/fields/F01/value",
+      "doi": "/records/11/fields/F01/value"
+    },
+    "source": {
+      "sha256": "244efdf8dd66fb1430abc15d642048c93e17b185189d5ac6088a5a5ab44adb1e"
+    }
+  },
+  {
+    "record_id": "SM1cd975a6ffc636de43c77f8c",
+    "report_id": "RPT-SM1cd975a6ffc636de43c77f8c",
+    "study_id": null,
+    "metadata": {
+      "title": "Web-based construction project specification system",
+      "authors": [
+        "Boong Yeol Ryoo",
+        "Mirosław J. Skibniewski",
+        "Young Hoon Kwak"
+      ],
+      "year": 2010,
+      "doi": "10.1061/(ASCE)0887-3801(2010)24:2(212)",
+      "venue": "Journal of Computing in Civil Engineering",
+      "publication_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/12/fields/F01/value",
+      "authors": "/records/12/fields/F01/value",
+      "year": "/records/12/fields/F01/value",
+      "doi": "/records/12/fields/F01/value",
+      "venue": "/records/12/fields/F01/value",
+      "publication_type": "/records/12/fields/F01/normalized_value/publication_type"
+    },
+    "source": {
+      "sha256": "54beebd2fe4d153183a2fc352d61c03e67633bf253be5022ae5d082017c34288"
+    }
+  },
+  {
+    "record_id": "SM18309766759a500b2837d29c",
+    "report_id": "RPT-SM18309766759a500b2837d29c",
+    "study_id": null,
+    "metadata": {
+      "title": "BIMSeek++: Retrieving BIM components using similarity measurement of attributes",
+      "authors": [
+        "Nanxing Li",
+        "Qian Li",
+        "Yu-Shen Liu",
+        "Wenlong Lu",
+        "Wanqi Wang"
+      ],
+      "year": 2020,
+      "venue": "Computers in Industry",
+      "publication_type": "journal_article",
+      "doi": "10.1016/j.compind.2020.103186"
+    },
+    "origins": {
+      "title": "/records/13/fields/F01/value",
+      "authors": "/records/13/fields/F01/value",
+      "year": "/records/13/fields/F01/value",
+      "venue": "/records/13/fields/F01/value",
+      "publication_type": "/records/13/fields/F01/value",
+      "doi": "/records/13/fields/F01/value"
+    },
+    "source": {
+      "sha256": "bc60205a11ce92661bb53768c053b9380f985f0bf1f22d331efe28a68a880507"
+    }
+  },
+  {
+    "record_id": "SM1d69d10a9965266f26bf1d26",
+    "report_id": "RPT-SM1d69d10a9965266f26bf1d26",
+    "study_id": null,
+    "metadata": {
+      "title": "Calculation of embodied GHG emissions in early building design stages using BIM and NLP-based semantic model healing",
+      "authors": [
+        "Kasimir Forth",
+        "Jimmy Abualdenien",
+        "André Borrmann"
+      ],
+      "year": 2023,
+      "venue": "Energy and Buildings",
+      "publication_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/14/fields/F01/value",
+      "authors": "/records/14/fields/F01/value",
+      "year": "/records/14/fields/F01/value",
+      "venue": "/records/14/fields/F01/value",
+      "publication_type": "/records/14/fields/F01/value"
+    },
+    "source": {
+      "sha256": "b78b67a5e68ef61bd36211bfa8eda8acbffb3548d67e2483e39a4817603e590f"
+    }
+  },
+  {
+    "record_id": "SM280d2ed5d66c96d9931ed445",
+    "report_id": "RPT-SM280d2ed5d66c96d9931ed445",
+    "study_id": null,
+    "metadata": {
+      "title": "Content-Based Recommendation System for Building Materials using IndoBERT and Word2Vec",
+      "authors": [
+        "Sugiarto Sugiarto",
+        "Wahyu Melinda Permanasari",
+        "Irma Dwi Kusuma",
+        "Laqma Dica Fitrani",
+        "Agussalim",
+        "I Gede Susrama Mas Diyasa"
+      ],
+      "year": 2025,
+      "venue": "IEEE 11th ITIS, pp.273–278",
+      "publication_type": "conference_paper"
+    },
+    "origins": {
+      "title": "/records/15/fields/F01/value",
+      "authors": "/records/15/fields/F01/value",
+      "year": "/records/15/fields/F01/value",
+      "venue": "/records/15/fields/F01/value",
+      "publication_type": "/records/15/fields/F01/value"
+    },
+    "source": {
+      "sha256": "ff26b4f8ad07890ebd1ce9e8a2cfaea4728b18a32ead9bb8033325ca1ae9c816"
+    }
+  },
+  {
+    "record_id": "SM326909446720be44c0ca2d6e",
+    "report_id": "RPT-SM326909446720be44c0ca2d6e",
+    "study_id": null,
+    "metadata": {
+      "title": "A query expansion method for retrieving online BIM resources based on Industry Foundation Classes",
+      "authors": [
+        "Ge Gao",
+        "Yu-Shen Liu",
+        "Meng Wang",
+        "Ming Gu",
+        "Jun-Hai Yong"
+      ],
+      "year": 2015,
+      "venue": "Automation in Construction",
+      "publication_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/16/fields/F01/value",
+      "authors": "/records/16/fields/F01/value",
+      "year": "/records/16/fields/F01/value",
+      "venue": "/records/16/fields/F01/value",
+      "publication_type": "/records/16/fields/F01/value"
+    },
+    "source": {
+      "sha256": "4f8444958ff10526d94175f986b591add701cfd2618ff84ce7f9ee30577384dc"
+    }
+  },
+  {
+    "record_id": "SM1808a20a813eef6e307a1711",
+    "report_id": "RPT-SM1808a20a813eef6e307a1711",
+    "study_id": null,
+    "metadata": {
+      "title": "AI BIM coordinator for non-expert interaction in building design using LLM-driven multi-agent systems",
+      "doi": "10.1016/j.autcon.2025.106563",
+      "year": 2025,
+      "venue": "Automation in Construction",
+      "publication_type": "journal_article",
+      "authors": [
+        "Yaxian Dong",
+        "Zijun Zhan",
+        "Yuqing Hu",
+        "Daniel Mawunyo Doe",
+        "Zhu Han"
+      ]
+    },
+    "origins": {
+      "title": "/records/17/fields/F01/value",
+      "doi": "/records/17/fields/F01/value",
+      "year": "/records/17/fields/F01/value",
+      "venue": "/records/17/fields/F01/value",
+      "publication_type": "/records/17/fields/F01/value",
+      "authors": "/records/17/fields/F01/value"
+    },
+    "source": {
+      "sha256": "3289ddad69e1a7a4bd484fb09519756fbd8b491babab0dece25577f3108db556"
+    }
+  },
+  {
+    "record_id": "SM1d1487f9971225c0c1975868",
+    "report_id": "RPT-SM1d1487f9971225c0c1975868",
+    "study_id": null,
+    "metadata": {
+      "title": "A semi-automated compliance checking framework for shield tunnel design integrating ontology and natural language processing",
+      "doi": "10.1016/j.compind.2025.104362",
+      "year": 2025,
+      "venue": "Computers in Industry",
+      "publication_type": "journal_article",
+      "authors": [
+        "Yuxian Zhang",
+        "Xuhua Ren",
+        "Jixun Zhang"
+      ]
+    },
+    "origins": {
+      "title": "/records/18/fields/F01/value",
+      "doi": "/records/18/fields/F01/value",
+      "year": "/records/18/fields/F01/value",
+      "venue": "/records/18/fields/F01/value",
+      "publication_type": "/records/18/fields/F01/value",
+      "authors": "/records/18/fields/F01/value"
+    },
+    "source": {
+      "sha256": "28cebf76225ca32f31fd30ed58ea362bec523f1d703aeb6df8d5f740193c67b5"
+    }
+  },
+  {
+    "record_id": "SM23837e94af4395b574cebbd3",
+    "report_id": "RPT-SM23837e94af4395b574cebbd3",
+    "study_id": null,
+    "metadata": {
+      "title": "Tool-augmented vs. autonomous LLM agents for building energy model modifications: A comparative study using NECB compliance models",
+      "doi": "10.1016/j.egyai.2026.100896",
+      "year": 2026,
+      "venue": "Energy and AI",
+      "publication_type": "journal_article",
+      "authors": [
+        "Navid Shirzadi",
+        "Phylroy Lopez",
+        "Meli Stylianou"
+      ]
+    },
+    "origins": {
+      "title": "/records/19/fields/F01/value",
+      "doi": "/records/19/fields/F01/value",
+      "year": "/records/19/fields/F01/value",
+      "venue": "/records/19/fields/F01/value",
+      "publication_type": "/records/19/fields/F01/value",
+      "authors": "/records/19/fields/F01/value"
+    },
+    "source": {
+      "sha256": "d24c3c3110a6f5335047e3070d6673652b92772ce891360f6058a92e4c3141eb"
+    }
+  },
+  {
+    "record_id": "SM1e3fc857b02bbfb3e1f5ef74",
+    "report_id": "RPT-SM1e3fc857b02bbfb3e1f5ef74",
+    "study_id": null,
+    "metadata": {
+      "authors": [
+        "Sungil Hong",
+        "Daniel Castro-Lacouture",
+        "Baabak Ashuri",
+        "Xiuwei Zhang",
+        "Ibrahim Bilau",
+        "Eunhwa Yang"
+      ],
+      "year": 2026,
+      "venue": "Journal of Facilities Management 24(3):597–620",
+      "publication_type": "Research paper",
+      "title": "Data integration and machine learning applications for improved text classification and performance benchmarking in small buildings",
+      "doi": "10.1108/JFM-10-2024-0122"
+    },
+    "origins": {
+      "authors": "/records/20/fields/F01/value",
+      "year": "/records/20/fields/F01/value",
+      "venue": "/records/20/fields/F01/value",
+      "publication_type": "/records/20/fields/F01/value",
+      "title": "/title",
+      "doi": "/doi"
+    },
+    "source": {
+      "sha256": "2d3a94954b268e112252a364a4e8ecf82bd80fc74c7c36acf0e0e5d8a5b35a7f"
+    }
+  },
+  {
+    "record_id": "SM2906bcc76a0eba9f3f2ebdfe",
+    "report_id": "RPT-SM2906bcc76a0eba9f3f2ebdfe",
+    "study_id": null,
+    "metadata": {
+      "authors": [
+        "Xierong Gu",
+        "Cheng Chen",
+        "Yuan Fang",
+        "Ron Mahabir",
+        "Lei Fan"
+      ],
+      "year": 2025,
+      "venue": "Building and Environment",
+      "publication_type": "journal article",
+      "title": "CECA: An intelligent large-language-model-enabled method for accounting embodied carbon in buildings",
+      "doi": "10.1016/j.buildenv.2025.112694"
+    },
+    "origins": {
+      "authors": "/records/21/fields/F01/value",
+      "year": "/records/21/fields/F01/value",
+      "venue": "/records/21/fields/F01/value",
+      "publication_type": "/records/21/fields/F01/value",
+      "title": "/title",
+      "doi": "/doi"
+    },
+    "source": {
+      "sha256": "7b6db2ede3d525df5fac6f3c12dcac1154963a31e6e33a3c61704c3e90347bf7"
+    }
+  },
+  {
+    "record_id": "SM2aa9e5f01c2f4b1804b0aaad",
+    "report_id": "RPT-SM2aa9e5f01c2f4b1804b0aaad",
+    "study_id": null,
+    "metadata": {
+      "title": "Design information extraction from construction specifications to support cost estimation",
+      "authors": [
+        "Temitope Akanbi",
+        "Jiansong Zhang"
+      ],
+      "doi": "10.1016/j.autcon.2021.103835",
+      "year": "2021",
+      "venue": "Automation in Construction",
+      "document_type": "Article"
+    },
+    "origins": {
+      "title": "/records/22/fields/F01/value",
+      "authors": "/records/22/fields/F01/value",
+      "doi": "/records/22/fields/F01/value",
+      "year": "/records/22/fields/F01/value",
+      "venue": "/records/22/fields/F01/value",
+      "document_type": "/records/22/fields/F01/value"
+    },
+    "source": {
+      "sha256": "a9645e94d20390f6d7b539e7e4c02c97a9fe826933f72c2aed1d662ca0d8a571"
+    }
+  },
+  {
+    "record_id": "SM41659f4d386dffecf91a3171",
+    "report_id": "RPT-SM41659f4d386dffecf91a3171",
+    "study_id": null,
+    "metadata": {
+      "title": "IFC4.3 Semantic Recovery for Semantically Constrained Bridge BIM Models: A Prototype-Driven, Knowledge-Enhanced LLM Framework",
+      "authors": [
+        "Shuo Sun",
+        "Zhongwei Liu",
+        "Baisong Chen"
+      ],
+      "year": 2026,
+      "venue": "2026 6th International Conference on Internet of Things and Machine Learning (IoTML2026),May15–17,Nanning,China",
+      "document_type": "conference paper",
+      "doi": "10.1145/3838457.3838549"
+    },
+    "origins": {
+      "title": "/records/23/fields/F01/value",
+      "authors": "/records/23/fields/F01/value",
+      "year": "/records/23/fields/F01/value",
+      "venue": "/records/23/fields/F01/value",
+      "document_type": "/records/23/fields/F01/value",
+      "doi": "/records/23/fields/F01/value"
+    },
+    "source": {
+      "sha256": "91057bc8f947f68c4395f337640b52afdc55f6adb593c7f13d1387bfafb591eb"
+    }
+  },
+  {
+    "record_id": "SM374e9505a2c1ec781300fc09",
+    "report_id": "RPT-SM374e9505a2c1ec781300fc09",
+    "study_id": null,
+    "metadata": {
+      "authors": [
+        "Mahmoud Donia",
+        "Emad Elbeltagi",
+        "Ahmed Elhakeem",
+        "Hossam Wefki"
+      ],
+      "year": 2026,
+      "venue": "Designs 10(2),43",
+      "publication_type": "Article",
+      "title": "An Integrated BIM–NLP Framework for Design-Informed Automated Construction Schedule Generation",
+      "doi": "10.3390/designs10020043"
+    },
+    "origins": {
+      "authors": "/records/24/fields/F01/value",
+      "year": "/records/24/fields/F01/value",
+      "venue": "/records/24/fields/F01/value",
+      "publication_type": "/records/24/fields/F01/value",
+      "title": "/title",
+      "doi": "/doi"
+    },
+    "source": {
+      "sha256": "81bdc911f22b036a853e08a8fdda207594223690fee385a5677673a913dc554f"
+    }
+  },
+  {
+    "record_id": "SM478910d8bea985b6796f4074",
+    "report_id": "RPT-SM478910d8bea985b6796f4074",
+    "study_id": null,
+    "metadata": {
+      "title": "Holistic Framework for Highway Construction Cost Index Development Based on Inconsistent Pay Items",
+      "authors": "Liu H.; Kwigizile V.; Huang W.-C.",
+      "year": "2021",
+      "venue": "Journal of Construction Engineering and Management",
+      "document_type": "Article",
+      "doi": "10.1061/(asce)co.1943-7862.0002080"
+    },
+    "origins": {
+      "title": "/records/25/fields/F01/value",
+      "authors": "/records/25/fields/F01/value",
+      "year": "/records/25/fields/F01/value",
+      "venue": "/records/25/fields/F01/value",
+      "document_type": "/records/25/fields/F01/value",
+      "doi": "/records/25/fields/F01/value"
+    },
+    "source": {
+      "sha256": "f78c6d1c5aec49ea37b9b418d2dfb51448dd8a161707c736db77017e82665f07"
+    }
+  },
+  {
+    "record_id": "SM42685947b195310d1c4a021b",
+    "report_id": "RPT-SM42685947b195310d1c4a021b",
+    "study_id": null,
+    "metadata": {
+      "title": "Intelligent Processing of Design Notices in Engineering Procurement Construction Projects",
+      "authors": "Chen Z.; Zhang L.; Su X.",
+      "year": "2025",
+      "venue": "Buildings",
+      "document_type": "Article",
+      "doi": "10.3390/buildings15050805"
+    },
+    "origins": {
+      "title": "/records/26/fields/F01/value",
+      "authors": "/records/26/fields/F01/value",
+      "year": "/records/26/fields/F01/value",
+      "venue": "/records/26/fields/F01/value",
+      "document_type": "/records/26/fields/F01/value",
+      "doi": "/records/26/fields/F01/value"
+    },
+    "source": {
+      "sha256": "fa60907d6f13b5471b1462314824cc1e46bc1aafafa6024ed2153d4d78885909"
+    }
+  },
+  {
+    "record_id": "SM47222f30872200bb2ad3c145",
+    "report_id": "RPT-SM47222f30872200bb2ad3c145",
+    "study_id": null,
+    "metadata": {
+      "title": "A preliminary approach to classify work descriptions in construction projects",
+      "authors": "Martínez-Rojas M.; Marín N.; Vila M.A.",
+      "year": "2013",
+      "venue": "Proceedings of the 2013 Joint IFSA World Congress and NAFIPS Annual Meeting, IFSA/NAFIPS 2013",
+      "document_type": "Conference paper",
+      "doi": "10.1109/ifsa-nafips.2013.6608552"
+    },
+    "origins": {
+      "title": "/records/27/fields/F01/value",
+      "authors": "/records/27/fields/F01/value",
+      "year": "/records/27/fields/F01/value",
+      "venue": "/records/27/fields/F01/value",
+      "document_type": "/records/27/fields/F01/value",
+      "doi": "/records/27/fields/F01/value"
+    },
+    "source": {
+      "sha256": "fd28ca253af62278a15cd8fcc58aae460d9c6827960886de5c8caede8901527e"
+    }
+  },
+  {
+    "record_id": "SM560a2af51a67e7a82e40a3af",
+    "report_id": "RPT-SM560a2af51a67e7a82e40a3af",
+    "study_id": null,
+    "metadata": {
+      "title": "Automating hierarchical document classification for construction management information systems",
+      "authors": [
+        "Carlos H. Caldas",
+        "Lucio Soibelman"
+      ],
+      "year": "2003",
+      "venue": "Automation in Construction",
+      "document_type": "Article",
+      "doi": "10.1016/S0926-5805(03)00004-9"
+    },
+    "origins": {
+      "title": "/records/28/fields/F01/value",
+      "authors": "/records/28/fields/F01/value",
+      "year": "/records/28/fields/F01/value",
+      "venue": "/records/28/fields/F01/value",
+      "document_type": "/records/28/fields/F01/value",
+      "doi": "/records/28/fields/F01/value"
+    },
+    "source": {
+      "sha256": "43357a566102eeb7681f054a9cd82e0c49fdd12fe4220ae7124981186a931fd0"
+    }
+  },
+  {
+    "record_id": "SM4e1a76d55a80dce082e06aee",
+    "report_id": "RPT-SM4e1a76d55a80dce082e06aee",
+    "study_id": null,
+    "metadata": {
+      "title": "BIMTag: Semantic annotation of web BIM product resources based on IFC ontology",
+      "authors": [
+        "Ge Gao",
+        "Yu-Shen Liu",
+        "Meng Wang",
+        "Xiao-Guang Han"
+      ],
+      "year": "2014",
+      "venue": "EG-ICE 2014, European Group for Intelligent Computing in Engineering - 21st International Workshop: Intelligent Computing in Engineering 2014",
+      "document_type": "Conference paper",
+      "doi": {
+        "value": null,
+        "status": "not_reported"
+      }
+    },
+    "origins": {
+      "title": "/records/29/fields/F01/value",
+      "authors": "/records/29/fields/F01/value",
+      "year": "/records/29/fields/F01/value",
+      "venue": "/records/29/fields/F01/value",
+      "document_type": "/records/29/fields/F01/value",
+      "doi": "/records/29/fields/F01/value"
+    },
+    "source": {
+      "sha256": "7f3883ce933b43bde26cc1fce35adb45e7f0e7ea741222882a922c427511bd09"
+    }
+  },
+  {
+    "record_id": "SM60b63f9c0d4064e5e5d3e8a8",
+    "report_id": "RPT-SM60b63f9c0d4064e5e5d3e8a8",
+    "study_id": null,
+    "metadata": {
+      "title": "Knowledge-driven automated prefabricated bridge modeling from natural language using LLM and RAG",
+      "authors": "Huang F.; Mei D.; Yang C.; Su C.; Ma R.",
+      "year": "2026",
+      "venue": "Scientific Reports",
+      "document_type": "Article",
+      "doi": "10.1038/s41598-026-53765-0"
+    },
+    "origins": {
+      "title": "/records/30/fields/F01/value",
+      "authors": "/records/30/fields/F01/value",
+      "year": "/records/30/fields/F01/value",
+      "venue": "/records/30/fields/F01/value",
+      "document_type": "/records/30/fields/F01/value",
+      "doi": "/records/30/fields/F01/value"
+    },
+    "source": {
+      "sha256": "3a400a65f6d33cc19277aca1fcd4cd1c275d22fcec3e2a031ed394fd179cc0ae"
+    }
+  },
+  {
+    "record_id": "SM4bad4acec89bcbba203e46e9",
+    "report_id": "RPT-SM4bad4acec89bcbba203e46e9",
+    "study_id": null,
+    "metadata": {
+      "title": "Natural-language-based intelligent retrieval engine for BIM object database",
+      "authors": "Wu S.; Shen Q.; Deng Y.; Cheng J.",
+      "year": "2019",
+      "venue": "Computers in Industry",
+      "document_type": "Article",
+      "doi": "10.1016/j.compind.2019.02.016"
+    },
+    "origins": {
+      "title": "/records/31/fields/F01/value",
+      "authors": "/records/31/fields/F01/value",
+      "year": "/records/31/fields/F01/value",
+      "venue": "/records/31/fields/F01/value",
+      "document_type": "/records/31/fields/F01/value",
+      "doi": "/records/31/fields/F01/value"
+    },
+    "source": {
+      "sha256": "065bc42bae049c339effae951515c461910d0b76da574a452cd86feadb096bda"
+    }
+  },
+  {
+    "record_id": "SM5d73cb3b6306483b1da46569",
+    "report_id": "RPT-SM5d73cb3b6306483b1da46569",
+    "study_id": null,
+    "metadata": {
+      "title": "Enhanced Explicit Semantic Analysis for Product Model Retrieval in Construction Industry",
+      "authors": "Liu H.; Liu Y.-S.; Pauwels P.; Guo H.; Gu M.",
+      "year": "2017",
+      "venue": "IEEE Transactions on Industrial Informatics",
+      "document_type": "Article",
+      "doi": "10.1109/tii.2017.2708727"
+    },
+    "origins": {
+      "title": "/records/32/fields/F01/value",
+      "authors": "/records/32/fields/F01/value",
+      "year": "/records/32/fields/F01/value",
+      "venue": "/records/32/fields/F01/value",
+      "document_type": "/records/32/fields/F01/value",
+      "doi": "/records/32/fields/F01/value"
+    },
+    "source": {
+      "sha256": "b500f7446f4b99fd2a2aba26461105e98bfc2c08144f6d4074f943265dd801ba"
+    }
+  },
+  {
+    "record_id": "SM5d3692628c06bc563230bdda",
+    "report_id": "RPT-SM5d3692628c06bc563230bdda",
+    "study_id": null,
+    "metadata": {
+      "title": "BIM and procurement data integration in industrialized construction using artificial intelligence",
+      "authors": [
+        "Thomas E. Pino Álvarez",
+        "Beda Barkokebas",
+        "Andrés José Prieto Ibáñez",
+        "Dayana Bastos Costa"
+      ],
+      "year": 2024,
+      "venue": "Revista Ingeniería de Construcción",
+      "document_type": "journal article",
+      "doi": "10.7764/RIC.00113.21"
+    },
+    "origins": {
+      "title": "/records/33/fields/F01/value",
+      "authors": "/records/33/fields/F01/value",
+      "year": "/records/33/fields/F01/value",
+      "venue": "/records/33/fields/F01/value",
+      "document_type": "/records/33/fields/F01/value",
+      "doi": "/records/33/fields/F01/value"
+    },
+    "source": {
+      "sha256": "358a6a596e91d979fd26182a365a56e038850585b9e09b65baf4e40097248779"
+    }
+  },
+  {
+    "record_id": "SM6a2e37c6f7bb7f65e2c652d6",
+    "report_id": "RPT-SM6a2e37c6f7bb7f65e2c652d6",
+    "study_id": null,
+    "metadata": {
+      "title": "Transformer language model for mapping construction schedule activities to uniformat categories",
+      "authors": [
+        "Yoonhwa Jung",
+        "Julia Hockenmaier",
+        "Mani Golparvar-Fard"
+      ],
+      "doi": "10.1016/j.autcon.2023.105183",
+      "year": "2024",
+      "venue": "Automation in Construction",
+      "document_type": "Article"
+    },
+    "origins": {
+      "title": "/records/34/fields/F01/value",
+      "authors": "/records/34/fields/F01/value",
+      "doi": "/records/34/fields/F01/value",
+      "year": "/records/34/fields/F01/value",
+      "venue": "/records/34/fields/F01/value",
+      "document_type": "/records/34/fields/F01/value"
+    },
+    "source": {
+      "sha256": "8a755a75558cf1cfbb5527b0e275b6ada01d898f6dcec096e44a4484a682baa4"
+    }
+  },
+  {
+    "record_id": "SM6b37381984784485410bff15",
+    "report_id": "RPT-SM6b37381984784485410bff15",
+    "study_id": null,
+    "metadata": {
+      "title": "Chat as front end, structured data as output: A whatsapp-native AI agent for the AEC industry",
+      "authors": [
+        "Diego Cisterna",
+        "Marc Weinmann",
+        "Sebastián Cruz"
+      ],
+      "year": 2025,
+      "venue": "Revista Ingeniería de Construcción",
+      "doi": "10.7764/RIC.00164.21",
+      "document_type": "Article"
+    },
+    "origins": {
+      "title": "/records/35/fields/F01/value",
+      "authors": "/records/35/fields/F01/value",
+      "year": "/records/35/fields/F01/value",
+      "venue": "/records/35/fields/F01/value",
+      "doi": "/records/35/fields/F01/value",
+      "document_type": "/records/35/fields/F01/value"
+    },
+    "source": {
+      "sha256": "173a4e0b2d9567bb78b9f2cb2f85d146ac3f6ec9bd4f31b246e705d077854da7"
+    }
+  },
+  {
+    "record_id": "SM6bf411a4cd4fca64e8ef8e42",
+    "report_id": "RPT-SM6bf411a4cd4fca64e8ef8e42",
+    "study_id": null,
+    "metadata": {
+      "title": "An automated machine learning approach for classifying infrastructure cost data",
+      "authors": "Dopazo D.A.; Mahdjoubi L.; Gething B.; Mahamadu A.-M.",
+      "year": "2024",
+      "venue": "Computer-Aided Civil and Infrastructure Engineering",
+      "document_type": "Article",
+      "doi": "10.1111/mice.13114"
+    },
+    "origins": {
+      "title": "/records/36/fields/F01/value",
+      "authors": "/records/36/fields/F01/value",
+      "year": "/records/36/fields/F01/value",
+      "venue": "/records/36/fields/F01/value",
+      "document_type": "/records/36/fields/F01/value",
+      "doi": "/records/36/fields/F01/value"
+    },
+    "source": {
+      "sha256": "5c3e1ab3ee4d8037da6ff0645280fa4b7ce7a1123b3c0dfbd27cb2cb314a0507"
+    }
+  },
+  {
+    "record_id": "SM6435732b17769fe19ff1dc2f",
+    "report_id": "RPT-SM6435732b17769fe19ff1dc2f",
+    "study_id": null,
+    "metadata": {
+      "title": "Dynamic building defect categorization through enhanced unsupervised text classification with domain-specific corpus embedding methods",
+      "authors": "Jeon K.; Lee G.; Yang S.; Kim Y.; Suh S.",
+      "year": "2024",
+      "venue": "Automation in Construction",
+      "document_type": "Article",
+      "doi": "10.1016/j.autcon.2023.105182"
+    },
+    "origins": {
+      "title": "/records/37/fields/F01/value",
+      "authors": "/records/37/fields/F01/value",
+      "year": "/records/37/fields/F01/value",
+      "venue": "/records/37/fields/F01/value",
+      "document_type": "/records/37/fields/F01/value",
+      "doi": "/records/37/fields/F01/value"
+    },
+    "source": {
+      "sha256": "ecdde1bc65323bb7b4eea26c783c4b9dcd5cad5d46ae51044bacb04becbf8537"
+    }
+  },
+  {
+    "record_id": "SM65633657ac5141e1a9c35d19",
+    "report_id": "RPT-SM65633657ac5141e1a9c35d19",
+    "study_id": null,
+    "metadata": {
+      "title": "BIMTag: Concept-based automatic semantic annotation of online BIM product resources",
+      "authors": "Gao G.; Liu Y.-S.; Lin P.; Wang M.; Gu M.; Yong J.-H.",
+      "year": "2017",
+      "venue": "Advanced Engineering Informatics",
+      "document_type": "Article",
+      "doi": "10.1016/j.aei.2015.10.003"
+    },
+    "origins": {
+      "title": "/records/38/fields/F01/value",
+      "authors": "/records/38/fields/F01/value",
+      "year": "/records/38/fields/F01/value",
+      "venue": "/records/38/fields/F01/value",
+      "document_type": "/records/38/fields/F01/value",
+      "doi": "/records/38/fields/F01/value"
+    },
+    "source": {
+      "sha256": "f0582cf8859913ae832573971543a4acbdaf94d2e1c84bfbffed5253038a7e0b"
+    }
+  },
+  {
+    "record_id": "SM7981995d8a4b82f43717a226",
+    "report_id": "RPT-SM7981995d8a4b82f43717a226",
+    "study_id": null,
+    "metadata": {
+      "title": "Large language model-based multi-agent systems for automated foundation design: router-driven task classification and expert selection framework",
+      "authors": "Youwai S.; Phim D.; Murcia V.G.; Onas R.C.",
+      "year": "2026",
+      "venue": "AI in Civil Engineering",
+      "document_type": "Article",
+      "doi": "10.1007/s43503-026-00088-8"
+    },
+    "origins": {
+      "title": "/records/39/fields/F01/value",
+      "authors": "/records/39/fields/F01/value",
+      "year": "/records/39/fields/F01/value",
+      "venue": "/records/39/fields/F01/value",
+      "document_type": "/records/39/fields/F01/value",
+      "doi": "/records/39/fields/F01/value"
+    },
+    "source": {
+      "sha256": "5c7b69f6e0f605ae0c1d72242b602095780939de65d243cab2b9d91cf79e8830"
+    }
+  },
+  {
+    "record_id": "SM6cdea426942e4688df6a8514",
+    "report_id": "RPT-SM6cdea426942e4688df6a8514",
+    "study_id": null,
+    "metadata": {
+      "title": "Entity hierarchy construction for repair request records",
+      "authors": "Sun J.; Zhang X.; Liu Q.; Ju L.; Li Z.",
+      "year": "2017",
+      "venue": "Proceedings - 2016 International Conference on Cyber-Enabled Distributed Computing and Knowledge Discovery, CyberC 2016",
+      "document_type": "Conference paper",
+      "doi": "10.1109/cyberc.2016.50"
+    },
+    "origins": {
+      "title": "/records/40/fields/F01/value",
+      "authors": "/records/40/fields/F01/value",
+      "year": "/records/40/fields/F01/value",
+      "venue": "/records/40/fields/F01/value",
+      "document_type": "/records/40/fields/F01/value",
+      "doi": "/records/40/fields/F01/value"
+    },
+    "source": {
+      "sha256": "254ba39ee56272e1bffd1d61d5451d2eca81c56c585f1b6500ee6d05de16c49b"
+    }
+  },
+  {
+    "record_id": "SM6b85ccd962ad3d12ec507394",
+    "report_id": "RPT-SM6b85ccd962ad3d12ec507394",
+    "study_id": null,
+    "metadata": {
+      "title": "Text-based algorithms for automating life cycle inventory analysis in building sector life cycle assessment studies",
+      "authors": "Gachkar S.; Gachkar D.; Ghofrani E.; García Martínez A.; Angulo Bahón C.",
+      "year": "2025",
+      "venue": "Journal of Cleaner Production",
+      "document_type": "Article",
+      "doi": "10.1016/j.jclepro.2024.144448"
+    },
+    "origins": {
+      "title": "/records/41/fields/F01/value",
+      "authors": "/records/41/fields/F01/value",
+      "year": "/records/41/fields/F01/value",
+      "venue": "/records/41/fields/F01/value",
+      "document_type": "/records/41/fields/F01/value",
+      "doi": "/records/41/fields/F01/value"
+    },
+    "source": {
+      "sha256": "813afe99216e0b61ac908530c78db416c361c263f69fc4183b9546d9f1566262"
+    }
+  },
+  {
+    "record_id": "SM729859c532b0e0af07fe5d6e",
+    "report_id": "RPT-SM729859c532b0e0af07fe5d6e",
+    "study_id": null,
+    "metadata": {
+      "title": "Clustering of BIM components based on similarity measurement of attributes",
+      "authors": [
+        "Wang Wan-qi",
+        "Ma Bao-rui",
+        "Li Qian",
+        "Lu Wen-long",
+        "Liu Yu-shen"
+      ],
+      "year": 2020,
+      "venue": "Journal of Graphics / 图学学报",
+      "document_type": "journalarticle",
+      "doi": "10.11996/JG.j.2095-302X.2020020304"
+    },
+    "origins": {
+      "title": "/records/42/fields/F01/value",
+      "authors": "/records/42/fields/F01/value",
+      "year": "/records/42/fields/F01/value",
+      "venue": "/records/42/fields/F01/value",
+      "document_type": "/records/42/fields/F01/value",
+      "doi": "/records/42/fields/F01/value"
+    },
+    "source": {
+      "sha256": "0eb6744be03130909c7b5de3ecdb7ea3fe703a6cb911595ba2af359cc2ff916e"
+    }
+  },
+  {
+    "record_id": "SM828cbd0d3d31f31b6df9bd15",
+    "report_id": "RPT-SM828cbd0d3d31f31b6df9bd15",
+    "study_id": null,
+    "metadata": {
+      "title": "Management of construction Safety and Health Plans based on automated content analysis",
+      "authors": "Martínez-Rojas M.; Martín Antolín R.; Salguero-Caparrós F.; Rubio-Romero J.C.",
+      "year": "2020",
+      "venue": "Automation in Construction",
+      "document_type": "Article",
+      "doi": "10.1016/j.autcon.2020.103362"
+    },
+    "origins": {
+      "title": "/records/43/fields/F01/value",
+      "authors": "/records/43/fields/F01/value",
+      "year": "/records/43/fields/F01/value",
+      "venue": "/records/43/fields/F01/value",
+      "document_type": "/records/43/fields/F01/value",
+      "doi": "/records/43/fields/F01/value"
+    },
+    "source": {
+      "sha256": "81339e168513108f4f310e6c75a2fea8b89235261129f864cfcd1502cfd318db"
+    }
+  },
+  {
+    "record_id": "SM7e333019a984e0dd8c5ce6f2",
+    "report_id": "RPT-SM7e333019a984e0dd8c5ce6f2",
+    "study_id": null,
+    "metadata": {
+      "title": "Intelligent Matching of Construction Materials: A Multi-Agent Framework Based on Large Language Models and a Multi-Scale Strategy",
+      "authors": "Su Y.; Li H.; Wang M.; Wen Y.",
+      "year": "2026",
+      "venue": "Buildings",
+      "document_type": "Article",
+      "doi": "10.3390/buildings16173414"
+    },
+    "origins": {
+      "title": "/records/44/fields/F01/value",
+      "authors": "/records/44/fields/F01/value",
+      "year": "/records/44/fields/F01/value",
+      "venue": "/records/44/fields/F01/value",
+      "document_type": "/records/44/fields/F01/value",
+      "doi": "/records/44/fields/F01/value"
+    },
+    "source": {
+      "sha256": "41a0a1d51b357ab8458845546155aebc0e14e372109e14ca55dd045f4396a44a"
+    }
+  },
+  {
+    "record_id": "SM79e9145cf8ed5b896bd2f246",
+    "report_id": "RPT-SM79e9145cf8ed5b896bd2f246",
+    "study_id": null,
+    "metadata": {
+      "title": "Topic modeling to discover the thematic structure and spatial-temporal patterns of building renovation and adaptive reuse in cities",
+      "authors": "Lai Y.; Kontokosta C.E.",
+      "year": "2019",
+      "venue": "Computers, Environment and Urban Systems",
+      "document_type": "Article",
+      "doi": "10.1016/j.compenvurbsys.2019.101383"
+    },
+    "origins": {
+      "title": "/records/45/fields/F01/value",
+      "authors": "/records/45/fields/F01/value",
+      "year": "/records/45/fields/F01/value",
+      "venue": "/records/45/fields/F01/value",
+      "document_type": "/records/45/fields/F01/value",
+      "doi": "/records/45/fields/F01/value"
+    },
+    "source": {
+      "sha256": "a3cc476ea61275c6c27528545e5935723db08ebdf59a5654950a160394753889"
+    }
+  },
+  {
+    "record_id": "SM7b185a2d545c2873ded431cb",
+    "report_id": "RPT-SM7b185a2d545c2873ded431cb",
+    "study_id": null,
+    "metadata": {
+      "title": "Evaluation of Mapping Computer Vision Segmentation from Reality Capture to Schedule Activities for Construction Monitoring in the Absence of Detailed BIM",
+      "authors": "Núñez-Morales J.D.; Jung Y.; Golparvar-Fard M.",
+      "year": "2024",
+      "venue": "Proceedings of the International Symposium on Automation and Robotics in Construction",
+      "document_type": "Conference paper",
+      "doi": "10.22260/isarc2024/0110"
+    },
+    "origins": {
+      "title": "/records/46/fields/F01/value",
+      "authors": "/records/46/fields/F01/value",
+      "year": "/records/46/fields/F01/value",
+      "venue": "/records/46/fields/F01/value",
+      "document_type": "/records/46/fields/F01/value",
+      "doi": "/records/46/fields/F01/value"
+    },
+    "source": {
+      "sha256": "35c4ab7b514efa020fcf32bf8a00fceb83a0909cca4b14cba2ef334e6f17cc1c"
+    }
+  },
+  {
+    "record_id": "SM8c6375f6155e91bad6e51c65",
+    "report_id": "RPT-SM8c6375f6155e91bad6e51c65",
+    "study_id": null,
+    "metadata": {
+      "title": "Towards automated cost analysis, benchmarking and estimating in construction: A machine learning approach",
+      "authors": "Chen D.; Hajderanj L.; Fiske J.",
+      "year": "2019",
+      "venue": "Multi Conference on Computer Science and Information Systems, MCCSIS 2019 - Proceedings of the International Conferences on Big Data Analytics, Data Mining and Computational Intelligence 2019 and Theory and Practice in Modern Computing 2019",
+      "document_type": "Conference paper",
+      "doi": "10.33965/bigdaci2019_201907l011"
+    },
+    "origins": {
+      "title": "/records/47/fields/F01/value",
+      "authors": "/records/47/fields/F01/value",
+      "year": "/records/47/fields/F01/value",
+      "venue": "/records/47/fields/F01/value",
+      "document_type": "/records/47/fields/F01/value",
+      "doi": "/records/47/fields/F01/value"
+    },
+    "source": {
+      "sha256": "07cdd7defd6f10e876d6be250be0ffbf48f965fb2bab10a3bdecd1dc9d06d440"
+    }
+  },
+  {
+    "record_id": "SM7fc8346ecc7dcad1e182db5f",
+    "report_id": "RPT-SM7fc8346ecc7dcad1e182db5f",
+    "study_id": null,
+    "metadata": {
+      "title": "Semiautomatic IFC-Based BIM Reconstruction for As-Designed Bridges from 2D Plans Leveraging Semantic Segmentation and Enrichment",
+      "authors": "Li H.; Zhang J.",
+      "year": "2025",
+      "venue": "Journal of Computing in Civil Engineering",
+      "document_type": "Article",
+      "doi": "10.1061/jccee5.cpeng-5931"
+    },
+    "origins": {
+      "title": "/records/48/fields/F01/value",
+      "authors": "/records/48/fields/F01/value",
+      "year": "/records/48/fields/F01/value",
+      "venue": "/records/48/fields/F01/value",
+      "document_type": "/records/48/fields/F01/value",
+      "doi": "/records/48/fields/F01/value"
+    },
+    "source": {
+      "sha256": "23ed1023e24836afb410753a41b67ff9e4ed0be12d1c3e6ae9aa45c8adde3598"
+    }
+  },
+  {
+    "record_id": "SM81a2a45bac1a61493be57a0c",
+    "report_id": "RPT-SM81a2a45bac1a61493be57a0c",
+    "study_id": null,
+    "metadata": {
+      "title": "Machine learning and BIM visualization for maintenance issue classification and enhanced data collection",
+      "authors": "McArthur J.J.; Shahbazi N.; Fok R.; Raghubar C.; Bortoluzzi B.; An A.",
+      "year": "2018",
+      "venue": "Advanced Engineering Informatics",
+      "document_type": "Article",
+      "doi": "10.1016/j.aei.2018.06.007"
+    },
+    "origins": {
+      "title": "/records/49/fields/F01/value",
+      "authors": "/records/49/fields/F01/value",
+      "year": "/records/49/fields/F01/value",
+      "venue": "/records/49/fields/F01/value",
+      "document_type": "/records/49/fields/F01/value",
+      "doi": "/records/49/fields/F01/value"
+    },
+    "source": {
+      "sha256": "98b99c747e3694b1498ec1bec030cc8d6dfb63c5ce2ae6e8ae97b13546280499"
+    }
+  },
+  {
+    "record_id": "SM9db0e61fa359453400378e11",
+    "report_id": "RPT-SM9db0e61fa359453400378e11",
+    "study_id": null,
+    "metadata": {
+      "title": "Using Text Understanding to Create Formatted Semantic Web from BIM",
+      "authors": "Li J.",
+      "year": "2023",
+      "venue": "Computational Design and Robotic Fabrication",
+      "document_type": "Book chapter",
+      "doi": "10.1007/978-981-19-8637-6_17"
+    },
+    "origins": {
+      "title": "/records/50/fields/F01/value",
+      "authors": "/records/50/fields/F01/value",
+      "year": "/records/50/fields/F01/value",
+      "venue": "/records/50/fields/F01/value",
+      "document_type": "/records/50/fields/F01/value",
+      "doi": "/records/50/fields/F01/value"
+    },
+    "source": {
+      "sha256": "96482e3c3cbce8c7d84178b66cd3b8f6466fa7e57d1048eb35d4b1b7752480d4"
+    }
+  },
+  {
+    "record_id": "SM8aac83f5a19cf8ce3f9afa55",
+    "report_id": "RPT-SM8aac83f5a19cf8ce3f9afa55",
+    "study_id": null,
+    "metadata": {
+      "title": "Using Classification Techniques for Assigning Work Descriptions to Task Groups on the Basis of Construction Vocabulary",
+      "authors": "Martínez-Rojas M.; Soto-Hidalgo J.M.; Marín N.; Vila M.A.",
+      "year": "2018",
+      "venue": "Computer-Aided Civil and Infrastructure Engineering",
+      "document_type": "Article",
+      "doi": "10.1111/mice.12382"
+    },
+    "origins": {
+      "title": "/records/51/fields/F01/value",
+      "authors": "/records/51/fields/F01/value",
+      "year": "/records/51/fields/F01/value",
+      "venue": "/records/51/fields/F01/value",
+      "document_type": "/records/51/fields/F01/value",
+      "doi": "/records/51/fields/F01/value"
+    },
+    "source": {
+      "sha256": "00a59f1bd491e7468ac77b74af3b52ec2b23df8ee1ecfa9c139fd0cf3915cd05"
+    }
+  },
+  {
+    "record_id": "SM99d0fc4fc0dca9f55e6b551b",
+    "report_id": "RPT-SM99d0fc4fc0dca9f55e6b551b",
+    "study_id": null,
+    "metadata": {
+      "title": "Overcoming Cognitive Limits in Retail Communication: Implementing AI Assistants for Large-Scale Inventory Management",
+      "authors": "Stashevskiy A.",
+      "year": "2026",
+      "venue": "Proceedings of the 2026 Communication Strategies in Digital Society Seminar, ComSDS 2026",
+      "document_type": "Conference paper",
+      "doi": "10.1109/comsds69583.2026.11493792"
+    },
+    "origins": {
+      "title": "/records/52/fields/F01/value",
+      "authors": "/records/52/fields/F01/value",
+      "year": "/records/52/fields/F01/value",
+      "venue": "/records/52/fields/F01/value",
+      "document_type": "/records/52/fields/F01/value",
+      "doi": "/records/52/fields/F01/value"
+    },
+    "source": {
+      "sha256": "973904459d911f31d6c3fe4141599a229c32ba3fb3c2a0a425d3c16e3f3341fb"
+    }
+  },
+  {
+    "record_id": "SM8c74a7ffcf93356d24fe1c7d",
+    "report_id": "RPT-SM8c74a7ffcf93356d24fe1c7d",
+    "study_id": null,
+    "metadata": {
+      "title": "Comparing Natural Language Processing Methods to Cluster Construction Schedules",
+      "authors": "Hong Y.; Xie H.; Bhumbra G.; Brilakis I.",
+      "year": "2021",
+      "venue": "Journal of Construction Engineering and Management",
+      "document_type": "Article",
+      "doi": "10.1061/(asce)co.1943-7862.0002165"
+    },
+    "origins": {
+      "title": "/records/53/fields/F01/value",
+      "authors": "/records/53/fields/F01/value",
+      "year": "/records/53/fields/F01/value",
+      "venue": "/records/53/fields/F01/value",
+      "document_type": "/records/53/fields/F01/value",
+      "doi": "/records/53/fields/F01/value"
+    },
+    "source": {
+      "sha256": "dd7587ac8786f19efeb86ec004d76659c6584d4974aed9482c51a9fe03ba673b"
+    }
+  },
+  {
+    "record_id": "SM945e1854e1f8dbf433eaee58",
+    "report_id": "RPT-SM945e1854e1f8dbf433eaee58",
+    "study_id": null,
+    "metadata": {
+      "title": "A data-driven workflow for automated life cycle assessment in building refurbishment",
+      "authors": "Gachkar S.; Gachkar D.; García Martínez A.; Angulo Bahón C.",
+      "year": "2026",
+      "venue": "Energy and Buildings",
+      "document_type": "Article",
+      "doi": "10.1016/j.enbuild.2026.117460"
+    },
+    "origins": {
+      "title": "/records/54/fields/F01/value",
+      "authors": "/records/54/fields/F01/value",
+      "year": "/records/54/fields/F01/value",
+      "venue": "/records/54/fields/F01/value",
+      "document_type": "/records/54/fields/F01/value",
+      "doi": "/records/54/fields/F01/value"
+    },
+    "source": {
+      "sha256": "4587b09f7e9bebe16a30731a14aa5cde3990ba5fb13e3c6d79eb6d3905c40ce5"
+    }
+  },
+  {
+    "record_id": "SM99d30972b0f16b2a5b3d16f0",
+    "report_id": "RPT-SM99d30972b0f16b2a5b3d16f0",
+    "study_id": null,
+    "metadata": {
+      "title": "A BIM and LLM Framework for Automated Construction and Demolition Waste Management",
+      "authors": "Porther N.; Nourbakhshrezaei A.; Jadidi M.",
+      "year": "2026",
+      "venue": "International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences - ISPRS Archives",
+      "document_type": "Conference paper",
+      "doi": "10.5194/isprs-archives-xlix-b4-2026-507-2026"
+    },
+    "origins": {
+      "title": "/records/55/fields/F01/value",
+      "authors": "/records/55/fields/F01/value",
+      "year": "/records/55/fields/F01/value",
+      "venue": "/records/55/fields/F01/value",
+      "document_type": "/records/55/fields/F01/value",
+      "doi": "/records/55/fields/F01/value"
+    },
+    "source": {
+      "sha256": "1383d9aa3352b8ffbd49443fc99a5804a5422cf16cd33de0520e4e5761da99d4"
+    }
+  },
+  {
+    "record_id": "SM9d5fa43e7e81a66778f60d6b",
+    "report_id": "RPT-SM9d5fa43e7e81a66778f60d6b",
+    "study_id": null,
+    "metadata": {
+      "title": "Hierarchical Ensemble Learning for Automatic Classification of Construction Work Codes",
+      "authors": "Yun Y.-C.; Yun S.-H.",
+      "year": "2026",
+      "venue": "Tehnicki Glasnik",
+      "document_type": "Article",
+      "doi": "10.31803/tg-20250325111250"
+    },
+    "origins": {
+      "title": "/records/56/fields/F01/value",
+      "authors": "/records/56/fields/F01/value",
+      "year": "/records/56/fields/F01/value",
+      "venue": "/records/56/fields/F01/value",
+      "document_type": "/records/56/fields/F01/value",
+      "doi": "/records/56/fields/F01/value"
+    },
+    "source": {
+      "sha256": "c1c93cd2fd9535f3079d6b7b963e212639748c814e4253fae580bebf0c1fe918"
+    }
+  },
+  {
+    "record_id": "SMa75dd144d1c4cc9a304a007a",
+    "report_id": "RPT-SMa75dd144d1c4cc9a304a007a",
+    "study_id": null,
+    "metadata": {
+      "title": "Intelligent BIM-Integrated Decision Support for Life Cycle Assessment Using Large Language Models",
+      "authors": "Alavi H.; Luo P.; Kookalani S.; Wen Y.; Chen W.; Brilakis I.",
+      "year": "2026",
+      "venue": "Lecture Notes in Civil Engineering",
+      "document_type": "Conference paper",
+      "doi": "10.1007/978-981-95-8872-5_31"
+    },
+    "origins": {
+      "title": "/records/57/fields/F01/value",
+      "authors": "/records/57/fields/F01/value",
+      "year": "/records/57/fields/F01/value",
+      "venue": "/records/57/fields/F01/value",
+      "document_type": "/records/57/fields/F01/value",
+      "doi": "/records/57/fields/F01/value"
+    },
+    "source": {
+      "sha256": "44dd479c0ebfec144bc17cfeb08f617c5388ac66aacbb8991e86d265c74805fa"
+    }
+  },
+  {
+    "record_id": "SM9510c6966c42cfe1e5abf629",
+    "report_id": "RPT-SM9510c6966c42cfe1e5abf629",
+    "study_id": null,
+    "metadata": {
+      "title": "A large language model-driven framework for automated bridge specification generation and simulation validation",
+      "authors": "Maharjan S.; Chun P.-J.",
+      "year": "2026",
+      "venue": "Computer-Aided Civil and Infrastructure Engineering",
+      "document_type": "Article",
+      "doi": "10.1016/j.cacaie.2026.100014"
+    },
+    "origins": {
+      "title": "/records/58/fields/F01/value",
+      "authors": "/records/58/fields/F01/value",
+      "year": "/records/58/fields/F01/value",
+      "venue": "/records/58/fields/F01/value",
+      "document_type": "/records/58/fields/F01/value",
+      "doi": "/records/58/fields/F01/value"
+    },
+    "source": {
+      "sha256": "8622f05eb61e77f641cae0c08f1212be5d83cf8c1b1259af3bec9bcfd118a6ff"
+    }
+  },
+  {
+    "record_id": "SM9a93425abdba9f1eb8a8913a",
+    "report_id": "RPT-SM9a93425abdba9f1eb8a8913a",
+    "study_id": null,
+    "metadata": {
+      "title": "Automated conversion and semantic gap filling of material layer annotations from CAD drawings to semantically rich BIM objects",
+      "authors": "Lee S.; Uhm M.; Jeong H.D.; Lee G.",
+      "year": "2026",
+      "venue": "Advanced Engineering Informatics",
+      "document_type": "Article",
+      "doi": "10.1016/j.aei.2025.104199"
+    },
+    "origins": {
+      "title": "/records/59/fields/F01/value",
+      "authors": "/records/59/fields/F01/value",
+      "year": "/records/59/fields/F01/value",
+      "venue": "/records/59/fields/F01/value",
+      "document_type": "/records/59/fields/F01/value",
+      "doi": "/records/59/fields/F01/value"
+    },
+    "source": {
+      "sha256": "6c04f89bae116c6162c60b9d0112752178a8ef5887c3ccde569141dc713742dd"
+    }
+  },
+  {
+    "record_id": "SMa3168181119b385bb46004c4",
+    "report_id": "RPT-SMa3168181119b385bb46004c4",
+    "study_id": null,
+    "metadata": {
+      "title": "ONTOLOGY DEVELOPMENT USING LANGUAGE MODEL-BASED NAMED ENTITY RECOGNITION FOR INTEGRATED CONSTRUCTION INFORMATION",
+      "authors": "Choi G.; Kwon S.; Song J.; Akbar A.; Hong J.-T.",
+      "year": "2026",
+      "venue": "Journal of Civil Engineering and Management",
+      "document_type": "Article",
+      "doi": "10.3846/jcem.2026.26519"
+    },
+    "origins": {
+      "title": "/records/60/fields/F01/value",
+      "authors": "/records/60/fields/F01/value",
+      "year": "/records/60/fields/F01/value",
+      "venue": "/records/60/fields/F01/value",
+      "document_type": "/records/60/fields/F01/value",
+      "doi": "/records/60/fields/F01/value"
+    },
+    "source": {
+      "sha256": "abc93adcee25d621a4bd80d39dcd1e692beeae682ae80d7f1579b65744e70b24"
+    }
+  },
+  {
+    "record_id": "SMa3f29e595c15ed18ef448d7f",
+    "report_id": "RPT-SMa3f29e595c15ed18ef448d7f",
+    "study_id": null,
+    "metadata": {
+      "title": "Multi-LLM-based augmentation and synthetic data generation of construction schedules and task descriptions with SLM-as-a-judge assessment",
+      "authors": "Singh A.K.; Hsieh S.-H.",
+      "year": "2026",
+      "venue": "Advanced Engineering Informatics",
+      "document_type": "Article",
+      "doi": "10.1016/j.aei.2025.103825"
+    },
+    "origins": {
+      "title": "/records/61/fields/F01/value",
+      "authors": "/records/61/fields/F01/value",
+      "year": "/records/61/fields/F01/value",
+      "venue": "/records/61/fields/F01/value",
+      "document_type": "/records/61/fields/F01/value",
+      "doi": "/records/61/fields/F01/value"
+    },
+    "source": {
+      "sha256": "94ab525465c870a2fd75647a0b6a2e20ec4ff8146642276209187faab8bace94"
+    }
+  },
+  {
+    "record_id": "SMac66ec2b434e3701b597fd22",
+    "report_id": "RPT-SMac66ec2b434e3701b597fd22",
+    "study_id": null,
+    "metadata": {
+      "title": "Automated detailing of exterior walls using NADIA: Natural-language-based architectural detailing through interaction with AI",
+      "authors": "Jang S.; Lee G.; Oh J.; Lee J.; Koo B.",
+      "year": "2024",
+      "venue": "Advanced Engineering Informatics",
+      "document_type": "Article",
+      "doi": "10.1016/j.aei.2024.102532"
+    },
+    "origins": {
+      "title": "/records/62/fields/F01/value",
+      "authors": "/records/62/fields/F01/value",
+      "year": "/records/62/fields/F01/value",
+      "venue": "/records/62/fields/F01/value",
+      "document_type": "/records/62/fields/F01/value",
+      "doi": "/records/62/fields/F01/value"
+    },
+    "source": {
+      "sha256": "97ba8f09589e8c09f7a438c54544aff81689611e6fb0382a45595e5424841626"
+    }
+  },
+  {
+    "record_id": "SMb46f73dc036465891887848a",
+    "report_id": "RPT-SMb46f73dc036465891887848a",
+    "study_id": null,
+    "metadata": {
+      "title": "GRAPHRAG-BASED DECISION SUPPORT SYSTEM INTEGRATING AND SELECTING SUSTAINABLE BUILDING PRODUCTS",
+      "authors": "Stellmacher D.; Lögten K.G.; Theißen S.; Kelm A.; Meins-Becker A.",
+      "year": "2025",
+      "venue": "Proceedings of International Structural Engineering and Construction",
+      "document_type": "Conference paper",
+      "doi": "10.14455/isec.2025.12(1).con-08"
+    },
+    "origins": {
+      "title": "/records/63/fields/F01/value",
+      "authors": "/records/63/fields/F01/value",
+      "year": "/records/63/fields/F01/value",
+      "venue": "/records/63/fields/F01/value",
+      "document_type": "/records/63/fields/F01/value",
+      "doi": "/records/63/fields/F01/value"
+    },
+    "source": {
+      "sha256": "8adcf7dad801d12d93f22b3e0a0af24a4b64ca0984f66cef8e576c62e8fcb73e"
+    }
+  },
+  {
+    "record_id": "SMac9893b6de174c3f2c2152c8",
+    "report_id": "RPT-SMac9893b6de174c3f2c2152c8",
+    "study_id": null,
+    "metadata": {
+      "record_id": "SMac9893b6de174c3f2c2152c8",
+      "title": "Automatic Classification of Construction Work Codes in Bill of Quantities of National Roadway Based on Text Analysis",
+      "authors": "Lee G.; Lee G.; Chi S.; Oh S.",
+      "year": "2023",
+      "venue": "Journal of Construction Engineering and Management",
+      "document_type": "Article",
+      "doi": "10.1061/jcemd4.coeng-12730"
+    },
+    "origins": {
+      "record_id": "/records/64/fields/F01/value",
+      "title": "/records/64/fields/F01/value",
+      "authors": "/records/64/fields/F01/value",
+      "year": "/records/64/fields/F01/value",
+      "venue": "/records/64/fields/F01/value",
+      "document_type": "/records/64/fields/F01/value",
+      "doi": "/records/64/fields/F01/value"
+    },
+    "source": {
+      "sha256": "12d8343f43e8c503a35b96e5ea8220989ad573134c5839b060033fb5eda7f650"
+    }
+  },
+  {
+    "record_id": "SMb34e17daaca2f8216a6b747c",
+    "report_id": "RPT-SMb34e17daaca2f8216a6b747c",
+    "study_id": null,
+    "metadata": {
+      "record_id": "SMb34e17daaca2f8216a6b747c",
+      "title": "A Multimodal Model- and Retrieval-Guided Framework for BIM Model Cost Estimation",
+      "authors": "Al-Derham H.; Chaudhari R.J.; Gao L.; Senouci A.",
+      "year": "2026",
+      "venue": "Buildings",
+      "document_type": "Article",
+      "doi": "10.3390/buildings16112103"
+    },
+    "origins": {
+      "record_id": "/records/65/fields/F01/value",
+      "title": "/records/65/fields/F01/value",
+      "authors": "/records/65/fields/F01/value",
+      "year": "/records/65/fields/F01/value",
+      "venue": "/records/65/fields/F01/value",
+      "document_type": "/records/65/fields/F01/value",
+      "doi": "/records/65/fields/F01/value"
+    },
+    "source": {
+      "sha256": "78f991dabb0cd78c5e92b254b8fbad9fbb712c1ceed0511aa7894ea4d993b7c5"
+    }
+  },
+  {
+    "record_id": "SMb388cbcef0b4d3be9a642de3",
+    "report_id": "RPT-SMb388cbcef0b4d3be9a642de3",
+    "study_id": null,
+    "metadata": {
+      "record_id": "SMb388cbcef0b4d3be9a642de3",
+      "title": "TOWARDS AUTOMATION IN COST ESTIMATION: LLM-BASED METHODOLOGY FOR CLASSIFYING AND EXTRACTING COST DATA FROM TENDER DOCUMENTS",
+      "authors": "Gatto C.; Mirarchi C.; Pavan A.",
+      "year": "2025",
+      "venue": "Proceedings of the European Conference on Computing in Construction",
+      "document_type": "Conference paper",
+      "doi": "10.35490/ec3.2025.370"
+    },
+    "origins": {
+      "record_id": "/records/66/fields/F01/value",
+      "title": "/records/66/fields/F01/value",
+      "authors": "/records/66/fields/F01/value",
+      "year": "/records/66/fields/F01/value",
+      "venue": "/records/66/fields/F01/value",
+      "document_type": "/records/66/fields/F01/value",
+      "doi": "/records/66/fields/F01/value"
+    },
+    "source": {
+      "sha256": "dd9c396dc3e4977420d33df9226cbedcd06038fd7e5eef8a648c357054bc88ed"
+    }
+  },
+  {
+    "record_id": "SMb46ae567e9327f724c9b1ba9",
+    "report_id": "RPT-SMb46ae567e9327f724c9b1ba9",
+    "study_id": null,
+    "metadata": {
+      "title": "Classifying apartment defect repair tasks in South Korea: a machine learning approach",
+      "authors": "Kim E.; Ji H.; Kim J.; Park E.",
+      "year": "2022",
+      "venue": "Journal of Asian Architecture and Building Engineering",
+      "document_type": "Article",
+      "doi": "10.1080/13467581.2021.1972808"
+    },
+    "origins": {
+      "title": "/records/67/fields/F01/value",
+      "authors": "/records/67/fields/F01/value",
+      "year": "/records/67/fields/F01/value",
+      "venue": "/records/67/fields/F01/value",
+      "document_type": "/records/67/fields/F01/value",
+      "doi": "/records/67/fields/F01/value"
+    },
+    "source": {
+      "sha256": "77811e256d248af0c21fcee0bed55abb06d03d35462afb7ec3a45d9a1f44cb3e"
+    }
+  },
+  {
+    "record_id": "SMe664c4aef92c3a72151073a4",
+    "report_id": "RPT-SMe664c4aef92c3a72151073a4",
+    "study_id": null,
+    "metadata": {
+      "title": "A network-based framework for dynamic linkage of unstructured data to BIM: supporting predictive analysis in work order management",
+      "authors": "Sobhkhiz S.; El-Diraby T.",
+      "year": "2022",
+      "venue": "CEUR Workshop Proceedings",
+      "document_type": "Conference paper"
+    },
+    "origins": {
+      "title": "/records/68/fields/F01/value",
+      "authors": "/records/68/fields/F01/value",
+      "year": "/records/68/fields/F01/value",
+      "venue": "/records/68/fields/F01/value",
+      "document_type": "/records/68/fields/F01/value"
+    },
+    "source": {
+      "sha256": "18276dda761e6f4ccd0cda965e54fee0cdf1e97a79f9e3e77b8d7a793ece16a7"
+    }
+  },
+  {
+    "record_id": "SMb4a43282fb2a20e329b000d3",
+    "report_id": "RPT-SMb4a43282fb2a20e329b000d3",
+    "study_id": null,
+    "metadata": {
+      "title": "An Approach for the Automatic Classification of Work Descriptions in Construction Projects",
+      "authors": "Martínez-Rojas M.; Marín N.; Vila M.A.",
+      "year": "2015",
+      "venue": "Computer-Aided Civil and Infrastructure Engineering",
+      "document_type": "Article",
+      "doi": "10.1111/mice.12179"
+    },
+    "origins": {
+      "title": "/records/69/fields/F01/value",
+      "authors": "/records/69/fields/F01/value",
+      "year": "/records/69/fields/F01/value",
+      "venue": "/records/69/fields/F01/value",
+      "document_type": "/records/69/fields/F01/value",
+      "doi": "/records/69/fields/F01/value"
+    },
+    "source": {
+      "sha256": "f5f265ccfc464f5b6f5c8c750220dba5cdcdfbc2378adc9f087f30599bbd3811"
+    }
+  },
+  {
+    "record_id": "SMb83c777fa28b79ecbfdaee71",
+    "report_id": "RPT-SMb83c777fa28b79ecbfdaee71",
+    "study_id": null,
+    "metadata": {
+      "title": "User-friendly AI-driven automation for rapid building energy model generation",
+      "authors": "ElSayed M.; Shultz J.; Kurtz J.",
+      "year": "2025",
+      "venue": "Energy and Buildings",
+      "document_type": "Article",
+      "doi": "10.1016/j.enbuild.2025.116092"
+    },
+    "origins": {
+      "title": "/records/70/fields/F01/value",
+      "authors": "/records/70/fields/F01/value",
+      "year": "/records/70/fields/F01/value",
+      "venue": "/records/70/fields/F01/value",
+      "document_type": "/records/70/fields/F01/value",
+      "doi": "/records/70/fields/F01/value"
+    },
+    "source": {
+      "sha256": "af35f64bc59f7ee051bf761a3eb55a08956951118d64fe3381a7a77c20c79d63"
+    }
+  },
+  {
+    "record_id": "SMb84bea6590e0244aefca3db9",
+    "report_id": "RPT-SMb84bea6590e0244aefca3db9",
+    "study_id": null,
+    "metadata": {
+      "title": "Subword Tokenization of Noisy Housing Defect Complaints for Named Entity Recognition",
+      "authors": "Jeon K.; Lee G.",
+      "year": "2023",
+      "venue": "Proceedings of the International Symposium on Automation and Robotics in Construction",
+      "document_type": "Conference paper",
+      "doi": "10.22260/isarc2023/0057"
+    },
+    "origins": {
+      "title": "/records/71/fields/F01/value",
+      "authors": "/records/71/fields/F01/value",
+      "year": "/records/71/fields/F01/value",
+      "venue": "/records/71/fields/F01/value",
+      "document_type": "/records/71/fields/F01/value",
+      "doi": "/records/71/fields/F01/value"
+    },
+    "source": {
+      "sha256": "aae325ab90247e10dc50d5cc66b22cbc0c2efdeed0786410095664d160d3e133"
+    }
+  },
+  {
+    "record_id": "SMc2e321993854c77f360b48ab",
+    "report_id": "RPT-SMc2e321993854c77f360b48ab",
+    "study_id": null,
+    "metadata": {
+      "title": "Information Extraction of Bridge Structure Division and BIM Data-Driven Based on Text Mining",
+      "authors": "Liu C.; Mao J.; Liu M.; Gou S.; Xie C.; Zhang Y.",
+      "year": "2023",
+      "venue": "ACM International Conference Proceeding Series",
+      "document_type": "Conference paper",
+      "doi": "10.1145/3656766.3656795"
+    },
+    "origins": {
+      "title": "/records/72/fields/F01/value",
+      "authors": "/records/72/fields/F01/value",
+      "year": "/records/72/fields/F01/value",
+      "venue": "/records/72/fields/F01/value",
+      "document_type": "/records/72/fields/F01/value",
+      "doi": "/records/72/fields/F01/value"
+    },
+    "source": {
+      "sha256": "8ad713ab6eeea265acba367f2ec12a5842f2673f4b34b44471e8f5ca1dcebe56"
+    }
+  },
+  {
+    "record_id": "SMba2f57ac860f11adc82230ae",
+    "report_id": "RPT-SMba2f57ac860f11adc82230ae",
+    "study_id": null,
+    "metadata": {
+      "title": "Building retrofit hurdle rates and risk aversion in energy efficiency investments",
+      "authors": "Lai Y.; Papadopoulos S.; Fuerst F.; Pivo G.; Sagi J.; Kontokosta C.E.",
+      "year": "2022",
+      "venue": "Applied Energy",
+      "document_type": "Article",
+      "doi": "10.1016/j.apenergy.2021.118048"
+    },
+    "origins": {
+      "title": "/records/73/fields/F01/value",
+      "authors": "/records/73/fields/F01/value",
+      "year": "/records/73/fields/F01/value",
+      "venue": "/records/73/fields/F01/value",
+      "document_type": "/records/73/fields/F01/value",
+      "doi": "/records/73/fields/F01/value"
+    },
+    "source": {
+      "sha256": "2cace14743e99dc287a53b446d1db3a30fdfc88d1cc58b8f76131eeabcc7abc1"
+    }
+  },
+  {
+    "record_id": "SMbb10b287c33d1efce6a77312",
+    "report_id": "RPT-SMbb10b287c33d1efce6a77312",
+    "study_id": null,
+    "metadata": {
+      "title": "Large language model driven BIM collaborative automatic trestle-bridge modeling technology",
+      "authors": "Wu F.; Huang J.; Luo G.; Gao J.; Wu Q.",
+      "year": "2026",
+      "venue": "Journal of Engineering and Applied Science",
+      "document_type": "Article",
+      "doi": "10.1186/s44147-026-01130-3"
+    },
+    "origins": {
+      "title": "/records/74/fields/F01/value",
+      "authors": "/records/74/fields/F01/value",
+      "year": "/records/74/fields/F01/value",
+      "venue": "/records/74/fields/F01/value",
+      "document_type": "/records/74/fields/F01/value",
+      "doi": "/records/74/fields/F01/value"
+    },
+    "source": {
+      "sha256": "19a0452864863dbcc3111c1414f19b32e6f2dc214a709073f317d225793d9392"
+    }
+  },
+  {
+    "record_id": "SMd5dff2078594bd398ff40a0f",
+    "report_id": "RPT-SMd5dff2078594bd398ff40a0f",
+    "study_id": null,
+    "metadata": {
+      "title": "LLM-Based Semantic Transformation for Construction Cost-Revenue",
+      "authors": "Li C.; Lu S.; Wang M.; Hu Y.",
+      "year": "2025",
+      "venue": "2025 International Conference on Artificial Intelligence and Engineering Management, ICAIEM 2025",
+      "document_type": "Conference paper",
+      "doi": "10.1109/icaiem66060.2025.11139311"
+    },
+    "origins": {
+      "title": "/records/75/fields/F01/value",
+      "authors": "/records/75/fields/F01/value",
+      "year": "/records/75/fields/F01/value",
+      "venue": "/records/75/fields/F01/value",
+      "document_type": "/records/75/fields/F01/value",
+      "doi": "/records/75/fields/F01/value"
+    },
+    "source": {
+      "sha256": "3d1414a42f6fdbf131be527533fb86ab618fc0cf7ff1ae6500e518fcb25ea4b1"
+    }
+  },
+  {
+    "record_id": "SMe0f94656d4f148e38ae9d624",
+    "report_id": "RPT-SMe0f94656d4f148e38ae9d624",
+    "study_id": null,
+    "metadata": {
+      "title": "Power Grid Information Prices Prediction Based on Locally Linear Reconstruction",
+      "authors": "Li K.; Qiao H.; Xu X.; Shuai Y.; Feng Y.; Feng A.",
+      "year": "2025",
+      "venue": "2025 4th International Conference on Green Energy and Power Systems, ICGEPS 2025",
+      "document_type": "Conference paper",
+      "doi": "10.1109/icgeps65133.2025.11034603"
+    },
+    "origins": {
+      "title": "/records/76/fields/F01/value",
+      "authors": "/records/76/fields/F01/value",
+      "year": "/records/76/fields/F01/value",
+      "venue": "/records/76/fields/F01/value",
+      "document_type": "/records/76/fields/F01/value",
+      "doi": "/records/76/fields/F01/value"
+    },
+    "source": {
+      "sha256": "d29c69aef0017ada5a80b6030d34f1d6d467d30e3063bb38dc273f87741420ab"
+    }
+  },
+  {
+    "record_id": "SMc3434834492b0a65b733ac3d",
+    "report_id": "RPT-SMc3434834492b0a65b733ac3d",
+    "study_id": null,
+    "metadata": {
+      "title": "Domain-Specific Fine-Tuning of LLM for Material Matching of BIM Elements and Material Passports",
+      "authors": "Forth K.; Berggold P.; Borrmann A.",
+      "year": "2024",
+      "venue": "Computing In Civil Engineering 2024: Building Information Modeling, Digital Twins, and Simulation and Visualization - Selected Papers from the ASCE International Conference on Computing in Civil Engineering 2024",
+      "document_type": "Conference paper",
+      "doi": "10.1061/9780784486122.064"
+    },
+    "origins": {
+      "title": "/records/77/fields/F01/value",
+      "authors": "/records/77/fields/F01/value",
+      "year": "/records/77/fields/F01/value",
+      "venue": "/records/77/fields/F01/value",
+      "document_type": "/records/77/fields/F01/value",
+      "doi": "/records/77/fields/F01/value"
+    },
+    "source": {
+      "sha256": "5e1e6310163cc4f1802842654e0dd71687b7005d86fbbc892f62328d6587a9c0"
+    }
+  },
+  {
+    "record_id": "SMc38555aafabe80b68135399d",
+    "report_id": "RPT-SMc38555aafabe80b68135399d",
+    "study_id": null,
+    "metadata": {
+      "title": "Intelligent Retrieval of Engineering Material Price Based on Dual-Channel Hybrid Semantic Modeling",
+      "authors": "Yang C.; Li F.; Pei H.; Tu C.; Zhang H.; Zhao X.",
+      "year": "2025",
+      "venue": "Proceedings of 2025 3rd International Conference on Internet of Things and Cloud Computing Technology, IoTCCT 2025",
+      "document_type": "Conference paper",
+      "doi": "10.1145/3776865.3776921"
+    },
+    "origins": {
+      "title": "/records/78/fields/F01/value",
+      "authors": "/records/78/fields/F01/value",
+      "year": "/records/78/fields/F01/value",
+      "venue": "/records/78/fields/F01/value",
+      "document_type": "/records/78/fields/F01/value",
+      "doi": "/records/78/fields/F01/value"
+    },
+    "source": {
+      "sha256": "2874b7bf9466af40c7751dc70eb4c9ffb2932ef36c754ee6c0ac46684d580943"
+    }
+  },
+  {
+    "record_id": "SMc4bdaa442e622cf675a8e875",
+    "report_id": "RPT-SMc4bdaa442e622cf675a8e875",
+    "study_id": null,
+    "metadata": {
+      "title": "Research on BIM-Based Building Fire Modeling and Numerical Simulation System",
+      "authors": "Zhang L.; Shi J.",
+      "year": "2025",
+      "venue": "Advances in Transdisciplinary Engineering",
+      "document_type": "Conference paper",
+      "doi": "10.3233/atde250221"
+    },
+    "origins": {
+      "title": "/records/79/fields/F01/value",
+      "authors": "/records/79/fields/F01/value",
+      "year": "/records/79/fields/F01/value",
+      "venue": "/records/79/fields/F01/value",
+      "document_type": "/records/79/fields/F01/value",
+      "doi": "/records/79/fields/F01/value"
+    },
+    "source": {
+      "sha256": "4a450991729ae2cc9eb2d0089203fb9064da3f22371a7f7464bbf56aac977dd2"
+    }
+  },
+  {
+    "record_id": "SMc5e0b20985f6d1fd942df140",
+    "report_id": "RPT-SMc5e0b20985f6d1fd942df140",
+    "study_id": null,
+    "metadata": {
+      "title": "LLM-BEM-engineer: a large language model-based multi-agent AI engineer for automated building energy modeling and analysis",
+      "authors": "Jiang G.; Chen J.",
+      "year": "2027",
+      "venue": "Advanced Engineering Informatics",
+      "document_type": "Article",
+      "doi": "10.1016/j.aei.2026.105209"
+    },
+    "origins": {
+      "title": "/records/80/fields/F01/value",
+      "authors": "/records/80/fields/F01/value",
+      "year": "/records/80/fields/F01/value",
+      "venue": "/records/80/fields/F01/value",
+      "document_type": "/records/80/fields/F01/value",
+      "doi": "/records/80/fields/F01/value"
+    },
+    "source": {
+      "sha256": "6e280fb9035b96aac20ee8c75697e96e5daf82bcb88d7216a85ed1cdedfd5a49"
+    }
+  },
+  {
+    "record_id": "SMc72f740ff68763475b904ab7",
+    "report_id": "RPT-SMc72f740ff68763475b904ab7",
+    "study_id": null,
+    "metadata": {
+      "title": "Advancing building energy modeling with large language models: Exploration and case studies",
+      "authors": "Zhang L.; Chen Z.; Ford V.",
+      "year": "2024",
+      "venue": "Energy and Buildings",
+      "document_type": "Article",
+      "doi": "10.1016/j.enbuild.2024.114788"
+    },
+    "origins": {
+      "title": "/records/81/fields/F01/value",
+      "authors": "/records/81/fields/F01/value",
+      "year": "/records/81/fields/F01/value",
+      "venue": "/records/81/fields/F01/value",
+      "document_type": "/records/81/fields/F01/value",
+      "doi": "/records/81/fields/F01/value"
+    },
+    "source": {
+      "sha256": "c5c50c3f56b676ff8903b09b99ea3f39f7da09cd0b4aad630720a25f11e9283b"
+    }
+  },
+  {
+    "record_id": "SMdef81525c4427c522f31a9f1",
+    "report_id": "RPT-SMdef81525c4427c522f31a9f1",
+    "study_id": null,
+    "metadata": {
+      "title": "Interactive Design by Integrating a Large Pre-Trained Language Model and Building Information Modeling",
+      "authors": "Jang S.; Lee G.",
+      "year": "2024",
+      "venue": "Computing in Civil Engineering 2023: Visualization, Information Modeling, and Simulation - Selected Papers from the ASCE International Conference on Computing in Civil Engineering 2023",
+      "document_type": "Conference paper",
+      "doi": "10.1061/9780784485231.035"
+    },
+    "origins": {
+      "title": "/records/82/fields/F01/value",
+      "authors": "/records/82/fields/F01/value",
+      "year": "/records/82/fields/F01/value",
+      "venue": "/records/82/fields/F01/value",
+      "document_type": "/records/82/fields/F01/value",
+      "doi": "/records/82/fields/F01/value"
+    },
+    "source": {
+      "sha256": "e576c0f6e42a29a10f316035a49bdeea7b9da8a70cc8e1e9faf6e730d40fa7d8"
+    }
+  },
+  {
+    "record_id": "SMd26e01fa819c47a4b1c82be1",
+    "report_id": "RPT-SMd26e01fa819c47a4b1c82be1",
+    "study_id": null,
+    "metadata": {
+      "title": "Integrating unstructured data analytics and BIM to support predictive maintenance",
+      "authors": "Sobhkhiz S.; El-Diraby T.",
+      "year": "2023",
+      "venue": "Life-Cycle of Structures and Infrastructure Systems - Proceedings of the 8th International Symposium on Life-Cycle Civil Engineering, IALCCE 2023",
+      "document_type": "Conference paper",
+      "doi": "10.1201/9781003323020-220"
+    },
+    "origins": {
+      "title": "/records/83/fields/F01/value",
+      "authors": "/records/83/fields/F01/value",
+      "year": "/records/83/fields/F01/value",
+      "venue": "/records/83/fields/F01/value",
+      "document_type": "/records/83/fields/F01/value",
+      "doi": "/records/83/fields/F01/value"
+    },
+    "source": {
+      "sha256": "dca883859a46b4779dd061952b55b83d2cad430eb745d8fa701521c17fc8f1e9"
+    }
+  },
+  {
+    "record_id": "SMce60bf8e07546d42c2420a3c",
+    "report_id": "RPT-SMce60bf8e07546d42c2420a3c",
+    "study_id": null,
+    "metadata": {
+      "title": "Towards Interactive AI-assisted Material Selection for Sustainable Building Design",
+      "authors": "Zhong S.; Aseniero B.A.; Groom A.I.; Harsuvanakit A.; Lee B.J.; Zhao D.; Benjamin D.",
+      "year": "2025",
+      "venue": "DIS 2025 - Companion Proceedings of the 2025 ACM Designing Interactive Systems Conference: Designing for a Sustainable Ocean",
+      "document_type": "Conference paper",
+      "doi": "10.1145/3715668.3736354"
+    },
+    "origins": {
+      "title": "/records/84/fields/F01/value",
+      "authors": "/records/84/fields/F01/value",
+      "year": "/records/84/fields/F01/value",
+      "venue": "/records/84/fields/F01/value",
+      "document_type": "/records/84/fields/F01/value",
+      "doi": "/records/84/fields/F01/value"
+    },
+    "source": {
+      "sha256": "21da430bfb8accc564c114ebe99aa8893dc19a8e8cbd53dcf06a5320802b870a"
+    }
+  },
+  {
+    "record_id": "SMc1e90c7432eccada0df5d3ee",
+    "report_id": "RPT-SMc1e90c7432eccada0df5d3ee",
+    "study_id": null,
+    "metadata": {
+      "title": "Text2BIM: Generating Building Models Using a Large Language Model-Based Multiagent Framework",
+      "authors": "Du C.; Esser S.; Nousias S.; Borrmann A.",
+      "year": "2026",
+      "venue": "Journal of Computing in Civil Engineering",
+      "document_type": "Article",
+      "doi": "10.1061/jccee5.cpeng-6386"
+    },
+    "origins": {
+      "title": "/records/85/fields/F01/value",
+      "authors": "/records/85/fields/F01/value",
+      "year": "/records/85/fields/F01/value",
+      "venue": "/records/85/fields/F01/value",
+      "document_type": "/records/85/fields/F01/value",
+      "doi": "/records/85/fields/F01/value"
+    },
+    "source": {
+      "sha256": "73c38820865cae8baace92d06f04fc5563dfb8b551d63f72da5775fb65432748"
+    }
+  },
+  {
+    "record_id": "SMca1a723d1f00852da1b35d34",
+    "report_id": "RPT-SMca1a723d1f00852da1b35d34",
+    "study_id": null,
+    "metadata": {
+      "year": "2026",
+      "venue": "Automation in Construction",
+      "title": "LLM-enabled bidirectional material semantic alignment for automated BIM-to-building performance assessment",
+      "authors": "Moshari A.; Javanroodi K.; Nik V.M.",
+      "doi": "10.1016/j.autcon.2026.107258",
+      "document_type": "Article"
+    },
+    "origins": {
+      "year": "/bibliographic_metadata/year",
+      "venue": "/bibliographic_metadata/venue",
+      "title": "/bibliographic_metadata/title",
+      "authors": "/bibliographic_metadata/authors",
+      "doi": "/bibliographic_metadata/doi",
+      "document_type": "/bibliographic_metadata/document_type"
+    },
+    "source": {
+      "sha256": "b95acff811ae98d22fe17ee3d72af0e1d0b8ec73e868763de4029bc7640a4418"
+    }
+  },
+  {
+    "record_id": "SMcaef39cbb1e0f2f109b9bab7",
+    "report_id": "RPT-SMcaef39cbb1e0f2f109b9bab7",
+    "study_id": null,
+    "metadata": {
+      "year": "2025",
+      "venue": "Energy and Buildings",
+      "title": "Large language model enabled knowledge discovery of building-level electrification using permit data",
+      "authors": "Liu T.; Zanocco C.; Wang Z.; Huang T.; Flora J.; Rajagopal R.",
+      "doi": "10.1016/j.enbuild.2025.115890",
+      "document_type": "Article"
+    },
+    "origins": {
+      "year": "/bibliographic_metadata/year",
+      "venue": "/bibliographic_metadata/venue",
+      "title": "/bibliographic_metadata/title",
+      "authors": "/bibliographic_metadata/authors",
+      "doi": "/bibliographic_metadata/doi",
+      "document_type": "/bibliographic_metadata/document_type"
+    },
+    "source": {
+      "sha256": "ba4f8ee8fc67aa191275483e11bcc94ad7e39458f20bb70e82f57a613fc5150b"
+    }
+  },
+  {
+    "record_id": "SMcce47fe9e20c4f4accbd3097",
+    "report_id": "RPT-SMcce47fe9e20c4f4accbd3097",
+    "study_id": null,
+    "metadata": {
+      "year": "2024",
+      "venue": "Buildings",
+      "title": "Intelligent Checking Method for Construction Schemes via Fusion of Knowledge Graph and Large Language Models",
+      "authors": "Li H.; Yang R.; Xu S.; Xiao Y.; Zhao H.",
+      "doi": "10.3390/buildings14082502",
+      "document_type": "Article"
+    },
+    "origins": {
+      "year": "/bibliographic_metadata/year",
+      "venue": "/bibliographic_metadata/venue",
+      "title": "/bibliographic_metadata/title",
+      "authors": "/bibliographic_metadata/authors",
+      "doi": "/bibliographic_metadata/doi",
+      "document_type": "/bibliographic_metadata/document_type"
+    },
+    "source": {
+      "sha256": "9dab12eb27db708588359bee68b8aee7eb4401d4c7296076ea177b9605383b36"
+    }
+  },
+  {
+    "record_id": "SMd605bdd00abd31441731842e",
+    "report_id": "RPT-SMd605bdd00abd31441731842e",
+    "study_id": null,
+    "metadata": {
+      "title": "Project Requirements Prioritization through NLP-Driven Classification and Adjusted Work Items Analysis",
+      "authors": "Ko T.; Lee J.; David Jeong H.",
+      "year": "2024",
+      "venue": "Journal of Construction Engineering and Management",
+      "document_type": "Article",
+      "doi": "10.1061/jcemd4.coeng-13655"
+    },
+    "origins": {
+      "title": "/records/89/fields/F01/value",
+      "authors": "/records/89/fields/F01/value",
+      "year": "/records/89/fields/F01/value",
+      "venue": "/records/89/fields/F01/value",
+      "document_type": "/records/89/fields/F01/value",
+      "doi": "/records/89/fields/F01/value"
+    },
+    "source": {
+      "sha256": "22b3da311b8380002d7aba1532f929f218db3ac5c1a5e798709c22c558eeaff5"
+    }
+  },
+  {
+    "record_id": "SMd960851ef4cd672221baed64",
+    "report_id": "RPT-SMd960851ef4cd672221baed64",
+    "study_id": null,
+    "metadata": {
+      "title": "Generating Schedule Knowledge Graphs for Structural Activities by Resource Linking Using Retrieval-Augmented Generation",
+      "authors": "Elsantio R.V.; Lin J.J.",
+      "year": "2026",
+      "venue": "Proceedings of the International Symposium on Automation and Robotics in Construction",
+      "document_type": "Conference paper",
+      "doi": "10.22260/isarc2026/0149"
+    },
+    "origins": {
+      "title": "/records/90/fields/F01/value",
+      "authors": "/records/90/fields/F01/value",
+      "year": "/records/90/fields/F01/value",
+      "venue": "/records/90/fields/F01/value",
+      "document_type": "/records/90/fields/F01/value",
+      "doi": "/records/90/fields/F01/value"
+    },
+    "source": {
+      "sha256": "75cda6935c01300e5aa46017c720f399609afaddc83640dbf0cf3cae76277194"
+    }
+  },
+  {
+    "record_id": "SMccf6357a5220b6b54872fdd3",
+    "report_id": "RPT-SMccf6357a5220b6b54872fdd3",
+    "study_id": null,
+    "metadata": {
+      "title": "Natural language processing and shapes constraint language-based method for green building compliance validation",
+      "authors": "Han J.; Li S.; Zhang L.; Yan W.",
+      "year": "2026",
+      "venue": "Energy and Buildings",
+      "document_type": "Article",
+      "doi": "10.1016/j.enbuild.2026.118329"
+    },
+    "origins": {
+      "title": "/records/91/fields/F01/value",
+      "authors": "/records/91/fields/F01/value",
+      "year": "/records/91/fields/F01/value",
+      "venue": "/records/91/fields/F01/value",
+      "document_type": "/records/91/fields/F01/value",
+      "doi": "/records/91/fields/F01/value"
+    },
+    "source": {
+      "sha256": "c2b7cd42b2ed1534886a2852032ccb5c8876ff986a8540672e5f995f1b1dba7c"
+    }
+  },
+  {
+    "record_id": "SMdb42933012f7235f1c650acc",
+    "report_id": "RPT-SMdb42933012f7235f1c650acc",
+    "study_id": null,
+    "metadata": {
+      "title": "Semantic property enrichment for circularity assessments using BIM and labeled property graphs",
+      "authors": "Forth K.; De Wolf C.",
+      "year": "2026",
+      "venue": "Journal of Building Engineering",
+      "document_type": "Article",
+      "doi": "10.1016/j.jobe.2026.115417"
+    },
+    "origins": {
+      "title": "/records/92/fields/F01/value",
+      "authors": "/records/92/fields/F01/value",
+      "year": "/records/92/fields/F01/value",
+      "venue": "/records/92/fields/F01/value",
+      "document_type": "/records/92/fields/F01/value",
+      "doi": "/records/92/fields/F01/value"
+    },
+    "source": {
+      "sha256": "67d8bba1a993f827e017ca8f320ffb6610d1fd7a0b76de4e69937921f94026a7"
+    }
+  },
+  {
+    "record_id": "SMdbc883e1d62fee51d6e27e20",
+    "report_id": "RPT-SMdbc883e1d62fee51d6e27e20",
+    "study_id": null,
+    "metadata": {
+      "title": "AI-augmented construction cost estimation: an ensemble Natural Language Processing (NLP) model to align quantity take-offs with cost indexes",
+      "authors": "Jafary P.; Shojaei D.; Rajabifard A.; Ngo T.",
+      "year": "2026",
+      "venue": "International Journal of Construction Management",
+      "document_type": "Article",
+      "doi": "10.1080/15623599.2025.2558070"
+    },
+    "origins": {
+      "title": "/records/93/fields/F01/value",
+      "authors": "/records/93/fields/F01/value",
+      "year": "/records/93/fields/F01/value",
+      "venue": "/records/93/fields/F01/value",
+      "document_type": "/records/93/fields/F01/value",
+      "doi": "/records/93/fields/F01/value"
+    },
+    "source": {
+      "sha256": "db5a055410623fcae8ef48b3974fbd9db2b9a99844c8eb1f87fab3dd74908232"
+    }
+  },
+  {
+    "record_id": "SMdd56a07b1fed1eb7b42a55a9",
+    "report_id": "RPT-SMdd56a07b1fed1eb7b42a55a9",
+    "study_id": null,
+    "metadata": {
+      "title": "Named entity recognition of building construction defect information from text with linguistic noise",
+      "authors": "Jeon K.; Lee G.; Yang S.; Jeong H.D.",
+      "year": "2022",
+      "venue": "Automation in Construction",
+      "document_type": "Article",
+      "doi": "10.1016/j.autcon.2022.104543"
+    },
+    "origins": {
+      "title": "/records/94/fields/F01/value",
+      "authors": "/records/94/fields/F01/value",
+      "year": "/records/94/fields/F01/value",
+      "venue": "/records/94/fields/F01/value",
+      "document_type": "/records/94/fields/F01/value",
+      "doi": "/records/94/fields/F01/value"
+    },
+    "source": {
+      "sha256": "2ffa7aa8183b933a79b5e7ace5ab333cea153c445a3da1df48d82e41229f9b41"
+    }
+  },
+  {
+    "record_id": "SMf25c4fb0dd9dfefe52003904",
+    "report_id": "RPT-SMf25c4fb0dd9dfefe52003904",
+    "study_id": null,
+    "metadata": {
+      "title": "Intelligent building contract tendering - potential and exploration",
+      "authors": "Cusumano L.; Saraiva R.; Rempling R.; Jockwer R.; Olsson N.; Granath M.",
+      "year": "2022",
+      "venue": "IABSE Symposium Prague, 2022: Challenges for Existing and Oncoming Structures - Report",
+      "document_type": "Conference paper"
+    },
+    "origins": {
+      "title": "/records/95/fields/F01/value",
+      "authors": "/records/95/fields/F01/value",
+      "year": "/records/95/fields/F01/value",
+      "venue": "/records/95/fields/F01/value",
+      "document_type": "/records/95/fields/F01/value"
+    },
+    "source": {
+      "sha256": "6e81dde04091d7446a58b2e08e6fb13518a2e88f685541cd932b4abd25c0b232"
+    }
+  },
+  {
+    "record_id": "SMdcf0a47d913c70d421a28df4",
+    "report_id": "RPT-SMdcf0a47d913c70d421a28df4",
+    "study_id": null,
+    "metadata": {
+      "title": "NLP-based semantic model healing for calculating LCA in early building design stages",
+      "authors": "Forth K.; Abualdenien J.; Borrmann A.",
+      "year": "2023",
+      "venue": "eWork and eBusiness in Architecture, Engineering and Construction - Proceedings of the 14th European Conference on Product and Process Modelling, ECPPM 2022",
+      "document_type": "Conference paper",
+      "doi": "10.1201/9781003354222-10"
+    },
+    "origins": {
+      "title": "/records/96/fields/F01/value",
+      "authors": "/records/96/fields/F01/value",
+      "year": "/records/96/fields/F01/value",
+      "venue": "/records/96/fields/F01/value",
+      "document_type": "/records/96/fields/F01/value",
+      "doi": "/records/96/fields/F01/value"
+    },
+    "source": {
+      "sha256": "bfed1763131adc4fcbcf5e7a4cb03ee868a27c5645d1df05bfdb8eacd17e5fcb"
+    }
+  },
+  {
+    "record_id": "SMf2d31d6fa2b88815aca1f5a3",
+    "report_id": "RPT-SMf2d31d6fa2b88815aca1f5a3",
+    "study_id": null,
+    "metadata": {
+      "title": "From natural language to interoperable BIM: Extensible framework for compliance-aware generative design",
+      "authors": "Pang B.; Zhang J.; Lai J.; Nartey B.",
+      "year": "2027",
+      "venue": "Automation in Construction",
+      "document_type": "Article",
+      "doi": "10.1016/j.autcon.2026.107267"
+    },
+    "origins": {
+      "title": "/records/97/fields/F01/value",
+      "authors": "/records/97/fields/F01/value",
+      "year": "/records/97/fields/F01/value",
+      "venue": "/records/97/fields/F01/value",
+      "document_type": "/records/97/fields/F01/value",
+      "doi": "/records/97/fields/F01/value"
+    },
+    "source": {
+      "sha256": "c838c65f77bd276ceae5c118cec26fb99cabf91363412111eb96db55f959e56a"
+    }
+  },
+  {
+    "record_id": "SMf3ecbb34d6f479bf01f55a23",
+    "report_id": "RPT-SMf3ecbb34d6f479bf01f55a23",
+    "study_id": null,
+    "metadata": {
+      "title": "AI-Driven Automation of Construction Cost Estimation: Integrating BIM with Large Language Models",
+      "authors": "Abdelsalam M.; Ashmawi A.; Nguyen P.H.D.",
+      "year": "2026",
+      "venue": "Buildings",
+      "document_type": "Article",
+      "doi": "10.3390/buildings16030485"
+    },
+    "origins": {
+      "title": "/records/98/fields/F01/value",
+      "authors": "/records/98/fields/F01/value",
+      "year": "/records/98/fields/F01/value",
+      "venue": "/records/98/fields/F01/value",
+      "document_type": "/records/98/fields/F01/value",
+      "doi": "/records/98/fields/F01/value"
+    },
+    "source": {
+      "sha256": "e8b9fab673135e69c4c5a8edf31bd3844914a493ab845e0e0e3b7487115b766c"
+    }
+  },
+  {
+    "record_id": "SMf71d5c9f0a7e1607c73d8e04",
+    "report_id": "RPT-SMf71d5c9f0a7e1607c73d8e04",
+    "study_id": null,
+    "metadata": {
+      "title": "Semantic enrichment for BIM-based building energy performance simulations using semantic textual similarity and fine-tuning multilingual LLM",
+      "authors": "Forth K.; Borrmann A.",
+      "year": "2024",
+      "venue": "Journal of Building Engineering",
+      "document_type": "Article",
+      "doi": "10.1016/j.jobe.2024.110312"
+    },
+    "origins": {
+      "title": "/records/99/fields/F01/value",
+      "authors": "/records/99/fields/F01/value",
+      "year": "/records/99/fields/F01/value",
+      "venue": "/records/99/fields/F01/value",
+      "document_type": "/records/99/fields/F01/value",
+      "doi": "/records/99/fields/F01/value"
+    },
+    "source": {
+      "sha256": "f8a65d1ff2c95295bedb8eae6210e5fb4fddeed264a0f47c726de4fa5efe4d79"
+    }
+  },
+  {
+    "record_id": "SMde52fbaeb045505e7294c8fc",
+    "report_id": "RPT-SMde52fbaeb045505e7294c8fc",
+    "study_id": null,
+    "metadata": {
+      "title": "semio: Large-Language-Model-based Building-Information-Model Alignment for Automatic-Compliance-Checking Towards Closing the Gap between Model Authoring and Model Checking for Kit-of-Parts Architecture",
+      "authors": "Saluz U.; Baimuratov I.; Geyer P.",
+      "year": "2025",
+      "venue": "EG-ICE 2025: AI-Driven Collaboration for Sustainable and Resilient Built Environments Conference Proceedings, 32nd EG-ICE International Workshop on Intelligent Computing in Engineering",
+      "document_type": "Conference paper",
+      "doi": "10.17868/strath.00093288"
+    },
+    "origins": {
+      "title": "/records/100/fields/F01/value",
+      "authors": "/records/100/fields/F01/value",
+      "year": "/records/100/fields/F01/value",
+      "venue": "/records/100/fields/F01/value",
+      "document_type": "/records/100/fields/F01/value",
+      "doi": "/records/100/fields/F01/value"
+    },
+    "source": {
+      "sha256": "225829975e791d27d61cc9a8a5d6ee1c8e370b8c954378efb3fd18a22f0f4adc"
+    }
+  },
+  {
+    "record_id": "SMddcfe4bf0d4eabe0b7fba32a",
+    "report_id": "RPT-SMddcfe4bf0d4eabe0b7fba32a",
+    "study_id": null,
+    "metadata": {
+      "year": "2021",
+      "venue": "Automation in Construction",
+      "title": "Developing a hybrid approach to extract constraints related information for constraint management",
+      "authors": "Wu C.; Wu P.; Wang J.; Jiang R.; Chen M.; Wang X.",
+      "doi": "10.1016/j.autcon.2021.103563",
+      "document_type": "Article"
+    },
+    "origins": {
+      "year": "/bibliographic_provenance/record/year",
+      "venue": "/bibliographic_provenance/record/venue",
+      "title": "/bibliographic_provenance/record/title",
+      "authors": "/bibliographic_provenance/record/authors",
+      "doi": "/bibliographic_provenance/record/doi",
+      "document_type": "/bibliographic_provenance/record/document_type"
+    },
+    "source": {
+      "sha256": "a650dcd7a5099c707fe6bf747cde281fa8a65cec1613fc8b99d51fa90661e7cb"
+    }
+  },
+  {
+    "record_id": "SMf39dc1aca067207aeb6a6cd4",
+    "report_id": "RPT-SMf39dc1aca067207aeb6a6cd4",
+    "study_id": null,
+    "metadata": {
+      "title": "Automatic building energy model development and debugging using large language models agentic workflow",
+      "authors": "Zhang L.; Ford V.; Chen Z.; Chen J.",
+      "year": "2025",
+      "venue": "Energy and Buildings",
+      "document_type": "Article",
+      "doi": "10.1016/j.enbuild.2024.115116"
+    },
+    "origins": {
+      "title": "/records/102/fields/F01/value",
+      "authors": "/records/102/fields/F01/value",
+      "year": "/records/102/fields/F01/value",
+      "venue": "/records/102/fields/F01/value",
+      "document_type": "/records/102/fields/F01/value",
+      "doi": "/records/102/fields/F01/value"
+    },
+    "source": {
+      "sha256": "79d01d92fb34741949eb0a42224c7709d141f2e13415b0a9903cbe617a77111d"
+    }
+  },
+  {
+    "record_id": "SMec031685c6db391682013ed9",
+    "report_id": "RPT-SMec031685c6db391682013ed9",
+    "study_id": null,
+    "metadata": {
+      "year": "2026",
+      "venue": "Building and Environment",
+      "title": "HVAC subsystem-aligned explainable graph neural network mixture of experts (GNN-MoE) for multi-horizon work order prediction",
+      "authors": "Wettewa S.; Hou L.; Dodampegama S.K.; Zhang K.; Setunge S.",
+      "doi": "10.1016/j.buildenv.2026.114943",
+      "document_type": "Article"
+    },
+    "origins": {
+      "year": "/bibliographic_provenance/record/year",
+      "venue": "/bibliographic_provenance/record/venue",
+      "title": "/bibliographic_provenance/record/title",
+      "authors": "/bibliographic_provenance/record/authors",
+      "doi": "/bibliographic_provenance/record/doi",
+      "document_type": "/bibliographic_provenance/record/document_type"
+    },
+    "source": {
+      "sha256": "7de8054ec9dbead75a9fb1353946719bcb95c3d7b28275c935f616d3199c55a3"
+    }
+  },
+  {
+    "record_id": "SMf8b36a01746973185d68028c",
+    "report_id": "RPT-SMf8b36a01746973185d68028c",
+    "study_id": null,
+    "metadata": {
+      "year": "2022",
+      "venue": "Journal of Management in Engineering",
+      "title": "Semiautomated Development of Textual Requirements: Combined NLP and Multidomain Semantic Modeling Approach",
+      "authors": "Borjigin S.G.; Austin M.A.; Zontek-Carney E.J.",
+      "doi": "10.1061/(asce)me.1943-5479.0001076",
+      "document_type": "Article"
+    },
+    "origins": {
+      "year": "/bibliographic_provenance/record/year",
+      "venue": "/bibliographic_provenance/record/venue",
+      "title": "/bibliographic_provenance/record/title",
+      "authors": "/bibliographic_provenance/record/authors",
+      "doi": "/bibliographic_provenance/record/doi",
+      "document_type": "/bibliographic_provenance/record/document_type"
+    },
+    "source": {
+      "sha256": "df60dca4af2ad01f169b4b133ec6ff9426eb9e92a02777449bb541e9862513f2"
+    }
+  },
+  {
+    "record_id": "SM014c51a87f74bd5a35a64815",
+    "report_id": "RPT-SM014c51a87f74bd5a35a64815",
+    "study_id": null,
+    "metadata": {
+      "title": "LLM-based processing of design inspection reports for measuring building design quality",
+      "authors": [
+        "Hamada Elshaboury",
+        "Fulvio Re Cecconi",
+        "Vincenzo Scotti",
+        "Luciano Baresi",
+        "Enrico De Angelis"
+      ],
+      "doi": "10.1016/j.autcon.2026.107335",
+      "venue": "Automation in Construction",
+      "publication_type": "journal_article",
+      "year": 2027,
+      "year_basis": "year_issue",
+      "native_year_issue": 2027,
+      "available_online": "2026-11-03"
+    },
+    "origins": {
+      "title": "/records/105/fields/F01/value",
+      "authors": "/records/105/fields/F01/value",
+      "doi": "/records/105/fields/F01/value",
+      "venue": "/records/105/fields/F01/value",
+      "publication_type": "/records/105/fields/F01/value",
+      "year": "/records/105/fields/F01/value/year_issue",
+      "native_year_issue": "/records/105/fields/F01/value/year_issue",
+      "available_online": "/records/105/fields/F01/value/available_online",
+      "year_basis": "/publication_year_cases/0/year_basis"
+    },
+    "source": {
+      "sha256": "5b77da6417d36a3d12d098a720e3d8aaecf801dda05cb00d54892ce46c1b8b6b"
+    }
+  },
+  {
+    "record_id": "SM0424baf4bd5cb5f8304163cd",
+    "report_id": "RPT-SM0424baf4bd5cb5f8304163cd",
+    "study_id": null,
+    "metadata": {
+      "title": "Contextual Data Modeling for Recommender System in Building and Construction Materials Business",
+      "authors": [
+        "Sutthirat Kliangklao",
+        "Nikom Suvonvorn"
+      ],
+      "year": 2022,
+      "venue": "26th International Computer Science and Engineering Conference (ICSEC)",
+      "publication_type": "conference_paper",
+      "doi": "10.1109/icsec56337.2022.10049329"
+    },
+    "origins": {
+      "title": "/records/106/fields/F01/value",
+      "authors": "/records/106/fields/F01/value",
+      "year": "/records/106/fields/F01/value",
+      "venue": "/records/106/fields/F01/value",
+      "publication_type": "/records/106/fields/F01/value",
+      "doi": "/records/106/fields/F01/value"
+    },
+    "source": {
+      "sha256": "b721950ac2c10dae4a0c16b955e9b0629cbe651f25323a718a2b69bc2b8661f6"
+    }
+  },
+  {
+    "record_id": "SM38781814d40664b0a93a2596",
+    "report_id": "RPT-SM38781814d40664b0a93a2596",
+    "study_id": null,
+    "metadata": {
+      "title": "A Data-Driven Approach to Improve the Operation and Maintenance Management of Large Public Buildings",
+      "authors": [
+        "Qiao Wen",
+        "Jian-Ping Zhang",
+        "Zhen-Zhong Hu",
+        "Xue-Song Xiang",
+        "Tao Shi"
+      ],
+      "year": 2019,
+      "venue": "IEEE Access",
+      "publication_type": "journal_article",
+      "doi": "10.1109/access.2019.2958140"
+    },
+    "origins": {
+      "title": "/records/107/fields/F01/value",
+      "authors": "/records/107/fields/F01/value",
+      "year": "/records/107/fields/F01/value",
+      "venue": "/records/107/fields/F01/value",
+      "publication_type": "/records/107/fields/F01/value",
+      "doi": "/records/107/fields/F01/value"
+    },
+    "source": {
+      "sha256": "d1d0335c8daf1e241e67312a44e579e40d4fb7a163dd0174b47085c04feac9a4"
+    }
+  },
+  {
+    "record_id": "SM6f249f25af4c812b4ac8b32d",
+    "report_id": "RPT-SM6f249f25af4c812b4ac8b32d",
+    "study_id": null,
+    "metadata": {
+      "title": "Toward Information Cognition and Knowledge Reasoning: Research on the General Architecture of Intelligent Autonomous Design for Power Grid Engineering",
+      "authors": [
+        "KeYang Sun",
+        "Wei Li",
+        "Feng Lan",
+        "JingHe Zhang",
+        "Hui Wang",
+        "Chao Wang"
+      ],
+      "year": 2025,
+      "venue": "15th International Conference on Power and Energy Systems (ICPES)",
+      "publication_type": "conference_paper",
+      "doi": "10.1109/icpes68632.2025.11371953"
+    },
+    "origins": {
+      "title": "/records/108/fields/F01/value",
+      "authors": "/records/108/fields/F01/value",
+      "year": "/records/108/fields/F01/value",
+      "venue": "/records/108/fields/F01/value",
+      "publication_type": "/records/108/fields/F01/value",
+      "doi": "/records/108/fields/F01/value"
+    },
+    "source": {
+      "sha256": "094c0e0bde2c4ab8f3a6344e6a60fc3d3874540394d06d38f15fe559325b668b"
+    }
+  },
+  {
+    "record_id": "SM76b5afee1d74a8abb7552ab0",
+    "report_id": "RPT-SM76b5afee1d74a8abb7552ab0",
+    "study_id": null,
+    "metadata": {
+      "title": "Classification of Master Data of Products and Commodities based upon Pattern Matching",
+      "authors": [
+        "Christian Schlüsener"
+      ],
+      "year": 2007,
+      "venue": "IEEE International Workshop on Intelligent Data Acquisition and Advanced Computing Systems: Technology and Applications, Dortmund, 6–8 September",
+      "editorial_type": "conference_paper"
+    },
+    "origins": {
+      "title": "/records/109/fields/F01/value",
+      "authors": "/records/109/fields/F01/value",
+      "year": "/records/109/fields/F01/value",
+      "venue": "/records/109/fields/F01/value",
+      "editorial_type": "/records/109/fields/F01/value"
+    },
+    "source": {
+      "sha256": "2c0b5a21eef24ca8e9c6935271277abe47ef0abe2ef7c76bd32e43f53fd2a81b"
+    }
+  },
+  {
+    "record_id": "SM7f5d2fabc49bc68fad390985",
+    "report_id": "RPT-SM7f5d2fabc49bc68fad390985",
+    "study_id": null,
+    "metadata": {
+      "title": "Establishing formalized representation of standards for construction cost estimation by using ontology learning",
+      "authors": [
+        "Zhe Liu",
+        "Zhiliang Ma"
+      ],
+      "year": 2015,
+      "venue": "Procedia Engineering 123; Creative Construction Conference 2015",
+      "editorial_type": "conference_paper"
+    },
+    "origins": {
+      "title": "/records/110/fields/F01/value",
+      "authors": "/records/110/fields/F01/value",
+      "year": "/records/110/fields/F01/value",
+      "venue": "/records/110/fields/F01/value",
+      "editorial_type": "/records/110/fields/F01/value"
+    },
+    "source": {
+      "sha256": "8168a299508fea05d759a29628978aa50621a797ab5ea5a0e0200d76a36ffb93"
+    }
+  },
+  {
+    "record_id": "SM921dda009685db5757d01811",
+    "report_id": "RPT-SM921dda009685db5757d01811",
+    "study_id": null,
+    "metadata": {
+      "title": "From Regulations to IDS: A Tool-Augmented LLM Pipeline for Automated BIM Rule Checks",
+      "authors": [
+        "Ivan Perov",
+        "Anastasiia Filatova",
+        "Egor Timoschak",
+        "Denis Nasonov"
+      ],
+      "year": 2025,
+      "venue": "IEEE International Conference on Data Mining Workshops (ICDMW)",
+      "editorial_type": "conference_paper"
+    },
+    "origins": {
+      "title": "/records/111/fields/F01/value",
+      "authors": "/records/111/fields/F01/value",
+      "year": "/records/111/fields/F01/value",
+      "venue": "/records/111/fields/F01/value",
+      "editorial_type": "/records/111/fields/F01/value"
+    },
+    "source": {
+      "sha256": "d7c1d6aae79475626e4ff80d908560e8ba7be05205db45ff731233287a7a1186"
+    }
+  },
+  {
+    "record_id": "SM95d3b4ba1af27575baf4d07a",
+    "report_id": "RPT-SM95d3b4ba1af27575baf4d07a",
+    "study_id": null,
+    "metadata": {
+      "title": "Serviceability-oriented multimodal data integration for prescriptive road-tunnel maintenance digital twins",
+      "authors": [
+        "Mengqi Huang",
+        "Mohammad Matin Rouhani",
+        "Zhihang Li",
+        "Huamei Zhu",
+        "Qian-Bing Zhang"
+      ],
+      "year": 2027,
+      "venue": "Tunnelling and Underground Space Technology180,108178",
+      "editorial_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/112/fields/F01/value",
+      "authors": "/records/112/fields/F01/value",
+      "year": "/records/112/fields/F01/value",
+      "venue": "/records/112/fields/F01/value",
+      "editorial_type": "/records/112/fields/F01/value"
+    },
+    "source": {
+      "sha256": "7715c4ac3e19e427197a19fa13c4a76219c13f96c567da6906d1a2623c01becf"
+    }
+  },
+  {
+    "record_id": "SMa924ad462051ef5778aaf6be",
+    "report_id": "RPT-SMa924ad462051ef5778aaf6be",
+    "study_id": null,
+    "metadata": {
+      "title": "Developing Case-Based Reasoning for Structural Design",
+      "authors": [
+        "Mary Lou Maher",
+        "Andrés Gómez de Silva Garza"
+      ],
+      "year": 1996,
+      "venue": "IEEE Expert",
+      "publication_type": "journal_article",
+      "doi": "10.1109/64.506753"
+    },
+    "origins": {
+      "title": "/records/113/fields/F01/value",
+      "authors": "/records/113/fields/F01/value",
+      "year": "/records/113/fields/F01/value",
+      "venue": "/records/113/fields/F01/value",
+      "publication_type": "/records/113/fields/F01/value",
+      "doi": "/records/113/fields/F01/value"
+    },
+    "source": {
+      "sha256": "9e86caf8ba8ca03becac909388ae9b0655b129b923f64c8faedf9b26bda1c3b5"
+    }
+  },
+  {
+    "record_id": "SMc8093e27064be5bde729c9c6",
+    "report_id": "RPT-SMc8093e27064be5bde729c9c6",
+    "study_id": null,
+    "metadata": {
+      "title": "Interpretable Methods for Identifying Product Variants",
+      "authors": [
+        "Rebecca West",
+        "Khalifeh Al Jadda",
+        "Unaiza Ahsan",
+        "Huiming Qu",
+        "Xiquan Cui"
+      ],
+      "year": 2020,
+      "venue": "Companion Proceedings of The Web Conference2020 (WWW20Companion)",
+      "publication_type": "conference_paper",
+      "doi": "10.1145/3366424.3386196"
+    },
+    "origins": {
+      "title": "/records/114/fields/F01/value",
+      "authors": "/records/114/fields/F01/value",
+      "year": "/records/114/fields/F01/value",
+      "venue": "/records/114/fields/F01/value",
+      "publication_type": "/records/114/fields/F01/value",
+      "doi": "/records/114/fields/F01/value"
+    },
+    "source": {
+      "sha256": "1d482e5f7ad8fdaedd616720f3f82c2d0156fde131ef70ff7c4fda3ffb39e7be"
+    }
+  },
+  {
+    "record_id": "SMf5b3e1e0fa99b957fe9a0003",
+    "report_id": "RPT-SMf5b3e1e0fa99b957fe9a0003",
+    "study_id": null,
+    "metadata": {
+      "title": "An Intelligent Generation Method for Building Fire Protection Maintenance Work Orders Based on Large Language Models",
+      "authors": [
+        "Chu Han",
+        "Jia Wang",
+        "Wei Zhou",
+        "Xiaoping Zhou"
+      ],
+      "year": 2026,
+      "venue": "Fire",
+      "publication_type": "journal_article",
+      "doi": "10.3390/fire9020065"
+    },
+    "origins": {
+      "title": "/records/115/fields/F01/value",
+      "authors": "/records/115/fields/F01/value",
+      "year": "/records/115/fields/F01/value",
+      "venue": "/records/115/fields/F01/value",
+      "publication_type": "/records/115/fields/F01/value",
+      "doi": "/records/115/fields/F01/value"
+    },
+    "source": {
+      "sha256": "94d8a95143cf136e3b47df89ed5df2df1810273ab1e24bf217906c4b2181ee0a"
+    }
+  },
+  {
+    "record_id": "SMfa200b5019798d463a010d92",
+    "report_id": "RPT-SMfa200b5019798d463a010d92",
+    "study_id": null,
+    "metadata": {
+      "title": "A semi-supervised framework for generating multi-dimensional taxonomies from asset maintenance documents",
+      "authors": [
+        "Soroush Sobhkhiz",
+        "Tamer El-Diraby"
+      ],
+      "year": 2025,
+      "venue": "Engineering Applications of Artificial Intelligence",
+      "doi": "10.1016/j.engappai.2025.112010",
+      "publication_type": "journal_article"
+    },
+    "origins": {
+      "title": "/records/116/fields/F01/value",
+      "authors": "/records/116/fields/F01/value",
+      "year": "/records/116/fields/F01/value",
+      "venue": "/records/116/fields/F01/value",
+      "doi": "/records/116/fields/F01/value",
+      "publication_type": "/records/116/fields/F01/value"
+    },
+    "source": {
+      "sha256": "6936fd1745b0ba66e279ba9f92fe734358c1a4b1fcc280c1b54a7e9e4e0cc88b"
+    }
+  }
+]

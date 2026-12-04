@@ -1,0 +1,92 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "schema": {
+      "$defs": {
+        "FunctionalGroupCandidate": {
+          "properties": {
+            "classe": {
+              "description": "Código da classe SINAPI do grupo funcional",
+              "title": "Classe",
+              "type": "string"
+            },
+            "grupo_funcional_id": {
+              "description": "Identificador exato do grupo funcional",
+              "title": "Grupo Funcional Id",
+              "type": "string"
+            },
+            "grupo_funcional_label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Rótulo técnico do grupo funcional",
+              "title": "Grupo Funcional Label"
+            },
+            "trecho": {
+              "description": "Trecho que sustenta a escolha do grupo funcional",
+              "title": "Trecho",
+              "type": "string"
+            },
+            "rationale": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Justificativa curta",
+              "title": "Rationale"
+            }
+          },
+          "required": [
+            "classe",
+            "grupo_funcional_id",
+            "grupo_funcional_label",
+            "trecho",
+            "rationale"
+          ],
+          "title": "FunctionalGroupCandidate",
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "properties": {
+        "groups": {
+          "description": "Grupos funcionais candidatos para cobrir o texto do chunk",
+          "items": {
+            "$ref": "#/$defs/FunctionalGroupCandidate"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FunctionalGroupCandidate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Campo legado: primeiro grupo funcional candidato"
+        }
+      },
+      "title": "FunctionalGroupClassificationResult",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groups",
+        "group"
+      ]
+    },
+    "name": "FunctionalGroupClassificationResult",
+    "strict": true
+  }
+}

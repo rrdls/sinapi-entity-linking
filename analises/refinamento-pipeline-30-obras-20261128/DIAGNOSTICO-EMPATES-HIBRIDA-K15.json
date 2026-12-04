@@ -1,0 +1,241 @@
+{
+  "colecao": "sinapi-catalogo-20261126-idf-4b",
+  "qdrant": "1.18.2",
+  "k": 15,
+  "historico_862_servicos": {
+    "conjuntos_distintos": 312,
+    "somente_ordem": 415,
+    "identicas": 135
+  },
+  "historico_servicos_com_codigo_aceitavel": {
+    "nano": 704,
+    "gemini": 703,
+    "qwen": 704,
+    "inkling": 704
+  },
+  "repeticoes_por_servico": 24,
+  "procedimento": "Comparar os quatro casos com disponibilidade divergente. Reutilizar load_inputs, dense_queries, source_info, make_filter e request_for de sensibilidade-bm25-idioma/comparar.py. Em cada caso, codificar a consulta esparsa uma vez e repetir o mesmo query_batch_points com três consultas (densa, esparsa e híbrida) na coleção original, limit=30. Registrar posições (base 1) e pontuações retornadas para os códigos da posição 15 histórica. As respostas intermediárias da campanha original não contêm as pontuações.",
+  "casos": {
+    "ind-arapei-cem-mem-S17_2-U01": {
+      "codigo_posicao_15_historica": {
+        "nano": "97244",
+        "gemini": "97244",
+        "qwen": "100918",
+        "inkling": "97244"
+      },
+      "repeticao_local": {
+        "100918": {
+          "aceitavel": true,
+          "densa": [],
+          "esparsa": [
+            [
+              8,
+              22.611736
+            ]
+          ],
+          "hibrida": [
+            [
+              15,
+              0.11111111
+            ],
+            [
+              16,
+              0.11111111
+            ]
+          ]
+        },
+        "97244": {
+          "aceitavel": false,
+          "densa": [
+            [
+              8,
+              0.5316958
+            ]
+          ],
+          "esparsa": [],
+          "hibrida": [
+            [
+              15,
+              0.11111111
+            ],
+            [
+              16,
+              0.11111111
+            ]
+          ]
+        }
+      }
+    },
+    "ind-cafelandia-industrial-mem-S2_12_2_2-U03": {
+      "codigo_posicao_15_historica": {
+        "nano": "104329",
+        "gemini": "89711",
+        "qwen": "104341",
+        "inkling": "104329"
+      },
+      "repeticao_local": {
+        "104329": {
+          "aceitavel": false,
+          "densa": [
+            [
+              30,
+              0.6405725
+            ]
+          ],
+          "esparsa": [
+            [
+              10,
+              49.009857
+            ]
+          ],
+          "hibrida": [
+            [
+              17,
+              0.12316716
+            ]
+          ]
+        },
+        "104341": {
+          "aceitavel": false,
+          "densa": [],
+          "esparsa": [
+            [
+              7,
+              50.648113
+            ]
+          ],
+          "hibrida": [
+            [
+              15,
+              0.125
+            ],
+            [
+              16,
+              0.125
+            ]
+          ]
+        },
+        "89711": {
+          "aceitavel": true,
+          "densa": [
+            [
+              7,
+              0.6920208
+            ]
+          ],
+          "esparsa": [],
+          "hibrida": [
+            [
+              15,
+              0.125
+            ],
+            [
+              16,
+              0.125
+            ]
+          ]
+        }
+      }
+    },
+    "ind-leme-paco-mem-S3_8-U02": {
+      "codigo_posicao_15_historica": {
+        "nano": "103913",
+        "gemini": "95002",
+        "qwen": "103913",
+        "inkling": "103913"
+      },
+      "repeticao_local": {
+        "103913": {
+          "aceitavel": true,
+          "densa": [
+            [
+              10,
+              0.618109
+            ]
+          ],
+          "esparsa": [],
+          "hibrida": [
+            [
+              15,
+              0.09090909
+            ],
+            [
+              16,
+              0.09090909
+            ]
+          ]
+        },
+        "95002": {
+          "aceitavel": false,
+          "densa": [],
+          "esparsa": [
+            [
+              10,
+              52.401966
+            ]
+          ],
+          "hibrida": [
+            [
+              15,
+              0.09090909
+            ],
+            [
+              16,
+              0.09090909
+            ]
+          ]
+        }
+      }
+    },
+    "ind-rio-branco-forum-civel-mem-arq-S3_7-P01": {
+      "codigo_posicao_15_historica": {
+        "nano": "87737",
+        "gemini": "104251",
+        "qwen": "104251",
+        "inkling": "87737"
+      },
+      "repeticao_local": {
+        "104251": {
+          "aceitavel": false,
+          "densa": [],
+          "esparsa": [
+            [
+              7,
+              35.91513
+            ]
+          ],
+          "hibrida": [
+            [
+              13,
+              0.125
+            ],
+            [
+              14,
+              0.125
+            ]
+          ]
+        },
+        "87737": {
+          "aceitavel": true,
+          "densa": [
+            [
+              8,
+              0.66771644
+            ]
+          ],
+          "esparsa": [],
+          "hibrida": [
+            [
+              15,
+              0.11111111
+            ],
+            [
+              16,
+              0.11111111
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

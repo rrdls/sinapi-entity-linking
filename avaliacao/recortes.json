@@ -1,0 +1,71 @@
+{
+  "quantidade_de_codigos_aceitos_por_servico": {
+    "1": 351,
+    "2": 176,
+    "3": 78,
+    "4": 43,
+    "5": 23,
+    "6": 32,
+    "7": 14,
+    "8": 26,
+    "9": 14,
+    "10": 6,
+    "11": 2,
+    "12": 16,
+    "13": 7,
+    "14": 12,
+    "15": 3,
+    "16": 3,
+    "17": 1,
+    "18": 9,
+    "19": 6,
+    "21": 2,
+    "22": 2,
+    "23": 2,
+    "24": 5,
+    "26": 5,
+    "27": 2,
+    "31": 1,
+    "32": 7,
+    "34": 3,
+    "35": 1,
+    "38": 3,
+    "39": 3,
+    "40": 1,
+    "42": 1,
+    "63": 1,
+    "91": 1
+  },
+  "divergencias_lexicais_nos_mesmos_servicos": {
+    "5": {
+      "listas_identicas": 640,
+      "presenca_aceitavel_divergente": 3,
+      "codigos_diferentes": 131,
+      "so_ordem": 91
+    },
+    "10": {
+      "listas_identicas": 568,
+      "presenca_aceitavel_divergente": 7,
+      "so_ordem": 181,
+      "codigos_diferentes": 113
+    },
+    "15": {
+      "listas_identicas": 532,
+      "presenca_aceitavel_divergente": 0,
+      "codigos_diferentes": 116,
+      "so_ordem": 214
+    },
+    "20": {
+      "listas_identicas": 523,
+      "presenca_aceitavel_divergente": 1,
+      "codigos_diferentes": 126,
+      "so_ordem": 213
+    },
+    "25": {
+      "listas_identicas": 508,
+      "presenca_aceitavel_divergente": 1,
+      "so_ordem": 221,
+      "codigos_diferentes": 133
+    }
+  }
+}
