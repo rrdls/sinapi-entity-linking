@@ -587,8 +587,8 @@
       "year": "/records/20/fields/F01/value",
       "venue": "/records/20/fields/F01/value",
       "publication_type": "/records/20/fields/F01/value",
-      "title": "/title",
-      "doi": "/doi"
+      "title": "integrated-v1.json#/title",
+      "doi": "integrated-v1.json#/doi"
     },
     "source": {
       "sha256": "2d3a94954b268e112252a364a4e8ecf82bd80fc74c7c36acf0e0e5d8a5b35a7f"
@@ -617,8 +617,8 @@
       "year": "/records/21/fields/F01/value",
       "venue": "/records/21/fields/F01/value",
       "publication_type": "/records/21/fields/F01/value",
-      "title": "/title",
-      "doi": "/doi"
+      "title": "integrated-v1.json#/title",
+      "doi": "integrated-v1.json#/doi"
     },
     "source": {
       "sha256": "7b6db2ede3d525df5fac6f3c12dcac1154963a31e6e33a3c61704c3e90347bf7"
@@ -701,8 +701,8 @@
       "year": "/records/24/fields/F01/value",
       "venue": "/records/24/fields/F01/value",
       "publication_type": "/records/24/fields/F01/value",
-      "title": "/title",
-      "doi": "/doi"
+      "title": "integrated-v2.json#/title",
+      "doi": "integrated-v2.json#/doi"
     },
     "source": {
       "sha256": "81bdc911f22b036a853e08a8fdda207594223690fee385a5677673a913dc554f"
@@ -2219,12 +2219,12 @@
       "document_type": "Article"
     },
     "origins": {
-      "year": "/bibliographic_metadata/year",
-      "venue": "/bibliographic_metadata/venue",
-      "title": "/bibliographic_metadata/title",
-      "authors": "/bibliographic_metadata/authors",
-      "doi": "/bibliographic_metadata/doi",
-      "document_type": "/bibliographic_metadata/document_type"
+      "year": "integrated.json#/bibliographic_metadata/year",
+      "venue": "integrated.json#/bibliographic_metadata/venue",
+      "title": "integrated.json#/bibliographic_metadata/title",
+      "authors": "integrated.json#/bibliographic_metadata/authors",
+      "doi": "integrated.json#/bibliographic_metadata/doi",
+      "document_type": "integrated.json#/bibliographic_metadata/document_type"
     },
     "source": {
       "sha256": "b95acff811ae98d22fe17ee3d72af0e1d0b8ec73e868763de4029bc7640a4418"
@@ -2243,12 +2243,12 @@
       "document_type": "Article"
     },
     "origins": {
-      "year": "/bibliographic_metadata/year",
-      "venue": "/bibliographic_metadata/venue",
-      "title": "/bibliographic_metadata/title",
-      "authors": "/bibliographic_metadata/authors",
-      "doi": "/bibliographic_metadata/doi",
-      "document_type": "/bibliographic_metadata/document_type"
+      "year": "integrated-v1.json#/bibliographic_metadata/year",
+      "venue": "integrated-v1.json#/bibliographic_metadata/venue",
+      "title": "integrated-v1.json#/bibliographic_metadata/title",
+      "authors": "integrated-v1.json#/bibliographic_metadata/authors",
+      "doi": "integrated-v1.json#/bibliographic_metadata/doi",
+      "document_type": "integrated-v1.json#/bibliographic_metadata/document_type"
     },
     "source": {
       "sha256": "ba4f8ee8fc67aa191275483e11bcc94ad7e39458f20bb70e82f57a613fc5150b"
@@ -2267,12 +2267,12 @@
       "document_type": "Article"
     },
     "origins": {
-      "year": "/bibliographic_metadata/year",
-      "venue": "/bibliographic_metadata/venue",
-      "title": "/bibliographic_metadata/title",
-      "authors": "/bibliographic_metadata/authors",
-      "doi": "/bibliographic_metadata/doi",
-      "document_type": "/bibliographic_metadata/document_type"
+      "year": "integrated-v1.json#/bibliographic_metadata/year",
+      "venue": "integrated-v1.json#/bibliographic_metadata/venue",
+      "title": "integrated-v1.json#/bibliographic_metadata/title",
+      "authors": "integrated-v1.json#/bibliographic_metadata/authors",
+      "doi": "integrated-v1.json#/bibliographic_metadata/doi",
+      "document_type": "integrated-v1.json#/bibliographic_metadata/document_type"
     },
     "source": {
       "sha256": "9dab12eb27db708588359bee68b8aee7eb4401d4c7296076ea177b9605383b36"
@@ -2577,12 +2577,12 @@
       "document_type": "Article"
     },
     "origins": {
-      "year": "/bibliographic_provenance/record/year",
-      "venue": "/bibliographic_provenance/record/venue",
-      "title": "/bibliographic_provenance/record/title",
-      "authors": "/bibliographic_provenance/record/authors",
-      "doi": "/bibliographic_provenance/record/doi",
-      "document_type": "/bibliographic_provenance/record/document_type"
+      "year": "integrated-v1.json#/bibliographic_provenance/record/year",
+      "venue": "integrated-v1.json#/bibliographic_provenance/record/venue",
+      "title": "integrated-v1.json#/bibliographic_provenance/record/title",
+      "authors": "integrated-v1.json#/bibliographic_provenance/record/authors",
+      "doi": "integrated-v1.json#/bibliographic_provenance/record/doi",
+      "document_type": "integrated-v1.json#/bibliographic_provenance/record/document_type"
     },
     "source": {
       "sha256": "a650dcd7a5099c707fe6bf747cde281fa8a65cec1613fc8b99d51fa90661e7cb"
@@ -2625,12 +2625,12 @@
       "document_type": "Article"
     },
     "origins": {
-      "year": "/bibliographic_provenance/record/year",
-      "venue": "/bibliographic_provenance/record/venue",
-      "title": "/bibliographic_provenance/record/title",
-      "authors": "/bibliographic_provenance/record/authors",
-      "doi": "/bibliographic_provenance/record/doi",
-      "document_type": "/bibliographic_provenance/record/document_type"
+      "year": "integrated-v1.json#/bibliographic_provenance/record/year",
+      "venue": "integrated-v1.json#/bibliographic_provenance/record/venue",
+      "title": "integrated-v1.json#/bibliographic_provenance/record/title",
+      "authors": "integrated-v1.json#/bibliographic_provenance/record/authors",
+      "doi": "integrated-v1.json#/bibliographic_provenance/record/doi",
+      "document_type": "integrated-v1.json#/bibliographic_provenance/record/document_type"
     },
     "source": {
       "sha256": "7de8054ec9dbead75a9fb1353946719bcb95c3d7b28275c935f616d3199c55a3"
@@ -2649,12 +2649,12 @@
       "document_type": "Article"
     },
     "origins": {
-      "year": "/bibliographic_provenance/record/year",
-      "venue": "/bibliographic_provenance/record/venue",
-      "title": "/bibliographic_provenance/record/title",
-      "authors": "/bibliographic_provenance/record/authors",
-      "doi": "/bibliographic_provenance/record/doi",
-      "document_type": "/bibliographic_provenance/record/document_type"
+      "year": "integrated-v1.json#/bibliographic_provenance/record/year",
+      "venue": "integrated-v1.json#/bibliographic_provenance/record/venue",
+      "title": "integrated-v1.json#/bibliographic_provenance/record/title",
+      "authors": "integrated-v1.json#/bibliographic_provenance/record/authors",
+      "doi": "integrated-v1.json#/bibliographic_provenance/record/doi",
+      "document_type": "integrated-v1.json#/bibliographic_provenance/record/document_type"
     },
     "source": {
       "sha256": "df60dca4af2ad01f169b4b133ec6ff9426eb9e92a02777449bb541e9862513f2"
@@ -2690,7 +2690,7 @@
       "year": "/records/105/fields/F01/value/year_issue",
       "native_year_issue": "/records/105/fields/F01/value/year_issue",
       "available_online": "/records/105/fields/F01/value/available_online",
-      "year_basis": "/publication_year_cases/0/year_basis"
+      "year_basis": "semantic-normalization.json#/publication_year_cases/0/year_basis"
     },
     "source": {
       "sha256": "5b77da6417d36a3d12d098a720e3d8aaecf801dda05cb00d54892ce46c1b8b6b"

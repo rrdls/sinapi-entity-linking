@@ -122,19 +122,19 @@ Troque `hybrid` por `dense` ou `sparse` para executar os outros comparadores. Pa
 
 ## Prompts e esquemas de resposta
 
-Os links apontam para o código da versão `dissertacao-v1.3`. Os campos entre chaves são preenchidos com o texto do serviço, as opções do catálogo ou os candidatos recuperados, conforme a etapa.
+Os links apontam para o código da versão `dissertacao-v1.4`. Os campos entre chaves são preenchidos com o texto do serviço, as opções do catálogo ou os candidatos recuperados, conforme a etapa.
 
 | Método | Etapa | Prompt |
 |---|---|---|
-| Pipeline KG | Seleção de classe SINAPI | [`SINAPI_CLASSIFICATION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.3/src/chain_kg/pipeline.py#L602) |
-| Pipeline KG | Seleção de grupo funcional | [`FUNCTIONAL_GROUP_CLASSIFICATION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.3/src/chain_kg/pipeline.py#L638) |
-| Pipeline KG | Seleção de caderno técnico | [`CADERNO_CLASSIFICATION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.3/src/chain_kg/pipeline.py#L680) |
-| Pipeline KG | Seleção de componente por caderno | [`CLASS_COMPONENT_RESOLUTION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.3/src/chain_kg/pipeline.py#L770) |
-| Pipeline KG | Extração de atributos | [`ATTRIBUTE_RESOLUTION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.3/src/chain_kg/pipeline.py#L817) |
-| Pipeline KG | Seleção final do código | [Prompt em `disambiguate_global_kg`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.3/src/chain_kg/pipeline.py#L2323) |
-| Baseline semântica, lexical e híbrida | Seleção final do código | [`RERANK_PROMPT_TEMPLATE`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.3/src/semantic_baseline/prompts.py#L12) |
+| Pipeline KG | Seleção de classe SINAPI | [`SINAPI_CLASSIFICATION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.4/src/chain_kg/pipeline.py#L602) |
+| Pipeline KG | Seleção de grupo funcional | [`FUNCTIONAL_GROUP_CLASSIFICATION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.4/src/chain_kg/pipeline.py#L638) |
+| Pipeline KG | Seleção de caderno técnico | [`CADERNO_CLASSIFICATION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.4/src/chain_kg/pipeline.py#L680) |
+| Pipeline KG | Seleção de componente por caderno | [`CLASS_COMPONENT_RESOLUTION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.4/src/chain_kg/pipeline.py#L770) |
+| Pipeline KG | Extração de atributos | [`ATTRIBUTE_RESOLUTION_PROMPT`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.4/src/chain_kg/pipeline.py#L817) |
+| Pipeline KG | Seleção final do código | [Prompt em `disambiguate_global_kg`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.4/src/chain_kg/pipeline.py#L2323) |
+| Baseline semântica, lexical e híbrida | Seleção final do código | [`RERANK_PROMPT_TEMPLATE`](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.4/src/semantic_baseline/prompts.py#L12) |
 
-Os dois métodos incorporam as [regras compartilhadas de desambiguação](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.3/src/disambiguation_prompt_common.py#L53). Os sete [esquemas JSON da avaliação](avaliacao/esquemas/) especificam os campos aceitos nas respostas.
+Os dois métodos incorporam as [regras compartilhadas de desambiguação](https://github.com/rrdls/sinapi-entity-linking/blob/dissertacao-v1.4/src/disambiguation_prompt_common.py#L53). Os sete [esquemas JSON da avaliação](avaliacao/esquemas/) especificam os campos aceitos nas respostas.
 
 ## Onde encontrar cada parte
 
@@ -152,6 +152,6 @@ Para relatar um problema, abra uma [issue](https://github.com/rrdls/sinapi-entit
 
 Ao citar o código ou os dados, indique a versão consultada:
 
-> Santos, Renato Ramos de Lima. *SINAPI Entity Linking: código e artefatos de avaliação*. Versão `dissertacao-v1.3`, UFSC, 2026. [Release](https://github.com/rrdls/sinapi-entity-linking/releases/tag/dissertacao-v1.3).
+> Santos, Renato Ramos de Lima. *SINAPI Entity Linking: código e artefatos de avaliação*. Versão `dissertacao-v1.4`, UFSC, 2026. [Código e artefatos](https://github.com/rrdls/sinapi-entity-linking/tree/dissertacao-v1.4).
 
 O código está publicado para consulta. O licenciamento formal ainda está pendente. Os originais conservam a atribuição indicada nas respectivas fontes.
