@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-TRANSPORTE-FLUVIAL-MOMENTO-DE-TRANSPORTE",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_TRANSPORTE_FLUVIAL_MOMENTO_DE_TRANSPORTE",
+  "classes": [
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_FLUVIAL",
+      "normalized_component_label": "TRANSPORTE FLUVIAL",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_FLUVIAL_MOMENTO_DE_TRANSPORTE/TRANSPORTE_FLUVIAL",
+          "component_label": "TRANSPORTE FLUVIAL",
+          "service_count": 8
+        }
+      ]
+    }
+  ]
+}

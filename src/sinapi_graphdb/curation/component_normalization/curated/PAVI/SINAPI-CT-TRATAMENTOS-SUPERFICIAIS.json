@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-TRATAMENTOS-SUPERFICIAIS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_TRATAMENTOS_SUPERFICIAIS",
+  "classes": [
+    "PAVI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PAVIMENTO_COM_TRATAMENTO_SUPERFICIAL",
+      "normalized_component_label": "PAVIMENTO COM TRATAMENTO SUPERFICIAL",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRATAMENTOS_SUPERFICIAIS/PAVIMENTO_COM_TRATAMENTO_SUPERFICIAL",
+          "component_label": "PAVIMENTO COM TRATAMENTO SUPERFICIAL",
+          "service_count": 22
+        }
+      ]
+    }
+  ]
+}

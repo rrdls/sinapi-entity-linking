@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-CONCRETAGEM",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PAREDES_DE_CONCRETO_CONCRETAGEM",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETO_USINADO_AUTOADENSAVEL",
+      "normalized_component_label": "CONCRETO USINADO AUTOADENSÁVEL",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Correção de variação ortográfica.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_DE_CONCRETO_CONCRETAGEM/CONCRETO_USINADO_AUTOADENSAVEL",
+          "component_label": "CONCRETO USINADO AUTOADENSÁVEL",
+          "service_count": 3
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_DE_CONCRETO_CONCRETAGEM/CONCRETO_USINADO_AUTODENSAVEL",
+          "component_label": "CONCRETO USINADO AUTODENSÁVEL",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETO_USINADO_AUTOADENSAVEL_REFORCADO_COM_FIBRA_DE_POLIPROPILENO",
+      "normalized_component_label": "CONCRETO USINADO AUTOADENSÁVEL REFORÇADO COM FIBRA DE POLIPROPILENO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Correção de variação ortográfica.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_DE_CONCRETO_CONCRETAGEM/CONCRETO_USINADO_AUTOADENSAVEL_REFORCADO_COM_FIBRA_DE_POLIPROPILENO",
+          "component_label": "CONCRETO USINADO AUTOADENSÁVEL REFORÇADO COM FIBRA DE POLIPROPILENO",
+          "service_count": 2
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_DE_CONCRETO_CONCRETAGEM/CONCRETO_USINADO_AUTODENSAVEL_REFORCADO_COM_FIBRA_DE_POLIPROPILENO",
+          "component_label": "CONCRETO USINADO AUTODENSÁVEL REFORÇADO COM FIBRA DE POLIPROPILENO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETO_USINADO_BOMBEAVEL",
+      "normalized_component_label": "CONCRETO USINADO BOMBEÁVEL",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_DE_CONCRETO_CONCRETAGEM/CONCRETO_USINADO_BOMBEAVEL",
+          "component_label": "CONCRETO USINADO BOMBEÁVEL",
+          "service_count": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESQUADRIAS-PORTAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESQUADRIAS_PORTAS",
+  "classes": [
+    "ESQV"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ADUELA_MARCO_BATENTE",
+      "normalized_component_label": "ADUELA/MARCO/BATENTE",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/ADUELA_MARCO_BATENTE",
+          "component_label": "ADUELA/MARCO/BATENTE",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ADUELA_MARCO_BATENTE_PARA_PORTA_COM_BANDEIRA",
+      "normalized_component_label": "ADUELA/MARCO/BATENTE PARA PORTA COM BANDEIRA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/ADUELA_MARCO_BATENTE_PARA_PORTA_COM_BANDEIRA",
+          "component_label": "ADUELA/MARCO/BATENTE PARA PORTA COM BANDEIRA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ALIZAR_GUARNICAO",
+      "normalized_component_label": "ALIZAR/GUARNIÇÃO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/ALIZAR_GUARNICAO",
+          "component_label": "ALIZAR/GUARNIÇÃO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BATENTE_DE_ACO_GALVANIZADO",
+      "normalized_component_label": "BATENTE DE AÇO GALVANIZADO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/BATENTE_DE_ACO_GALVANIZADO",
+          "component_label": "BATENTE DE AÇO GALVANIZADO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CREMONA_EM_LATAO_CROMADO_OU_POLIDO",
+      "normalized_component_label": "CREMONA EM LATÃO CROMADO OU POLIDO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/CREMONA_EM_LATAO_CROMADO_OU_POLIDO",
+          "component_label": "CREMONA EM LATÃO CROMADO OU POLIDO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DOBRADICA",
+      "normalized_component_label": "DOBRADIÇA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/DOBRADICA",
+          "component_label": "DOBRADIÇA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FECHADURA_DE_EMBUTIR",
+      "normalized_component_label": "FECHADURA DE EMBUTIR",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/FECHADURA_DE_EMBUTIR",
+          "component_label": "FECHADURA DE EMBUTIR",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FECHO_DE_EMBUTIR_TIPO_UNHA",
+      "normalized_component_label": "FECHO DE EMBUTIR TIPO UNHA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/FECHO_DE_EMBUTIR_TIPO_UNHA",
+          "component_label": "FECHO DE EMBUTIR TIPO UNHA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_KIT_DE_PORTA_DE_MADEIRA",
+      "normalized_component_label": "KIT DE PORTA DE MADEIRA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/KIT_DE_PORTA_DE_MADEIRA",
+          "component_label": "KIT DE PORTA DE MADEIRA",
+          "service_count": 60
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_KIT_DE_PORTA_PRONTA_DE_MADEIRA_ACABAMENTO_MELAMINICO_BRANCO",
+      "normalized_component_label": "KIT DE PORTA-PRONTA DE MADEIRA (ACABAMENTO MELAMÍNICO BRANCO)",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/KIT_DE_PORTA_PRONTA_DE_MADEIRA_ACABAMENTO_MELAMINICO_BRANCO",
+          "component_label": "KIT DE PORTA-PRONTA DE MADEIRA (ACABAMENTO MELAMÍNICO BRANCO)",
+          "service_count": 14
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PORTA_CADEADO_ZINCADO_OXIDADO_PRETO_COM_CADEADO_DE_ACO_INOX",
+      "normalized_component_label": "PORTA CADEADO ZINCADO OXIDADO PRETO COM CADEADO DE AÇO INOX",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/PORTA_CADEADO_ZINCADO_OXIDADO_PRETO_COM_CADEADO_DE_ACO_INOX",
+          "component_label": "PORTA CADEADO ZINCADO OXIDADO PRETO COM CADEADO DE AÇO INOX",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PORTA_CORTA_FOGO",
+      "normalized_component_label": "PORTA CORTA-FOGO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/PORTA_CORTA_FOGO",
+          "component_label": "PORTA CORTA-FOGO",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PORTA_DE_FERRO_DE_ABRIR_TIPO_GRADE_COM_CHAPA",
+      "normalized_component_label": "PORTA DE FERRO, DE ABRIR, TIPO GRADE COM CHAPA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/PORTA_DE_FERRO_DE_ABRIR_TIPO_GRADE_COM_CHAPA",
+          "component_label": "PORTA DE FERRO, DE ABRIR, TIPO GRADE COM CHAPA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PORTA_DE_MADEIRA",
+      "normalized_component_label": "PORTA DE MADEIRA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/PORTA_DE_MADEIRA",
+          "component_label": "PORTA DE MADEIRA",
+          "service_count": 17
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PORTA_METALICA",
+      "normalized_component_label": "PORTA METÁLICA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/PORTA_METALICA",
+          "component_label": "PORTA METÁLICA",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PUXADOR_CENTRAL_PARA_ESQUADRIA_DE_MADEIRA",
+      "normalized_component_label": "PUXADOR CENTRAL PARA ESQUADRIA DE MADEIRA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/PUXADOR_CENTRAL_PARA_ESQUADRIA_DE_MADEIRA",
+          "component_label": "PUXADOR CENTRAL PARA ESQUADRIA DE MADEIRA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RECOLOCACAO_DE_FOLHA_DE_PORTA_DE_MADEIRA",
+      "normalized_component_label": "RECOLOCAÇÃO DE FOLHA DE PORTA DE MADEIRA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/RECOLOCACAO_DE_FOLHA_DE_PORTA_DE_MADEIRA",
+          "component_label": "RECOLOCAÇÃO DE FOLHA DE PORTA DE MADEIRA",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TARJETA_TIPO_LIVRE_OCUPADO_PARA_PORTA_DE_BANHEIRO",
+      "normalized_component_label": "TARJETA TIPO LIVRE/OCUPADO PARA PORTA DE BANHEIRO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_PORTAS/TARJETA_TIPO_LIVRE_OCUPADO_PARA_PORTA_DE_BANHEIRO",
+          "component_label": "TARJETA TIPO LIVRE/OCUPADO PARA PORTA DE BANHEIRO",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

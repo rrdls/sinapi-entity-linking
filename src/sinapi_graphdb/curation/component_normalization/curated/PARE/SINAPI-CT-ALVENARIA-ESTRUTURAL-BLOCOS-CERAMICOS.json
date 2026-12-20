@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-CERAMICOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ALVENARIA_ESTRUTURAL_BLOCOS_CERAMICOS",
+  "classes": [
+    "PARE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ALVENARIA_ESTRUTURAL_DE_CERAMICA",
+      "normalized_component_label": "ALVENARIA ESTRUTURAL DE CERÂMICA",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ALVENARIA_ESTRUTURAL_BLOCOS_CERAMICOS/ALVENARIA_ESTRUTURAL_DE_CERAMICA",
+          "component_label": "ALVENARIA ESTRUTURAL DE CERÂMICA",
+          "service_count": 8
+        }
+      ]
+    }
+  ]
+}

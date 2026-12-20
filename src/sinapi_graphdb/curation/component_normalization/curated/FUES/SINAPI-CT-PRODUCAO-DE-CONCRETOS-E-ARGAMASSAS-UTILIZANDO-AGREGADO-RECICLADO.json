@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PRODUCAO-DE-CONCRETOS-E-ARGAMASSAS-UTILIZANDO-AGREGADO-RECICLADO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PRODUCAO_DE_CONCRETOS_E_ARGAMASSAS_UTILIZANDO_AGREGADO_RECICLADO",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PRODUCAO_DE_CONCRETOS_E_ARGAMASSAS_COM_AGREGADOS_RECICLADOS",
+      "normalized_component_label": "PRODUÇÃO DE CONCRETOS E ARGAMASSAS COM AGREGADOS RECICLADOS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PRODUCAO_DE_CONCRETOS_E_ARGAMASSAS_UTILIZANDO_AGREGADO_RECICLADO/PRODUCAO_DE_CONCRETOS_E_ARGAMASSAS_COM_AGREGADOS_RECICLADOS",
+          "component_label": "PRODUÇÃO DE CONCRETOS E ARGAMASSAS COM AGREGADOS RECICLADOS",
+          "service_count": 12
+        }
+      ]
+    }
+  ]
+}

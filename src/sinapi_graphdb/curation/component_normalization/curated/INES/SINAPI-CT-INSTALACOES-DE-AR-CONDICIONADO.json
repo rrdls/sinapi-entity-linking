@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO",
+  "classes": [
+    "INES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_AR_CONDICIONADO_JANELA",
+      "normalized_component_label": "AR CONDICIONADO JANELA",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/AR_CONDICIONADO_JANELA",
+          "component_label": "AR CONDICIONADO JANELA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_AR_CONDICIONADO_SPLITAO",
+      "normalized_component_label": "AR CONDICIONADO SPLITÃO",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/AR_CONDICIONADO_SPLITAO",
+          "component_label": "AR CONDICIONADO SPLITÃO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RASGO_E_CHUMBAMENTO_EM_ALVENARIA_PARA_OS_TUBOS_DO_SPLIT_PAREDE_DE_9000_ATE_24000_BTUS_H",
+      "normalized_component_label": "RASGO E CHUMBAMENTO EM ALVENARIA PARA OS TUBOS DO SPLIT PAREDE DE 9000 ATÉ 24000 BTUS/H",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/RASGO_E_CHUMBAMENTO_EM_ALVENARIA_PARA_OS_TUBOS_DO_SPLIT_PAREDE_DE_9000_ATE_24000_BTUS_H",
+          "component_label": "RASGO E CHUMBAMENTO EM ALVENARIA PARA OS TUBOS DO SPLIT PAREDE DE 9000 ATÉ 24000 BTUS/H",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SISTEMA_DE_AR_CONDICIONADO",
+      "normalized_component_label": "SISTEMA DE AR CONDICIONADO",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Variação de singular e plural.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/SISTEMAS_DE_AR_CONDICIONADO",
+          "component_label": "SISTEMAS DE AR CONDICIONADO",
+          "service_count": 2
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/SISTEMA_DE_AR_CONDICIONADO",
+          "component_label": "SISTEMA DE AR CONDICIONADO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SPLIT_CASSETTE",
+      "normalized_component_label": "SPLIT CASSETTE",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/SPLIT_CASSETTE",
+          "component_label": "SPLIT CASSETTE",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SPLIT_DUTO",
+      "normalized_component_label": "SPLIT DUTO",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/SPLIT_DUTO",
+          "component_label": "SPLIT DUTO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SPLIT_PAREDE",
+      "normalized_component_label": "SPLIT PAREDE",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/SPLIT_PAREDE",
+          "component_label": "SPLIT PAREDE",
+          "service_count": 12
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SPLIT_PISO_TETO",
+      "normalized_component_label": "SPLIT PISO TETO",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/SPLIT_PISO_TETO",
+          "component_label": "SPLIT PISO TETO",
+          "service_count": 11
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TUBO_EM_COBRE_FLEXIVEL",
+      "normalized_component_label": "TUBO EM COBRE FLEXÍVEL",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/TUBO_EM_COBRE_FLEXIVEL",
+          "component_label": "TUBO EM COBRE FLEXÍVEL",
+          "service_count": 4
+        }
+      ]
+    }
+  ]
+}

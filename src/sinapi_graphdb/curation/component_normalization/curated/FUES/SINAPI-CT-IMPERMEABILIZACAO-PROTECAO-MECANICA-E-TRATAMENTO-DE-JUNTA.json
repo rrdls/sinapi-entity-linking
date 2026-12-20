@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-IMPERMEABILIZACAO-PROTECAO-MECANICA-E-TRATAMENTO-DE-JUNTA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_IMPERMEABILIZACAO_PROTECAO_MECANICA_E_TRATAMENTO_DE_JUNTA",
+  "classes": [
+    "FUES",
+    "IMPE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_IMPERMEABILIZACAO_FLEXIVEL_MANTA",
+      "normalized_component_label": "IMPERMEABILIZAÇÃO FLEXÍVEL MANTA",
+      "classes": [
+        "IMPE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_IMPERMEABILIZACAO_PROTECAO_MECANICA_E_TRATAMENTO_DE_JUNTA/IMPERMEABILIZACAO_FLEXIVEL_MANTA",
+          "component_label": "IMPERMEABILIZAÇÃO FLEXÍVEL MANTA",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_IMPERMEABILIZACAO_FLEXIVEL_MEMBRANA",
+      "normalized_component_label": "IMPERMEABILIZAÇÃO FLEXÍVEL MEMBRANA",
+      "classes": [
+        "IMPE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_IMPERMEABILIZACAO_PROTECAO_MECANICA_E_TRATAMENTO_DE_JUNTA/IMPERMEABILIZACAO_FLEXIVEL_MEMBRANA",
+          "component_label": "IMPERMEABILIZAÇÃO FLEXÍVEL MEMBRANA",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_IMPERMEABILIZACAO_RIGIDA",
+      "normalized_component_label": "IMPERMEABILIZAÇÃO RÍGIDA",
+      "classes": [
+        "IMPE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_IMPERMEABILIZACAO_PROTECAO_MECANICA_E_TRATAMENTO_DE_JUNTA/IMPERMEABILIZACAO_RIGIDA",
+          "component_label": "IMPERMEABILIZAÇÃO RÍGIDA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PROTECAO_MECANICA",
+      "normalized_component_label": "PROTEÇÃO MECÂNICA",
+      "classes": [
+        "IMPE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_IMPERMEABILIZACAO_PROTECAO_MECANICA_E_TRATAMENTO_DE_JUNTA/PROTECAO_MECANICA",
+          "component_label": "PROTEÇÃO MECÂNICA",
+          "service_count": 11
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRATAMENTO_DE_JUNTA",
+      "normalized_component_label": "TRATAMENTO DE JUNTA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_IMPERMEABILIZACAO_PROTECAO_MECANICA_E_TRATAMENTO_DE_JUNTA/TRATAMENTO_DE_JUNTA",
+          "component_label": "TRATAMENTO DE JUNTA",
+          "service_count": 3
+        }
+      ]
+    }
+  ]
+}

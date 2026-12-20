@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS",
+  "classes": [
+    "SEDI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_50KG",
+      "normalized_component_label": "50KG",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "Preservado conservadoramente como família própria; a origem sem serviço fica registrada para revisão futura.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/50KG",
+          "component_label": "50KG",
+          "service_count": 0
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BANCADA_DE_MARMORE_OU_GRANITO_PARA_COZINHA_LAVATORIO_OU_MARMORE_SINTETICO_COM_CUBA_INTEGRADA",
+      "normalized_component_label": "BANCADA DE MÁRMORE OU GRANITO PARA COZINHA/LAVATÓRIO OU MÁRMORE SINTÉTICO COM CUBA INTEGRADA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/BANCADA_DE_MARMORE_OU_GRANITO_PARA_COZINHA_LAVATORIO_OU_MARMORE_SINTETICO_COM_CUBA_INTEGRADA",
+          "component_label": "BANCADA DE MÁRMORE OU GRANITO PARA COZINHA/LAVATÓRIO OU MÁRMORE SINTÉTICO COM CUBA INTEGRADA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARRINHO_DE_MAO_60_LITROS",
+      "normalized_component_label": "CARRINHO DE MÃO 60 LITROS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "Preservado conservadoramente como família própria; a origem sem serviço fica registrada para revisão futura.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/CARRINHO_DE_MAO_60_LITROS",
+          "component_label": "CARRINHO DE MÃO 60 LITROS",
+          "service_count": 0
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_ACO",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE AÇO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_ACO",
+          "component_label": "TRANSPORTE HORIZONTAL DE AÇO",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_BACIAS_TANQUES_OU_PIAS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE BACIAS, TANQUES OU PIAS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_BACIAS_TANQUES_OU_PIAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE BACIAS, TANQUES OU PIAS",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_BARRAMENTO_BLINDADO",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE BARRAMENTO BLINDADO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_BARRAMENTO_BLINDADO",
+          "component_label": "TRANSPORTE HORIZONTAL DE BARRAMENTO BLINDADO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_BLOCOS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE BLOCOS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_BLOCOS",
+          "component_label": "TRANSPORTE HORIZONTAL DE BLOCOS",
+          "service_count": 15
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_CAIXAS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE CAIXAS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_CAIXAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE CAIXAS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_CALHAS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE CALHAS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_CALHAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE CALHAS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_ESQUADRIAS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE ESQUADRIAS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_ESQUADRIAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE ESQUADRIAS",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_LATAS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE LATAS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_LATAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE LATAS",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_MADEIRA",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE MADEIRA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_MADEIRA",
+          "component_label": "TRANSPORTE HORIZONTAL DE MADEIRA",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_PLACAS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE PLACAS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_PLACAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE PLACAS",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_SACOS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE SACOS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_SACOS",
+          "component_label": "TRANSPORTE HORIZONTAL DE SACOS",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_TELAS_FOLHAS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE TELAS/FOLHAS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_TELAS_FOLHAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE TELAS/FOLHAS",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_TELHAS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE TELHAS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "O tipo de telha permanece nos atributos.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_TELHAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE TELHAS",
+          "service_count": 3
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_TELHAS_ONDULADAS_OU_ESTRUTURAL_EM_FIBROCIMENTO_TERMOACUSTICAS",
+          "component_label": "TRANSPORTE HORIZONTAL DE TELHAS ONDULADAS OU ESTRUTURAL EM FIBROCIMENTO, TERMOACÚSTICAS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_TUBO_DE_ACO",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE TUBO DE AÇO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_TUBO_DE_ACO",
+          "component_label": "TRANSPORTE HORIZONTAL DE TUBO DE AÇO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_TUBOS_DE_COBRE",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE TUBOS DE COBRE",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_TUBOS_DE_COBRE",
+          "component_label": "TRANSPORTE HORIZONTAL DE TUBOS DE COBRE",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_TUBOS_PLASTICOS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE TUBOS PLÁSTICOS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "O material específico permanece nos atributos e na descrição do serviço.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_TUBOS_CPVC",
+          "component_label": "TRANSPORTE HORIZONTAL DE TUBOS CPVC",
+          "service_count": 2
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_TUBOS_PPR",
+          "component_label": "TRANSPORTE HORIZONTAL DE TUBOS PPR",
+          "service_count": 3
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_TUBOS_PVC",
+          "component_label": "TRANSPORTE HORIZONTAL DE TUBOS PVC",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_DE_VIDROS",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL DE VIDROS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_DE_VIDROS",
+          "component_label": "TRANSPORTE HORIZONTAL DE VIDROS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_HORIZONTAL_MASSA_GRANEL",
+      "normalized_component_label": "TRANSPORTE HORIZONTAL MASSA/GRANEL",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_HORIZONTAL_MASSA_GRANEL",
+          "component_label": "TRANSPORTE HORIZONTAL MASSA/GRANEL",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_VERTICAL_DE_1_PAVIMENTO",
+      "normalized_component_label": "TRANSPORTE VERTICAL DE 1 PAVIMENTO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_VERTICAL_DE_1_PAVIMENTO",
+          "component_label": "TRANSPORTE VERTICAL DE 1 PAVIMENTO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_VERTICAL_DE_VIDROS",
+      "normalized_component_label": "TRANSPORTE VERTICAL DE VIDROS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/TRANSPORTE_VERTICAL_DE_VIDROS",
+          "component_label": "TRANSPORTE VERTICAL DE VIDROS",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

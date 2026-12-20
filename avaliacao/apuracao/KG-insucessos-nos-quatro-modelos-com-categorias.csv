@@ -1,0 +1,204 @@
+﻿k,id,categorias_distintas,gemini,nano,qwen,inkling
+5,ind-arapei-cem-mem-S3-U01,2,grupo,componente,grupo,grupo
+5,ind-arapei-cem-mem-S9_2_1-U02,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,ind-arapei-cem-mem-S15_2-U01,3,componente,decisão final,componente,recuperação anterior ao pool global
+5,ind-arapei-cem-mem-S16_2_3_1-U02,2,classe,classe,decisão final,classe
+5,ind-arapei-cem-quant-p001-t01-l007,2,componente,corte global,componente,componente
+5,ind-avanhandava-galpao-mem-S6-U03,2,decisão final,decisão final,decisão final,recuperação anterior ao pool global
+5,ind-avanhandava-galpao-mem-S7_2-U04,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,ind-avanhandava-galpao-mem-S10_2-U01,1,decisão final,decisão final,decisão final,decisão final
+5,ind-avanhandava-galpao-mem-S11-U01,2,corte global,componente,componente,componente
+5,ind-avanhandava-galpao-mem-S15_3-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,ind-baianopolis-forum-mem-S12_3_1,2,conflito de atributos observado,conflito de atributos observado,recuperação anterior ao pool global,conflito de atributos observado
+5,ind-cafelandia-industrial-mem-S2_13_6-U02,2,componente,componente,componente,grupo
+5,indep-cafelandia-industrial-quant-eletrica01-37,2,recuperação anterior ao pool global,componente,componente,componente
+5,indep-cafelandia-industrial-quant-eletrica01-38,3,recuperação anterior ao pool global,recuperação anterior ao pool global,componente,caderno
+5,indep-cafelandia-industrial-quant-eletrica01-41,2,recuperação anterior ao pool global,componente,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,indep-criciuma-escola-mem-P470-U04,1,caderno,caderno,caderno,caderno
+5,indep-criciuma-escola-mem-P522-U01,2,componente,caderno,componente,caderno
+5,ind-curitiba-ceasa-flores-mem-S4_39-U01,2,decisão final,corte global,decisão final,corte global
+5,ind-curitiba-ceasa-flores-mem-S4_41-U07,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,indep-gentio-do-ouro-mercado-mem-p008-S4-6-U01,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,indep-gentio-do-ouro-mercado-mem-p008-S4-6-U04,3,grupo,classe,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,indep-gentio-do-ouro-mercado-quant-p012-05,2,corte global,componente,componente,componente
+5,indep-jaragua-sede-mem-P367-U01,3,componente,classe,componente,caderno
+5,indep-jaragua-sede-mem-P461-U01,1,grupo,grupo,grupo,grupo
+5,ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01,1,componente,componente,componente,componente
+5,ind-leme-paco-mem-S3_8-U01,1,classe,classe,classe,classe
+5,ind-leme-paco-mem-S3_11-U16,2,componente,componente,componente,conflito de atributos observado
+5,ind-leme-paco-mem-S3_12-U11,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+5,ind-leme-paco-mem-S3_15-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,indep-leme-paco-quant-p012-02,2,componente,classe,classe,classe
+5,ind-lins-escola-mem-S14_9-U02,2,classe,caderno,classe,classe
+5,ind-magalhaes-feira-memorial-mem-S3_6-U07,1,grupo,grupo,grupo,grupo
+5,ind-moju-hospital-mem-S4_2-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,indep-moju-quant-complemento-p094-13.158,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,indep-moju-quant-complemento-p094-13.159,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,ind-moncoes-casas-mem-S7_3-P02,2,recuperação anterior ao pool global,classe,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,ind-moncoes-casas-mem-S9_1-P01,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+5,ind-moncoes-casas-mem-S9_2-U01,1,componente,componente,componente,componente
+5,ind-moncoes-casas-mem-S9_2-P02,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+5,ind-moncoes-casas-mem-S9_3-P02,2,classe,caderno,classe,classe
+5,ind-navirai-upmr-mem-S9_6-U01,2,classe,classe,caderno,classe
+5,indep-navirai-upmr-quant-41-AP1-01,1,classe,classe,classe,classe
+5,ind-novo-gama-escola-mem-S1_2-U04,1,classe,classe,classe,classe
+5,indep-parnaiba-joaz-rabelo-mem-M080,1,classe,classe,classe,classe
+5,indep-parnaiba-joaz-rabelo-mem-M097,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+5,indep-parnaiba-joaz-rabelo-mem-M042-DEMARCACAO,1,classe,classe,classe,classe
+5,indep-parnaiba-joaz-rabelo-quant-hidro-af-16,1,componente,componente,componente,componente
+5,indep-redencao-centro-quant-p183-P2,2,corte global,componente,corte global,corte global
+5,ind-rio-branco-forum-civel-mem-arq-S3_8-P01,1,decisão final,decisão final,decisão final,decisão final
+5,ind-senador-porfirio-escola-mem-S3_5-N02,1,decisão final,decisão final,decisão final,decisão final
+5,ind-senador-porfirio-escola-mem-S3_11-P02,1,componente,componente,componente,componente
+5,ind-senador-porfirio-escola-mem-S3_11-P03,2,conflito de atributos observado,componente,componente,componente
+5,ind-tce-go-nova-sede-mem-S23_9-pvc-forro-parede,3,recuperação anterior ao pool global,componente,caderno,caderno
+5,indep-tce-go-nova-sede-quant-p165-hidrantes,1,componente,componente,componente,componente
+10,ind-arapei-cem-mem-S3-U01,2,grupo,componente,grupo,grupo
+10,ind-arapei-cem-mem-S15_2-U01,3,componente,decisão final,componente,recuperação anterior ao pool global
+10,ind-arapei-cem-mem-S16_2_2_1-U01,2,conflito de atributos observado,decisão final,conflito de atributos observado,conflito de atributos observado
+10,ind-arapei-cem-quant-p001-t01-l007,2,componente,corte global,componente,componente
+10,ind-arapei-cem-quant-p001-t01-l009,1,decisão final,decisão final,decisão final,decisão final
+10,ind-avanhandava-galpao-mem-S6-U03,1,decisão final,decisão final,decisão final,decisão final
+10,ind-avanhandava-galpao-mem-S7_2-U04,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+10,ind-avanhandava-galpao-mem-S15_3-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+10,ind-baianopolis-forum-mem-S12_3_1,2,conflito de atributos observado,conflito de atributos observado,recuperação anterior ao pool global,conflito de atributos observado
+10,ind-cafelandia-industrial-mem-S2_13_6-U02,2,componente,componente,componente,grupo
+10,indep-criciuma-escola-mem-P470-U04,1,caderno,caderno,caderno,caderno
+10,indep-criciuma-escola-mem-P515-U01,2,caderno,caderno,decisão final,caderno
+10,indep-criciuma-escola-mem-P522-U01,2,componente,caderno,componente,caderno
+10,ind-curitiba-ceasa-flores-mem-S4_39-U01,2,decisão final,corte global,decisão final,corte global
+10,indep-jaragua-sede-mem-P367-U01,3,componente,classe,componente,caderno
+10,indep-jaragua-sede-mem-P461-U01,1,grupo,grupo,grupo,grupo
+10,ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01,1,componente,componente,componente,componente
+10,ind-leme-paco-mem-S3_8-U01,1,classe,classe,classe,classe
+10,ind-leme-paco-mem-S3_11-U16,2,componente,componente,componente,conflito de atributos observado
+10,ind-leme-paco-mem-S3_12-U11,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+10,ind-leme-paco-mem-S3_15-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+10,indep-leme-paco-quant-p012-02,2,componente,classe,classe,classe
+10,ind-lins-escola-mem-S14_9-U02,2,classe,caderno,classe,classe
+10,ind-magalhaes-feira-memorial-mem-S3_6-U07,1,grupo,grupo,grupo,grupo
+10,ind-moju-hospital-mem-S4_2-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+10,ind-moncoes-casas-mem-S9_1-P01,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+10,ind-moncoes-casas-mem-S9_2-U01,1,componente,componente,componente,componente
+10,ind-moncoes-casas-mem-S9_3-P02,2,classe,caderno,classe,classe
+10,ind-navirai-upmr-mem-S9_6-U01,2,classe,classe,caderno,classe
+10,indep-navirai-upmr-quant-41-AP1-01,1,classe,classe,classe,classe
+10,ind-novo-gama-escola-mem-S1_2-U04,1,classe,classe,classe,classe
+10,indep-parnaiba-joaz-rabelo-mem-M080,1,classe,classe,classe,classe
+10,indep-parnaiba-joaz-rabelo-mem-M097,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+10,indep-parnaiba-joaz-rabelo-mem-M042-DEMARCACAO,1,classe,classe,classe,classe
+10,indep-parnaiba-joaz-rabelo-quant-hidro-af-16,1,componente,componente,componente,componente
+10,ind-rio-branco-forum-civel-mem-arq-S3_8-P01,1,decisão final,decisão final,decisão final,decisão final
+10,ind-senador-porfirio-escola-mem-S3_5-N02,1,decisão final,decisão final,decisão final,decisão final
+10,ind-senador-porfirio-escola-mem-S3_11-P02,1,componente,componente,componente,componente
+10,ind-senador-porfirio-escola-mem-S3_11-P03,2,conflito de atributos observado,componente,componente,componente
+10,ind-tce-go-nova-sede-mem-S23_9-pvc-forro-parede,3,recuperação anterior ao pool global,componente,caderno,caderno
+10,indep-tce-go-nova-sede-quant-p165-hidrantes,1,componente,componente,componente,componente
+15,ind-arapei-cem-mem-S3-U01,2,grupo,componente,grupo,grupo
+15,ind-arapei-cem-mem-S15_2-U01,3,componente,decisão final,componente,corte global
+15,ind-arapei-cem-mem-S16_2_2_1-U01,2,conflito de atributos observado,decisão final,conflito de atributos observado,conflito de atributos observado
+15,ind-arapei-cem-quant-p001-t01-l007,2,componente,corte global,componente,componente
+15,ind-avanhandava-galpao-mem-S11-U01,2,decisão final,componente,componente,componente
+15,ind-baianopolis-forum-mem-S12_3_1-U02-ZARCAO,2,conflito de atributos observado,decisão final,conflito de atributos observado,conflito de atributos observado
+15,ind-cafelandia-industrial-mem-S2_13_6-U02,2,componente,componente,componente,grupo
+15,indep-criciuma-escola-mem-P470-U04,1,caderno,caderno,caderno,caderno
+15,indep-criciuma-escola-mem-P515-U01,2,caderno,caderno,decisão final,caderno
+15,indep-criciuma-escola-mem-P522-U01,2,componente,caderno,componente,caderno
+15,ind-curitiba-ceasa-flores-mem-S4_39-U01,2,decisão final,corte global,decisão final,corte global
+15,indep-jaragua-sede-mem-P367-U01,3,componente,classe,componente,caderno
+15,indep-jaragua-sede-mem-P461-U01,1,grupo,grupo,grupo,grupo
+15,ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01,1,componente,componente,componente,componente
+15,ind-leme-paco-mem-S3_8-U01,1,classe,classe,classe,classe
+15,ind-leme-paco-mem-S3_11-U16,2,componente,componente,componente,conflito de atributos observado
+15,ind-leme-paco-mem-S3_12-U11,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+15,indep-leme-paco-quant-p012-02,2,componente,classe,classe,classe
+15,ind-lins-escola-mem-S14_9-U02,2,classe,caderno,classe,classe
+15,ind-magalhaes-feira-memorial-mem-S3_6-U07,1,grupo,grupo,grupo,grupo
+15,ind-moju-hospital-mem-S4_2-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+15,ind-moncoes-casas-mem-S9_1-P01,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+15,ind-moncoes-casas-mem-S9_2-U01,1,componente,componente,componente,componente
+15,ind-moncoes-casas-mem-S9_3-P02,2,classe,caderno,classe,classe
+15,ind-navirai-upmr-mem-S9_6-U01,2,classe,classe,caderno,classe
+15,indep-navirai-upmr-quant-41-AP1-01,1,classe,classe,classe,classe
+15,ind-novo-gama-escola-mem-S1_2-U04,1,classe,classe,classe,classe
+15,indep-parnaiba-joaz-rabelo-mem-M080,1,classe,classe,classe,classe
+15,indep-parnaiba-joaz-rabelo-mem-M097,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+15,indep-parnaiba-joaz-rabelo-mem-M042-DEMARCACAO,1,classe,classe,classe,classe
+15,indep-parnaiba-joaz-rabelo-quant-hidro-af-16,1,componente,componente,componente,componente
+15,ind-rio-branco-forum-civel-mem-arq-S3_8-P01,1,decisão final,decisão final,decisão final,decisão final
+15,ind-senador-porfirio-escola-mem-S3_5-N02,1,decisão final,decisão final,decisão final,decisão final
+15,ind-senador-porfirio-escola-mem-S3_11-P02,1,componente,componente,componente,componente
+15,ind-senador-porfirio-escola-mem-S3_11-P03,2,conflito de atributos observado,componente,componente,componente
+15,ind-tce-go-nova-sede-mem-S23_9-pvc-forro-parede,3,recuperação anterior ao pool global,componente,caderno,caderno
+15,indep-tce-go-nova-sede-quant-p165-hidrantes,1,componente,componente,componente,componente
+20,ind-arapei-cem-mem-S3-U01,2,grupo,componente,grupo,grupo
+20,ind-arapei-cem-mem-S15_2-U01,2,componente,decisão final,componente,decisão final
+20,ind-arapei-cem-mem-S16_2_2_1-U01,2,conflito de atributos observado,decisão final,conflito de atributos observado,conflito de atributos observado
+20,ind-arapei-cem-quant-p001-t01-l007,2,componente,corte global,componente,componente
+20,ind-avanhandava-galpao-mem-S6-U03,1,decisão final,decisão final,decisão final,decisão final
+20,ind-avanhandava-galpao-mem-S11-U01,2,decisão final,componente,componente,componente
+20,ind-avanhandava-galpao-mem-S18_4-U02,3,grupo,decisão final,classe,classe
+20,ind-cafelandia-industrial-mem-S2_13_6-U02,2,componente,componente,componente,grupo
+20,indep-criciuma-escola-mem-P470-U04,1,caderno,caderno,caderno,caderno
+20,indep-criciuma-escola-mem-P522-U01,2,componente,caderno,componente,caderno
+20,indep-jaragua-sede-mem-P367-U01,3,componente,classe,componente,caderno
+20,indep-jaragua-sede-mem-P461-U01,1,grupo,grupo,grupo,grupo
+20,ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01,1,componente,componente,componente,componente
+20,ind-leme-paco-mem-S3_8-U01,1,classe,classe,classe,classe
+20,ind-leme-paco-mem-S3_11-U16,2,componente,componente,componente,conflito de atributos observado
+20,ind-leme-paco-mem-S3_12-U11,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+20,indep-leme-paco-quant-p012-02,2,componente,classe,classe,classe
+20,ind-lins-escola-mem-S14_9-U02,2,classe,caderno,classe,classe
+20,ind-magalhaes-feira-memorial-mem-S3_6-U07,1,grupo,grupo,grupo,grupo
+20,ind-moju-hospital-mem-S4_2-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+20,ind-moncoes-casas-mem-S9_1-P01,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+20,ind-moncoes-casas-mem-S9_2-U01,1,componente,componente,componente,componente
+20,ind-moncoes-casas-mem-S9_3-P02,2,classe,caderno,classe,classe
+20,ind-navirai-upmr-mem-S9_6-U01,2,classe,classe,caderno,classe
+20,indep-navirai-upmr-quant-41-AP1-01,1,classe,classe,classe,classe
+20,ind-novo-gama-escola-mem-S1_2-U04,1,classe,classe,classe,classe
+20,indep-parnaiba-joaz-rabelo-mem-M080,1,classe,classe,classe,classe
+20,indep-parnaiba-joaz-rabelo-mem-M097,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+20,indep-parnaiba-joaz-rabelo-mem-M042-DEMARCACAO,1,classe,classe,classe,classe
+20,indep-parnaiba-joaz-rabelo-quant-hidro-af-16,1,componente,componente,componente,componente
+20,ind-rio-branco-forum-civel-mem-arq-S3_8-P01,1,decisão final,decisão final,decisão final,decisão final
+20,ind-senador-porfirio-escola-mem-S3_11-P02,1,componente,componente,componente,componente
+20,ind-senador-porfirio-escola-mem-S3_11-P03,2,conflito de atributos observado,componente,componente,componente
+20,ind-tce-go-nova-sede-mem-S23_9-pvc-forro-parede,3,recuperação anterior ao pool global,componente,caderno,caderno
+20,indep-tce-go-nova-sede-quant-p165-hidrantes,1,componente,componente,componente,componente
+25,ind-arapei-cem-mem-S3-U01,2,grupo,componente,grupo,grupo
+25,ind-arapei-cem-mem-S15_2-U01,2,componente,decisão final,componente,decisão final
+25,ind-arapei-cem-mem-S16_2_2_1-U01,2,conflito de atributos observado,decisão final,conflito de atributos observado,conflito de atributos observado
+25,ind-arapei-cem-quant-p001-t01-l007,2,componente,corte global,componente,componente
+25,ind-arapei-cem-quant-p001-t01-l011,1,decisão final,decisão final,decisão final,decisão final
+25,ind-avanhandava-galpao-mem-S6-U03,1,decisão final,decisão final,decisão final,decisão final
+25,ind-avanhandava-galpao-mem-S11-U01,2,decisão final,componente,componente,componente
+25,ind-cafelandia-industrial-mem-S2_13_6-U02,2,componente,componente,componente,grupo
+25,indep-criciuma-escola-mem-P470-U04,1,caderno,caderno,caderno,caderno
+25,indep-criciuma-escola-mem-P522-U01,2,componente,caderno,componente,caderno
+25,indep-jaragua-sede-mem-P367-U01,3,componente,classe,componente,caderno
+25,indep-jaragua-sede-mem-P461-U01,1,grupo,grupo,grupo,grupo
+25,ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01,1,componente,componente,componente,componente
+25,ind-leme-paco-mem-S3_8-U01,1,classe,classe,classe,classe
+25,ind-leme-paco-mem-S3_11-U16,2,componente,componente,componente,conflito de atributos observado
+25,ind-leme-paco-mem-S3_12-U11,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+25,indep-leme-paco-quant-p012-02,2,componente,classe,classe,classe
+25,ind-lins-escola-mem-S14_9-U02,2,classe,caderno,classe,classe
+25,ind-magalhaes-feira-memorial-mem-S3_6-U07,1,grupo,grupo,grupo,grupo
+25,ind-moju-hospital-mem-S4_2-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
+25,ind-moncoes-casas-mem-S9_1-P01,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+25,ind-moncoes-casas-mem-S9_2-U01,1,componente,componente,componente,componente
+25,ind-moncoes-casas-mem-S9_3-P02,2,classe,caderno,classe,classe
+25,ind-navirai-upmr-mem-S9_6-U01,2,classe,classe,caderno,classe
+25,indep-navirai-upmr-quant-41-AP1-01,1,classe,classe,classe,classe
+25,ind-novo-gama-escola-mem-S1_2-U04,1,classe,classe,classe,classe
+25,indep-parnaiba-joaz-rabelo-mem-M080,1,classe,classe,classe,classe
+25,indep-parnaiba-joaz-rabelo-mem-M097,1,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado,conflito de atributos observado
+25,indep-parnaiba-joaz-rabelo-mem-M042-DEMARCACAO,1,classe,classe,classe,classe
+25,indep-parnaiba-joaz-rabelo-quant-hidro-af-16,1,componente,componente,componente,componente
+25,ind-rio-branco-forum-civel-mem-arq-S3_8-P01,1,decisão final,decisão final,decisão final,decisão final
+25,ind-senador-porfirio-escola-mem-S3_11-P02,1,componente,componente,componente,componente
+25,ind-senador-porfirio-escola-mem-S3_11-P03,2,conflito de atributos observado,componente,componente,componente
+25,ind-tce-go-nova-sede-mem-S23_9-pvc-forro-parede,3,recuperação anterior ao pool global,componente,caderno,caderno
+25,indep-tce-go-nova-sede-quant-p158-quadro-bomba,1,decisão final,decisão final,decisão final,decisão final
+25,indep-tce-go-nova-sede-quant-p165-hidrantes,1,componente,componente,componente,componente

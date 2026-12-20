@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-GALERIAS-COM-ADUELAS-DE-CONCRETO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_GALERIAS_COM_ADUELAS_DE_CONCRETO",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ADUELA_PRE_MOLDADA_DE_CONCRETO_ARMADO",
+      "normalized_component_label": "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A espessura permanece disponível nos atributos.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GALERIAS_COM_ADUELAS_DE_CONCRETO/ADUELA_PRE_MOLDADA_DE_CONCRETO_ARMADO_ESPESSURA_15_CM",
+          "component_label": "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO, ESPESSURA 15 CM",
+          "service_count": 9
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GALERIAS_COM_ADUELAS_DE_CONCRETO/ADUELA_PRE_MOLDADA_DE_CONCRETO_ARMADO_ESPESSURA_20_CM",
+          "component_label": "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO, ESPESSURA 20 CM",
+          "service_count": 9
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GALERIAS_COM_ADUELAS_DE_CONCRETO/ADUELA_PRE_MOLDADA_DE_CONCRETO_ARMADO_ESPESSURA_25_CM",
+          "component_label": "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO, ESPESSURA 25 CM",
+          "service_count": 4
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GALERIAS_COM_ADUELAS_DE_CONCRETO/ADUELA_PRE_MOLDADA_DE_CONCRETO_ARMADO_ESPESSURA_35_CM",
+          "component_label": "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO, ESPESSURA 35 CM",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MANTA_GEOTEXTIL_TECIDO_DE_POLIPROPILENO",
+      "normalized_component_label": "MANTA GEOTÊXTIL TECIDO DE POLIPROPILENO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GALERIAS_COM_ADUELAS_DE_CONCRETO/MANTA_GEOTEXTIL_TECIDO_DE_POLIPROPILENO",
+          "component_label": "MANTA GEOTÊXTIL TECIDO DE POLIPROPILENO",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

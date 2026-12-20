@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESCAVACAO-HORIZONTAL",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESCAVACAO_HORIZONTAL",
+  "classes": [
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ESCAVACAO_HORIZONTAL",
+      "normalized_component_label": "ESCAVAÇÃO HORIZONTAL",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_HORIZONTAL/ESCAVACAO_HORIZONTAL",
+          "component_label": "ESCAVAÇÃO HORIZONTAL",
+          "service_count": 40
+        }
+      ]
+    }
+  ]
+}

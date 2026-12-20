@@ -1,0 +1,9 @@
+﻿modelo,familia,reservas_sem_recibo,recibos,concluidas,nao_concluidas
+gemini,baseline,10,12946,12946,0
+gemini,chain-kg,12,8833,8833,0
+nano,baseline,23,13875,12979,896
+nano,chain-kg,11,8970,8557,413
+qwen,baseline,21,12985,12973,12
+qwen,chain-kg,13,8656,8656,0
+inkling,baseline,14,13155,12953,202
+inkling,chain-kg,11,9539,9421,118

@@ -1,0 +1,118 @@
+{
+  "input_register": "f186061a347c8a6d5192cb8a601d88c4678265eca3a1a63c56366ef49bcc98c2",
+  "graph": {
+    "kg_backend": "graphdb",
+    "graphdb_endpoint": "http://localhost:7200/repositories/costlink-corrigido",
+    "graphdb_repository": "costlink-corrigido",
+    "graphdb_endpoint_redacted": false,
+    "kg_snapshot_status": "observed_at_preflight",
+    "kg_snapshot_sha256": "aa6c4ddea4d52367db30467881ca4739dee85ca267691c564f4f0e55ad702fc4",
+    "kg_snapshot_statements": 271522,
+    "kg_snapshot_digest_method": "rdf4j-nquads-infer-true-sorted-lines-v1"
+  },
+  "index": {
+    "seed": {
+      "revision": "d4d4d3e6-8bcb-4f94-a9ed-399b4f46557f",
+      "complete": true,
+      "kg_sha256": "c1b8c5ea022d86793b7c3ec34de62cc989a8757e4e5e72d8b3c1bbcd942dad1f",
+      "provider": "ollama",
+      "model": "qwen3-embedding:4b",
+      "model_digest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+      "dimensions": 1024,
+      "sparse_model": "Qdrant/bm25",
+      "point_count": 9864,
+      "input_limit": null,
+      "recreated": true,
+      "ollama_context": {
+        "num_ctx": null,
+        "context_length": 4096,
+        "truncate": null,
+        "model_digest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+        "quantization": "Q4_K_M",
+        "ollama_version": "0.23.3"
+      },
+      "bm25_language": "portuguese",
+      "bm25_avg_len": 17.890815085158152,
+      "bm25_corpus_lengths": {
+        "language": "portuguese",
+        "document_count": 9864,
+        "empty_count": 0,
+        "term_count": 176475,
+        "mean_terms": 17.890815085158152,
+        "fastembed_version": "0.8.0",
+        "snowball_version": "0.1.8"
+      }
+    },
+    "legacy_points_sha256": null,
+    "vector_config": {
+      "vectors": {
+        "dense": {
+          "size": 1024,
+          "distance": "Cosine"
+        }
+      },
+      "shard_number": 1,
+      "replication_factor": 1,
+      "write_consistency_factor": 1,
+      "on_disk_payload": true,
+      "sparse_vectors": {
+        "sparse": {
+          "index": {
+            "on_disk": false
+          },
+          "modifier": "idf"
+        }
+      }
+    },
+    "points_count": 9864,
+    "embedding_digest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907"
+  },
+  "collection": "costlink-corrigido-pt",
+  "implementation": {
+    "analises/campanha-gemini-20261126/executar.py": "974b18c2704c01d85162450f920dc28841a2b7e2129d0ad6699b3ce19da1522f",
+    "analises/refinamento-pipeline-30-obras-20261128/executar_independente.py": "a83930edb72a429af76a32bb305be5871fe0c01310ddca60a631e226c8cd66a7",
+    "src/chain_kg/__init__.py": "7ba6fb6e2d187e66b3072f9097c4524190ac1104204552a43e7b21783dca4b97",
+    "src/chain_kg/analyze_taxonomy_depth.py": "935d1369c93b9e262a2383b904ddc863038c49c927a7d9dd50e9396c86b70e3c",
+    "src/chain_kg/benchmark_runner.py": "98609d2e5b79ad00ef03b8a007f23b457c52d5314e8328a9be9a8afef6ce89b5",
+    "src/chain_kg/catalog_dimensions.py": "6b1edef20470a09991c2589ce58333e98eae2f286003a8463d6c67a2416eb3ba",
+    "src/chain_kg/diagnose_results.py": "5bfa932b58c7f6b1a90aef42aa236bd05783d6a1f46192ce45679ad7a32182c8",
+    "src/chain_kg/extract_caderno_scopes.py": "9b2e0a783c1d8cef44f8f8028661441c00cfae7348abdfa3eb07430815e439ae",
+    "src/chain_kg/graphdb_admin.py": "d0c88a26ee26950b61ad0a93a65fe539dd6716fcf494fbf6924b74911db5efd5",
+    "src/chain_kg/graphdb_store.py": "1a0381c6843d235fd8c38fac378cb7c4102cc528a94575df11cddce4b3928035",
+    "src/chain_kg/group_context.py": "61ab41161d4bc387eab271537adc427d86aa15e8432f24c554fdc710acbdbd3a",
+    "src/chain_kg/inspect_kg_component_attributes.py": "8931c147f7b5beda16c2bc1ab56a8112c5c9dafce9e564e7a95322b0d5241599",
+    "src/chain_kg/iri.py": "c5e5316dcf9246638e97485260d73c1e3f78b7aa7895008d6867e1f21daea183",
+    "src/chain_kg/kg_builder.py": "f2db8424f472dbb0122201b15cc6e9da3910143c20becc4903e16354907fd913",
+    "src/chain_kg/kg_store.py": "02362d771456f9c91fbb5486a871be66459b6bb33c0953c3a0e55b790bc418fd",
+    "src/chain_kg/normalization/__init__.py": "3d244778e0d66331a49d385518042b69f7f6e986bb34854ff41a0ff9a08d0ffc",
+    "src/chain_kg/normalization/normalize.py": "0660cb38183fa380c7dbc3d963be20bde242a3719ce0b95eeb6d03a527b33814",
+    "src/chain_kg/normalization/rules.py": "2b9ebb97baf5ebe595a39b286fa541d0bd19687f7e3205a526ca0750c6f10951",
+    "src/chain_kg/pipeline.py": "2c847cf8e8749e0325e6dade622afbd5b12af1776e5425de35f98a82f0e8d4f3",
+    "src/chain_kg/qdrant_documents.py": "9d854c0353df98030fd3230f5154ad5cf05ea384abdb29bd1886586860b168bf",
+    "src/chain_kg/seed_qdrant.py": "8119ab1e66c677c5cb10e8adb05df4b5d0222f59c1d0e55e73e2e3e585c03ff0",
+    "src/chain_kg/stage_diagnostics.py": "65ade50e38327deedfcbc80a025db34cbc04d3ef11085fc834f40b17d864c8b8",
+    "src/chain_kg/sync_result_gold.py": "51f8972bbc7ba34b95c3405ac3f8a7e4e196c10179cef22efd3f908e4ea35fc8",
+    "src/config/models.py": "30877b1b5caf8181c85cb7d73816e9b03ac15f058a69b20d2e3af116728bf1a8",
+    "src/config/ollama_embeddings.py": "7c3c22b0e3bef2c6f0f8bd32a049072a7d8fa9fe08cb325ac9c668ba6a1e6d3b",
+    "src/disambiguation_prompt_common.py": "828fc2ed1cc80e27aed9ff2371cbcca2291c562fc95a46aa3c7934208f013bdc",
+    "src/evaluation_kg/__init__.py": "cda3cb56e02196de46bf1b7af770600c10064358d8ec8ecc17e0cc62ea9a8344",
+    "src/evaluation_kg/benchmark_artifacts.py": "bf527d890cb8b170a83d96b1a0d9560210ce813e3a4388b7fbea3fad6b8263b6",
+    "src/evaluation_kg/check_gold_coverage.py": "58022c5401fcbe51e285f1d318be07c63c28c15dd4e622ee998b00eae3ad74c3",
+    "src/evaluation_kg/enrich_gold_normalized_component.py": "8ac5b7a7bb3b59a5df60c2ce7b5e585b2c373d7806a137bb3d93e91539b672a4",
+    "src/evaluation_kg/enrich_gold_sinapi_class.py": "feca9cafffd05e24805cb4b7d88dd58f7ab4c17ca6874bf6a2b186cb064f5580",
+    "src/evaluation_kg/evaluator.py": "f998b4f754587cc88dc9973d8d6b83ebfb8cf49869cb5e67f42bb8cab2ee8881",
+    "src/evaluation_kg/main.py": "d0beb42ccc561bb3eeff0379608ed3543a91c9bec419a8c2db44438c45e88313",
+    "src/evaluation_kg/metrics.py": "3ad1e210598de0b12a97db003890326468e55e803e70ec36b3d75a21127db8ef",
+    "src/evaluation_kg/migrate_gold_component_normalizado.py": "6c2e734af27265a8796a87298228daf63dd5270becb9187880233fc797872671",
+    "src/evaluation_kg/result_to_gold.py": "5fd06c2c1fe8d1b23a817051656f7fd7acb3b878a20542d75ad780795f6f6909",
+    "src/evaluation_kg/service_decisions.py": "a8d1119259270e662e531fbffb239bd20d8a54a36cf9b70bc68218c5d72301f6",
+    "src/selection_schema.py": "f0c75f1c3939715f39941474d521cb4c69f20ec4dd1a98dc227b5fc069948831",
+    "src/semantic_baseline/__init__.py": "6a1b9986265c41a45e23acd9ed7f6da27e67530a9652b01aa83ae444b59527e6",
+    "src/semantic_baseline/benchmark_runner.py": "cb5ef58effafe087b07df4f420b71e8b3cfc6223c645fc072ce2a782760f32e3",
+    "src/semantic_baseline/pipeline.py": "de8ee1fcffb504e1e78217e04e984f7f237ffddaf8d2320077f50348ea6f8be3",
+    "src/semantic_baseline/prompts.py": "8f675ddfd7f4dfb3d906990a103f42b57943c2a8f85679655c0f3c35f27d180c",
+    "src/sinapi/bm25_settings.py": "1920bd039c683735683ef314ef8af9c4f98223677ecb701b6702ea23c3b0f61e",
+    "src/sinapi/embeddings_factory.py": "c6e951b2afcf937e8f5087085814156b84b3e74bb4945c9219fbbf8a0830a50c",
+    "src/sinapi/qdrant_simple.py": "341b31fa7cdb8861dce2d4e6f45babf5ea5ba72dc9ffc5fa31a7b912e944e950"
+  }
+}

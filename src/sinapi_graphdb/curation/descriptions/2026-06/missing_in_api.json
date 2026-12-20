@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "reference_month": "2026-06",
+  "batch_id": "missing_in_api",
+  "status": "reviewed",
+  "api_records_sha256": "3b2bd62f927603fb89ba1789650f356fc1012c221f3931b22f65ea1114f64f85",
+  "decisions": [
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103288",
+      "codigo_sinapi": "103288",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "RASGO E CHUMBAMENTO EM ALVENARIA PARA TUBOS DE SPLIT PAREDE DE 9000 A 24000 BTUS/H. AF_11/2021",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103289",
+      "codigo_sinapi": "103289",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "TUBO EM COBRE FLEXÍVEL, DN 1/4\", COM ISOLAMENTO, INSTALADO EM FORRO, PARA RAMAL DE ALIMENTAÇÃO DE AR CONDICIONADO, INCLUSO FIXADOR. AF_11/2021",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103290",
+      "codigo_sinapi": "103290",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "TUBO EM COBRE FLEXÍVEL, DN 3/8\", COM ISOLAMENTO, INSTALADO EM FORRO, PARA RAMAL DE ALIMENTAÇÃO DE AR CONDICIONADO, INCLUSO FIXADOR. AF_11/2021",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103291",
+      "codigo_sinapi": "103291",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "TUBO EM COBRE FLEXÍVEL, DN 1/2\", COM ISOLAMENTO, INSTALADO EM FORRO, PARA RAMAL DE ALIMENTAÇÃO DE AR CONDICIONADO, INCLUSO FIXADOR. AF_11/2021",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103292",
+      "codigo_sinapi": "103292",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "TUBO EM COBRE FLEXÍVEL, DN 5/8\", COM ISOLAMENTO, INSTALADO EM FORRO, PARA RAMAL DE ALIMENTAÇÃO DE AR CONDICIONADO, INCLUSO FIXADOR. AF_11/2021",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/105260",
+      "codigo_sinapi": "105260",
+      "classe_sinapi": "ASTU",
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA",
+      "descricao_atual": "ASSENTAMENTO E FORNECIMENTO DE TUBO DE PVC PBA PARA REDE DE ÁGUA, DN 50, JUNTA ELÁSTICA INTEGRADA, INSTALADO EM LOCAL COM NÍVEL ALTO DE INTERFERÊNCIAS (INCLUI FORNECIMENTO). AF_05/2024",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/105285",
+      "codigo_sinapi": "105285",
+      "classe_sinapi": "ASTU",
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA",
+      "descricao_atual": "ASSENTAMENTO E FORNECIMENTO DE TUBO DE PVC PBA PARA REDE DE ÁGUA, DN 50, JUNTA ELÁSTICA INTEGRADA, INSTALADO EM LOCAL COM NÍVEL BAIXO DE INTERFERÊNCIAS (INCLUI FORNECIMENTO). AF_05/2024",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/105327",
+      "codigo_sinapi": "105327",
+      "classe_sinapi": "ASTU",
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA",
+      "descricao_atual": "ASSENTAMENTO E FORNECIMENTO DE TUBO DE PVC PBA PARA REDE DE ÁGUA, DN 75, JUNTA ELÁSTICA INTEGRADA, INSTALADO EM LOCAL COM NÍVEL ALTO DE INTERFERÊNCIAS (INCLUI FORNECIMENTO). AF_05/2024",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/105328",
+      "codigo_sinapi": "105328",
+      "classe_sinapi": "ASTU",
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA",
+      "descricao_atual": "ASSENTAMENTO E FORNECIMENTO DE TUBO DE PVC PBA PARA REDE DE ÁGUA, DN 75, JUNTA ELÁSTICA INTEGRADA, INSTALADO EM LOCAL COM NÍVEL BAIXO DE INTERFERÊNCIAS (INCLUI FORNECIMENTO). AF_05/2024",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/105329",
+      "codigo_sinapi": "105329",
+      "classe_sinapi": "ASTU",
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA",
+      "descricao_atual": "ASSENTAMENTO E FORNECIMENTO DE TUBO DE PVC PBA PARA REDE DE ÁGUA, DN 100, JUNTA ELÁSTICA INTEGRADA, INSTALADO EM LOCAL COM NÍVEL ALTO DE INTERFERÊNCIAS (INCLUI FORNECIMENTO). AF_05/2024",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/105330",
+      "codigo_sinapi": "105330",
+      "classe_sinapi": "ASTU",
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA",
+      "descricao_atual": "ASSENTAMENTO E FORNECIMENTO DE TUBO DE PVC PBA PARA REDE DE ÁGUA, DN 100, JUNTA ELÁSTICA INTEGRADA, INSTALADO EM LOCAL COM NÍVEL BAIXO DE INTERFERÊNCIAS (INCLUI FORNECIMENTO). AF_05/2024",
+      "descricao_oficial": null,
+      "revisao_atual": [],
+      "revisao_oficial": [],
+      "similaridade": null,
+      "significativa": false,
+      "unidade_oficial": null,
+      "situacao_oficial": null,
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O código não consta na API corrente e será preservado no KG.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    }
+  ]
+}

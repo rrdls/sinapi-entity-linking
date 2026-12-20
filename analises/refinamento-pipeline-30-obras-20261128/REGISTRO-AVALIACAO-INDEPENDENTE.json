@@ -1,0 +1,2417 @@
+{
+  "estado": "configuracao_congelada_acervo_revisado",
+  "base_documental": {
+    "protocolo": {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/PROTOCOLO-TESTE-RESERVADO.md",
+      "sha256": "884a41811b6a2f7b6b4e05caf05796d35fc9b93355a64a17ded7a02c6f6425c0"
+    },
+    "metodologia": {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/METODOLOGIA-REFINAMENTO.md",
+      "sha256": "e108aa1b22216527d5392c642eb0152bdbf1606b495c1ec123a871d47eb8aa8e"
+    },
+    "analise_e_operacao": {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/REGISTRO-AVALIACAO-INDEPENDENTE.md",
+      "sha256": "130d9708c57b8de9d8cc5b540a1c5b3408191183676753e4c03936403d3030b2"
+    },
+    "congelamento": {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/validacao-focal/congelamento-metodo.json",
+      "sha256": "4da3358532ffe4824267e39817ca40a52deae2ef8f9d5b1de582d6f7e688c638"
+    }
+  },
+  "implementacao": {
+    "commit": "559c348cd1b93d38f8cc3e656a2d2b6597906c37",
+    "arquivos_sha256": {
+      "src/chain_kg/__init__.py": "7ba6fb6e2d187e66b3072f9097c4524190ac1104204552a43e7b21783dca4b97",
+      "src/chain_kg/analyze_taxonomy_depth.py": "935d1369c93b9e262a2383b904ddc863038c49c927a7d9dd50e9396c86b70e3c",
+      "src/chain_kg/benchmark_runner.py": "98609d2e5b79ad00ef03b8a007f23b457c52d5314e8328a9be9a8afef6ce89b5",
+      "src/chain_kg/catalog_dimensions.py": "6b1edef20470a09991c2589ce58333e98eae2f286003a8463d6c67a2416eb3ba",
+      "src/chain_kg/diagnose_results.py": "5bfa932b58c7f6b1a90aef42aa236bd05783d6a1f46192ce45679ad7a32182c8",
+      "src/chain_kg/extract_caderno_scopes.py": "9b2e0a783c1d8cef44f8f8028661441c00cfae7348abdfa3eb07430815e439ae",
+      "src/chain_kg/graphdb_admin.py": "c134f6d1a435e9b1d77500c43460e54a1488d8d42d50f3989a5b8dbf74a90006",
+      "src/chain_kg/graphdb_store.py": "1a0381c6843d235fd8c38fac378cb7c4102cc528a94575df11cddce4b3928035",
+      "src/chain_kg/group_context.py": "61ab41161d4bc387eab271537adc427d86aa15e8432f24c554fdc710acbdbd3a",
+      "src/chain_kg/inspect_kg_component_attributes.py": "8931c147f7b5beda16c2bc1ab56a8112c5c9dafce9e564e7a95322b0d5241599",
+      "src/chain_kg/iri.py": "c5e5316dcf9246638e97485260d73c1e3f78b7aa7895008d6867e1f21daea183",
+      "src/chain_kg/kg_builder.py": "f2db8424f472dbb0122201b15cc6e9da3910143c20becc4903e16354907fd913",
+      "src/chain_kg/kg_store.py": "02362d771456f9c91fbb5486a871be66459b6bb33c0953c3a0e55b790bc418fd",
+      "src/chain_kg/normalization/__init__.py": "3d244778e0d66331a49d385518042b69f7f6e986bb34854ff41a0ff9a08d0ffc",
+      "src/chain_kg/normalization/normalize.py": "0660cb38183fa380c7dbc3d963be20bde242a3719ce0b95eeb6d03a527b33814",
+      "src/chain_kg/normalization/rules.py": "2b9ebb97baf5ebe595a39b286fa541d0bd19687f7e3205a526ca0750c6f10951",
+      "src/chain_kg/pipeline.py": "22c53c42431f33b95013b8e9f3b78634498327808ebaae3e8bd8578a9489b344",
+      "src/chain_kg/qdrant_documents.py": "7749e33bcfcf6bc2be19cc0224a84c5ec72c1751e0fd56f6a0a8afc723d0dddd",
+      "src/chain_kg/seed_qdrant.py": "767ca3d619805c758f5b106a62d3e81ff8237141916c139736a1279a2ea420de",
+      "src/chain_kg/stage_diagnostics.py": "65ade50e38327deedfcbc80a025db34cbc04d3ef11085fc834f40b17d864c8b8",
+      "src/chain_kg/sync_result_gold.py": "51f8972bbc7ba34b95c3405ac3f8a7e4e196c10179cef22efd3f908e4ea35fc8",
+      "src/config/models.py": "1a5ea62c5ab87d8497b8bbb39bb6fb8f72127311b525ed0f01e0f70487f87984",
+      "src/disambiguation_prompt_common.py": "828fc2ed1cc80e27aed9ff2371cbcca2291c562fc95a46aa3c7934208f013bdc",
+      "src/evaluation_kg/__init__.py": "cda3cb56e02196de46bf1b7af770600c10064358d8ec8ecc17e0cc62ea9a8344",
+      "src/evaluation_kg/benchmark_artifacts.py": "bf527d890cb8b170a83d96b1a0d9560210ce813e3a4388b7fbea3fad6b8263b6",
+      "src/evaluation_kg/check_gold_coverage.py": "58022c5401fcbe51e285f1d318be07c63c28c15dd4e622ee998b00eae3ad74c3",
+      "src/evaluation_kg/enrich_gold_normalized_component.py": "8ac5b7a7bb3b59a5df60c2ce7b5e585b2c373d7806a137bb3d93e91539b672a4",
+      "src/evaluation_kg/enrich_gold_sinapi_class.py": "feca9cafffd05e24805cb4b7d88dd58f7ab4c17ca6874bf6a2b186cb064f5580",
+      "src/evaluation_kg/evaluator.py": "f998b4f754587cc88dc9973d8d6b83ebfb8cf49869cb5e67f42bb8cab2ee8881",
+      "src/evaluation_kg/main.py": "d0beb42ccc561bb3eeff0379608ed3543a91c9bec419a8c2db44438c45e88313",
+      "src/evaluation_kg/metrics.py": "3ad1e210598de0b12a97db003890326468e55e803e70ec36b3d75a21127db8ef",
+      "src/evaluation_kg/migrate_gold_component_normalizado.py": "6c2e734af27265a8796a87298228daf63dd5270becb9187880233fc797872671",
+      "src/evaluation_kg/result_to_gold.py": "5fd06c2c1fe8d1b23a817051656f7fd7acb3b878a20542d75ad780795f6f6909",
+      "src/evaluation_kg/service_decisions.py": "a8d1119259270e662e531fbffb239bd20d8a54a36cf9b70bc68218c5d72301f6",
+      "src/semantic_baseline/__init__.py": "6a1b9986265c41a45e23acd9ed7f6da27e67530a9652b01aa83ae444b59527e6",
+      "src/semantic_baseline/benchmark_runner.py": "cb5ef58effafe087b07df4f420b71e8b3cfc6223c645fc072ce2a782760f32e3",
+      "src/semantic_baseline/pipeline.py": "798ec3f08986605a64d8abddba25cebfeac280f3b072c75c0854bac390d39dd6",
+      "src/semantic_baseline/prompts.py": "8f675ddfd7f4dfb3d906990a103f42b57943c2a8f85679655c0f3c35f27d180c",
+      "src/sinapi/qdrant_simple.py": "1448c98009cedcbeeb254a578637f527e5b34d655abbe3c2f5ca98b3f68363f7"
+    },
+    "prompts_e_esquemas_exportacao": {
+      "caminho_local": "dados-locais/gold-acervo-independente-20261127/snapshot/prompts-native.json",
+      "sha256": "41bf0713c84c3571ad89f7ff935bd265766e9827676638312cf72af50639be6e"
+    },
+    "ordem_pipeline_kg": [
+      "classe",
+      "grupo",
+      "caderno",
+      "componente",
+      "atributos",
+      "recuperacao_e_ordenacao_de_composicoes",
+      "desambiguacao"
+    ],
+    "ordem_baselines": [
+      "recuperacao_no_indice",
+      "desambiguacao"
+    ],
+    "fontes_analise": [
+      {
+        "caminho": "analises/refinamento-pipeline-30-obras-20261128/reconciliar.py",
+        "sha256": "07af1e0c839560a1901de291109e1a553b014cb704aeea303f2c8efbd0d51bf2"
+      },
+      {
+        "caminho": "analises/refinamento-pipeline-30-obras-20261128/estatisticas.py",
+        "sha256": "d3a811db8a234f994f45e81217f151922a6bb1cd31f0dee4f068a3507a77203b"
+      }
+    ]
+  },
+  "catalogo_e_indice": {
+    "graphdb": {
+      "kg_backend": "graphdb",
+      "graphdb_endpoint": "http://localhost:7200/repositories/sinapi-kg-catalogo-20261126-escopos-v2",
+      "graphdb_repository": "sinapi-kg-catalogo-20261126-escopos-v2",
+      "graphdb_endpoint_redacted": false,
+      "kg_snapshot_status": "observed_at_preflight",
+      "kg_snapshot_sha256": "d3e1176943c2911edec351b47cc596a015d82c801ae1b7461a4c0db59f79af84",
+      "kg_snapshot_statements": 271512,
+      "kg_snapshot_digest_method": "rdf4j-nquads-infer-true-sorted-lines-v1"
+    },
+    "qdrant_colecao": "sinapi-catalogo-20261126-idf-4b",
+    "qdrant_identidade": {
+      "seed": {
+        "revision": "c8a2f72f-1ba1-402c-a3a6-d1035945ee11",
+        "complete": true,
+        "kg_sha256": "8037614d010f74dd6cc6be00a359964479e5ce83434b038ab01e5be5bf30c04d",
+        "provider": "ollama",
+        "model": "qwen3-embedding:4b",
+        "model_digest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+        "dimensions": 1024,
+        "sparse_model": "Qdrant/bm25",
+        "point_count": 9864,
+        "input_limit": null,
+        "recreated": false,
+        "idf": true,
+        "source_collection": "sinapi-catalogo-20261126"
+      },
+      "legacy_points_sha256": null,
+      "vector_config": {
+        "vectors": {
+          "dense": {
+            "size": 1024,
+            "distance": "Cosine"
+          }
+        },
+        "shard_number": 1,
+        "replication_factor": 1,
+        "write_consistency_factor": 1,
+        "on_disk_payload": true,
+        "sparse_vectors": {
+          "sparse": {
+            "index": {
+              "on_disk": false
+            },
+            "modifier": "idf"
+          }
+        }
+      },
+      "points_count": 9864,
+      "embedding_digest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907"
+    },
+    "indexador": {
+      "caminho": "src/sinapi/qdrant_simple.py",
+      "sha256": "1448c98009cedcbeeb254a578637f527e5b34d655abbe3c2f5ca98b3f68363f7"
+    },
+    "procedimento": "Coleção já semeada; conservar revisão, origem, configuração e codificador da coleção congelada."
+  },
+  "configuracao": {
+    "api": "OpenRouter",
+    "modelos": {
+      "nano": {
+        "model_key": "gpt-5.4-nano",
+        "model": "openai/gpt-5.4-nano",
+        "provider": {
+          "require_parameters": true,
+          "only": [
+            "openai/flex"
+          ],
+          "allow_fallbacks": false,
+          "max_price": {
+            "prompt": 0.1,
+            "completion": 0.625
+          }
+        },
+        "service_tier": "flex",
+        "reasoning": {
+          "effort": "medium"
+        },
+        "max_tokens": 8192
+      },
+      "gemini": {
+        "model_key": "gemini-3.1-flash-lite",
+        "model": "google/gemini-3.1-flash-lite",
+        "provider": {
+          "require_parameters": true,
+          "max_price": {
+            "prompt": 0.125,
+            "completion": 0.75
+          }
+        },
+        "service_tier": "flex",
+        "temperature": 0.0,
+        "reasoning": {
+          "effort": "medium"
+        },
+        "max_tokens": 8192
+      },
+      "qwen": {
+        "model_key": "qwen3.8-flash",
+        "model": "qwen/qwen3.8-flash",
+        "provider": {
+          "require_parameters": true,
+          "max_price": {
+            "prompt": 0.15,
+            "completion": 0.47
+          }
+        },
+        "temperature": 0.0,
+        "reasoning": {
+          "enabled": true,
+          "max_tokens": 4096
+        },
+        "max_tokens": 8192
+      },
+      "inkling": {
+        "model_key": "inkling-2-mini",
+        "model": "thinkingmachines/inkling-2-mini",
+        "provider": {
+          "require_parameters": true,
+          "max_price": {
+            "prompt": 0.15,
+            "completion": 0.6
+          }
+        },
+        "temperature": 0.0,
+        "reasoning": {
+          "effort": "medium"
+        },
+        "max_tokens": 8192
+      }
+    },
+    "metodos": [
+      "chain-kg",
+      "hybrid",
+      "dense",
+      "sparse"
+    ],
+    "k": [
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "classes": [
+      "PARE",
+      "PISO",
+      "REVE",
+      "PINT",
+      "ESQV",
+      "IMPE",
+      "COBE",
+      "PAVI",
+      "DROP",
+      "INHI",
+      "INEL"
+    ],
+    "desambiguacao": {
+      "modo": "llm",
+      "max_codigos": 1
+    },
+    "tetos_intermediarios": {
+      "functional_group_top_k": null,
+      "caderno_top_k": null,
+      "component_top_k": null
+    },
+    "condicoes": 80,
+    "registros_planejados": 68960,
+    "recuperacao": "Pipeline KG: prefixo compartilhado por serviço e modelo; fornecer à etapa final a lista no k da condição. Baselines: recuperar candidatos por modo e k, com os filtros congelados."
+  },
+  "acervo": {
+    "obras": {
+      "arapei-cem": {
+        "regiao": "Sudeste",
+        "tipo": "Hospitalar",
+        "origens": {
+          "memorial": {
+            "n": 28,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/arapei-cem/memorial/entradas.jsonl",
+              "sha256": "edd56dfef275c1efa7755879be66425fe6d481bf594708442807123b0827241a"
+            },
+            "gold": {
+              "caminho": "data/indep-arapei-cem-memorial/gold/dataset_gold.json",
+              "sha256": "59f7dfe50b08edb0edd7f114875aadd66b399752752a9d2a66c304ea8ae9fdab"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/arapei-cem/memorial/integracao.json",
+              "sha256": "82ca5d69afad271ad4eeb97c84a5994f05dad4615c68854b370b3da984961741"
+            },
+            "ids": [
+              "ind-arapei-cem-mem-S10_1_3B-U01",
+              "ind-arapei-cem-mem-S10_1_3L-U01",
+              "ind-arapei-cem-mem-S10_1_3L-U02",
+              "ind-arapei-cem-mem-S10_1_4-U01",
+              "ind-arapei-cem-mem-S11_1_1-U01",
+              "ind-arapei-cem-mem-S15_2-U01",
+              "ind-arapei-cem-mem-S15_2-U03",
+              "ind-arapei-cem-mem-S15_2-U05",
+              "ind-arapei-cem-mem-S15_2-U06",
+              "ind-arapei-cem-mem-S16_1_1-U01",
+              "ind-arapei-cem-mem-S16_1_3-U01",
+              "ind-arapei-cem-mem-S16_1_4-U01",
+              "ind-arapei-cem-mem-S16_2_1_6-U01",
+              "ind-arapei-cem-mem-S16_2_1_7-U01",
+              "ind-arapei-cem-mem-S16_2_2_1-U01",
+              "ind-arapei-cem-mem-S16_2_2_1-U02",
+              "ind-arapei-cem-mem-S16_2_2_3-U01",
+              "ind-arapei-cem-mem-S16_2_2_3-U02",
+              "ind-arapei-cem-mem-S16_2_2_3-U03",
+              "ind-arapei-cem-mem-S16_2_3_1-U02",
+              "ind-arapei-cem-mem-S17_2-U01",
+              "ind-arapei-cem-mem-S2_1-U03",
+              "ind-arapei-cem-mem-S3-U01",
+              "ind-arapei-cem-mem-S4-U01",
+              "ind-arapei-cem-mem-S6_2-U01",
+              "ind-arapei-cem-mem-S7_1-U04",
+              "ind-arapei-cem-mem-S7_1-U05",
+              "ind-arapei-cem-mem-S9_2_1-U02"
+            ]
+          },
+          "quantitativos": {
+            "n": 5,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/arapei-cem-quantitativos-integracao.json",
+              "sha256": "10934fe1e7e65a4a07b405b6b7e412a827651dea55b7d8b6f96995dfe1dd1fea"
+            },
+            "entradas": {
+              "caminho": "data/indep-arapei-cem-quantitativos/chunks/indep-arapei-cem-quantitativos-all.jsonl",
+              "sha256": "d109d29baf25458eebfc3f1872ad23d3fcd0817f2c07ea7b2eef57892db6bb37"
+            },
+            "gold": {
+              "caminho": "data/indep-arapei-cem-quantitativos/gold/dataset_gold.json",
+              "sha256": "95b3b609ffcfb0a95558ad229ac204d1d0ae70d2dc28798a5add667076922210"
+            },
+            "ids": [
+              "ind-arapei-cem-quant-p001-t01-l007",
+              "ind-arapei-cem-quant-p001-t01-l008",
+              "ind-arapei-cem-quant-p001-t01-l009",
+              "ind-arapei-cem-quant-p001-t01-l010",
+              "ind-arapei-cem-quant-p001-t01-l011"
+            ]
+          }
+        }
+      },
+      "avanhandava-galpao": {
+        "regiao": "Sudeste",
+        "tipo": "Industrial",
+        "origens": {
+          "memorial": {
+            "n": 33,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/avanhandava-galpao/memorial/entradas.jsonl",
+              "sha256": "274fff0a1352c5d6036359b3ffbb93a9f46c563ed6f433b81907226338ae6435"
+            },
+            "gold": {
+              "caminho": "data/indep-avanhandava-galpao-memorial/gold/dataset_gold.json",
+              "sha256": "03d2e36f1f25d4611e4022ba46d9172e2a9b59f88e9e8ae36ef847c9db44c895"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/avanhandava-galpao/memorial/integracao.json",
+              "sha256": "9ccd9ae0d6dc70ec3c70eb00718d9fb06fd034764519826bed13bbcac9b9ffcd"
+            },
+            "ids": [
+              "ind-avanhandava-galpao-mem-S10_1-U01",
+              "ind-avanhandava-galpao-mem-S10_1-U03",
+              "ind-avanhandava-galpao-mem-S10_2-U01",
+              "ind-avanhandava-galpao-mem-S10_3-U01",
+              "ind-avanhandava-galpao-mem-S11-U01",
+              "ind-avanhandava-galpao-mem-S13_1-U01",
+              "ind-avanhandava-galpao-mem-S14_2-U01",
+              "ind-avanhandava-galpao-mem-S14_4-U02",
+              "ind-avanhandava-galpao-mem-S15_2-U01",
+              "ind-avanhandava-galpao-mem-S15_2-U04",
+              "ind-avanhandava-galpao-mem-S15_2-U05",
+              "ind-avanhandava-galpao-mem-S15_2_1-U01",
+              "ind-avanhandava-galpao-mem-S15_3-U01",
+              "ind-avanhandava-galpao-mem-S15_3-U03",
+              "ind-avanhandava-galpao-mem-S15_3-U07",
+              "ind-avanhandava-galpao-mem-S15_3-U10",
+              "ind-avanhandava-galpao-mem-S16_1-U02",
+              "ind-avanhandava-galpao-mem-S16_1-U03",
+              "ind-avanhandava-galpao-mem-S18_1-U01",
+              "ind-avanhandava-galpao-mem-S18_1-U05",
+              "ind-avanhandava-galpao-mem-S18_1-U06",
+              "ind-avanhandava-galpao-mem-S18_4-U01",
+              "ind-avanhandava-galpao-mem-S18_4-U02",
+              "ind-avanhandava-galpao-mem-S3-U01",
+              "ind-avanhandava-galpao-mem-S4_1-U01",
+              "ind-avanhandava-galpao-mem-S4_2-U01",
+              "ind-avanhandava-galpao-mem-S6-U03",
+              "ind-avanhandava-galpao-mem-S6-U05",
+              "ind-avanhandava-galpao-mem-S7_1-U02",
+              "ind-avanhandava-galpao-mem-S7_2-U04",
+              "ind-avanhandava-galpao-mem-S9_1-U01",
+              "ind-avanhandava-galpao-mem-S9_3-U03",
+              "ind-avanhandava-galpao-mem-S9_4-U02"
+            ]
+          },
+          "quantitativos": {
+            "n": 10,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/avanhandava-galpao-quantitativos-integracao.json",
+              "sha256": "ffeb57c4a14dc2e8ca4ecfd9eb621c5147b1f53d75c322a9429b8b51ab494692"
+            },
+            "entradas": {
+              "caminho": "data/indep-avanhandava-galpao-quantitativos/chunks/indep-avanhandava-galpao-quantitativos-all.jsonl",
+              "sha256": "45f82891f4bd13a7409f69738b001da161b3de7d54c35fa1a1c59ffd381a46e5"
+            },
+            "gold": {
+              "caminho": "data/indep-avanhandava-galpao-quantitativos/gold/dataset_gold.json",
+              "sha256": "275656ee0944122bac35738f3af93daa1055f1b64819484eeacd14a7e7ee474b"
+            },
+            "ids": [
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L119",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L123",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L124",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L125",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L126",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L206",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L207",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L208",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L209",
+              "indep-avanhandava-galpao-quantitativos-PLANILHA-L243"
+            ]
+          }
+        }
+      },
+      "baianopolis-forum": {
+        "regiao": "Nordeste",
+        "tipo": "Institucional",
+        "origens": {
+          "memorial": {
+            "n": 13,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/baianopolis-forum/memorial/entradas.jsonl",
+              "sha256": "9db4475923b1452e4748b354368d6c02565e14c948b62d38ec5ed4bb6f5edfb6"
+            },
+            "gold": {
+              "caminho": "data/indep-baianopolis-forum-memorial/gold/dataset_gold.json",
+              "sha256": "5971ff9e06d4da6fba3be5e576d98ba10e194d1570021cb388c1d5292ecd9f27"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/baianopolis-forum/memorial/integracao.json",
+              "sha256": "25ef50be50fc958b23f8b6ebf1544a86504e58975de171a339af3c920d7fac68"
+            },
+            "ids": [
+              "ind-baianopolis-forum-mem-S10_3_3",
+              "ind-baianopolis-forum-mem-S12_1_1",
+              "ind-baianopolis-forum-mem-S12_3_1",
+              "ind-baianopolis-forum-mem-S12_3_1-U02-ZARCAO",
+              "ind-baianopolis-forum-mem-S13_1_1_1",
+              "ind-baianopolis-forum-mem-S19_6_1",
+              "ind-baianopolis-forum-mem-S19_6_2",
+              "ind-baianopolis-forum-mem-S19_6_4",
+              "ind-baianopolis-forum-mem-S19_6_5",
+              "ind-baianopolis-forum-mem-S20_1_2",
+              "ind-baianopolis-forum-mem-S9_2_1_1-U02-VERNIZ",
+              "ind-baianopolis-forum-mem-S9_3_1",
+              "ind-baianopolis-forum-mem-S9_4_2"
+            ]
+          },
+          "quantitativos": {
+            "n": 3,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/baianopolis-forum-quantitativos-integracao.json",
+              "sha256": "f179baf910330d1d72c73d32f826a5861b2d3b06855c55a19f186d4f984f09f7"
+            },
+            "entradas": {
+              "caminho": "data/indep-baianopolis-forum-quantitativos/chunks/indep-baianopolis-forum-quantitativos-all.jsonl",
+              "sha256": "2e40ba9dbb8533e311702859c6a1653fafe8c3f877f09041a1936f383f293a4c"
+            },
+            "gold": {
+              "caminho": "data/indep-baianopolis-forum-quantitativos/gold/dataset_gold.json",
+              "sha256": "8102c32036a5cfed71ef54037727b90c08fb5a59f73109c702ea953cbae2cfbc"
+            },
+            "ids": [
+              "indep-baianopolis-forum-quantitativos-plan1-l704",
+              "indep-baianopolis-forum-quantitativos-plan1-l710",
+              "indep-baianopolis-forum-quantitativos-plan1-l713"
+            ]
+          }
+        }
+      },
+      "belterra-galpao-triagem": {
+        "regiao": "Norte",
+        "tipo": "Industrial",
+        "origens": {
+          "memorial": {
+            "n": 21,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/belterra-galpao-triagem/memorial/entradas.jsonl",
+              "sha256": "e6c1e2704dcedc09db6bb8b3a5cba1c741790ef444c2e60663633a5810dea063"
+            },
+            "gold": {
+              "caminho": "data/indep-belterra-galpao-triagem-memorial/gold/dataset_gold.json",
+              "sha256": "93b5bbc64bdc3cce569361269357ad2f5c3dc6d94bc8eb3edb04c0b12f36079b"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/belterra-galpao-triagem/memorial/integracao.json",
+              "sha256": "850b925dfd365f08a0d2258efa47567ae0c0d29068e574be664cd0444a6b34d7"
+            },
+            "ids": [
+              "ind-belterra-galpao-triagem-mem-B062-U01",
+              "ind-belterra-galpao-triagem-mem-B063-U01",
+              "ind-belterra-galpao-triagem-mem-B064-U01",
+              "ind-belterra-galpao-triagem-mem-B068-U01",
+              "ind-belterra-galpao-triagem-mem-B080-U03",
+              "ind-belterra-galpao-triagem-mem-B092-U01",
+              "ind-belterra-galpao-triagem-mem-B092-U02",
+              "ind-belterra-galpao-triagem-mem-B092-U03",
+              "ind-belterra-galpao-triagem-mem-B095-U01",
+              "ind-belterra-galpao-triagem-mem-B095-U02",
+              "ind-belterra-galpao-triagem-mem-B095-U03",
+              "ind-belterra-galpao-triagem-mem-B096-U01",
+              "ind-belterra-galpao-triagem-mem-B096-U02",
+              "ind-belterra-galpao-triagem-mem-B097-U01",
+              "ind-belterra-galpao-triagem-mem-B104-U01",
+              "ind-belterra-galpao-triagem-mem-B104-U02",
+              "ind-belterra-galpao-triagem-mem-B105-U03",
+              "ind-belterra-galpao-triagem-mem-B105-U04",
+              "ind-belterra-galpao-triagem-mem-B110-U01",
+              "ind-belterra-galpao-triagem-mem-B110-U02",
+              "ind-belterra-galpao-triagem-mem-B112-U01"
+            ]
+          },
+          "quantitativos": {
+            "n": 3,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/belterra-galpao-triagem-quantitativos-integracao.json",
+              "sha256": "29bbc111fae5c1fbde0c65aab8a210d992fc9f032f2bf26ce6ac6c1cdb284a73"
+            },
+            "entradas": {
+              "caminho": "data/indep-belterra-galpao-triagem-quantitativos/chunks/indep-belterra-galpao-triagem-quantitativos-all.jsonl",
+              "sha256": "42e747373e966349bd21c55af96de2cb4c724e7db3b50c577817fce6e4d7ea87"
+            },
+            "gold": {
+              "caminho": "data/indep-belterra-galpao-triagem-quantitativos/gold/dataset_gold.json",
+              "sha256": "56d8c42c058bb171722618cd91c62f20b694a08b7b0c62b79fce82549bc6be39"
+            },
+            "ids": [
+              "ind-belterra-galpao-triagem-quant-p33-esgoto-02",
+              "ind-belterra-galpao-triagem-quant-p34-janelas-01",
+              "ind-belterra-galpao-triagem-quant-p34-portas-03"
+            ]
+          }
+        }
+      },
+      "cafelandia-industrial": {
+        "regiao": "Sul",
+        "tipo": "Industrial",
+        "origens": {
+          "memorial": {
+            "n": 43,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/cafelandia-industrial/memorial/entradas.jsonl",
+              "sha256": "67dedd895d1a51b2bd3fae125e34e614fcf4eb94076dddd1c60795a31917ae34"
+            },
+            "gold": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/cafelandia-industrial/memorial/gold.json",
+              "sha256": "2b64bed2ebe52f208d2c08da9faf49b5d441a2bb4261e9f1dacc4fa8a80b1e5e"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/cafelandia-industrial/memorial/integracao.json",
+              "sha256": "c74fe654e0adacecf5a628df1a3cc0ffa49f1c853d651cd4f03a9fd73351e1dc"
+            },
+            "ids": [
+              "ind-cafelandia-industrial-et-MET02-R20261129-PROTECAO-CORROSAO",
+              "ind-cafelandia-industrial-mem-S2_10-U06",
+              "ind-cafelandia-industrial-mem-S2_10-U07",
+              "ind-cafelandia-industrial-mem-S2_11-U02",
+              "ind-cafelandia-industrial-mem-S2_11-U03",
+              "ind-cafelandia-industrial-mem-S2_11-U04",
+              "ind-cafelandia-industrial-mem-S2_11-U06",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U02",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U03",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U04",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U06",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U07",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U08",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U09",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U11",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U12",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U13",
+              "ind-cafelandia-industrial-mem-S2_12_2_1-U15",
+              "ind-cafelandia-industrial-mem-S2_12_2_2-U01",
+              "ind-cafelandia-industrial-mem-S2_12_2_2-U03",
+              "ind-cafelandia-industrial-mem-S2_12_2_2-U04",
+              "ind-cafelandia-industrial-mem-S2_12_2_2-U05",
+              "ind-cafelandia-industrial-mem-S2_12_2_3-U02-DN100",
+              "ind-cafelandia-industrial-mem-S2_12_2_3-U03",
+              "ind-cafelandia-industrial-mem-S2_12_3_1-R20261129-FIXACAO-AF",
+              "ind-cafelandia-industrial-mem-S2_13_3-R20261129-CAIXA-EMBUTIDA",
+              "ind-cafelandia-industrial-mem-S2_13_6-U02",
+              "ind-cafelandia-industrial-mem-S2_13_7-U01",
+              "ind-cafelandia-industrial-mem-S2_13_7-U02",
+              "ind-cafelandia-industrial-mem-S2_13_7-U03",
+              "ind-cafelandia-industrial-mem-S2_13_8-U02",
+              "ind-cafelandia-industrial-mem-S2_13_9-U01",
+              "ind-cafelandia-industrial-mem-S2_13_9-U02",
+              "ind-cafelandia-industrial-mem-S2_14-U01",
+              "ind-cafelandia-industrial-mem-S2_14-U02",
+              "ind-cafelandia-industrial-mem-S2_14-U03",
+              "ind-cafelandia-industrial-mem-S2_14-U05",
+              "ind-cafelandia-industrial-mem-S2_15-U01",
+              "ind-cafelandia-industrial-mem-S2_15-U02",
+              "ind-cafelandia-industrial-mem-S2_6-U01",
+              "ind-cafelandia-industrial-mem-S2_6-U03",
+              "ind-cafelandia-industrial-mem-S2_6-U04",
+              "ind-cafelandia-industrial-mem-S2_7-U02"
+            ]
+          },
+          "quantitativos": {
+            "n": 50,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/cafelandia-industrial-quantitativos-integracao.json",
+              "sha256": "4e1625c41b7f84f6d6da3572f6c52024625d7443522085332889e6ed6bbbe0ce"
+            },
+            "entradas": {
+              "caminho": "data/indep-cafelandia-industrial-quantitativos/chunks/indep-cafelandia-industrial-quantitativos-all.jsonl",
+              "sha256": "4060fb39cd41cff400c731b6d87aaf7dba69f1850220cb65f5288d7e40c28c17"
+            },
+            "gold": {
+              "caminho": "data/indep-cafelandia-industrial-quantitativos/gold/dataset_gold.json",
+              "sha256": "014d35d761958505823efdfc6ab93decc96af779b70995cb4ed0b301f4986a04"
+            },
+            "ids": [
+              "indep-cafelandia-industrial-quant-eletrica01-03",
+              "indep-cafelandia-industrial-quant-eletrica01-04",
+              "indep-cafelandia-industrial-quant-eletrica01-10",
+              "indep-cafelandia-industrial-quant-eletrica01-14",
+              "indep-cafelandia-industrial-quant-eletrica01-15",
+              "indep-cafelandia-industrial-quant-eletrica01-17",
+              "indep-cafelandia-industrial-quant-eletrica01-19",
+              "indep-cafelandia-industrial-quant-eletrica01-22",
+              "indep-cafelandia-industrial-quant-eletrica01-23",
+              "indep-cafelandia-industrial-quant-eletrica01-24",
+              "indep-cafelandia-industrial-quant-eletrica01-25",
+              "indep-cafelandia-industrial-quant-eletrica01-33",
+              "indep-cafelandia-industrial-quant-eletrica01-37",
+              "indep-cafelandia-industrial-quant-eletrica01-38",
+              "indep-cafelandia-industrial-quant-eletrica01-40",
+              "indep-cafelandia-industrial-quant-eletrica01-41",
+              "indep-cafelandia-industrial-quant-hidro-01",
+              "indep-cafelandia-industrial-quant-hidro-02",
+              "indep-cafelandia-industrial-quant-hidro-03",
+              "indep-cafelandia-industrial-quant-hidro-08",
+              "indep-cafelandia-industrial-quant-hidro-15",
+              "indep-cafelandia-industrial-quant-hidro-24",
+              "indep-cafelandia-industrial-quant-hidro-30",
+              "indep-cafelandia-industrial-quant-hidro-34",
+              "indep-cafelandia-industrial-quant-hidro-35",
+              "indep-cafelandia-industrial-quant-hidro-36",
+              "indep-cafelandia-industrial-quant-hidro-43",
+              "indep-cafelandia-industrial-quant-hidro-45",
+              "indep-cafelandia-industrial-quant-hidro-46",
+              "indep-cafelandia-industrial-quant-hidro-47",
+              "indep-cafelandia-industrial-quant-hidro-48",
+              "indep-cafelandia-industrial-quant-hidro-49",
+              "indep-cafelandia-industrial-quant-hidro-50",
+              "indep-cafelandia-industrial-quant-hidro-51",
+              "indep-cafelandia-industrial-quant-hidro-53",
+              "indep-cafelandia-industrial-quant-hidro-54",
+              "indep-cafelandia-industrial-quant-hidro-56",
+              "indep-cafelandia-industrial-quant-hidro-57",
+              "indep-cafelandia-industrial-quant-hidro-58",
+              "indep-cafelandia-industrial-quant-hidro-59",
+              "indep-cafelandia-industrial-quant-hidro-60",
+              "indep-cafelandia-industrial-quant-hidro-61",
+              "indep-cafelandia-industrial-quant-hidro-64",
+              "indep-cafelandia-industrial-quant-hidro-65",
+              "indep-cafelandia-industrial-quant-hidro-t01",
+              "indep-cafelandia-industrial-quant-hidro-t02",
+              "indep-cafelandia-industrial-quant-hidro-t03",
+              "indep-cafelandia-industrial-quant-hidro-t04",
+              "indep-cafelandia-industrial-quant-hidro-t08",
+              "indep-cafelandia-industrial-quant-hidro-t09"
+            ]
+          }
+        }
+      },
+      "campo-grande-usf-lar": {
+        "regiao": "Centro-Oeste",
+        "tipo": "Hospitalar",
+        "origens": {
+          "memorial": {
+            "n": 1,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/campo-grande-usf-lar-memorial-integracao.json",
+              "sha256": "a10a5bae87b70c69d043482ab4d64b65bd1eac9764f003765a0c25d9be313233"
+            },
+            "entradas": {
+              "caminho": "data/indep-campo-grande-usf-lar-memorial/chunks/indep-campo-grande-usf-lar-memorial-all.jsonl",
+              "sha256": "a9edff4b912790e29c71d0aff695e99a72e28c645b468768176a79179715ab6d"
+            },
+            "gold": {
+              "caminho": "data/indep-campo-grande-usf-lar-memorial/gold/dataset_gold.json",
+              "sha256": "fc19536585d9a6602c28863fdfc61028bb16be2b02ef46500c566ed6a65a7525"
+            },
+            "ids": [
+              "indep-campo-grande-usf-lar-memorial-p038-piso-granilite"
+            ]
+          },
+          "quantitativos": {
+            "n": 1,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/campo-grande-usf-lar-quantitativos-integracao.json",
+              "sha256": "eb7722ad85f7bfc824b16f772b37c3a0c1a2dc7498520a589741f9b51d12e8d6"
+            },
+            "entradas": {
+              "caminho": "data/indep-campo-grande-usf-lar-quantitativos/chunks/indep-campo-grande-usf-lar-quantitativos-all.jsonl",
+              "sha256": "cf585ad6674102c16dd789b159fa0c0ac52844460dca156b54c60b8315c439b8"
+            },
+            "gold": {
+              "caminho": "data/indep-campo-grande-usf-lar-quantitativos/gold/dataset_gold.json",
+              "sha256": "1de7689ec0c460db5e602725a87b06388076ed9e2537ae240f6931ad83a99008"
+            },
+            "ids": [
+              "indep-campo-grande-usf-lar-quantitativos-p007-lampada"
+            ]
+          }
+        }
+      },
+      "cardeal-casas": {
+        "regiao": "Nordeste",
+        "tipo": "Residencial",
+        "origens": {
+          "memorial": {
+            "n": 17,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/cardeal-casas-memorial-integracao.json",
+              "sha256": "f3d7de4e0c78fae1c725a6a644a23275d3682f5862abe0bf0d952a146200691a"
+            },
+            "entradas": {
+              "caminho": "data/indep-cardeal-casas-memorial/chunks/indep-cardeal-casas-memorial-all.jsonl",
+              "sha256": "e333959ceacd088f2d7ae852b0195df6cb3a313247f0b05081bd49f5f43e6317"
+            },
+            "gold": {
+              "caminho": "data/indep-cardeal-casas-memorial/gold/dataset_gold.json",
+              "sha256": "d7af9ebab460cb06bffe736105913b5bd4d919ba1ada0b0048c18ed22a00f470"
+            },
+            "ids": [
+              "ind-cardeal-casas-mem-S10_1-U01",
+              "ind-cardeal-casas-mem-S10_1-U02",
+              "ind-cardeal-casas-mem-S10_2-U01",
+              "ind-cardeal-casas-mem-S10_2-U02",
+              "ind-cardeal-casas-mem-S10_2-U03",
+              "ind-cardeal-casas-mem-S10_2-U04",
+              "ind-cardeal-casas-mem-S11-U01",
+              "ind-cardeal-casas-mem-S11-U02",
+              "ind-cardeal-casas-mem-S11-U03",
+              "ind-cardeal-casas-mem-S11-U05",
+              "ind-cardeal-casas-mem-S11-U06",
+              "ind-cardeal-casas-mem-S11-U07",
+              "ind-cardeal-casas-mem-S11-U08",
+              "ind-cardeal-casas-mem-S11-U09",
+              "ind-cardeal-casas-mem-S5_1-U01",
+              "ind-cardeal-casas-mem-S5_3-U01",
+              "ind-cardeal-casas-mem-S5_5-U02"
+            ]
+          },
+          "quantitativos": {
+            "n": 2,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/cardeal-casas-quantitativos-integracao.json",
+              "sha256": "3a0ad02aea0f66be10f389db16092ff4a65196f4009dc70e8b4c3821542df760"
+            },
+            "entradas": {
+              "caminho": "data/indep-cardeal-casas-quantitativos/chunks/indep-cardeal-casas-quantitativos-all.jsonl",
+              "sha256": "975db1f0b4992770ef4053dc36e4d12fdaacfca72c7ec4b8f09723da0b64b44d"
+            },
+            "gold": {
+              "caminho": "data/indep-cardeal-casas-quantitativos/gold/dataset_gold.json",
+              "sha256": "05641049e2a0fb1529eac3beb13a62cccbd60ee7a014e723defc3157a5c3655e"
+            },
+            "ids": [
+              "ind-cardeal-casas-ele-Q04",
+              "ind-cardeal-casas-hid-Q03"
+            ]
+          }
+        }
+      },
+      "castanheira-feira": {
+        "regiao": "Centro-Oeste",
+        "tipo": "Comercial",
+        "origens": {
+          "memorial": {
+            "n": 4,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/castanheira-feira-memorial-integracao.json",
+              "sha256": "7a04850a4ae7439521566d1d24374d34d8e5718fe4b15834fa58bf412ca876d5"
+            },
+            "entradas": {
+              "caminho": "data/indep-castanheira-feira-memorial/chunks/indep-castanheira-feira-memorial-all.jsonl",
+              "sha256": "37ceb7b862330683040d70b5dbb85f6777e9f1fe435f257acec88fc45b4c4a40"
+            },
+            "gold": {
+              "caminho": "data/indep-castanheira-feira-memorial/gold/dataset_gold.json",
+              "sha256": "52dd185a4f6bf7065e499d3162591e11d0dbe7de022b87d04c1a085b49624502"
+            },
+            "ids": [
+              "indep-castanheira-feira-mem-p013-S10-9-U01",
+              "indep-castanheira-feira-mem-p017-S17-4-U01",
+              "indep-castanheira-feira-mem-p017-S17-5-U01",
+              "indep-castanheira-feira-mem-p032-S28-4-U01"
+            ]
+          },
+          "quantitativos": {
+            "n": 1,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/castanheira-feira-quantitativos-integracao.json",
+              "sha256": "5942436ab89ebfd5c2fdc05cb0bd4440492055e5571e7470811b765fabd7e638"
+            },
+            "entradas": {
+              "caminho": "data/indep-castanheira-feira-quantitativos/chunks/indep-castanheira-feira-quantitativos-all.jsonl",
+              "sha256": "9033c672fc63d062f4fe68d5f32fc89bf229fac0c37bc71cff12d732481174c9"
+            },
+            "gold": {
+              "caminho": "data/indep-castanheira-feira-quantitativos/gold/dataset_gold.json",
+              "sha256": "b0daf2f77406c7e4b1ce4dd606ab3861fd89ef699b2d7bab0f4eb5d805c601b9"
+            },
+            "ids": [
+              "IND-CASTANHEIRA-QUANT-E014"
+            ]
+          }
+        }
+      },
+      "criciuma-escola": {
+        "regiao": "Sul",
+        "tipo": "Educacional",
+        "origens": {
+          "memorial": {
+            "n": 39,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/criciuma-escola/memorial/entradas.jsonl",
+              "sha256": "b4c1800fdd44087a6de0d1a6da5ab0b6940b8ea7dc3cb6434526974d674063e4"
+            },
+            "gold": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/criciuma-escola/memorial/gold.json",
+              "sha256": "19212e76d6220e0bb7cb7943eb0893413b9816f5b55241a30c0d4c34c2da6c98"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/criciuma-escola/memorial/integracao.json",
+              "sha256": "3d2e7befba70792175eff6e8fa652566864afe9783fff8294a2418d5457d14da"
+            },
+            "ids": [
+              "ind-criciuma-escola-mem-R20261129-DISPENSER-SABONETE",
+              "ind-criciuma-escola-mem-R20261129-DISPENSER-TOALHA",
+              "indep-criciuma-escola-mem-P056-U01",
+              "indep-criciuma-escola-mem-P087-U01",
+              "indep-criciuma-escola-mem-P102-U01",
+              "indep-criciuma-escola-mem-P114-U01",
+              "indep-criciuma-escola-mem-P152-U01",
+              "indep-criciuma-escola-mem-P249-U01",
+              "indep-criciuma-escola-mem-P283-U01",
+              "indep-criciuma-escola-mem-P337-U01",
+              "indep-criciuma-escola-mem-P373-L01",
+              "indep-criciuma-escola-mem-P373-L02",
+              "indep-criciuma-escola-mem-P380-U01",
+              "indep-criciuma-escola-mem-P469-U02",
+              "indep-criciuma-escola-mem-P469-U03",
+              "indep-criciuma-escola-mem-P470-U02",
+              "indep-criciuma-escola-mem-P470-U04",
+              "indep-criciuma-escola-mem-P481-U01-BOIA",
+              "indep-criciuma-escola-mem-P481-U01-ESFERA",
+              "indep-criciuma-escola-mem-P496-U01",
+              "indep-criciuma-escola-mem-P513-U01-CURVA-PVC60",
+              "indep-criciuma-escola-mem-P513-U01-TE-PVC60",
+              "indep-criciuma-escola-mem-P514-U01",
+              "indep-criciuma-escola-mem-P515-U01",
+              "indep-criciuma-escola-mem-P516-U01-TE63",
+              "indep-criciuma-escola-mem-P522-U01",
+              "indep-criciuma-escola-mem-P522-U01-TE75",
+              "indep-criciuma-escola-mem-P525-U01",
+              "indep-criciuma-escola-mem-P600-U01",
+              "indep-criciuma-escola-mem-P724-U01-FORRO",
+              "indep-criciuma-escola-mem-P735-U01",
+              "indep-criciuma-escola-mem-P737-U01",
+              "indep-criciuma-escola-mem-P739-U01",
+              "indep-criciuma-escola-mem-P742-U01",
+              "indep-criciuma-escola-mem-P756-U03",
+              "indep-criciuma-escola-mem-P758-U05",
+              "indep-criciuma-escola-mem-P758-U06",
+              "indep-criciuma-escola-mem-P758-U07",
+              "indep-criciuma-escola-mem-P758-U08"
+            ]
+          },
+          "quantitativos": {
+            "n": 1,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/criciuma-escola-quantitativos-integracao.json",
+              "sha256": "327aff026e2aec9e9ff3f4f0f98fa83606fffcdaa336dc24ce20de1be4a14469"
+            },
+            "entradas": {
+              "caminho": "data/indep-criciuma-escola-quantitativos/chunks/indep-criciuma-escola-quantitativos-all.jsonl",
+              "sha256": "dd6f01015d2cb1339c94291a10b231657888a7f913c4d1589d33a73bdc070914"
+            },
+            "gold": {
+              "caminho": "data/indep-criciuma-escola-quantitativos/gold/dataset_gold.json",
+              "sha256": "a342dd03d8142fb8c252879c029c3a26079920722cd9712ff1129bd299bdb287"
+            },
+            "ids": [
+              "indep-criciuma-escola-quant-urb-p004-estacionamento"
+            ]
+          }
+        }
+      },
+      "curitiba-ceasa-flores": {
+        "regiao": "Sul",
+        "tipo": "Comercial",
+        "origens": {
+          "memorial": {
+            "n": 27,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/curitiba-ceasa-flores/memorial/entradas.jsonl",
+              "sha256": "6216610253cb86f6e05020fb0f864c9baa5d3fe21be9a9862c9156413f5169c0"
+            },
+            "gold": {
+              "caminho": "data/indep-curitiba-ceasa-flores-memorial/gold/dataset_gold.json",
+              "sha256": "7ba60dc2a527c72aaf341af6e8ccbea8bd30e2f6abc9b4efd1212a6c7018967a"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/curitiba-ceasa-flores/memorial/integracao.json",
+              "sha256": "5028eb5acaf3bd8204b477e17ce8cf8fb16bac6668cb1d4a250b5de6e0175ce4"
+            },
+            "ids": [
+              "ind-curitiba-ceasa-flores-mem-S4_31-P01",
+              "ind-curitiba-ceasa-flores-mem-S4_31-U02",
+              "ind-curitiba-ceasa-flores-mem-S4_35-P01",
+              "ind-curitiba-ceasa-flores-mem-S4_35-U01",
+              "ind-curitiba-ceasa-flores-mem-S4_36-P01",
+              "ind-curitiba-ceasa-flores-mem-S4_37-U01",
+              "ind-curitiba-ceasa-flores-mem-S4_37-U02",
+              "ind-curitiba-ceasa-flores-mem-S4_38-U01",
+              "ind-curitiba-ceasa-flores-mem-S4_38-U04",
+              "ind-curitiba-ceasa-flores-mem-S4_39-U01",
+              "ind-curitiba-ceasa-flores-mem-S4_39-U02",
+              "ind-curitiba-ceasa-flores-mem-S4_40-U01",
+              "ind-curitiba-ceasa-flores-mem-S4_40-U03",
+              "ind-curitiba-ceasa-flores-mem-S4_40-U06",
+              "ind-curitiba-ceasa-flores-mem-S4_40-U07",
+              "ind-curitiba-ceasa-flores-mem-S4_40-U09",
+              "ind-curitiba-ceasa-flores-mem-S4_41-U03",
+              "ind-curitiba-ceasa-flores-mem-S4_41-U04",
+              "ind-curitiba-ceasa-flores-mem-S4_41-U07",
+              "ind-curitiba-ceasa-flores-mem-S4_42-U03",
+              "ind-curitiba-ceasa-flores-mem-S4_43-U01",
+              "ind-curitiba-ceasa-flores-mem-S4_44-U02",
+              "ind-curitiba-ceasa-flores-mem-S4_44-U03",
+              "ind-curitiba-ceasa-flores-mem-S4_48_2_1-U01",
+              "ind-curitiba-ceasa-flores-mem-S4_48_4_2-P01",
+              "ind-curitiba-ceasa-flores-mem-S4_48_4_3-P01",
+              "ind-curitiba-ceasa-flores-mem-S4_48_4_4-U02"
+            ]
+          },
+          "quantitativos": {
+            "n": 15,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/curitiba-ceasa-flores/quantitativos/entradas.jsonl",
+              "sha256": "1ff5729131a771f974ba22618a770893a3113fd41b050d00853040a4c04d52c5"
+            },
+            "gold": {
+              "caminho": "data/indep-curitiba-ceasa-flores-quantitativos/gold/dataset_gold.json",
+              "sha256": "38a53132e01657ebec305389eccf7b22988232478e8481ffeaa19b4cda9ee8b7"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/curitiba-ceasa-flores/quantitativos/integracao.json",
+              "sha256": "6cba4a41540e9c87cc6bf3315b04c5dfe46a5f29b9299bf0463c79c5a85ac57b"
+            },
+            "ids": [
+              "indep-curitiba-ceasa-flores-quant-apoio-p01-l24",
+              "indep-curitiba-ceasa-flores-quant-apoio-p01-l30",
+              "indep-curitiba-ceasa-flores-quant-apoio-p01-l36",
+              "indep-curitiba-ceasa-flores-quant-apoio-p02-l46",
+              "indep-curitiba-ceasa-flores-quant-apoio-p02-l61",
+              "indep-curitiba-ceasa-flores-quant-apoio-p03-l01",
+              "indep-curitiba-ceasa-flores-quant-apoio-p03-l21",
+              "indep-curitiba-ceasa-flores-quant-apoio-p03-l58",
+              "indep-curitiba-ceasa-flores-quant-apoio-p05-l35",
+              "indep-curitiba-ceasa-flores-quant-apoio-p05-l40",
+              "indep-curitiba-ceasa-flores-quant-apoio-p05-l57",
+              "indep-curitiba-ceasa-flores-quant-apoio-p05-l62",
+              "indep-curitiba-ceasa-flores-quant-apoio-p05-l65",
+              "indep-curitiba-ceasa-flores-quant-pavilhao-p03-l41",
+              "indep-curitiba-ceasa-flores-quant-pavilhao-p04-l30"
+            ]
+          }
+        }
+      },
+      "gentio-do-ouro-mercado": {
+        "regiao": "Nordeste",
+        "tipo": "Comercial",
+        "origens": {
+          "memorial": {
+            "n": 12,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/gentio-do-ouro-mercado-memorial-integracao.json",
+              "sha256": "a97a8323f35f653d43acd341513a27ebd32fe38146c776ac809a7898b293fb5c"
+            },
+            "entradas": {
+              "caminho": "data/indep-gentio-do-ouro-mercado-memorial/chunks/indep-gentio-do-ouro-mercado-memorial-all.jsonl",
+              "sha256": "0c6cc807d22e8a8a282df7f3eb9ac23b53d11ce82d7f391dbaa4045c3c7ee6fc"
+            },
+            "gold": {
+              "caminho": "data/indep-gentio-do-ouro-mercado-memorial/gold/dataset_gold.json",
+              "sha256": "a241fa35505f540a06c714ec26b6349a05c5b77241f6a5e9eebe0635da40e933"
+            },
+            "ids": [
+              "indep-gentio-do-ouro-mercado-mem-p007-S4-2-U02",
+              "indep-gentio-do-ouro-mercado-mem-p008-S4-6-U01",
+              "indep-gentio-do-ouro-mercado-mem-p008-S4-6-U02",
+              "indep-gentio-do-ouro-mercado-mem-p008-S4-6-U03",
+              "indep-gentio-do-ouro-mercado-mem-p008-S4-6-U04",
+              "indep-gentio-do-ouro-mercado-mem-p011-S10-0-U04",
+              "indep-gentio-do-ouro-mercado-mem-p011-S11-0-U01",
+              "indep-gentio-do-ouro-mercado-mem-p011-S12-0-U01",
+              "indep-gentio-do-ouro-mercado-mem-p011-S9-0-U02",
+              "indep-gentio-do-ouro-mercado-mem-p012-S13-0-U03",
+              "indep-gentio-do-ouro-mercado-mem-p012-S15-0-2-U02",
+              "indep-gentio-do-ouro-mercado-mem-p012-S15-0-2-U03"
+            ]
+          },
+          "quantitativos": {
+            "n": 7,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/gentio-do-ouro-mercado-quantitativos-integracao.json",
+              "sha256": "1933b32a2e2037223b475334fc437e5ef849be3d6f7c9b0850a56ed058f66b2d"
+            },
+            "entradas": {
+              "caminho": "data/indep-gentio-do-ouro-mercado-quantitativos/chunks/indep-gentio-do-ouro-mercado-quantitativos-all.jsonl",
+              "sha256": "a0a122bffd279f2e9353ca22dae7c1a6d5921dd1c6551d9b0ac2a86b668b3ebd"
+            },
+            "gold": {
+              "caminho": "data/indep-gentio-do-ouro-mercado-quantitativos/gold/dataset_gold.json",
+              "sha256": "aba7d1ecfbead68f888de2edb5347eca17edab6f9e207df8dbc3cc9b49d6ee51"
+            },
+            "ids": [
+              "indep-gentio-do-ouro-mercado-quant-p012-01",
+              "indep-gentio-do-ouro-mercado-quant-p012-02",
+              "indep-gentio-do-ouro-mercado-quant-p012-03",
+              "indep-gentio-do-ouro-mercado-quant-p012-04",
+              "indep-gentio-do-ouro-mercado-quant-p012-05",
+              "indep-gentio-do-ouro-mercado-quant-p012-06",
+              "indep-gentio-do-ouro-mercado-quant-p012-07"
+            ]
+          }
+        }
+      },
+      "itapuranga-casas": {
+        "regiao": "Centro-Oeste",
+        "tipo": "Residencial",
+        "origens": {
+          "memorial": {
+            "n": 13,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/itapuranga-casas/memorial/entradas.jsonl",
+              "sha256": "d9f06ead03d2edbea2fdd28a87dd8b89f1759dc3eb9eeeb7e5557b466ff6bebc"
+            },
+            "gold": {
+              "caminho": "data/indep-itapuranga-casas-memorial/gold/dataset_gold.json",
+              "sha256": "bb5cc73b0c620ad931725b45afd99281ad533dc265ba2212f65a80ecaf6a5f09"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/itapuranga-casas/memorial/integracao.json",
+              "sha256": "6f85ea1379ff77e5a2f8c8162850025e33174f9792d8989db498cede6a0ece27"
+            },
+            "ids": [
+              "ind-itapuranga-casas-mem-P017-U01",
+              "ind-itapuranga-casas-mem-P034-U02",
+              "ind-itapuranga-casas-mem-P049-U01",
+              "ind-itapuranga-casas-mem-P053-U01",
+              "ind-itapuranga-casas-mem-P060-U01",
+              "ind-itapuranga-casas-mem-P061-U01",
+              "ind-itapuranga-casas-mem-P062-U02",
+              "ind-itapuranga-casas-mem-P064-U02",
+              "ind-itapuranga-casas-mem-P079-U01",
+              "ind-itapuranga-casas-mem-P080-U01",
+              "ind-itapuranga-casas-mem-P093-U01",
+              "ind-itapuranga-casas-mem-P097-U01",
+              "ind-itapuranga-casas-mem-P104-U01"
+            ]
+          },
+          "quantitativos": {
+            "n": 23,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/itapuranga-casas/quantitativos/entradas.jsonl",
+              "sha256": "f98a220d95a03d616afaf75005e7f809375052caee82c9a09f6bdf4979010379"
+            },
+            "gold": {
+              "caminho": "data/indep-itapuranga-casas-quantitativos/gold/dataset_gold.json",
+              "sha256": "9be4355e67ea8e462eeb5fe367dcbfe1617802079e53f2c2c6b898d8dde84347"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/itapuranga-casas/quantitativos/integracao.json",
+              "sha256": "3634cd4606d87b812138551e59a19c3121cd9938c5849ee3e1686c4eae324866"
+            },
+            "ids": [
+              "indep-itapuranga-casas-quant-eletrica-EL08",
+              "indep-itapuranga-casas-quant-eletrica-EL09",
+              "indep-itapuranga-casas-quant-eletrica-EL10",
+              "indep-itapuranga-casas-quant-eletrica-EL11",
+              "indep-itapuranga-casas-quant-eletrica-EL12",
+              "indep-itapuranga-casas-quant-eletrica-EL13",
+              "indep-itapuranga-casas-quant-eletrica-EL14",
+              "indep-itapuranga-casas-quant-eletrica-EL17",
+              "indep-itapuranga-casas-quant-eletrica-EL18",
+              "indep-itapuranga-casas-quant-eletrica-EL19",
+              "indep-itapuranga-casas-quant-eletrica-EL20",
+              "indep-itapuranga-casas-quant-hidro-CT04",
+              "indep-itapuranga-casas-quant-hidro-CT07",
+              "indep-itapuranga-casas-quant-hidro-CT11",
+              "indep-itapuranga-casas-quant-hidro-CT14",
+              "indep-itapuranga-casas-quant-hidro-CT15",
+              "indep-itapuranga-casas-quant-hidro-PE03",
+              "indep-itapuranga-casas-quant-hidro-PE04",
+              "indep-itapuranga-casas-quant-hidro-PE08",
+              "indep-itapuranga-casas-quant-hidro-PE10",
+              "indep-itapuranga-casas-quant-hidro-PE13",
+              "indep-itapuranga-casas-quant-hidro-PE17",
+              "indep-itapuranga-casas-quant-hidro-PE18"
+            ]
+          }
+        }
+      },
+      "jaragua-sede": {
+        "regiao": "Sul",
+        "tipo": "Institucional",
+        "origens": {
+          "memorial": {
+            "n": 18,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/jaragua-sede-memorial-integracao.json",
+              "sha256": "ee5d4c3179ea8464af93a45c0bc7b98b7ec0db8888be85a4d9a595ca1eec2b3d"
+            },
+            "entradas": {
+              "caminho": "data/indep-jaragua-sede-memorial/chunks/indep-jaragua-sede-memorial-all.jsonl",
+              "sha256": "de7825a86cf14d7cec033a2f322b7fd0865b5f30823524188c84512000af17c6"
+            },
+            "gold": {
+              "caminho": "data/indep-jaragua-sede-memorial/gold/dataset_gold.json",
+              "sha256": "5a078610f308c405cd883187069d9d04666d64a6152688d5149d147449eb92b9"
+            },
+            "ids": [
+              "indep-jaragua-sede-mem-P025-U01",
+              "indep-jaragua-sede-mem-P178-U01",
+              "indep-jaragua-sede-mem-P186-U01",
+              "indep-jaragua-sede-mem-P316-U01",
+              "indep-jaragua-sede-mem-P316-U02",
+              "indep-jaragua-sede-mem-P325-U01",
+              "indep-jaragua-sede-mem-P325-U02",
+              "indep-jaragua-sede-mem-P328-U01",
+              "indep-jaragua-sede-mem-P345-U01",
+              "indep-jaragua-sede-mem-P348-U01",
+              "indep-jaragua-sede-mem-P367-U01",
+              "indep-jaragua-sede-mem-P460-U01",
+              "indep-jaragua-sede-mem-P461-U01",
+              "indep-jaragua-sede-mem-P566-U01",
+              "indep-jaragua-sede-mem-P566-U02",
+              "indep-jaragua-sede-mem-P574-U01",
+              "indep-jaragua-sede-mem-P574-U02",
+              "indep-jaragua-sede-mem-P678-U01"
+            ]
+          },
+          "quantitativos": {
+            "n": 1,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/jaragua-sede-quantitativos-integracao.json",
+              "sha256": "448a3adedee9c5b908ff990537b1e999d93672563b9f8c18a4b77681ce1f227d"
+            },
+            "entradas": {
+              "caminho": "data/indep-jaragua-sede-quantitativos/chunks/indep-jaragua-sede-quantitativos-all.jsonl",
+              "sha256": "2bd2b521eac60a15b2bd17631194362565f07fc8608c84e5e3e4f5854678bfb7"
+            },
+            "gold": {
+              "caminho": "data/indep-jaragua-sede-quantitativos/gold/dataset_gold.json",
+              "sha256": "b463001251fcf5182e6392bbbcc85f2c57bf826656d1fc6e327f97b96d4c1cb8"
+            },
+            "ids": [
+              "indep-jaragua-sede-quant-sint-p035-16-2-6"
+            ]
+          }
+        }
+      },
+      "joinville-cubatao-ubs": {
+        "regiao": "Sul",
+        "tipo": "Hospitalar",
+        "origens": {
+          "memorial": {
+            "n": 22,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/joinville-cubatao-ubs/memorial/entradas.jsonl",
+              "sha256": "87482c99a493e7fe263a684679d5c4cd0976de1efc2d1176857e54c483db9373"
+            },
+            "gold": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/joinville-cubatao-ubs/memorial/gold.json",
+              "sha256": "78dc34920785b112c53f0c27b6eee45e778f002dbd7e18418f6b8ef3cb0ba5af"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/joinville-cubatao-ubs/memorial/integracao.json",
+              "sha256": "e44cfe91519905cd857f35b3614e3631f679cd76b228ca40c632421bd6f8a5a2"
+            },
+            "ids": [
+              "ind-joinville-cubatao-ubs-mem-R20261129-PISO-TATIL-ALERTA-COLADO",
+              "ind-joinville-cubatao-ubs-mem-S4_11_3-P01",
+              "ind-joinville-cubatao-ubs-mem-S4_11_3-P02",
+              "ind-joinville-cubatao-ubs-mem-S4_11_3-P03",
+              "ind-joinville-cubatao-ubs-mem-S4_11_4-P01",
+              "ind-joinville-cubatao-ubs-mem-S4_11_4-P02",
+              "ind-joinville-cubatao-ubs-mem-S4_11_4-P03",
+              "ind-joinville-cubatao-ubs-mem-S4_11_4-P04",
+              "ind-joinville-cubatao-ubs-mem-S4_11_4-P05",
+              "ind-joinville-cubatao-ubs-mem-S4_11_4-P06",
+              "ind-joinville-cubatao-ubs-mem-S4_11_4-P07",
+              "ind-joinville-cubatao-ubs-mem-S4_11_4-P08",
+              "ind-joinville-cubatao-ubs-mem-S4_12_2-P01",
+              "ind-joinville-cubatao-ubs-mem-S4_7_2_3-P01",
+              "ind-joinville-cubatao-ubs-mem-S4_7_2_3-P02",
+              "ind-joinville-cubatao-ubs-mem-S4_7_3_1-P01",
+              "ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01",
+              "ind-joinville-cubatao-ubs-mem-S4_7_3_2-P03",
+              "ind-joinville-cubatao-ubs-mem-S4_7_3_2-P04",
+              "ind-joinville-cubatao-ubs-mem-S4_7_3_6-P01",
+              "ind-joinville-cubatao-ubs-mem-S4_7_3_7-P01",
+              "ind-joinville-cubatao-ubs-mem-S4_7_3_8-P01"
+            ]
+          },
+          "quantitativos": {
+            "n": 3,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/joinville-cubatao-ubs-quantitativos-integracao.json",
+              "sha256": "c4dff3c2b9555f55ff7619834a70f99341905bea420509a46f5249d247d00a49"
+            },
+            "entradas": {
+              "caminho": "data/indep-joinville-cubatao-ubs-quantitativos/chunks/indep-joinville-cubatao-ubs-quantitativos-all.jsonl",
+              "sha256": "f4210b9037347e840bd35b6cc78e2f7703184b02b972006a3cc37d87d30ca462"
+            },
+            "gold": {
+              "caminho": "data/indep-joinville-cubatao-ubs-quantitativos/gold/dataset_gold.json",
+              "sha256": "a56c41a2bef38d7bdf40dd9c5c654b9c5c98e64bc67adc7f34ca2c381fd2dff4"
+            },
+            "ids": [
+              "indep-joinville-cubatao-quant-arq-p016-J10",
+              "indep-joinville-cubatao-quant-arq-p016-J11",
+              "indep-joinville-cubatao-quant-arq-p016-J8"
+            ]
+          }
+        }
+      },
+      "leme-paco": {
+        "regiao": "Sudeste",
+        "tipo": "Institucional",
+        "origens": {
+          "memorial": {
+            "n": 54,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/leme-paco/memorial/entradas.jsonl",
+              "sha256": "e237440ca8e79dd92e0b0ce63c51390abdcb50cd351a09714b574aa3d7a7e8a0"
+            },
+            "gold": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/leme-paco/memorial/gold.json",
+              "sha256": "073e8d888942edefa7f1c44a4c81851d19dee3d6134d7b335d88d9cd4e671029"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/leme-paco/memorial/integracao.json",
+              "sha256": "cabc1ddaa6a08c262a9a7f178d71a1f57e976a17a9406efcc5b6ccca1cd3e619"
+            },
+            "ids": [
+              "ind-leme-paco-mem-S3_10-U01",
+              "ind-leme-paco-mem-S3_11-U01",
+              "ind-leme-paco-mem-S3_11-U02",
+              "ind-leme-paco-mem-S3_11-U03",
+              "ind-leme-paco-mem-S3_11-U05",
+              "ind-leme-paco-mem-S3_11-U06",
+              "ind-leme-paco-mem-S3_11-U08",
+              "ind-leme-paco-mem-S3_11-U09",
+              "ind-leme-paco-mem-S3_11-U10",
+              "ind-leme-paco-mem-S3_11-U11",
+              "ind-leme-paco-mem-S3_11-U12",
+              "ind-leme-paco-mem-S3_11-U13",
+              "ind-leme-paco-mem-S3_11-U15",
+              "ind-leme-paco-mem-S3_11-U16",
+              "ind-leme-paco-mem-S3_11-U17",
+              "ind-leme-paco-mem-S3_11-U18",
+              "ind-leme-paco-mem-S3_12-U01",
+              "ind-leme-paco-mem-S3_12-U02",
+              "ind-leme-paco-mem-S3_12-U09",
+              "ind-leme-paco-mem-S3_12-U11",
+              "ind-leme-paco-mem-S3_14-U01",
+              "ind-leme-paco-mem-S3_15-U01",
+              "ind-leme-paco-mem-S3_15-U03",
+              "ind-leme-paco-mem-S3_15-U05",
+              "ind-leme-paco-mem-S3_15-U06",
+              "ind-leme-paco-mem-S3_15-U07",
+              "ind-leme-paco-mem-S3_3-U01",
+              "ind-leme-paco-mem-S3_3-U04",
+              "ind-leme-paco-mem-S3_3-U05",
+              "ind-leme-paco-mem-S3_5-U01",
+              "ind-leme-paco-mem-S3_5-U02",
+              "ind-leme-paco-mem-S3_5-U03",
+              "ind-leme-paco-mem-S3_6-U02",
+              "ind-leme-paco-mem-S3_6-U03",
+              "ind-leme-paco-mem-S3_6-U07",
+              "ind-leme-paco-mem-S3_6-U11",
+              "ind-leme-paco-mem-S3_6-U12",
+              "ind-leme-paco-mem-S3_7-U02",
+              "ind-leme-paco-mem-S3_8-U01",
+              "ind-leme-paco-mem-S3_8-U02",
+              "ind-leme-paco-mem-S3_8-U04",
+              "ind-leme-paco-mem-S3_8-U05",
+              "ind-leme-paco-mem-S3_8-U08",
+              "ind-leme-paco-mem-S3_8-U10",
+              "ind-leme-paco-mem-S3_8-U11",
+              "ind-leme-paco-mem-S3_8-U12",
+              "ind-leme-paco-mem-S3_8-U13",
+              "ind-leme-paco-mem-S3_9-U11",
+              "ind-leme-paco-mem-S3_9-U12",
+              "ind-leme-paco-mem-S5_2_4-C20261129-IMPRIMACAO",
+              "ind-leme-paco-mem-S5_2_7-C20261129-PAVER",
+              "ind-leme-paco-mem-S5_3_3-C20261129-CAIXA",
+              "ind-leme-paco-mem-S5_3_3-C20261129-LUMINARIA",
+              "ind-leme-paco-mem-S5_3_3-C20261129-POSTE"
+            ]
+          },
+          "quantitativos": {
+            "n": 2,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/leme-paco-quantitativos-integracao.json",
+              "sha256": "3037013484c105b7548fa68da3dc596c6312b8a2485c3f8ac30b338cde276681"
+            },
+            "entradas": {
+              "caminho": "data/indep-leme-paco-quantitativos/chunks/indep-leme-paco-quantitativos-all.jsonl",
+              "sha256": "0bdc061d30dede2e1e1c68c49c6e45efa23b44d2fdcfc8b92f82916f48d178d8"
+            },
+            "gold": {
+              "caminho": "data/indep-leme-paco-quantitativos/gold/dataset_gold.json",
+              "sha256": "4bb26fdfbd3c740a55253804680446a185561fd404a6383e197b06ce0c2d96ef"
+            },
+            "ids": [
+              "indep-leme-paco-quant-p012-01",
+              "indep-leme-paco-quant-p012-02"
+            ]
+          }
+        }
+      },
+      "lins-escola": {
+        "regiao": "Sudeste",
+        "tipo": "Educacional",
+        "origens": {
+          "memorial": {
+            "n": 16,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/lins-escola/memorial/entradas.jsonl",
+              "sha256": "53acbba1834925c80b73c32d76367b719c0c1d6c4d2b3c3438731986aa86ac2f"
+            },
+            "gold": {
+              "caminho": "data/indep-lins-escola-memorial/gold/dataset_gold.json",
+              "sha256": "b5ee1358df624fc6275b7b3ce30a6c93d9fff60cb8cce6ef41a17d7d110038ab"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/lins-escola/memorial/integracao.json",
+              "sha256": "ac9d5a9445406f600b745d5b6749354d63687351bd30cb5b55fed590c564ef60"
+            },
+            "ids": [
+              "ind-lins-escola-mem-S12-U06",
+              "ind-lins-escola-mem-S12-U07",
+              "ind-lins-escola-mem-S12-U08",
+              "ind-lins-escola-mem-S12-U09",
+              "ind-lins-escola-mem-S14_7-U01",
+              "ind-lins-escola-mem-S14_7-U02",
+              "ind-lins-escola-mem-S14_7-U03",
+              "ind-lins-escola-mem-S14_9-U02",
+              "ind-lins-escola-mem-S17-U01",
+              "ind-lins-escola-mem-S18-U01",
+              "ind-lins-escola-mem-S18-U02-AGUA10L",
+              "ind-lins-escola-mem-S18-U02-CO2BC6KG",
+              "ind-lins-escola-mem-S22-U05",
+              "ind-lins-escola-mem-S22-U06",
+              "ind-lins-escola-mem-S4-U03",
+              "ind-lins-escola-mem-S6-U03"
+            ]
+          },
+          "quantitativos": {
+            "n": 8,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/lins-escola-quantitativos-integracao.json",
+              "sha256": "83b1190f5796b14d3803abf1ce8182f32c6c86b3fc921c77f62c03b2c0da5374"
+            },
+            "entradas": {
+              "caminho": "data/indep-lins-escola-quantitativos/chunks/indep-lins-escola-quantitativos-all.jsonl",
+              "sha256": "2e45c7b1b2610b45b25846a533920c440e540018949b2efec092b5c2c0d679ba"
+            },
+            "gold": {
+              "caminho": "data/indep-lins-escola-quantitativos/gold/dataset_gold.json",
+              "sha256": "3ccd0f260d3975d16738edb7f3a31640dcfc4b6c10f66d1155a2926b628f057e"
+            },
+            "ids": [
+              "indep-lins-escola-quant-p001-ja-10",
+              "indep-lins-escola-quant-p001-ja-11",
+              "indep-lins-escola-quant-p001-ja-12",
+              "indep-lins-escola-quant-p001-ja-5",
+              "indep-lins-escola-quant-p001-ja-6",
+              "indep-lins-escola-quant-p001-ja-8",
+              "indep-lins-escola-quant-p001-pa1",
+              "indep-lins-escola-quant-p001-pa5"
+            ]
+          }
+        }
+      },
+      "magalhaes-feira-memorial": {
+        "regiao": "Norte",
+        "tipo": "Comercial",
+        "origens": {
+          "memorial": {
+            "n": 31,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/magalhaes-feira-memorial/memorial/entradas.jsonl",
+              "sha256": "821abad5eff9e3e757ee6b068c8bf06cd7ecee788ef32ee2e67ed0d2d0bb1a8d"
+            },
+            "gold": {
+              "caminho": "data/indep-magalhaes-feira-memorial-memorial/gold/dataset_gold.json",
+              "sha256": "4b9d3d7fd151bef10a47d0c10cdf68391ac28afd3a0079a2f4ee1fd9a06a353a"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/magalhaes-feira-memorial/memorial/integracao.json",
+              "sha256": "7114938d8dc82c3774dca1f84c830015bb2076d4f1b8cd0f713b567149c74a82"
+            },
+            "ids": [
+              "ind-magalhaes-feira-memorial-mem-S3_2-U04",
+              "ind-magalhaes-feira-memorial-mem-S3_3-U01",
+              "ind-magalhaes-feira-memorial-mem-S3_3-U03",
+              "ind-magalhaes-feira-memorial-mem-S3_4-U04",
+              "ind-magalhaes-feira-memorial-mem-S3_4-U05",
+              "ind-magalhaes-feira-memorial-mem-S3_4-U06",
+              "ind-magalhaes-feira-memorial-mem-S3_5-U02",
+              "ind-magalhaes-feira-memorial-mem-S3_5-U03",
+              "ind-magalhaes-feira-memorial-mem-S3_5-U04",
+              "ind-magalhaes-feira-memorial-mem-S3_5-U05",
+              "ind-magalhaes-feira-memorial-mem-S3_5-U06",
+              "ind-magalhaes-feira-memorial-mem-S3_5-U09",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U01",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U03",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U04",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U05",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U07",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U08",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U09",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U10",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U11",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U12",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U13",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U15",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U16",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U17",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U18",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U19",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U20",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U21",
+              "ind-magalhaes-feira-memorial-mem-S3_6-U22"
+            ]
+          },
+          "quantitativos": {
+            "n": 3,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/magalhaes-feira-memorial-quantitativos-integracao.json",
+              "sha256": "4062881080474af58892e309112d4c2551a22641640771b205d9b91de3c0f0d8"
+            },
+            "entradas": {
+              "caminho": "data/indep-magalhaes-feira-memorial-quantitativos/chunks/indep-magalhaes-feira-memorial-quantitativos-all.jsonl",
+              "sha256": "17c0b0abc0a4f1629fd10abfaa7bef12940216cebcaa99082555475e528ec95c"
+            },
+            "gold": {
+              "caminho": "data/indep-magalhaes-feira-memorial-quantitativos/gold/dataset_gold.json",
+              "sha256": "12f62753658358d05873e86292b8bffbb6957e52b965de0961224943b81ea71b"
+            },
+            "ids": [
+              "indep-magalhaes-quant-complemento-p003-13.18",
+              "indep-magalhaes-quant-complemento-p003-13.19",
+              "indep-magalhaes-quant-complemento-p003-13.20"
+            ]
+          }
+        }
+      },
+      "moju-hospital": {
+        "regiao": "Norte",
+        "tipo": "Hospitalar",
+        "origens": {
+          "memorial": {
+            "n": 10,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/moju-hospital/memorial/entradas.jsonl",
+              "sha256": "25d4fa33183aa974de1e05347d1e336477a21e33f5d7f8bcfedf59f72fe21a38"
+            },
+            "gold": {
+              "caminho": "data/indep-moju-hospital-memorial/gold/dataset_gold.json",
+              "sha256": "30ec6830b28ada2877ebb5c5a5e111b45aceb80617e90a9ab724604947afe4bc"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/moju-hospital/memorial/integracao.json",
+              "sha256": "8d4cac9af44307f9bd505dc53fd7f660b965a8594c0d2313772153409348ab26"
+            },
+            "ids": [
+              "ind-moju-hospital-mem-S4_1-U01",
+              "ind-moju-hospital-mem-S4_1-U05",
+              "ind-moju-hospital-mem-S4_1-U06",
+              "ind-moju-hospital-mem-S4_1-U10",
+              "ind-moju-hospital-mem-S4_1-U12",
+              "ind-moju-hospital-mem-S4_2-U03",
+              "ind-moju-hospital-mem-S4_2-U04",
+              "ind-moju-hospital-mem-S4_2-U05",
+              "ind-moju-hospital-mem-S4_2-U07",
+              "ind-moju-hospital-mem-S4_2_2-U02"
+            ]
+          },
+          "quantitativos": {
+            "n": 4,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/moju-hospital-quantitativos-integracao.json",
+              "sha256": "ddb1e46ab3351a174b61e626e5d606cafa10d45faddb53e24a85bafa71c300c9"
+            },
+            "entradas": {
+              "caminho": "data/indep-moju-hospital-quantitativos/chunks/indep-moju-hospital-quantitativos-all.jsonl",
+              "sha256": "4440fc4297f2d505e27ad264c3d24fb5836b6dd744cafe87fb14939922f6de7e"
+            },
+            "gold": {
+              "caminho": "data/indep-moju-hospital-quantitativos/gold/dataset_gold.json",
+              "sha256": "d83a6ada40e9508351ca8e868099820e9902990ecafe4852db20f143e13eefe4"
+            },
+            "ids": [
+              "indep-moju-quant-complemento-p091-9.8",
+              "indep-moju-quant-complemento-p094-13.158",
+              "indep-moju-quant-complemento-p094-13.159",
+              "indep-moju-quant-complemento-p095-13.282"
+            ]
+          }
+        }
+      },
+      "moncoes-casas": {
+        "regiao": "Sudeste",
+        "tipo": "Residencial",
+        "origens": {
+          "memorial": {
+            "n": 47,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/moncoes-casas/memorial/entradas.jsonl",
+              "sha256": "bd0e8b749cacd46d0e1dc05d9e5367c4beb8dd8e3efafc1f7689a46f2dd3d8fc"
+            },
+            "gold": {
+              "caminho": "data/indep-moncoes-casas-memorial/gold/dataset_gold.json",
+              "sha256": "f639ed800e675787138c403059d3b36389f8a0c24783c5cdde571d7487ecf81f"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/moncoes-casas/memorial/integracao.json",
+              "sha256": "b4794f0d6ea401b495b27f9d9c7d46b5e3c12b28d485c8c9e7558b4fc0837013"
+            },
+            "ids": [
+              "ind-moncoes-casas-mem-S2_4-P01",
+              "ind-moncoes-casas-mem-S4_1-P01",
+              "ind-moncoes-casas-mem-S4_2-U01",
+              "ind-moncoes-casas-mem-S4_2-U02",
+              "ind-moncoes-casas-mem-S5_1-P01",
+              "ind-moncoes-casas-mem-S5_1-P02",
+              "ind-moncoes-casas-mem-S5_2-P01",
+              "ind-moncoes-casas-mem-S5_2-P02",
+              "ind-moncoes-casas-mem-S5_2-P03",
+              "ind-moncoes-casas-mem-S6_1-P01",
+              "ind-moncoes-casas-mem-S6_1-P02",
+              "ind-moncoes-casas-mem-S6_2-U01",
+              "ind-moncoes-casas-mem-S6_3-P01",
+              "ind-moncoes-casas-mem-S6_3-P02",
+              "ind-moncoes-casas-mem-S6_3-P03",
+              "ind-moncoes-casas-mem-S6_3-P04",
+              "ind-moncoes-casas-mem-S6_3-P05",
+              "ind-moncoes-casas-mem-S7_1-P01",
+              "ind-moncoes-casas-mem-S7_2-P01",
+              "ind-moncoes-casas-mem-S7_3-P01",
+              "ind-moncoes-casas-mem-S7_3-P02",
+              "ind-moncoes-casas-mem-S7_3-P03",
+              "ind-moncoes-casas-mem-S8_1-D02",
+              "ind-moncoes-casas-mem-S8_1-P01",
+              "ind-moncoes-casas-mem-S8_1-P02",
+              "ind-moncoes-casas-mem-S8_1-P03",
+              "ind-moncoes-casas-mem-S8_2-P01",
+              "ind-moncoes-casas-mem-S8_2-P03",
+              "ind-moncoes-casas-mem-S8_2-P04",
+              "ind-moncoes-casas-mem-S8_2-P05",
+              "ind-moncoes-casas-mem-S8_2-P06",
+              "ind-moncoes-casas-mem-S8_2-U02",
+              "ind-moncoes-casas-mem-S8_3-U01",
+              "ind-moncoes-casas-mem-S8_3-U02-CURVAS",
+              "ind-moncoes-casas-mem-S8_3-U02-JUNCOES",
+              "ind-moncoes-casas-mem-S9_1-P01",
+              "ind-moncoes-casas-mem-S9_1-P02",
+              "ind-moncoes-casas-mem-S9_1-U01",
+              "ind-moncoes-casas-mem-S9_1-U03-COZINHA",
+              "ind-moncoes-casas-mem-S9_1-U04-CHUVEIRO",
+              "ind-moncoes-casas-mem-S9_1-U05",
+              "ind-moncoes-casas-mem-S9_2-P02",
+              "ind-moncoes-casas-mem-S9_2-U01",
+              "ind-moncoes-casas-mem-S9_3-P01",
+              "ind-moncoes-casas-mem-S9_3-P02",
+              "ind-moncoes-casas-mem-S9_3-U02",
+              "ind-moncoes-casas-mem-S9_3-U03"
+            ]
+          },
+          "quantitativos": {
+            "n": 4,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/moncoes-casas-quantitativos-integracao.json",
+              "sha256": "162539e6c7346c6c9173e74101c85e73302db20511bfc92b52042048951620eb"
+            },
+            "entradas": {
+              "caminho": "data/indep-moncoes-casas-quantitativos/chunks/indep-moncoes-casas-quantitativos-all.jsonl",
+              "sha256": "c9b766c81c3e02ca3745885355590922d415740ff4bd47ab21fd0d93ca34b7eb"
+            },
+            "gold": {
+              "caminho": "data/indep-moncoes-casas-quantitativos/gold/dataset_gold.json",
+              "sha256": "5137a59335c705fac8d39e27c2a660d17d44dd80e43a90ab5e6a00a468ff72c4"
+            },
+            "ids": [
+              "indep-moncoes-casas-quant-p001-03",
+              "indep-moncoes-casas-quant-p001-04",
+              "indep-moncoes-casas-quant-p001-05",
+              "indep-moncoes-casas-quant-p001-06"
+            ]
+          }
+        }
+      },
+      "navirai-upmr": {
+        "regiao": "Centro-Oeste",
+        "tipo": "Industrial",
+        "origens": {
+          "memorial": {
+            "n": 20,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/navirai-upmr/memorial/entradas.jsonl",
+              "sha256": "5b931000a655825c7350d6e751df180a625f5e429ef43f779db07673f0cc4c44"
+            },
+            "gold": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/navirai-upmr/memorial/gold.json",
+              "sha256": "474c2fae7b40ffd2d513eb81ae34b881fefd77f06d69b038091910a3667d0dc1"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/navirai-upmr/memorial/integracao.json",
+              "sha256": "6206d3ab1216439905e36b8a2c886775a53ae268e2e962823e39b1fb1a05ce68"
+            },
+            "ids": [
+              "ind-navirai-upmr-mem-S10_5-P01",
+              "ind-navirai-upmr-mem-S10_6-N01-U01-AGUA",
+              "ind-navirai-upmr-mem-S10_6-N01-U02-PQS",
+              "ind-navirai-upmr-mem-S10_6-N01-U03-CO2",
+              "ind-navirai-upmr-mem-S3_1_4-P01",
+              "ind-navirai-upmr-mem-S3_1_4-P02",
+              "ind-navirai-upmr-mem-S3_1_7-P01",
+              "ind-navirai-upmr-mem-S3_1_7-U01",
+              "ind-navirai-upmr-mem-S3_1_8_1-P01",
+              "ind-navirai-upmr-mem-S3_4-P01",
+              "ind-navirai-upmr-mem-S4_4_1-P01",
+              "ind-navirai-upmr-mem-S4_4_2-P01",
+              "ind-navirai-upmr-mem-S5_1-P01",
+              "ind-navirai-upmr-mem-S5_1-P02",
+              "ind-navirai-upmr-mem-S5_2-P01",
+              "ind-navirai-upmr-mem-S7_5-U01",
+              "ind-navirai-upmr-mem-S8_2_2-P01",
+              "ind-navirai-upmr-mem-S8_5_1-P03",
+              "ind-navirai-upmr-mem-S9_3-U01",
+              "ind-navirai-upmr-mem-S9_6-U01"
+            ]
+          },
+          "quantitativos": {
+            "n": 27,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/navirai-upmr/quantitativos/entradas.jsonl",
+              "sha256": "8abd9c5268e6bb8ce93f31244dfbe36cbb070c864392deae320f3ed63c29d2b3"
+            },
+            "gold": {
+              "caminho": "data/indep-navirai-upmr-quantitativos/gold/dataset_gold.json",
+              "sha256": "3b60b933227c46f8ded1a0f63c509240df3f126799e6a145365aa6a7426db502"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/navirai-upmr/quantitativos/integracao.json",
+              "sha256": "53d9540de19d716af81b241d2493a55861e2530a6b549b7ffada1bcf6a64d942"
+            },
+            "ids": [
+              "indep-navirai-upmr-quant-26-EL-10",
+              "indep-navirai-upmr-quant-26-EL-109",
+              "indep-navirai-upmr-quant-40-AF1-06",
+              "indep-navirai-upmr-quant-40-AF1-10",
+              "indep-navirai-upmr-quant-40-AF3-08",
+              "indep-navirai-upmr-quant-41-AP1-01",
+              "indep-navirai-upmr-quant-41-AP1-06",
+              "indep-navirai-upmr-quant-41-AP1-07",
+              "indep-navirai-upmr-quant-41-AP1-08",
+              "indep-navirai-upmr-quant-41-AP1-09",
+              "indep-navirai-upmr-quant-41-AP1-10",
+              "indep-navirai-upmr-quant-59-ES1-02",
+              "indep-navirai-upmr-quant-59-ES1-05",
+              "indep-navirai-upmr-quant-59-ES1-10",
+              "indep-navirai-upmr-quant-59-ES1-11",
+              "indep-navirai-upmr-quant-59-ES1-13",
+              "indep-navirai-upmr-quant-59-ES1-15",
+              "indep-navirai-upmr-quant-59-ES1-16",
+              "indep-navirai-upmr-quant-59-ES1-17",
+              "indep-navirai-upmr-quant-59-ES1-18",
+              "indep-navirai-upmr-quant-59-ES1-19",
+              "indep-navirai-upmr-quant-59-ES1-20",
+              "indep-navirai-upmr-quant-59-ES1-23",
+              "indep-navirai-upmr-quant-59-ES1-24",
+              "indep-navirai-upmr-quant-59-ES1-25",
+              "indep-navirai-upmr-quant-59-ES1-26",
+              "indep-navirai-upmr-quant-59-ES2-07"
+            ]
+          }
+        }
+      },
+      "nova-santa-rita-casas": {
+        "regiao": "Sul",
+        "tipo": "Residencial",
+        "origens": {
+          "memorial": {
+            "n": 3,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/nova-santa-rita-casas-memorial-integracao.json",
+              "sha256": "f8057075ef6bed8ce3edee2acaf00559fc7c354d1b8d903562004d97840ead70"
+            },
+            "entradas": {
+              "caminho": "data/indep-nova-santa-rita-casas-memorial/chunks/indep-nova-santa-rita-casas-memorial-all.jsonl",
+              "sha256": "8b65a4c1c3337ccc654e49dbf0268552878e16963cb5f87a4e0b38e61a9a7a70"
+            },
+            "gold": {
+              "caminho": "data/indep-nova-santa-rita-casas-memorial/gold/dataset_gold.json",
+              "sha256": "723dcc501967b2d6d9c56c1a4d2aa014a7c5def61888a070910478d3ae923c05"
+            },
+            "ids": [
+              "indep-nova-santa-rita-memorial-p013-latex-teto",
+              "indep-nova-santa-rita-memorial-p013-massa-acrilica",
+              "indep-nova-santa-rita-memorial-p013-massa-pva"
+            ]
+          },
+          "quantitativos": {
+            "n": 2,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/nova-santa-rita-casas-quantitativos-integracao.json",
+              "sha256": "103e4e0123cd6491484923bc9ed7634385b2b5227c997513b2df4ccb0f04c399"
+            },
+            "entradas": {
+              "caminho": "data/indep-nova-santa-rita-casas-quantitativos/chunks/indep-nova-santa-rita-casas-quantitativos-all.jsonl",
+              "sha256": "d8ff62883120f6cc251bef62ffcbe77583be6cdfdff3b0dc17ab92febaa9c9d0"
+            },
+            "gold": {
+              "caminho": "data/indep-nova-santa-rita-casas-quantitativos/gold/dataset_gold.json",
+              "sha256": "465fc51214cf47ebcea0acf9ac2881d96c61ebdfbf2db9bd25cf3c81a82d9dc2"
+            },
+            "ids": [
+              "indep-nova-santa-rita-quantitativos-p001-din-32a-curva-b",
+              "indep-nova-santa-rita-quantitativos-p001-din-50a-curva-c"
+            ]
+          }
+        }
+      },
+      "novaitarana-galpao": {
+        "regiao": "Nordeste",
+        "tipo": "Industrial",
+        "origens": {
+          "memorial": {
+            "n": 10,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/novaitarana-galpao/memorial/entradas.jsonl",
+              "sha256": "94ef1738f07d64156f58b02d0f83bdd456d6a93aa72dcc0f46058d859c404f0e"
+            },
+            "gold": {
+              "caminho": "data/indep-novaitarana-galpao-memorial/gold/dataset_gold.json",
+              "sha256": "a4ccc0c912e4847d05b3c3797c0cc5b6e06deec24b04da85f581b170610322ac"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/novaitarana-galpao/memorial/integracao.json",
+              "sha256": "9972580690b9f615e8231376459b57309e61214c1f8e61ff791a105abaa22542"
+            },
+            "ids": [
+              "ind-novaitarana-galpao-mem-S1_1-U01",
+              "ind-novaitarana-galpao-mem-S1_3-U01",
+              "ind-novaitarana-galpao-mem-S1_4-U01",
+              "ind-novaitarana-galpao-mem-S1_5-U01",
+              "ind-novaitarana-galpao-mem-S1_5-U02",
+              "ind-novaitarana-galpao-mem-S1_7-U02",
+              "ind-novaitarana-galpao-mem-S1_8-U01",
+              "ind-novaitarana-galpao-mem-S2_1-U01",
+              "ind-novaitarana-galpao-mem-S2_1-U02",
+              "ind-novaitarana-galpao-mem-S2_1-U03"
+            ]
+          },
+          "quantitativos": {
+            "n": 3,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/novaitarana-galpao-quantitativos-integracao.json",
+              "sha256": "c5a0771e6da90f7ea766dcb66a81cfd5229ed8cdcbda06d7099521abdb95254c"
+            },
+            "entradas": {
+              "caminho": "data/indep-novaitarana-galpao-quantitativos/chunks/indep-novaitarana-galpao-quantitativos-all.jsonl",
+              "sha256": "3a38ad42c989138e3106b6bdeaa4b2032359002d5523a84d129572b63f94ba07"
+            },
+            "gold": {
+              "caminho": "data/indep-novaitarana-galpao-quantitativos/gold/dataset_gold.json",
+              "sha256": "6d1c9160597fbd2910441cc338b40bd2fa2186bfe72e58efa1d636a963a9fdef"
+            },
+            "ids": [
+              "indep-novaitarana-galpao-quant-p044-11.4.1",
+              "indep-novaitarana-galpao-quant-p203-12.25",
+              "indep-novaitarana-galpao-quant-p203-12.26"
+            ]
+          }
+        }
+      },
+      "novo-gama-escola": {
+        "regiao": "Centro-Oeste",
+        "tipo": "Educacional",
+        "origens": {
+          "memorial": {
+            "n": 13,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/novo-gama-escola/memorial/entradas.jsonl",
+              "sha256": "fc8c36111a18424f573988379fe7396461bcb888e8ee4745b7ccdd097fd4ee6a"
+            },
+            "gold": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/novo-gama-escola/memorial/gold.json",
+              "sha256": "ce6d0032d9de82a57226d7269ffdbcccec0811c2724dc875cc4a26c6e57a4cde"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/novo-gama-escola/memorial/integracao.json",
+              "sha256": "1a2a4df7edf2c3a933fbe13f4f4d1cbf2007326464d3b31b5701eba983d06d3f"
+            },
+            "ids": [
+              "ind-novo-gama-escola-mem-R20261129-EXTINTOR-PQS-6KG-BC",
+              "ind-novo-gama-escola-mem-R20261129-GLP-VALVULA-ESFERA-34",
+              "ind-novo-gama-escola-mem-R20261129-SPDA-SOLDA",
+              "ind-novo-gama-escola-mem-S12-U04",
+              "ind-novo-gama-escola-mem-S13_1-U01",
+              "ind-novo-gama-escola-mem-S13_3-U02",
+              "ind-novo-gama-escola-mem-S15_3-U01",
+              "ind-novo-gama-escola-mem-S15_4-U01",
+              "ind-novo-gama-escola-mem-S1_2-U04",
+              "ind-novo-gama-escola-mem-S1_2-U07-ACESSO",
+              "ind-novo-gama-escola-mem-S1_2-U07-ESTACIONAMENTO",
+              "ind-novo-gama-escola-mem-S1_2-U12",
+              "ind-novo-gama-escola-mem-S1_2-U20"
+            ]
+          },
+          "quantitativos": {
+            "n": 4,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/novo-gama-escola-quantitativos-integracao.json",
+              "sha256": "571642bfed4ba648c0ecf96f4fd83cdf4cf521664ff47e4871196aa74dee080f"
+            },
+            "entradas": {
+              "caminho": "data/indep-novo-gama-escola-quantitativos/chunks/indep-novo-gama-escola-quantitativos-all.jsonl",
+              "sha256": "d594ff9ade20bbd8892aa32bfd84466f955c741445e85c22a963a90d9328ff7b"
+            },
+            "gold": {
+              "caminho": "data/indep-novo-gama-escola-quantitativos/gold/dataset_gold.json",
+              "sha256": "625a82118d2a3315ee962c3e776e87588f6439483b4653d34cf01512379187c8"
+            },
+            "ids": [
+              "indep-novo-gama-escola-quant-p001-l023",
+              "indep-novo-gama-escola-quant-p001-l141",
+              "indep-novo-gama-escola-quant-p001-l159",
+              "indep-novo-gama-escola-quant-p001-l180"
+            ]
+          }
+        }
+      },
+      "parnaiba-joaz-rabelo": {
+        "regiao": "Nordeste",
+        "tipo": "Educacional",
+        "origens": {
+          "memorial": {
+            "n": 25,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/parnaiba-joaz-rabelo/memorial/entradas.jsonl",
+              "sha256": "f090f1313b411c01b9745ba1ad9d4fe9fab039098f82aa63e5e6cd79062c8895"
+            },
+            "gold": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/parnaiba-joaz-rabelo/memorial/gold.json",
+              "sha256": "d627212ef28bc07aac8b6c59cab1d50c3135e15c5ea89db74a7ca26c235eb59f"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/parnaiba-joaz-rabelo/memorial/integracao.json",
+              "sha256": "59d795ad0c506c39f15b270cf72a08f40e331c75baad64b834df4965abfa28cd"
+            },
+            "ids": [
+              "ind-parnaiba-joaz-rabelo-mem-R20261129-BARRA-RETA-70CM",
+              "indep-parnaiba-joaz-rabelo-mem-M030",
+              "indep-parnaiba-joaz-rabelo-mem-M031",
+              "indep-parnaiba-joaz-rabelo-mem-M040",
+              "indep-parnaiba-joaz-rabelo-mem-M042-DEMARCACAO",
+              "indep-parnaiba-joaz-rabelo-mem-M053",
+              "indep-parnaiba-joaz-rabelo-mem-M057",
+              "indep-parnaiba-joaz-rabelo-mem-M059",
+              "indep-parnaiba-joaz-rabelo-mem-M063",
+              "indep-parnaiba-joaz-rabelo-mem-M064",
+              "indep-parnaiba-joaz-rabelo-mem-M080",
+              "indep-parnaiba-joaz-rabelo-mem-M082",
+              "indep-parnaiba-joaz-rabelo-mem-M083",
+              "indep-parnaiba-joaz-rabelo-mem-M089",
+              "indep-parnaiba-joaz-rabelo-mem-M092",
+              "indep-parnaiba-joaz-rabelo-mem-M093",
+              "indep-parnaiba-joaz-rabelo-mem-M096",
+              "indep-parnaiba-joaz-rabelo-mem-M097",
+              "indep-parnaiba-joaz-rabelo-mem-M098",
+              "indep-parnaiba-joaz-rabelo-mem-M101",
+              "indep-parnaiba-joaz-rabelo-mem-M110",
+              "indep-parnaiba-joaz-rabelo-mem-M111",
+              "indep-parnaiba-joaz-rabelo-mem-M117",
+              "indep-parnaiba-joaz-rabelo-mem-M124",
+              "indep-parnaiba-joaz-rabelo-mem-M141"
+            ]
+          },
+          "quantitativos": {
+            "n": 6,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/parnaiba-joaz-rabelo/quantitativos/entradas.jsonl",
+              "sha256": "5faba4e820348f419f610e43cbb3c7ac7649922f1ccf84658ade6178e09d31f7"
+            },
+            "gold": {
+              "caminho": "data/indep-parnaiba-joaz-rabelo-quantitativos/gold/dataset_gold.json",
+              "sha256": "ca61cf67e6ac588234ab83a2049063cfef69172de87ec8924a939b6b68d8392e"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/parnaiba-joaz-rabelo/quantitativos/integracao.json",
+              "sha256": "94ab743e4d6bdb38004d0e7d5b21b54f89628ebfcb28313afdb9c269a82c5ef6"
+            },
+            "ids": [
+              "indep-parnaiba-joaz-rabelo-quant-hidro-af-11",
+              "indep-parnaiba-joaz-rabelo-quant-hidro-af-16",
+              "indep-parnaiba-joaz-rabelo-quant-hidro-af-17",
+              "indep-parnaiba-joaz-rabelo-quant-hidro-af-26",
+              "indep-parnaiba-joaz-rabelo-quant-hidro-af-32",
+              "indep-parnaiba-joaz-rabelo-quant-hidro-af-35"
+            ]
+          }
+        }
+      },
+      "redencao-centro": {
+        "regiao": "Nordeste",
+        "tipo": "Hospitalar",
+        "origens": {
+          "memorial": {
+            "n": 10,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/redencao-centro-memorial-integracao.json",
+              "sha256": "42cdaa5cf9dbb4d7548a25d3001ba149a78990a34495674308c664aa8c53f2b5"
+            },
+            "entradas": {
+              "caminho": "data/indep-redencao-centro-memorial/chunks/indep-redencao-centro-memorial-all.jsonl",
+              "sha256": "4292c01a840ccd09932cdbe13da787487861ad88abf34ea63571b67b4a3f9aa1"
+            },
+            "gold": {
+              "caminho": "data/indep-redencao-centro-memorial/gold/dataset_gold.json",
+              "sha256": "de98a8243bf557cb19deb73ceb7e51fb446236fd1e1e47030b56357d21e49630"
+            },
+            "ids": [
+              "indep-redencao-centro-mem-S12-2-U01",
+              "indep-redencao-centro-mem-S12-3-U01",
+              "indep-redencao-centro-mem-S12-4-U01",
+              "indep-redencao-centro-mem-S12-6-U01",
+              "indep-redencao-centro-mem-S5-4-U01",
+              "indep-redencao-centro-mem-S7-2-U01",
+              "indep-redencao-centro-mem-S7-3-U01",
+              "indep-redencao-centro-mem-S8-2-U01",
+              "indep-redencao-centro-mem-S8-2-U02",
+              "indep-redencao-centro-mem-S8-2-U03"
+            ]
+          },
+          "quantitativos": {
+            "n": 3,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/redencao-centro-quantitativos-integracao.json",
+              "sha256": "e3b5f847a9a99fd567326480a0f1e0e317401c7a4ec033e23a15021c32d56447"
+            },
+            "entradas": {
+              "caminho": "data/indep-redencao-centro-quantitativos/chunks/indep-redencao-centro-quantitativos-all.jsonl",
+              "sha256": "be9a8632faa804ba0b56dbc432afdaf1afb4c583f61cfaabc5dc52d96801cef0"
+            },
+            "gold": {
+              "caminho": "data/indep-redencao-centro-quantitativos/gold/dataset_gold.json",
+              "sha256": "79ea90faf79ed07b3a15751188c44867498f604fa37525251f261281db67c358"
+            },
+            "ids": [
+              "indep-redencao-centro-quant-p183-P2",
+              "indep-redencao-centro-quant-p183-P3",
+              "indep-redencao-centro-quant-p183-P4"
+            ]
+          }
+        }
+      },
+      "rio-branco-forum-civel": {
+        "regiao": "Norte",
+        "tipo": "Institucional",
+        "origens": {
+          "memorial": {
+            "n": 15,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/rio-branco-forum-civel/memorial/entradas.jsonl",
+              "sha256": "757c8bc50b20dae4b53460045a1592c2d1b1f93c11daccd8028883e14cc3a7c0"
+            },
+            "gold": {
+              "caminho": "data/indep-rio-branco-forum-civel-memorial/gold/dataset_gold.json",
+              "sha256": "59fae465e7bfd941f8220ca64fa3bb4dd8b0f9ab983d4f69cc0d786213ad73a1"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/rio-branco-forum-civel/memorial/integracao.json",
+              "sha256": "c37397adf1b47428a36c3520357b1f842e3bd62dfdf3098f1dcb8ef4206d8e40"
+            },
+            "ids": [
+              "ind-rio-branco-forum-civel-mem-arq-S3_3-U02",
+              "ind-rio-branco-forum-civel-mem-arq-S3_3-U04",
+              "ind-rio-branco-forum-civel-mem-arq-S3_6-P01",
+              "ind-rio-branco-forum-civel-mem-arq-S3_7-P01",
+              "ind-rio-branco-forum-civel-mem-arq-S3_7-P02",
+              "ind-rio-branco-forum-civel-mem-arq-S3_7-P03",
+              "ind-rio-branco-forum-civel-mem-arq-S3_8-P01",
+              "ind-rio-branco-forum-civel-mem-arq-S3_8-P02",
+              "ind-rio-branco-forum-civel-mem-arq-S3_9-P01",
+              "ind-rio-branco-forum-civel-mem-arq-S3_9-P02",
+              "ind-rio-branco-forum-civel-mem-arq-S3_9-U01",
+              "ind-rio-branco-forum-civel-mem-ele-S2_3_1-P01",
+              "ind-rio-branco-forum-civel-mem-ele-S3_6-U01",
+              "ind-rio-branco-forum-civel-mem-hid-S2_3_3-P01",
+              "ind-rio-branco-forum-civel-mem-hid-S2_3_3-P02"
+            ]
+          },
+          "quantitativos": {
+            "n": 1,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/rio-branco-forum-civel-quantitativos-integracao.json",
+              "sha256": "14f74372db8fda694ab9668c481f6ac31304f219849bfada55cf5e1d8095201b"
+            },
+            "entradas": {
+              "caminho": "data/indep-rio-branco-forum-civel-quantitativos/chunks/indep-rio-branco-forum-civel-quantitativos-all.jsonl",
+              "sha256": "8142d3f7b433b9f52838ecf22c7c0824ea9b3f45102e28473a2ae735421de9cf"
+            },
+            "gold": {
+              "caminho": "data/indep-rio-branco-forum-civel-quantitativos/gold/dataset_gold.json",
+              "sha256": "94e10d2174814c0d7a132c50eb1bc9a14d8d62ac328cd88a20832d1bd6b7e11a"
+            },
+            "ids": [
+              "indep-rio-branco-quant-complemento-p013-19.1"
+            ]
+          }
+        }
+      },
+      "sao-bento-to-20-uh": {
+        "regiao": "Norte",
+        "tipo": "Residencial",
+        "origens": {
+          "memorial": {
+            "n": 3,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/recomposicao/sao-bento-to-20-uh-memorial-integracao.json",
+              "sha256": "53e38d51a79d653e1cc44f1a61f6626b33f0691bc985ba6816baa77f5ae2814d"
+            },
+            "entradas": {
+              "caminho": "data/indep-sao-bento-to-20-uh-memorial/chunks/indep-sao-bento-to-20-uh-memorial-all.jsonl",
+              "sha256": "8a69941ccb11c4499498ac81cb840b2f12601feb4d479dcb03bbd6983ddf7d33"
+            },
+            "gold": {
+              "caminho": "data/indep-sao-bento-to-20-uh-memorial/gold/dataset_gold.json",
+              "sha256": "302c51b13bc532645e30e4885cfa2aed3cb4d404542389657cd0ad58348403a2"
+            },
+            "ids": [
+              "indep-sao-bento-to-20-uh-memorial-S3_13_12",
+              "indep-sao-bento-to-20-uh-memorial-S3_4_2",
+              "indep-sao-bento-to-20-uh-memorial-S3_9_1"
+            ]
+          },
+          "quantitativos": {
+            "n": 2,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/sao-bento-to-20-uh/quantitativos/entradas.jsonl",
+              "sha256": "80a2b7bc99faa2915721b4c9889bba2c1519d428105e53144568daeec099b578"
+            },
+            "gold": {
+              "caminho": "data/indep-sao-bento-to-20-uh-quantitativos/gold/dataset_gold.json",
+              "sha256": "c1f3dbce6d8a8e43d75dcd2d06eabefe9aee79134c76e807a4c1e25eacf799de"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/sao-bento-to-20-uh/quantitativos/integracao.json",
+              "sha256": "6502ababe9be1593effdcb96a5133aaa18def628dadaf8d12611df54f08b18db"
+            },
+            "ids": [
+              "indep-sao-bento-to-20-uh-quant-SAN-CG01",
+              "indep-sao-bento-to-20-uh-quant-SAN-CS01"
+            ]
+          }
+        }
+      },
+      "senador-porfirio-escola": {
+        "regiao": "Norte",
+        "tipo": "Educacional",
+        "origens": {
+          "memorial": {
+            "n": 23,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/senador-porfirio-escola/memorial/entradas.jsonl",
+              "sha256": "9eac26d374892bbd4a9fc98beef99a81dc09a79241aa205a0e128e3e472cb3f4"
+            },
+            "gold": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/senador-porfirio-escola/memorial/gold.json",
+              "sha256": "f05e699ceafeb19ef3438158954abcfcf9c348f3b7ef236a42547ca554d655d7"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/senador-porfirio-escola/memorial/integracao.json",
+              "sha256": "50dc479e76cf8ad26df9eca83e2753e775fc1948c3f5f108f95cc4eae9d29f77"
+            },
+            "ids": [
+              "ind-senador-porfirio-escola-mem-R20261129-CABO-ILUMINACAO-15",
+              "ind-senador-porfirio-escola-mem-R20261129-CABO-TOMADAS-25",
+              "ind-senador-porfirio-escola-mem-S3_10-P01",
+              "ind-senador-porfirio-escola-mem-S3_11-P01",
+              "ind-senador-porfirio-escola-mem-S3_11-P02",
+              "ind-senador-porfirio-escola-mem-S3_11-P03",
+              "ind-senador-porfirio-escola-mem-S3_4-P01",
+              "ind-senador-porfirio-escola-mem-S3_4-P02",
+              "ind-senador-porfirio-escola-mem-S3_4-P03",
+              "ind-senador-porfirio-escola-mem-S3_4-U02",
+              "ind-senador-porfirio-escola-mem-S3_4-U04",
+              "ind-senador-porfirio-escola-mem-S3_4-U06",
+              "ind-senador-porfirio-escola-mem-S3_5-N01",
+              "ind-senador-porfirio-escola-mem-S3_5-N02",
+              "ind-senador-porfirio-escola-mem-S3_6-P01",
+              "ind-senador-porfirio-escola-mem-S3_7-P01",
+              "ind-senador-porfirio-escola-mem-S3_7-P02",
+              "ind-senador-porfirio-escola-mem-S3_7-P03",
+              "ind-senador-porfirio-escola-mem-S3_7-U02",
+              "ind-senador-porfirio-escola-mem-S3_8-P01",
+              "ind-senador-porfirio-escola-mem-S3_8-P04",
+              "ind-senador-porfirio-escola-mem-S3_8-U01",
+              "ind-senador-porfirio-escola-mem-S3_9-P01"
+            ]
+          },
+          "quantitativos": {
+            "n": 13,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/senador-porfirio-escola/quantitativos/entradas.jsonl",
+              "sha256": "8010467621b60f9374a5a903c549ee68c031a68372b019096cc8709faddcd4c5"
+            },
+            "gold": {
+              "caminho": "data/indep-senador-porfirio-escola-quantitativos/gold/dataset_gold.json",
+              "sha256": "7f9e09950c97a236298c2552e193ad7bd41d738ea07d23e5d053550fe1583810"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/senador-porfirio-escola/quantitativos/integracao.json",
+              "sha256": "fbdd4bb3b97dd9c7ccc65f2762080de4111ab7ff8a1d4c318a32d1303c5c8be1"
+            },
+            "ids": [
+              "indep-senador-porfirio-escola-quant-eletrica-ter-06",
+              "indep-senador-porfirio-escola-quant-eletrica-ter-10",
+              "indep-senador-porfirio-escola-quant-eletrica-ter-14",
+              "indep-senador-porfirio-escola-quant-eletrica-ter-22",
+              "indep-senador-porfirio-escola-quant-eletrica-ter-23",
+              "indep-senador-porfirio-escola-quant-eletrica-ter-27",
+              "indep-senador-porfirio-escola-quant-hidraulico-sup-01",
+              "indep-senador-porfirio-escola-quant-hidraulico-ter-01",
+              "indep-senador-porfirio-escola-quant-hidraulico-ter-02",
+              "indep-senador-porfirio-escola-quant-hidraulico-ter-03",
+              "indep-senador-porfirio-escola-quant-hidraulico-ter-05",
+              "indep-senador-porfirio-escola-quant-hidraulico-ter-10",
+              "indep-senador-porfirio-escola-quant-hidraulico-ter-12"
+            ]
+          }
+        }
+      },
+      "tce-go-nova-sede": {
+        "regiao": "Centro-Oeste",
+        "tipo": "Institucional",
+        "origens": {
+          "memorial": {
+            "n": 14,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/tce-go-nova-sede/memorial/entradas.jsonl",
+              "sha256": "52930f36e227e806554dd87999ae831324e503fa800cd00d0a2e3af2a5ef641b"
+            },
+            "gold": {
+              "caminho": "data/indep-tce-go-nova-sede-memorial/gold/dataset_gold.json",
+              "sha256": "b6d875152601f071c8e1f5901e9de532772e878fbb2905d8c6ec392cd43d2f97"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/tce-go-nova-sede/memorial/integracao.json",
+              "sha256": "e4151c75f31267032582a264cde96f0a7d83462959ae62089a6f207dc995a809"
+            },
+            "ids": [
+              "ind-tce-go-nova-sede-mem-S21_18-assento",
+              "ind-tce-go-nova-sede-mem-S21_18-barra80",
+              "ind-tce-go-nova-sede-mem-S21_18-l510",
+              "ind-tce-go-nova-sede-mem-S21_18-maxiducha",
+              "ind-tce-go-nova-sede-mem-S21_18-mictorio",
+              "ind-tce-go-nova-sede-mem-S21_18-p510",
+              "ind-tce-go-nova-sede-mem-S21_19-torneira-lavatorio",
+              "ind-tce-go-nova-sede-mem-S21_6-rasgo",
+              "ind-tce-go-nova-sede-mem-S21_7-enchimento",
+              "ind-tce-go-nova-sede-mem-S23_12-caixa",
+              "ind-tce-go-nova-sede-mem-S23_12-haste",
+              "ind-tce-go-nova-sede-mem-S23_8-dr",
+              "ind-tce-go-nova-sede-mem-S23_9-fita-sinalizacao",
+              "ind-tce-go-nova-sede-mem-S23_9-pvc-forro-parede"
+            ]
+          },
+          "quantitativos": {
+            "n": 2,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/tce-go-nova-sede/quantitativos/entradas.jsonl",
+              "sha256": "9e45d944716a71c5917370cc5a7e72bb10a6b4b12a40509bd193ced8c488681b"
+            },
+            "gold": {
+              "caminho": "data/indep-tce-go-nova-sede-quantitativos/gold/dataset_gold.json",
+              "sha256": "0da1be4b26b831c0a1dce72444e2e1641bcdf4ef8eb93b50b1a8e896ad379e15"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/tce-go-nova-sede/quantitativos/integracao.json",
+              "sha256": "bc3ebfa949f96a2df46c609521e8a9d3800b993c1c549f3fcd3f7056151fe169"
+            },
+            "ids": [
+              "indep-tce-go-nova-sede-quant-p158-quadro-bomba",
+              "indep-tce-go-nova-sede-quant-p165-hidrantes"
+            ]
+          }
+        }
+      },
+      "varginha-mercado": {
+        "regiao": "Sudeste",
+        "tipo": "Comercial",
+        "origens": {
+          "memorial": {
+            "n": 16,
+            "entradas": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/varginha-mercado/memorial/entradas.jsonl",
+              "sha256": "49c09c502cffcefa6a7120f1e4642c2da6b38179aa477726b0f651b8e15209fa"
+            },
+            "gold": {
+              "caminho": "data/indep-varginha-mercado-memorial/gold/dataset_gold.json",
+              "sha256": "6caff2578deaaf8909097e975d6dafd47d2899296717f416aabc478598402d30"
+            },
+            "integracao": {
+              "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/varginha-mercado/memorial/integracao.json",
+              "sha256": "62de880755bebcc48fe8dfa4fd8ed66373f96d3da948c8aa6dcc8375c738563f"
+            },
+            "ids": [
+              "indep-varginha-mercado-mem-P042-U01",
+              "indep-varginha-mercado-mem-P102-U06",
+              "indep-varginha-mercado-mem-P183-GANCHO",
+              "indep-varginha-mercado-mem-P204-U01",
+              "indep-varginha-mercado-mem-P233-U01",
+              "indep-varginha-mercado-mem-P249-U01",
+              "indep-varginha-mercado-mem-P353-SELAGEM",
+              "indep-varginha-mercado-mem-P364-U08",
+              "indep-varginha-mercado-mem-P364-U09",
+              "indep-varginha-mercado-mem-P364-U10",
+              "indep-varginha-mercado-mem-P364-U11",
+              "indep-varginha-mercado-mem-P367-U02",
+              "indep-varginha-mercado-mem-P378-U01",
+              "indep-varginha-mercado-mem-P396-U03",
+              "indep-varginha-mercado-mem-P429-U03",
+              "indep-varginha-mercado-mem-P429-U04"
+            ]
+          },
+          "quantitativos": {
+            "n": 52,
+            "integracao": {
+              "caminho": "analises/gold-acervo-independente-20261127/varginha-mercado-quantitativos-integracao.json",
+              "sha256": "72f7e2913d66714f0afa42f1e971c6d324c9dee7df669b24c44708395cbbcfc5"
+            },
+            "entradas": {
+              "caminho": "data/indep-varginha-mercado-quantitativos/chunks/indep-varginha-mercado-quantitativos-all.jsonl",
+              "sha256": "1f9947091327b81b3dbef0c8d8c4b594a63c78433a544ed8a3aac413647fce9f"
+            },
+            "gold": {
+              "caminho": "data/indep-varginha-mercado-quantitativos/gold/dataset_gold.json",
+              "sha256": "1554d8808a041daa2e3e0bdebe03b59bd6e68c44a76b8a500df0a53af0f9deb7"
+            },
+            "ids": [
+              "indep-varginha-mercado-quant-eletrica-CC07",
+              "indep-varginha-mercado-quant-eletrica-CC08",
+              "indep-varginha-mercado-quant-eletrica-CC09",
+              "indep-varginha-mercado-quant-eletrica-CC10",
+              "indep-varginha-mercado-quant-eletrica-CC11",
+              "indep-varginha-mercado-quant-eletrica-CC12",
+              "indep-varginha-mercado-quant-eletrica-CC13",
+              "indep-varginha-mercado-quant-eletrica-CX07",
+              "indep-varginha-mercado-quant-eletrica-EC01",
+              "indep-varginha-mercado-quant-eletrica-EC02",
+              "indep-varginha-mercado-quant-eletrica-EQ03",
+              "indep-varginha-mercado-quant-eletrica-IT03",
+              "indep-varginha-mercado-quant-eletrica-IT04",
+              "indep-varginha-mercado-quant-eletrica-IT06",
+              "indep-varginha-mercado-quant-eletrica-IT07",
+              "indep-varginha-mercado-quant-eletrica-ME02",
+              "indep-varginha-mercado-quant-eletrica-ME04",
+              "indep-varginha-mercado-quant-eletrica-ME16",
+              "indep-varginha-mercado-quant-eletrica-ME18",
+              "indep-varginha-mercado-quant-eletrica-ME19",
+              "indep-varginha-mercado-quant-eletrica-ME41",
+              "indep-varginha-mercado-quant-eletrica-ME51",
+              "indep-varginha-mercado-quant-eletrica-ME52",
+              "indep-varginha-mercado-quant-eletrica-ME53",
+              "indep-varginha-mercado-quant-eletrica-ME54",
+              "indep-varginha-mercado-quant-hidro-A1",
+              "indep-varginha-mercado-quant-hidro-A2",
+              "indep-varginha-mercado-quant-hidro-A3",
+              "indep-varginha-mercado-quant-hidro-A4",
+              "indep-varginha-mercado-quant-hidro-A40",
+              "indep-varginha-mercado-quant-hidro-A5",
+              "indep-varginha-mercado-quant-hidro-A6",
+              "indep-varginha-mercado-quant-hidro-A68",
+              "indep-varginha-mercado-quant-hidro-A7",
+              "indep-varginha-mercado-quant-hidro-CA03",
+              "indep-varginha-mercado-quant-hidro-CE03",
+              "indep-varginha-mercado-quant-hidro-CE08",
+              "indep-varginha-mercado-quant-hidro-CP08",
+              "indep-varginha-mercado-quant-hidro-E11",
+              "indep-varginha-mercado-quant-hidro-E12",
+              "indep-varginha-mercado-quant-hidro-E13",
+              "indep-varginha-mercado-quant-hidro-E17",
+              "indep-varginha-mercado-quant-hidro-E23",
+              "indep-varginha-mercado-quant-hidro-E24",
+              "indep-varginha-mercado-quant-hidro-E29",
+              "indep-varginha-mercado-quant-hidro-E3",
+              "indep-varginha-mercado-quant-hidro-E37",
+              "indep-varginha-mercado-quant-hidro-E42",
+              "indep-varginha-mercado-quant-hidro-E45",
+              "indep-varginha-mercado-quant-hidro-E47",
+              "indep-varginha-mercado-quant-hidro-E5",
+              "indep-varginha-mercado-quant-hidro-X01"
+            ]
+          }
+        }
+      }
+    },
+    "totais": {
+      "total": 862,
+      "memorial": 601,
+      "quantitativos": 261
+    },
+    "celulas_abertas": [],
+    "requisito": "Trinta obras com gold válido em cada origem documental e uma obra por combinação região e tipologia. Apenas obras com as duas origens positivas constam da seleção ativa.",
+    "convencao_gold": "Um serviço por entrada. Qualquer código integrante do gold_disambiguation conta como alternativa aceitável.",
+    "elegibilidade": "Admitir somente entradas positivas, validadas e revisadas na curadoria de cada origem.",
+    "instantaneo_anterior_git": "ec03a31ab",
+    "encerramento": {
+      "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/encerramento.json",
+      "sha256": "f9f7b71eb1e7b153e025b42b1372692a78ed20fedd2e5a92d3c5f8df15e9cb2e"
+    }
+  },
+  "operacao": {
+    "referencias_de_execucao": [
+      {
+        "caminho": "analises/campanha-gemini-20261126/executar.py",
+        "sha256": "974b18c2704c01d85162450f920dc28841a2b7e2129d0ad6699b3ce19da1522f"
+      },
+      {
+        "caminho": "analises/campanha-modelos-20261126/executar_modelo.py",
+        "sha256": "5a1241bdc70701ae0249fcf89889f543e0b2b3cf7375720b49b79b998087752a"
+      }
+    ],
+    "timeout_segundos": 180,
+    "retentativas_http": {
+      "status_transitorios": [
+        429,
+        502,
+        503,
+        504
+      ],
+      "esperas_segundos": [
+        15,
+        30,
+        60
+      ],
+      "limite_retry_after_segundos": 120
+    },
+    "retentativas_recuperacao_segundos": [
+      1,
+      3,
+      9
+    ],
+    "retomada": "Retomar condições pendentes após tentativa inicial e uma passagem de recuperação no lote, com uma segunda passagem final para pendências técnicas. Preservar resultados válidos, o histórico de falhas e o corpo das requisições.",
+    "deduplicacao": "Reusar resposta concluída no mesmo serviço e modelo apenas para requisição idêntica, conforme o braço e o contrato dos executores de referência. Separar caches entre acervos e registrar reuso.",
+    "interrupcao": "Interromper em divergência de versão, catálogo, índice ou configuração, falha de autenticação, saldo insuficiente ou atingimento do orçamento autorizado. Erros transitórios seguem a política de retentativa.",
+    "custos": "Registrar horário, condição, latência, uso, custo confirmado e reserva conservadora para chamadas sem confirmação. Registrar o teto autorizado antes de iniciar chamadas pagas.",
+    "estimativa_usd": {
+      "por_modelo": {
+        "nano": {
+          "origem": {
+            "caminho": "analises/campanha-modelos-20261126/nano/resumo.json",
+            "sha256": "bc732781ce202796dc4800b01ec69ad367a9b0924f0691e8f3c906770913fedc"
+          },
+          "contabilizado_em_754_usd": 13.83025209,
+          "estimativa_acervo_recomposto_usd": 15.81
+        },
+        "gemini": {
+          "origem": {
+            "caminho": "analises/campanha-gemini-20261126/resumo.json",
+            "sha256": "b38c39d50347c34e2352ae91974188b8c3c38f7dc65925d940ff1d5ddecfeefe"
+          },
+          "contabilizado_em_754_usd": 22.91882626,
+          "estimativa_acervo_recomposto_usd": 26.2
+        },
+        "qwen": {
+          "origem": {
+            "caminho": "analises/campanha-modelos-20261126/qwen/resumo.json",
+            "sha256": "a0fb50439e15bd8ecb64605051f1c4a2f8d1678d6679c63708c818f456ec2362"
+          },
+          "contabilizado_em_754_usd": 20.04523062,
+          "estimativa_acervo_recomposto_usd": 22.92
+        },
+        "inkling": {
+          "origem": {
+            "caminho": "analises/campanha-modelos-20261126/inkling/resumo.json",
+            "sha256": "6f6411dbc8370f5803e0017fdf3ebafc36e21020aeac595e90cdc3b889b40491"
+          },
+          "contabilizado_em_754_usd": 14.30306705,
+          "estimativa_acervo_recomposto_usd": 16.35
+        }
+      },
+      "total_arredondado": 81.28,
+      "metodo": "Extrapolação do custo contabilizado por serviço no acervo de desenvolvimento."
+    }
+  }
+}

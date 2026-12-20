@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PAREDES-EM-DRYWALL",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PAREDES_EM_DRYWALL",
+  "classes": [
+    "PARE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_ISOLAMENTO",
+      "normalized_component_label": "INSTALAÇÃO DE ISOLAMENTO",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_EM_DRYWALL/INSTALACAO_DE_ISOLAMENTO",
+          "component_label": "INSTALAÇÃO DE ISOLAMENTO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_REFORCO",
+      "normalized_component_label": "INSTALAÇÃO DE REFORÇO",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_EM_DRYWALL/INSTALACAO_DE_REFORCO",
+          "component_label": "INSTALAÇÃO DE REFORÇO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PAREDES_COM_CHAPAS_DE_GESSO_ACARTONADO_DRYWALL",
+      "normalized_component_label": "PAREDES COM CHAPAS DE GESSO ACARTONADO (DRYWALL)",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_EM_DRYWALL/PAREDES_COM_CHAPAS_DE_GESSO_ACARTONADO_DRYWALL",
+          "component_label": "PAREDES COM CHAPAS DE GESSO ACARTONADO (DRYWALL)",
+          "service_count": 21
+        }
+      ]
+    }
+  ]
+}

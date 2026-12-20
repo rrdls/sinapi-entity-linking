@@ -1,0 +1,967 @@
+[
+  {
+    "caderno_id": "SINAPI-CT-ACESSIBILIDADE",
+    "classes": [
+      "PISO"
+    ],
+    "arquivo_zip": "SINAPI-CT-ACESSIBILIDADE.pdf",
+    "bytes_documento": 589342,
+    "sha256_documento": "593120482770e2a7ad83ede634f1bdab080fb2872af616662b4611e373cc7394",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ACESSIBILIDADE.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ALVENARIA-DE-VEDACAO",
+    "classes": [
+      "PARE"
+    ],
+    "arquivo_zip": "SINAPI-CT-ALVENARIA-DE-VEDACAO.pdf",
+    "bytes_documento": 3912437,
+    "sha256_documento": "f3daf0850488f62009fcb97bbd4cdcf3edb88aafe80c5260248e3894ef096e01",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ALVENARIA-DE-VEDACAO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-CERAMICOS",
+    "classes": [
+      "PARE"
+    ],
+    "arquivo_zip": "SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-CERAMICOS.pdf",
+    "bytes_documento": 501007,
+    "sha256_documento": "5912bff30f4f15fa109a2946f853c27074f99a84fc9b0c186ff3c9218553ba08",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-CERAMICOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-DE-CONCRETO",
+    "classes": [
+      "PARE"
+    ],
+    "arquivo_zip": "SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-DE-CONCRETO.pdf",
+    "bytes_documento": 698433,
+    "sha256_documento": "4eb89c57d8d8453e99ea9f11e97f3729a9c0295e5dd42a0c79b49c5a86ac4d33",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-DE-CONCRETO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ALVENARIAS-DIVERSAS",
+    "classes": [
+      "PARE"
+    ],
+    "arquivo_zip": "SINAPI-CT-ALVENARIAS-DIVERSAS.pdf",
+    "bytes_documento": 1307496,
+    "sha256_documento": "42b4d55839ce4a8f0352450ac62ca643be06695674b5d5afa57aa203dbf365d4",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ALVENARIAS-DIVERSAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ASFALTO",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-ASFALTO.pdf",
+    "bytes_documento": 851523,
+    "sha256_documento": "9cc9f24aff36171be4ebd287e05ae12d6f958b4e6835dff87681c8225d06f577",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ASFALTO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES.pdf",
+    "bytes_documento": 15431792,
+    "sha256_documento": "f60359cd472f5bce152c106fc2ef8d176c7506d7e4809ccc2c4692c9dc4ff7d7",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-BOCAS-PARA-BUEIROS",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-BOCAS-PARA-BUEIROS.pdf",
+    "bytes_documento": 5809002,
+    "sha256_documento": "1c020936902b281b3da9ed17fd490dc316e004ebdb08afb85a6dfe77b5421a0b",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-BOCAS-PARA-BUEIROS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-BOMBAS-HIDRAULICAS-CENTRIFUGAS-HORIZONTAIS-E-SUBMERSIVEIS",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-BOMBAS-HIDRAULICAS-CENTRIFUGAS-HORIZONTAIS-E-SUBMERSIVEIS.pdf",
+    "bytes_documento": 1244015,
+    "sha256_documento": "7036328dda7fd8edc30f63f059b97f6f8b4042a127c880633c31aeacf9467d85",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-BOMBAS-HIDRAULICAS-CENTRIFUGAS-HORIZONTAIS-E-SUBMERSIVEIS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-BRISES",
+    "classes": [
+      "ESQV"
+    ],
+    "arquivo_zip": "SINAPI-CT-BRISES.pdf",
+    "bytes_documento": 620886,
+    "sha256_documento": "f8f66828985bba9d0e6c7ba9443e05a750d33fd0194e4de3d05ec8c157603a7e",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-BRISES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-CAIXAS-DE-AGUA-PARA-EDIFICACOES",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-CAIXAS-DE-AGUA-PARA-EDIFICACOES.pdf",
+    "bytes_documento": 1625149,
+    "sha256_documento": "702856133997128b2afa246a425604636bd7b65c1df32552043188e9a27f7cf6",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-CAIXAS-DE-AGUA-PARA-EDIFICACOES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-CAIXAS-ENTERRADAS",
+    "classes": [
+      "DROP",
+      "INEL",
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-CAIXAS-ENTERRADAS.pdf",
+    "bytes_documento": 3245555,
+    "sha256_documento": "3446c7f480a692591be7cfd042e4d430705fab584687eea4e22ca7ceff516682",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-CAIXAS-ENTERRADAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM.pdf",
+    "bytes_documento": 2696897,
+    "sha256_documento": "0dfc5639145f6dd4d80392670a0a3cdb235e1f67d4051bd208d6e39a4bd79935",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-CHAPISCO",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-CHAPISCO.pdf",
+    "bytes_documento": 2091824,
+    "sha256_documento": "9773f25e69c1e4e74427a20d000e85b279224ab130a9fd391e0700c339a9e080",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-CHAPISCO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-CONCRETO-PROJETADO",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-CONCRETO-PROJETADO.pdf",
+    "bytes_documento": 2237314,
+    "sha256_documento": "12be7d4a8416098b2bb7ade3732ff0805aac9dc469a8c5eed33059b44669d2b3",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-CONCRETO-PROJETADO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-CONTRAPISO",
+    "classes": [
+      "PISO"
+    ],
+    "arquivo_zip": "SINAPI-CT-CONTRAPISO.pdf",
+    "bytes_documento": 2670477,
+    "sha256_documento": "7198a9493000d9941b52906ff306dcd05b1fc378657697f42c0223b94fa536bc",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-CONTRAPISO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-DISPOSITIVOS-AUXILIARES-VIARIOS",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-DISPOSITIVOS-AUXILIARES-VIARIOS.pdf",
+    "bytes_documento": 1373735,
+    "sha256_documento": "c23da28dd860dc99d68280b0269bbf72b3731e0c5fac2ff65951c6e9436237ce",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-DISPOSITIVOS-AUXILIARES-VIARIOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-DISSIPADORES-DE-ENERGIA",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-DISSIPADORES-DE-ENERGIA.pdf",
+    "bytes_documento": 1825045,
+    "sha256_documento": "044587d0a40a6a7062a7dad187601ebbbb869909a7f15ed91fddbb122cb4068d",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-DISSIPADORES-DE-ENERGIA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-DRENAGEM-COM-GEOCOMPOSTOS",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-DRENAGEM-COM-GEOCOMPOSTOS.pdf",
+    "bytes_documento": 1359885,
+    "sha256_documento": "26ee26d3070a34683e9ef397e2e04878e385d96d5263c9af738cf8b8323163a2",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-DRENAGEM-COM-GEOCOMPOSTOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-DRENAGEM-DE-AR-CONDICIONADO",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-DRENAGEM-DE-AR-CONDICIONADO.pdf",
+    "bytes_documento": 1288493,
+    "sha256_documento": "7286ba013e8dbdd0f9830aaf36401127efd3a3625ce4c47a3eb8b50cf83e8c28",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-DRENAGEM-DE-AR-CONDICIONADO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-DRENOS",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-DRENOS.pdf",
+    "bytes_documento": 3208103,
+    "sha256_documento": "3687bfb1877122c1311debaefc72ed50aa3063e08b911030f9388cf5918752b3",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-DRENOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ELETROCALHAS",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-ELETROCALHAS.pdf",
+    "bytes_documento": 3508690,
+    "sha256_documento": "d824fa64c17ea2654ababdd1c2f04d55fcfbf2557efb1f7429b74b9d317efd99",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ELETROCALHAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ENERGIA-SOLAR-PARA-EDIFICACOES",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-ENERGIA-SOLAR-PARA-EDIFICACOES.pdf",
+    "bytes_documento": 1685419,
+    "sha256_documento": "a18fca0c79a0235ff35a29c741ee3e1e2b0acde34262e57b5318daf2ef8314da",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ENERGIA-SOLAR-PARA-EDIFICACOES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ESGOTAMENTO-DE-VALA-E-REBAIXAMENTO-DO-LENCOL-FREATICO",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-ESGOTAMENTO-DE-VALA-E-REBAIXAMENTO-DO-LENCOL-FREATICO.pdf",
+    "bytes_documento": 1768100,
+    "sha256_documento": "cf987e56b2e986144f6417311628c816bc23fc20d0bf76d96b790510a15a6843",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESGOTAMENTO-DE-VALA-E-REBAIXAMENTO-DO-LENCOL-FREATICO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ESQUADRIAS-JANELAS",
+    "classes": [
+      "ESQV"
+    ],
+    "arquivo_zip": "SINAPI-CT-ESQUADRIAS-JANELAS.pdf",
+    "bytes_documento": 1483118,
+    "sha256_documento": "fed6005004736e28d47edb2470b05c859c7ad315943612caa818381139d12c82",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESQUADRIAS-JANELAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ESQUADRIAS-PORTAS",
+    "classes": [
+      "ESQV"
+    ],
+    "arquivo_zip": "SINAPI-CT-ESQUADRIAS-PORTAS.pdf",
+    "bytes_documento": 5803963,
+    "sha256_documento": "71b785c6765692e3921f8585f4212f3a1c8a20352e8295b26dcda0d163746b07",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESQUADRIAS-PORTAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ESTRUTURA-E-TRAMA-PARA-COBERTURA",
+    "classes": [
+      "COBE"
+    ],
+    "arquivo_zip": "SINAPI-CT-ESTRUTURA-E-TRAMA-PARA-COBERTURA.pdf",
+    "bytes_documento": 8539336,
+    "sha256_documento": "81fc767426e3007634c162b98c8dcc2ce93b2f1ffc9309f1e13a8d8443e655b3",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTRUTURA-E-TRAMA-PARA-COBERTURA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ESTRUTURAS-DE-CONTENCAO-PERFIS-PRANCHADOS-CORTINAS-E-MUROS-DE-ARRIMO",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-ESTRUTURAS-DE-CONTENCAO-PERFIS-PRANCHADOS-CORTINAS-E-MUROS-DE-ARRIMO.pdf",
+    "bytes_documento": 1660811,
+    "sha256_documento": "8b9561c631120fb48d7196a38500cf9bd2ec8c3bf247629358388b677ea9a80b",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTRUTURAS-DE-CONTENCAO-PERFIS-PRANCHADOS-CORTINAS-E-MUROS-DE-ARRIMO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-EXECUCAO-DE-GRAMPO-PARA-SOLO-GRAMPEADO",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-EXECUCAO-DE-GRAMPO-PARA-SOLO-GRAMPEADO.pdf",
+    "bytes_documento": 567897,
+    "sha256_documento": "19305ee659b6376f3a63dd6b3990a0ca3f43bc77c2a107b3691b450120c95af7",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-EXECUCAO-DE-GRAMPO-PARA-SOLO-GRAMPEADO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-EXECUCAO-DE-TIRANTES",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-EXECUCAO-DE-TIRANTES.pdf",
+    "bytes_documento": 3486418,
+    "sha256_documento": "80448e76cdef62f2694bb203742040f1e63c6847b310e5bcce7e29ebdea0d8b8",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-EXECUCAO-DE-TIRANTES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-FACHADAS-COM-PLACAS-CERAMICAS-E-GRANITO-INSERTADAS",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-FACHADAS-COM-PLACAS-CERAMICAS-E-GRANITO-INSERTADAS.pdf",
+    "bytes_documento": 645117,
+    "sha256_documento": "a5436ddb6d580b07bbe04727dff82d7e6ad68e0415ab1c2fd84bbca20bfe935a",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-FACHADAS-COM-PLACAS-CERAMICAS-E-GRANITO-INSERTADAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-FORROS",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-FORROS.pdf",
+    "bytes_documento": 931958,
+    "sha256_documento": "8b0272d48b6cd66d65473f8877526bd92bfa54c9a9e86aa6fc3538395cf5f5d9",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-FORROS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-FOSSAS-E-SUMIDOUROS",
+    "classes": [
+      "DROP",
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-FOSSAS-E-SUMIDOUROS.pdf",
+    "bytes_documento": 3328231,
+    "sha256_documento": "3ab433c362ee626a2ae5a0e79790e1184d9e1586904d0baa10bda21842c11630",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-FOSSAS-E-SUMIDOUROS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-GABIOES-EXECUCAO-DE-MURO-E-PROTECAO-SUPERFICIAL",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-GABIOES-EXECUCAO-DE-MURO-E-PROTECAO-SUPERFICIAL.pdf",
+    "bytes_documento": 2835588,
+    "sha256_documento": "bf17139c2da3a753dc1c9ae29310073a016e520370b2f261d829f0204563113c",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GABIOES-EXECUCAO-DE-MURO-E-PROTECAO-SUPERFICIAL.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-GALERIAS-COM-ADUELAS-DE-CONCRETO",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-GALERIAS-COM-ADUELAS-DE-CONCRETO.pdf",
+    "bytes_documento": 2168263,
+    "sha256_documento": "995c314b4b0c7e001cfa4ba65e92e29b122dc1a4ee2de0b356a455e913b8a590",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GALERIAS-COM-ADUELAS-DE-CONCRETO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-GEODRENOS-VERTICAIS",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-GEODRENOS-VERTICAIS.pdf",
+    "bytes_documento": 246078,
+    "sha256_documento": "40b25b85c34a87d19fbee0bfbf728c2f3e7442e09619c64651edf2f399254e85",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GEODRENOS-VERTICAIS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-GESSO",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-GESSO.pdf",
+    "bytes_documento": 1225390,
+    "sha256_documento": "345333a4dc272f392e30f5bd8caaf229ddfb3ce3a89a248755d5fd31584f5904",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GESSO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-GUARDA-CORPO-CORRIMAO-E-GRADE-PARA-ESQUADRIAS",
+    "classes": [
+      "ESQV"
+    ],
+    "arquivo_zip": "SINAPI-CT-GUARDA-CORPO-CORRIMAO-E-GRADE-PARA-ESQUADRIAS.pdf",
+    "bytes_documento": 2700803,
+    "sha256_documento": "0490f88cf8d122e3d4b41914bd6e45501ea86be849373d1bc195659eca203d87",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GUARDA-CORPO-CORRIMAO-E-GRADE-PARA-ESQUADRIAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-GUIAS-E-SARJETAS",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-GUIAS-E-SARJETAS.pdf",
+    "bytes_documento": 2016090,
+    "sha256_documento": "59479c2f29597b757864784c2fe4f5b43c017ebb72fa38b1002a5b369dc07ada",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GUIAS-E-SARJETAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-ILUMINACAO-PREDIAL-E-MONITORAMENTO",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-ILUMINACAO-PREDIAL-E-MONITORAMENTO.pdf",
+    "bytes_documento": 2180188,
+    "sha256_documento": "afe4ee2053e26257fed271ed4e5752fda1cdbc859aa1ce21e7a12c7cdd6c60c8",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ILUMINACAO-PREDIAL-E-MONITORAMENTO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-IMPERMEABILIZACAO-PROTECAO-MECANICA-E-TRATAMENTO-DE-JUNTA",
+    "classes": [
+      "IMPE"
+    ],
+    "arquivo_zip": "SINAPI-CT-IMPERMEABILIZACAO-PROTECAO-MECANICA-E-TRATAMENTO-DE-JUNTA.pdf",
+    "bytes_documento": 1530791,
+    "sha256_documento": "edfe03f2ce374980edf156eb83cadc251f4933164cd4438db4b66f37348d8c76",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-IMPERMEABILIZACAO-PROTECAO-MECANICA-E-TRATAMENTO-DE-JUNTA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO-EM-COBRE",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO-EM-COBRE.pdf",
+    "bytes_documento": 792189,
+    "sha256_documento": "fa7c6e48e782fff485ae560cba3c9825fa87ba2340619a28e076f58c11d174a8",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO-EM-COBRE.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-DE-DIVISORIAS-DIVERSAS",
+    "classes": [
+      "PARE"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-DE-DIVISORIAS-DIVERSAS.pdf",
+    "bytes_documento": 1664285,
+    "sha256_documento": "87440a9be1053b5667c29bd5ac7f65074ca046a15929c3227f6946e4d4e26bc1",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-DIVISORIAS-DIVERSAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-DE-GAS-E-INCENDIO-EM-ACO-E-FERRO-GALVANIZADO",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-DE-GAS-E-INCENDIO-EM-ACO-E-FERRO-GALVANIZADO.pdf",
+    "bytes_documento": 7227518,
+    "sha256_documento": "241a07656bbf88aa4b0879ed6009dfbe3883c2994a6fe4862bcc036aed485a31",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-GAS-E-INCENDIO-EM-ACO-E-FERRO-GALVANIZADO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-DE-GAS-EM-PEX-MULTICAMADAS",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-DE-GAS-EM-PEX-MULTICAMADAS.pdf",
+    "bytes_documento": 2192309,
+    "sha256_documento": "15833d7012bffe6bc0c1d75f5140f97e3badf24856b971c694183ccdf54cbaf4",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-GAS-EM-PEX-MULTICAMADAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-ELETRICAS-ELETRODUTOS-CONEXOES-E-CONDULETES-APARENTES",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-ELETRICAS-ELETRODUTOS-CONEXOES-E-CONDULETES-APARENTES.pdf",
+    "bytes_documento": 1970963,
+    "sha256_documento": "d8da53f052306585ffad309acf830a94608e6f973cd2c6d0ed283cf9be55de0c",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-ELETRICAS-ELETRODUTOS-CONEXOES-E-CONDULETES-APARENTES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-ELETRICAS-ELETRODUTOS-EMBUTIDOS-CABOS-CAIXAS-TOMADAS-E-INTERRUPTORES",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-ELETRICAS-ELETRODUTOS-EMBUTIDOS-CABOS-CAIXAS-TOMADAS-E-INTERRUPTORES.pdf",
+    "bytes_documento": 7896768,
+    "sha256_documento": "3efec2c6d37560663bb8e4f71073e3a3cffa74b1370bf2a50f55202828176d4e",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-ELETRICAS-ELETRODUTOS-EMBUTIDOS-CABOS-CAIXAS-TOMADAS-E-INTERRUPTORES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-ELETRICAS-QUADROS-CABOS-DISJUNTORES-CONTATORES-E-BARRAMENTOS-BLINDADOS",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-ELETRICAS-QUADROS-CABOS-DISJUNTORES-CONTATORES-E-BARRAMENTOS-BLINDADOS.pdf",
+    "bytes_documento": 3566134,
+    "sha256_documento": "cc2f2aa8833186b255590c040cc082120334e42a8b5fbdd770b3c024ec9771a6",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-ELETRICAS-QUADROS-CABOS-DISJUNTORES-CONTATORES-E-BARRAMENTOS-BLINDADOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO.pdf",
+    "bytes_documento": 6023400,
+    "sha256_documento": "731353b1aa4f4bccf1101bc1e6272fbf46543451ca2bb72be6ddd64de181971d",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-EM-COBRE",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-EM-COBRE.pdf",
+    "bytes_documento": 7394121,
+    "sha256_documento": "47a97082d154e86a5647bdc690dc68e444c6d94a3393bb1e831754f2aa9cc92b",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-EM-COBRE.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-HIDRAULICAS-EM-PEX",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-HIDRAULICAS-EM-PEX.pdf",
+    "bytes_documento": 6454277,
+    "sha256_documento": "5fb025846ec8a50fbfc5e1fda9af846ef300fd9c92f83bd975656c07e58f313d",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-HIDRAULICAS-EM-PEX.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-HIDRAULICAS-EM-PPR",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-HIDRAULICAS-EM-PPR.pdf",
+    "bytes_documento": 4764735,
+    "sha256_documento": "1eed638a444e042caaac3a65519641785ff225b9a52e534584aed857b1bb9803",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-HIDRAULICAS-EM-PPR.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-HIDRAULICAS-RESERVACAO-E-BOMBAS-DE-RECALQUE",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-HIDRAULICAS-RESERVACAO-E-BOMBAS-DE-RECALQUE.pdf",
+    "bytes_documento": 15215421,
+    "sha256_documento": "182aa72b97ee32598acf38d844a06a0614ece5459333e44cfdde7e59c6f972a7",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-HIDRAULICAS-RESERVACAO-E-BOMBAS-DE-RECALQUE.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUA-FRIA-EM-PVC",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUA-FRIA-EM-PVC.pdf",
+    "bytes_documento": 13109781,
+    "sha256_documento": "c678395ad9b6ffe259b2e6b7cf1278765a3b2ebd563775dbc2db35e82b41e22f",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUA-FRIA-EM-PVC.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUA-QUENTE-EM-CPVC",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUA-QUENTE-EM-CPVC.pdf",
+    "bytes_documento": 6665650,
+    "sha256_documento": "5c54b37295da2f3f260669253fb37fade135b64aa418cfe82f835b065f58ca0b",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUA-QUENTE-EM-CPVC.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUAS-PLUVIAIS-TUBOS-CONEXOES-CAIXAS-E-RALOS",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUAS-PLUVIAIS-TUBOS-CONEXOES-CAIXAS-E-RALOS.pdf",
+    "bytes_documento": 4429867,
+    "sha256_documento": "f5f5ac69b2ccb5bd2a62e04999fe6d418c64287284567e0ec927b482fa794e09",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-PREDIAIS-DE-AGUAS-PLUVIAIS-TUBOS-CONEXOES-CAIXAS-E-RALOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-ESGOTO-CAIXAS-E-RALOS",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-ESGOTO-CAIXAS-E-RALOS.pdf",
+    "bytes_documento": 494647,
+    "sha256_documento": "c4a9c4573d634df590e6770b98dca086762e19096e89b66ecb07c06cd53a91cb",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-PREDIAIS-DE-ESGOTO-CAIXAS-E-RALOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-ESGOTO-TUBOS-E-CONEXOES",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-INSTALACOES-PREDIAIS-DE-ESGOTO-TUBOS-E-CONEXOES.pdf",
+    "bytes_documento": 5355012,
+    "sha256_documento": "3f537d5dc4073d4cebce0f15e845dc995ca3241da281fb06ba8fa019a445e994",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-PREDIAIS-DE-ESGOTO-TUBOS-E-CONEXOES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-LOUCAS-E-METAIS",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-LOUCAS-E-METAIS.pdf",
+    "bytes_documento": 4990200,
+    "sha256_documento": "43ba195a4f5ed90552021067b927e4a6e3f7ca6976def5b1f17ca1cf320d9614",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-LOUCAS-E-METAIS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-LUMINARIAS-EXTERNAS",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-LUMINARIAS-EXTERNAS.pdf",
+    "bytes_documento": 1121791,
+    "sha256_documento": "a32e7e607e2bac45edac597368a73ec3c7f7329731a0e9cdba62d0eface04e3a",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-LUMINARIAS-EXTERNAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-MASSA-UNICA-EXTERNA",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-MASSA-UNICA-EXTERNA.pdf",
+    "bytes_documento": 5585639,
+    "sha256_documento": "ef4258b8ee034dbd4a1992d6dae8acae6dbcebff1ccbccc47c27ffd5078e6238",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-MASSA-UNICA-EXTERNA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-MASSA-UNICA-INTERNA",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-MASSA-UNICA-INTERNA.pdf",
+    "bytes_documento": 4306877,
+    "sha256_documento": "1e226995e73490af1c0f40e97a86669221837d2a99c4e58879adfd45f1a66166",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-MASSA-UNICA-INTERNA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-MONOCAPA",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-MONOCAPA.pdf",
+    "bytes_documento": 1374205,
+    "sha256_documento": "d0248079cc2d31c4dc1db25ebcb4e38c29c36ed253d6e71285542db0ddd776e0",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-MONOCAPA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PAREDES-DE-CONCRETO-ESTUCAMENTO",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-PAREDES-DE-CONCRETO-ESTUCAMENTO.pdf",
+    "bytes_documento": 1840737,
+    "sha256_documento": "8b2190922c95409c4133137da5020f44d8900067415a3f3528b3bd4874c56684",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PAREDES-DE-CONCRETO-ESTUCAMENTO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PAREDES-EM-DRYWALL",
+    "classes": [
+      "PARE"
+    ],
+    "arquivo_zip": "SINAPI-CT-PAREDES-EM-DRYWALL.pdf",
+    "bytes_documento": 1485330,
+    "sha256_documento": "df73f0da62f6718eb8eb358971a1b017affdc9d320fc81898eac86cc06270446",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PAREDES-EM-DRYWALL.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PASSEIOS-DE-CONCRETO",
+    "classes": [
+      "PISO"
+    ],
+    "arquivo_zip": "SINAPI-CT-PASSEIOS-DE-CONCRETO.pdf",
+    "bytes_documento": 1050129,
+    "sha256_documento": "f317d95618e38bf34398de12a2b02b52568649ee1a30912cf41c830e39e36e8e",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PASSEIOS-DE-CONCRETO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PAVIMENTACOES-DIVERSAS-PARALELEPIPEDOS-E-PEDRAS-POLIEDRICAS",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-PAVIMENTACOES-DIVERSAS-PARALELEPIPEDOS-E-PEDRAS-POLIEDRICAS.pdf",
+    "bytes_documento": 482572,
+    "sha256_documento": "7a9192903642b1ff963cd35d56b1b244ef09c0b62bbb8f48be9a0c4359ead44f",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PAVIMENTACOES-DIVERSAS-PARALELEPIPEDOS-E-PEDRAS-POLIEDRICAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PAVIMENTO-INTERTRAVADO",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-PAVIMENTO-INTERTRAVADO.pdf",
+    "bytes_documento": 1766137,
+    "sha256_documento": "52c076e2aaef2da7b699a68bfff3b67c820e9ae1c8279af720fbc3b39b67250d",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PAVIMENTO-INTERTRAVADO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PAVIMENTO-RIGIDO-DE-CONCRETO",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-PAVIMENTO-RIGIDO-DE-CONCRETO.pdf",
+    "bytes_documento": 2015356,
+    "sha256_documento": "e4d2a11fea09d6ceceb70ca512a01f224d60a3e5a0033cae2ecae16d1fee8313",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PAVIMENTO-RIGIDO-DE-CONCRETO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PEITORIS-E-CHAPINS",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-PEITORIS-E-CHAPINS.pdf",
+    "bytes_documento": 519020,
+    "sha256_documento": "e535025270a547b67a845d2e6360713d81a1e85136f73cb8ad32384cdffda953",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PEITORIS-E-CHAPINS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PELE-DE-VIDRO-EM-FACHADAS",
+    "classes": [
+      "ESQV"
+    ],
+    "arquivo_zip": "SINAPI-CT-PELE-DE-VIDRO-EM-FACHADAS.pdf",
+    "bytes_documento": 727198,
+    "sha256_documento": "d94f8c0d7043be31323ef14d59b6f1dc9caa22fb4d36fc63971d984993374ee9",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PELE-DE-VIDRO-EM-FACHADAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PINTURA-EM-MADEIRA",
+    "classes": [
+      "PINT"
+    ],
+    "arquivo_zip": "SINAPI-CT-PINTURA-EM-MADEIRA.pdf",
+    "bytes_documento": 1397562,
+    "sha256_documento": "a6d148aff605610b6db4314adcec55d65d0e17980eacfeda48e1afda38c94d1f",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PINTURA-EM-MADEIRA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PINTURA-EM-SUPERFICIES-METALICAS",
+    "classes": [
+      "PINT"
+    ],
+    "arquivo_zip": "SINAPI-CT-PINTURA-EM-SUPERFICIES-METALICAS.pdf",
+    "bytes_documento": 1785841,
+    "sha256_documento": "d45a2694a070a1c934c6c40a9b431388be72e20a851798b3b3fb1ff7064e50d3",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PINTURA-EM-SUPERFICIES-METALICAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PINTURA-EXTERNA",
+    "classes": [
+      "PINT"
+    ],
+    "arquivo_zip": "SINAPI-CT-PINTURA-EXTERNA.pdf",
+    "bytes_documento": 1947826,
+    "sha256_documento": "3f4ec4cef77e6c13b6846602ffa89be70f5557a00e0e53cc63745c7bc7fa6350",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PINTURA-EXTERNA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PINTURA-INTERNA",
+    "classes": [
+      "PINT"
+    ],
+    "arquivo_zip": "SINAPI-CT-PINTURA-INTERNA.pdf",
+    "bytes_documento": 1229369,
+    "sha256_documento": "98cc2f0365c06dd84c0e501929c5321208be6297ff8f4395bcd5e4ee6b6fc9d2",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PINTURA-INTERNA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PINTURA-PARA-PISOS-E-PARA-SINALIZACAO-HORIZONTAL-E-VERTICAL",
+    "classes": [
+      "PAVI",
+      "PINT"
+    ],
+    "arquivo_zip": "SINAPI-CT-PINTURA-PARA-PISOS-E-PARA-SINALIZACAO-HORIZONTAL-E-VERTICAL.pdf",
+    "bytes_documento": 1857468,
+    "sha256_documento": "f30a92c715438ad692ce780018e3ec02eb7e382e9f5ba5d789478308659d4ea4",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PINTURA-PARA-PISOS-E-PARA-SINALIZACAO-HORIZONTAL-E-VERTICAL.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-PISOS",
+    "classes": [
+      "PISO"
+    ],
+    "arquivo_zip": "SINAPI-CT-PISOS.pdf",
+    "bytes_documento": 2927534,
+    "sha256_documento": "6a21c83379643bbda84fe46d2ba77c5e73e3a30e16d939ed40bc86878eb200e8",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-PISOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO.pdf",
+    "bytes_documento": 11592070,
+    "sha256_documento": "24cc8cf7dd308c293b547c04e31a4cac2dff9eac4e8f042d5185823cbe4e88c1",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS.pdf",
+    "bytes_documento": 4052791,
+    "sha256_documento": "b43a281faabc82a828b60481060eb0d6bf7c2824aaf4230fc042c1131c5e01e5",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-QUADROS-DE-AUTOMACAO-DE-BOMBAS",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-QUADROS-DE-AUTOMACAO-DE-BOMBAS.pdf",
+    "bytes_documento": 1619180,
+    "sha256_documento": "5378caf56f55f9099eda68642db8e1306fbb9f5a99a8d6b138c8c0757143c8a5",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-QUADROS-DE-AUTOMACAO-DE-BOMBAS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-RASGOS-E-FIXACOES",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-RASGOS-E-FIXACOES.pdf",
+    "bytes_documento": 6307257,
+    "sha256_documento": "bbc6760f9bb39819adaea90f4dd0c319b62622842d0845615a314bd47fd3eb83",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-RASGOS-E-FIXACOES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-RECOMPOSICAO-DE-PAVIMENTOS",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-RECOMPOSICAO-DE-PAVIMENTOS.pdf",
+    "bytes_documento": 3385866,
+    "sha256_documento": "30e1cdf1755877e9752f06c7205332afe438a0e64cce34ec7945f5ae72a42e43",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-RECOMPOSICAO-DE-PAVIMENTOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-REDES-ENTERRADAS-DE-DISTRIBUICAO-ELETRICA",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-REDES-ENTERRADAS-DE-DISTRIBUICAO-ELETRICA.pdf",
+    "bytes_documento": 1755347,
+    "sha256_documento": "363ebb04ee6e22d6b58331827294c7b15a5178c56c252186785b5fd568bb2fad",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-REDES-ENTERRADAS-DE-DISTRIBUICAO-ELETRICA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-RESERVATORIOS-DE-CONCRETO-E-METALICOS",
+    "classes": [
+      "DROP"
+    ],
+    "arquivo_zip": "SINAPI-CT-RESERVATORIOS-DE-CONCRETO-E-METALICOS.pdf",
+    "bytes_documento": 2571654,
+    "sha256_documento": "8008dc544b563b8887aa6dad59322524ec52f1eb45b2764ddb212d4ceecd5972",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-RESERVATORIOS-DE-CONCRETO-E-METALICOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-REVESTIMENTOS-CERAMICOS-EXTERNOS",
+    "classes": [
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-REVESTIMENTOS-CERAMICOS-EXTERNOS.pdf",
+    "bytes_documento": 1157902,
+    "sha256_documento": "9fc7f97f98e2d120aedb110e75a493006e5bd6186dc8e29c92ca920529312134",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-REVESTIMENTOS-CERAMICOS-EXTERNOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-REVESTIMENTOS-CERAMICOS-INTERNOS",
+    "classes": [
+      "PISO",
+      "REVE"
+    ],
+    "arquivo_zip": "SINAPI-CT-REVESTIMENTOS-CERAMICOS-INTERNOS.pdf",
+    "bytes_documento": 3172459,
+    "sha256_documento": "733fc9212bcdae4b471122c13b0fd92a740dfff88a3453905330a02b563c0c88",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-REVESTIMENTOS-CERAMICOS-INTERNOS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA.pdf",
+    "bytes_documento": 1746556,
+    "sha256_documento": "e4b5ca93dfe01764ce1b9f6b8d2ae99864a558eca916962f3d60374b70460856",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-SISTEMA-DE-PROTECAO-CONTRA-DESCARGAS-ATMOSFERICAS-SPDA",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-SISTEMA-DE-PROTECAO-CONTRA-DESCARGAS-ATMOSFERICAS-SPDA.pdf",
+    "bytes_documento": 1649635,
+    "sha256_documento": "be7d61f0b88a0f494bafc9e776b1ad19bc1067317a51bf20c19dd201dfef5654",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-SISTEMA-DE-PROTECAO-CONTRA-DESCARGAS-ATMOSFERICAS-SPDA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-SISTEMAS-DE-MEDICAO",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-SISTEMAS-DE-MEDICAO.pdf",
+    "bytes_documento": 5270032,
+    "sha256_documento": "eb0a8a7f509dd4fecbb5bff8016b7da878035665b8182348926e322f12ff0548",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-SISTEMAS-DE-MEDICAO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-SISTEMAS-HOSPITALARES-PONTOS-DE-CONSUMO",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-SISTEMAS-HOSPITALARES-PONTOS-DE-CONSUMO.pdf",
+    "bytes_documento": 347693,
+    "sha256_documento": "485eca15860d9c28d94df5e6a84dffb6e6b86528a453603ef5679d11a7219b65",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-SISTEMAS-HOSPITALARES-PONTOS-DE-CONSUMO.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+    "classes": [
+      "COBE"
+    ],
+    "arquivo_zip": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+    "bytes_documento": 1940724,
+    "sha256_documento": "947ab2376062496a719b1031dc342e965c4c721a07ef3429bcb2543cc1b2c539",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-TRANSFORMADORES",
+    "classes": [
+      "INEL"
+    ],
+    "arquivo_zip": "SINAPI-CT-TRANSFORMADORES.pdf",
+    "bytes_documento": 848807,
+    "sha256_documento": "42165e7818312873af607d8872e101706cb30e808637fe57650afe2aefb63778",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TRANSFORMADORES.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-TRATAMENTOS-SUPERFICIAIS",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-TRATAMENTOS-SUPERFICIAIS.pdf",
+    "bytes_documento": 1686588,
+    "sha256_documento": "2db2500d25fdf7997ca53fc114889266430698204b8cfc883241629364aa04e7",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TRATAMENTOS-SUPERFICIAIS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-USINAGENS",
+    "classes": [
+      "PAVI"
+    ],
+    "arquivo_zip": "SINAPI-CT-USINAGENS.pdf",
+    "bytes_documento": 2246241,
+    "sha256_documento": "912a3ecf97990c517ae42985e443c983c14fd4ee32db00ed8a9258870cca0456",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-USINAGENS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+    "classes": [
+      "INHI"
+    ],
+    "arquivo_zip": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS.pdf",
+    "bytes_documento": 3240592,
+    "sha256_documento": "4e491c9404c522943e9d15e67a3ee87225db44e10d6857b9f93f4322ebc71cee",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS.pdf"
+  },
+  {
+    "caderno_id": "SINAPI-CT-VIDROS-E-ESPELHOS",
+    "classes": [
+      "ESQV"
+    ],
+    "arquivo_zip": "SINAPI-CT-VIDROS-E-ESPELHOS.pdf",
+    "bytes_documento": 2531034,
+    "sha256_documento": "dbabcbc4a605580790a74515a20d34bd219f18096472485f73bd0db2eed5c3f7",
+    "url_caixa": "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-VIDROS-E-ESPELHOS.pdf"
+  }
+]

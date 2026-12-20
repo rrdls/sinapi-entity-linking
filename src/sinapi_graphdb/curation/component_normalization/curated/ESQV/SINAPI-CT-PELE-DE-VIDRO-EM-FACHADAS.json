@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PELE-DE-VIDRO-EM-FACHADAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PELE_DE_VIDRO_EM_FACHADAS",
+  "classes": [
+    "ESQV"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_FACHADA_CORTINA",
+      "normalized_component_label": "FACHADA CORTINA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PELE_DE_VIDRO_EM_FACHADAS/FACHADA_CORTINA",
+          "component_label": "FACHADA CORTINA",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FACHADA_CURTINA",
+      "normalized_component_label": "FACHADA CURTINA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PELE_DE_VIDRO_EM_FACHADAS/FACHADA_CURTINA",
+          "component_label": "FACHADA CURTINA",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

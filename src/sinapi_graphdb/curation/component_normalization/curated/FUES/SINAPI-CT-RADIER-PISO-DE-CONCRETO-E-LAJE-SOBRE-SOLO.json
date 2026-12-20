@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-RADIER-PISO-DE-CONCRETO-E-LAJE-SOBRE-SOLO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ACABAMENTO_POLIDO_PARA_PISO_DE_CONCRETO_ARMADO",
+      "normalized_component_label": "ACABAMENTO POLIDO PARA PISO DE CONCRETO ARMADO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/ACABAMENTO_POLIDO_PARA_PISO_DE_CONCRETO_ARMADO",
+          "component_label": "ACABAMENTO POLIDO PARA PISO DE CONCRETO ARMADO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARMACAO_COM_USO_DE_TELA_METALICA",
+      "normalized_component_label": "ARMAÇÃO COM USO DE TELA METÁLICA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/ARMACAO_COM_USO_DE_TELA_METALICA",
+          "component_label": "ARMAÇÃO COM USO DE TELA METÁLICA",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CAMADA_SEPARADORA_PARA_EXECUCAO_DE_RADIER_PISO_DE_CONCRETO_OU_LAJE_SOBRE_SOLO",
+      "normalized_component_label": "CAMADA SEPARADORA PARA EXECUÇÃO DE RADIER, PISO DE CONCRETO OU LAJE SOBRE SOLO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/CAMADA_SEPARADORA_PARA_EXECUCAO_DE_RADIER_PISO_DE_CONCRETO_OU_LAJE_SOBRE_SOLO",
+          "component_label": "CAMADA SEPARADORA PARA EXECUÇÃO DE RADIER, PISO DE CONCRETO OU LAJE SOBRE SOLO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_COMPACTACAO_MECANICA_PARA_RADIER_PISO_DE_CONCRETO_OU_LAJE_SOBRE_SOLO",
+      "normalized_component_label": "COMPACTAÇÃO MECÂNICA PARA RADIER, PISO DE CONCRETO OU LAJE SOBRE SOLO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/COMPACTACAO_MECANICA_PARA_RADIER_PISO_DE_CONCRETO_OU_LAJE_SOBRE_SOLO",
+          "component_label": "COMPACTAÇÃO MECÂNICA PARA RADIER, PISO DE CONCRETO OU LAJE SOBRE SOLO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETAGEM_DE_RADIER_PISO_DE_CONCRETO_OU_LAJE_SOBRE_SOLO",
+      "normalized_component_label": "CONCRETAGEM DE RADIER, PISO DE CONCRETO OU LAJE SOBRE SOLO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/CONCRETAGEM_DE_RADIER_PISO_DE_CONCRETO_OU_LAJE_SOBRE_SOLO",
+          "component_label": "CONCRETAGEM DE RADIER, PISO DE CONCRETO OU LAJE SOBRE SOLO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCAVACAO_MANUAL_DE_VIGA_DE_BORDA_PARA_RADIER",
+      "normalized_component_label": "ESCAVAÇÃO MANUAL DE VIGA DE BORDA PARA RADIER",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/ESCAVACAO_MANUAL_DE_VIGA_DE_BORDA_PARA_RADIER",
+          "component_label": "ESCAVAÇÃO MANUAL DE VIGA DE BORDA PARA RADIER",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_LAJE_SOBRE_SOLO",
+      "normalized_component_label": "EXECUÇÃO DE LAJE SOBRE SOLO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/EXECUCAO_DE_LAJE_SOBRE_SOLO",
+          "component_label": "EXECUÇÃO DE LAJE SOBRE SOLO",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_PISO_DE_CONCRETO",
+      "normalized_component_label": "EXECUÇÃO DE PISO DE CONCRETO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/EXECUCAO_DE_PISO_DE_CONCRETO",
+          "component_label": "EXECUÇÃO DE PISO DE CONCRETO",
+          "service_count": 12
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_RADIER",
+      "normalized_component_label": "EXECUÇÃO DE RADIER",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/EXECUCAO_DE_RADIER",
+          "component_label": "EXECUÇÃO DE RADIER",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FORMAS_PARA_RADIER_PISO_DE_CONCRETO_OU_LAJE_SOBRE_SOLO",
+      "normalized_component_label": "FÔRMAS PARA RADIER, PISO DE CONCRETO OU LAJE SOBRE SOLO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/FORMAS_PARA_RADIER_PISO_DE_CONCRETO_OU_LAJE_SOBRE_SOLO",
+          "component_label": "FÔRMAS PARA RADIER, PISO DE CONCRETO OU LAJE SOBRE SOLO",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

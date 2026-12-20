@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-SISTEMAS-DE-MEDICAO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_SISTEMAS_DE_MEDICAO",
+  "classes": [
+    "INHI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PREVISAO_PARA_HIDROMETRO",
+      "normalized_component_label": "PREVISÃO PARA HIDRÔMETRO",
+      "classes": [
+        "INHI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "Família técnica válida no caderno de sistemas de medição.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SISTEMAS_DE_MEDICAO/PREVISAO_PARA_HIDROMETRO",
+          "component_label": "PREVISÃO PARA HIDRÔMETRO",
+          "service_count": 0
+        }
+      ]
+    }
+  ]
+}

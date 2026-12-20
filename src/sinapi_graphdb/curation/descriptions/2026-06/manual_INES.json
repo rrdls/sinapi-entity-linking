@@ -1,0 +1,1109 @@
+{
+  "schema_version": 1,
+  "reference_month": "2026-06",
+  "batch_id": "manual_INES",
+  "status": "reviewed",
+  "api_records_sha256": "3b2bd62f927603fb89ba1789650f356fc1012c221f3931b22f65ea1114f64f85",
+  "decisions": [
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103244",
+      "codigo_sinapi": "103244",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, HI-WALL (PAREDE), 9000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, HI-WALL (PAREDE), 9000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.969432,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103245",
+      "codigo_sinapi": "103245",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 9000 BTUS/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 9000 BTUS/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.969163,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103246",
+      "codigo_sinapi": "103246",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 9000 BTUS/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 9000 BTUS/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.970954,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103247",
+      "codigo_sinapi": "103247",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, HI-WALL (PAREDE), 103247 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, HI-WALL (PAREDE), 12000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.939655,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103248",
+      "codigo_sinapi": "103248",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 103248 BTUS/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 12000 BTUS/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.93913,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103249",
+      "codigo_sinapi": "103249",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 103249 BTUS/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 12000 BTUS/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.942623,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103250",
+      "codigo_sinapi": "103250",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, HI-WALL (PAREDE), 103250 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, HI-WALL (PAREDE), 18000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.948276,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103251",
+      "codigo_sinapi": "103251",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 103251 BTUS/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 18000 BTUS/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.93913,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103252",
+      "codigo_sinapi": "103252",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 103252 BTUS/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 18000 BTUS/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.942623,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103253",
+      "codigo_sinapi": "103253",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, HI-WALL (PAREDE), 103253 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, HI-WALL (PAREDE), 24000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.931034,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103254",
+      "codigo_sinapi": "103254",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 103254 BTUS/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 24000 BTUS/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.930435,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103255",
+      "codigo_sinapi": "103255",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 103255 BTUS/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, HI-WALL (PAREDE), 24000 BTUS/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.934426,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103256",
+      "codigo_sinapi": "103256",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 18000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PSE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 18000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PSE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.972727,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103257",
+      "codigo_sinapi": "103257",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 18.000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PSE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 18000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PSE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.967742,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103258",
+      "codigo_sinapi": "103258",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 24000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PSE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 24000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PSE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.972727,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103259",
+      "codigo_sinapi": "103259",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 24.000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PSE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 24000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PSE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.967742,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103260",
+      "codigo_sinapi": "103260",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 24000 BTU/H, QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PSE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 24000 BTU/H, QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PSE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.972973,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103261",
+      "codigo_sinapi": "103261",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 36000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PSE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 36000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PSE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.972727,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103262",
+      "codigo_sinapi": "103262",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 36.000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PSE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 36000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PSE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.967742,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103263",
+      "codigo_sinapi": "103263",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 48000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, 48000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.968037,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103264",
+      "codigo_sinapi": "103264",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 48.000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 48000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.962963,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103265",
+      "codigo_sinapi": "103265",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, APRESENTANDO ENTRE 54000 E 58000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT INVERTER, PISO TETO, APRESENTANDO ENTRE 54000 E 58000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.974359,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103266",
+      "codigo_sinapi": "103266",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 60.000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, PISO TETO, 60000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PSE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PSE"
+      ],
+      "similaridade": 0.962963,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103267",
+      "codigo_sinapi": "103267",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 18000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 18000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.973214,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103268",
+      "codigo_sinapi": "103268",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), BTU/H, 103268 CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), 18000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.915966,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103269",
+      "codigo_sinapi": "103269",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 24000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 24000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.973214,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103270",
+      "codigo_sinapi": "103270",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), BTU/H, 103270 CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), 24000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.915966,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103271",
+      "codigo_sinapi": "103271",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 36000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 36000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.973214,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103272",
+      "codigo_sinapi": "103272",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), BTU/H, 103272 CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), 36000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.915966,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103273",
+      "codigo_sinapi": "103273",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 48000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 48000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.973214,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103274",
+      "codigo_sinapi": "103274",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), BTU/H, 103274 CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), 48000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.915966,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103275",
+      "codigo_sinapi": "103275",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 60000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), FRIO 4 VIAS 60000 BTU/H - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.973214,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103276",
+      "codigo_sinapi": "103276",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), BTU/H, 103276 CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO AF_11/2021_PE",
+      "descricao_oficial": "AR CONDICIONADO SPLIT ON/OFF, CASSETE (TETO), 60000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.915966,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103277",
+      "codigo_sinapi": "103277",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLITÃO INSTALAÇÃO. AF_11/2021_PE 10 TR - FORNECIMENTO",
+      "descricao_oficial": "AR CONDICIONADO SPLITÃO 10 TR - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.619718,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103278",
+      "codigo_sinapi": "103278",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLITÃO INSTALAÇÃO. AF_11/2021_PE 15 TR - FORNECIMENTO",
+      "descricao_oficial": "AR CONDICIONADO SPLITÃO 15 TR - FORNECIMENTO E INSTALAÇÃO. AF_06/2026_PE",
+      "revisao_atual": [
+        "AF_11/2021_PE"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026_PE"
+      ],
+      "similaridade": 0.619718,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103279",
+      "codigo_sinapi": "103279",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT DUTO, 18000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021",
+      "descricao_oficial": "AR CONDICIONADO SPLIT DUTO, 18000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.969388,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103280",
+      "codigo_sinapi": "103280",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT DUTO, 24000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021",
+      "descricao_oficial": "AR CONDICIONADO SPLIT DUTO, 24000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.969388,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103281",
+      "codigo_sinapi": "103281",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO SPLIT DUTO, 36000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021",
+      "descricao_oficial": "AR CONDICIONADO SPLIT DUTO, 36000 BTU/H, CICLO QUENTE/FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.969388,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103282",
+      "codigo_sinapi": "103282",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO JANELA, 7500 BTU/H, FORNECIMENTO E INSTALAÇÃO. AF_11/2021 CICLO",
+      "descricao_oficial": "AR CONDICIONADO JANELA, 7500 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.848485,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103283",
+      "codigo_sinapi": "103283",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO JANELA, 10000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021",
+      "descricao_oficial": "AR CONDICIONADO JANELA, 10000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.965517,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103284",
+      "codigo_sinapi": "103284",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "AR CONDICIONADO JANELA, 12000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_11/2021",
+      "descricao_oficial": "AR CONDICIONADO JANELA, 12000 BTU/H, CICLO FRIO - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.965517,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103285",
+      "codigo_sinapi": "103285",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "DAMPER DE REGULAGEM PARA SISTEMA DE AR CONDICIONADO, 1000X500 MM - FORNECIMENTO E INSTALAÇÃO. AF_11/2021",
+      "descricao_oficial": "DAMPER DE REGULAGEM PARA SISTEMA DE AR CONDICIONADO, 1000X500 MM - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.971154,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103286",
+      "codigo_sinapi": "103286",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "DIFUSOR PARA SISTEMA DE AR CONDICIONADO, 400X400 MM - FORNECIMENTO E INSTALAÇÃO. AF_11/2021",
+      "descricao_oficial": "DIFUSOR PARA SISTEMA DE AR CONDICIONADO, 400X400 MM - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.967033,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_AR_CONDICIONADO/103287",
+      "codigo_sinapi": "103287",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "descricao_atual": "GRELHA PARA SISTEMA DE AR CONDICIONADO, 400X400 MM - FORNECIMENTO E INSTALAÇÃO. AF_11/2021",
+      "descricao_oficial": "GRELHA PARA SISTEMA DE AR CONDICIONADO, 400X400 MM - FORNECIMENTO E INSTALAÇÃO. AF_06/2026",
+      "revisao_atual": [
+        "AF_11/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.966667,
+      "significativa": false,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    }
+  ]
+}

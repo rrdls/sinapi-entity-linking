@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESCADAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESCADAS",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ARMACAO_PARA_ESCADAS",
+      "normalized_component_label": "ARMAÇÃO PARA ESCADAS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCADAS/ARMACAO_PARA_ESCADAS",
+          "component_label": "ARMAÇÃO PARA ESCADAS",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCADAS_EM_ACO",
+      "normalized_component_label": "ESCADAS EM AÇO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCADAS/ESCADAS_EM_ACO",
+          "component_label": "ESCADAS EM AÇO",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCADAS_EM_CONCRETO_ARMADO",
+      "normalized_component_label": "ESCADAS EM CONCRETO ARMADO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCADAS/ESCADAS_EM_CONCRETO_ARMADO",
+          "component_label": "ESCADAS EM CONCRETO ARMADO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FABRICACAO_DE_FORMAS_PARA_ESCADAS",
+      "normalized_component_label": "FABRICAÇÃO DE FÔRMAS PARA ESCADAS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCADAS/FABRICACAO_DE_FORMAS_PARA_ESCADAS",
+          "component_label": "FABRICAÇÃO DE FÔRMAS PARA ESCADAS",
+          "service_count": 24
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MONTAGEM_E_DESMONTAGEM_DE_FORMAS_PARA_ESCADAS",
+      "normalized_component_label": "MONTAGEM E DESMONTAGEM DE FORMAS PARA ESCADAS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCADAS/MONTAGEM_E_DESMONTAGEM_DE_FORMAS_PARA_ESCADAS",
+          "component_label": "MONTAGEM E DESMONTAGEM DE FORMAS PARA ESCADAS",
+          "service_count": 56
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ALVENARIA-DE-VEDACAO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ALVENARIA_DE_VEDACAO",
+  "classes": [
+    "PARE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_BLOCO_CERAMICO_COM_FUROS_NA_HORIZONTAL",
+      "normalized_component_label": "BLOCO CERÂMICO COM FUROS NA HORIZONTAL",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ALVENARIA_DE_VEDACAO/BLOCO_CERAMICO_COM_FUROS_NA_HORIZONTAL",
+          "component_label": "BLOCO CERÂMICO COM FUROS NA HORIZONTAL",
+          "service_count": 30
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BLOCO_CERAMICO_COM_FUROS_NA_VERTICAL",
+      "normalized_component_label": "BLOCO CERÂMICO COM FUROS NA VERTICAL",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ALVENARIA_DE_VEDACAO/BLOCO_CERAMICO_COM_FUROS_NA_VERTICAL",
+          "component_label": "BLOCO CERÂMICO COM FUROS NA VERTICAL",
+          "service_count": 12
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BLOCO_DE_CONCRETO_VAZADO_APARENTE",
+      "normalized_component_label": "BLOCO DE CONCRETO VAZADO APARENTE",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ALVENARIA_DE_VEDACAO/BLOCO_DE_CONCRETO_VAZADO_APARENTE",
+          "component_label": "BLOCO DE CONCRETO VAZADO APARENTE",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BLOCO_DE_CONCRETO_VAZADO_COMUM",
+      "normalized_component_label": "BLOCO DE CONCRETO VAZADO COMUM",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ALVENARIA_DE_VEDACAO/BLOCO_DE_CONCRETO_VAZADO_COMUM",
+          "component_label": "BLOCO DE CONCRETO VAZADO COMUM",
+          "service_count": 8
+        }
+      ]
+    }
+  ]
+}

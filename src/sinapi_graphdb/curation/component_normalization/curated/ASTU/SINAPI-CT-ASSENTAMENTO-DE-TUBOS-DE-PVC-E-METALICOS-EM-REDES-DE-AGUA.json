@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA",
+  "classes": [
+    "ASTU"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ASSENTAMENTO_DE_CONEXAO",
+      "normalized_component_label": "ASSENTAMENTO DE CONEXÃO",
+      "classes": [
+        "ASTU"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/ASSENTAMENTO_DE_CONEXAO",
+          "component_label": "ASSENTAMENTO DE CONEXÃO",
+          "service_count": 114
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ASSENTAMENTO_DE_TUBO",
+      "normalized_component_label": "ASSENTAMENTO DE TUBO",
+      "classes": [
+        "ASTU"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/ASSENTAMENTO_DE_TUBO",
+          "component_label": "ASSENTAMENTO DE TUBO",
+          "service_count": 80
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ASSENTAMENTO_E_FORNECIMENTO_DE_CONEXAO",
+      "normalized_component_label": "ASSENTAMENTO E FORNECIMENTO DE CONEXÃO",
+      "classes": [
+        "ASTU"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/ASSENTAMENTO_E_FORNECIMENTO_DE_CONEXAO",
+          "component_label": "ASSENTAMENTO E FORNECIMENTO DE CONEXÃO",
+          "service_count": 18
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ASSENTAMENTO_E_FORNECIMENTO_DE_TUBO",
+      "normalized_component_label": "ASSENTAMENTO E FORNECIMENTO DE TUBO",
+      "classes": [
+        "ASTU"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ASSENTAMENTO_DE_TUBOS_DE_PVC_E_METALICOS_EM_REDES_DE_AGUA/ASSENTAMENTO_E_FORNECIMENTO_DE_TUBO",
+          "component_label": "ASSENTAMENTO E FORNECIMENTO DE TUBO",
+          "service_count": 14
+        }
+      ]
+    }
+  ]
+}

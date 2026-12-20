@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-RECOMPOSICAO-DE-PAVIMENTOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_RECOMPOSICAO_DE_PAVIMENTOS",
+  "classes": [
+    "PAVI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_IMPRIMACAO_E_PINTURA_DE_LIGACAO_PARA_FECHAMENTO_DE_VALA",
+      "normalized_component_label": "IMPRIMAÇÃO E PINTURA DE LIGAÇÃO PARA FECHAMENTO DE VALA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RECOMPOSICAO_DE_PAVIMENTOS/IMPRIMACAO_E_PINTURA_DE_LIGACAO_PARA_FECHAMENTO_DE_VALA",
+          "component_label": "IMPRIMAÇÃO E PINTURA DE LIGAÇÃO PARA FECHAMENTO DE VALA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REASSENTAMENTO",
+      "normalized_component_label": "REASSENTAMENTO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RECOMPOSICAO_DE_PAVIMENTOS/REASSENTAMENTO",
+          "component_label": "REASSENTAMENTO",
+          "service_count": 21
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RECOMPOSICAO_DE_BASE_E_OU_SUB_BASE",
+      "normalized_component_label": "RECOMPOSIÇÃO DE BASE E OU SUB-BASE",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RECOMPOSICAO_DE_PAVIMENTOS/RECOMPOSICAO_DE_BASE_E_OU_SUB_BASE",
+          "component_label": "RECOMPOSIÇÃO DE BASE E OU SUB-BASE",
+          "service_count": 28
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RECOMPOSICAO_DE_PAVIMENTO_PARA_FECHAMENTO_DE_VALA",
+      "normalized_component_label": "RECOMPOSIÇÃO DE PAVIMENTO PARA FECHAMENTO DE VALA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RECOMPOSICAO_DE_PAVIMENTOS/RECOMPOSICAO_DE_PAVIMENTO_PARA_FECHAMENTO_DE_VALA",
+          "component_label": "RECOMPOSIÇÃO DE PAVIMENTO PARA FECHAMENTO DE VALA",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RECOMPOSICAO_DE_REVESTIMENTO_ASFALTICO_PARA_FECHAMENTO_DE_VALA",
+      "normalized_component_label": "RECOMPOSIÇÃO DE REVESTIMENTO ASFÁLTICO PARA FECHAMENTO DE VALA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RECOMPOSICAO_DE_PAVIMENTOS/RECOMPOSICAO_DE_REVESTIMENTO_ASFALTICO_PARA_FECHAMENTO_DE_VALA",
+          "component_label": "RECOMPOSIÇÃO DE REVESTIMENTO ASFÁLTICO PARA FECHAMENTO DE VALA",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TAPA_BURACO",
+      "normalized_component_label": "TAPA BURACO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RECOMPOSICAO_DE_PAVIMENTOS/TAPA_BURACO",
+          "component_label": "TAPA BURACO",
+          "service_count": 4
+        }
+      ]
+    }
+  ]
+}

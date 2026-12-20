@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-RESERVATORIOS-DE-CONCRETO-E-METALICOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_RESERVATORIOS_DE_CONCRETO_E_METALICOS",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_RESERVATORIOS_DE_CONCRETO_PRE_FABRICADOS",
+      "normalized_component_label": "RESERVATÓRIOS DE CONCRETO PRÉ-FABRICADOS",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RESERVATORIOS_DE_CONCRETO_E_METALICOS/RESERVATORIOS_DE_CONCRETO_PRE_FABRICADOS",
+          "component_label": "RESERVATÓRIOS DE CONCRETO PRÉ-FABRICADOS",
+          "service_count": 12
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RESERVATORIOS_METALICOS",
+      "normalized_component_label": "RESERVATÓRIOS METÁLICOS",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_RESERVATORIOS_DE_CONCRETO_E_METALICOS/RESERVATORIOS_METALICOS",
+          "component_label": "RESERVATÓRIOS METÁLICOS",
+          "service_count": 27
+        }
+      ]
+    }
+  ]
+}

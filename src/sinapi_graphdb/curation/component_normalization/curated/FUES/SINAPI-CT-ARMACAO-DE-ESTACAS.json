@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ARMACAO-DE-ESTACAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ARMACAO_DE_ESTACAS",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_MONTAGEM_DE_ARMADURA_DE_ESTACAS",
+      "normalized_component_label": "MONTAGEM DE ARMADURA DE ESTACAS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARMACAO_DE_ESTACAS/MONTAGEM_DE_ARMADURA_DE_ESTACAS",
+          "component_label": "MONTAGEM DE ARMADURA DE ESTACAS",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MONTAGEM_DE_ARMADURA_TRANSVERSAL_DE_ESTACAS",
+      "normalized_component_label": "MONTAGEM DE ARMADURA TRANSVERSAL DE ESTACAS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARMACAO_DE_ESTACAS/MONTAGEM_DE_ARMADURA_TRANSVERSAL_DE_ESTACAS",
+          "component_label": "MONTAGEM DE ARMADURA TRANSVERSAL DE ESTACAS",
+          "service_count": 4
+        }
+      ]
+    }
+  ]
+}

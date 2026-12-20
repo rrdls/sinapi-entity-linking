@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ALVENARIAS-DIVERSAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ALVENARIAS_DIVERSAS",
+  "classes": [
+    "PARE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ALVENARIAS_DIVERSAS",
+      "normalized_component_label": "ALVENARIAS DIVERSAS",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Variação de singular e plural da mesma família.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ALVENARIAS_DIVERSAS/ALVENARIAS_DIVERSAS",
+          "component_label": "ALVENARIAS DIVERSAS",
+          "service_count": 1
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ALVENARIAS_DIVERSAS/ALVENARIA_DIVERSAS",
+          "component_label": "ALVENARIA DIVERSAS",
+          "service_count": 12
+        }
+      ]
+    }
+  ]
+}

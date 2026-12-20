@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-FUNDACOES-RASAS-(BLOCOS-SAPATAS-VIGAS-BALDRAME)",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_FUNDACOES_RASAS_BLOCOS_SAPATAS_VIGAS_BALDRAME",
+  "classes": [
+    "FUES",
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETAGEM",
+      "normalized_component_label": "CONCRETAGEM",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FUNDACOES_RASAS_BLOCOS_SAPATAS_VIGAS_BALDRAME/CONCRETAGEM",
+          "component_label": "CONCRETAGEM",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCAVACAO",
+      "normalized_component_label": "ESCAVAÇÃO",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FUNDACOES_RASAS_BLOCOS_SAPATAS_VIGAS_BALDRAME/ESCAVACAO",
+          "component_label": "ESCAVAÇÃO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FABRICACAO_MONTAGEM_E_DESMONTAGEM_DE_FORMA",
+      "normalized_component_label": "FABRICAÇÃO, MONTAGEM E DESMONTAGEM DE FORMA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FUNDACOES_RASAS_BLOCOS_SAPATAS_VIGAS_BALDRAME/FABRICACAO_MONTAGEM_E_DESMONTAGEM_DE_FORMA",
+          "component_label": "FABRICAÇÃO, MONTAGEM E DESMONTAGEM DE FORMA",
+          "service_count": 20
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MONTAGEM_DE_ARMACAO_PARA_FUNDACAO_SUPERFICIAL",
+      "normalized_component_label": "MONTAGEM DE ARMAÇÃO PARA FUNDAÇÃO SUPERFICIAL",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FUNDACOES_RASAS_BLOCOS_SAPATAS_VIGAS_BALDRAME/MONTAGEM_DE_ARMACAO_PARA_FUNDACAO_SUPERFICIAL",
+          "component_label": "MONTAGEM DE ARMAÇÃO PARA FUNDAÇÃO SUPERFICIAL",
+          "service_count": 12
+        }
+      ]
+    }
+  ]
+}

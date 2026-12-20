@@ -1,0 +1,2316 @@
+{
+  "IND-CASTANHEIRA-QUANT-E014": {},
+  "ind-arapei-cem-mem-S10_1_3B-U01": {
+    "TIPO_DE_MEMBRANA": "ASFÁLTICA"
+  },
+  "ind-arapei-cem-mem-S10_1_3L-U01": {
+    "TIPO_DE_MEMBRANA": "ASFÁLTICA"
+  },
+  "ind-arapei-cem-mem-S10_1_3L-U02": {
+    "LOCAL_DE_APLICACAO": "HORIZONTAL"
+  },
+  "ind-arapei-cem-mem-S10_1_4-U01": {},
+  "ind-arapei-cem-mem-S11_1_1-U01": {
+    "ESPESSURA": "4 MM",
+    "TIPO_DE_VIDRO": "LISO INCOLOR"
+  },
+  "ind-arapei-cem-mem-S15_2-U01": {
+    "CONFIGURACAO": "COM CAIXA ACOPLADA"
+  },
+  "ind-arapei-cem-mem-S15_2-U03": {
+    "INSTALACAO": "SUSPENSO"
+  },
+  "ind-arapei-cem-mem-S15_2-U05": {
+    "MATERIAL": "AÇO INOXIDÁVEL"
+  },
+  "ind-arapei-cem-mem-S15_2-U06": {},
+  "ind-arapei-cem-mem-S16_1_1-U01": {},
+  "ind-arapei-cem-mem-S16_1_3-U01": {
+    "TIPO_DE_SERVICO": "CALHA"
+  },
+  "ind-arapei-cem-mem-S16_1_4-U01": {},
+  "ind-arapei-cem-mem-S16_2_1_6-U01": {
+    "MATERIAL": "POLIÉSTER REFORÇADO COM FIBRA DE VIDRO (PRFV)"
+  },
+  "ind-arapei-cem-mem-S16_2_1_7-U01": {},
+  "ind-arapei-cem-mem-S16_2_2_1-U01": {},
+  "ind-arapei-cem-mem-S16_2_2_1-U02": {},
+  "ind-arapei-cem-mem-S16_2_2_3-U01": {},
+  "ind-arapei-cem-mem-S16_2_2_3-U02": {
+    "TIPO": "FLEXÍVEL"
+  },
+  "ind-arapei-cem-mem-S16_2_2_3-U03": {
+    "MATERIAL": "GARRAFA PVC"
+  },
+  "ind-arapei-cem-mem-S16_2_3_1-U02": {},
+  "ind-arapei-cem-mem-S17_2-U01": {},
+  "ind-arapei-cem-mem-S2_1-U03": {},
+  "ind-arapei-cem-mem-S3-U01": {},
+  "ind-arapei-cem-mem-S4-U01": {
+    "MATERIAL": "DRYWALL OU ACARTONADO"
+  },
+  "ind-arapei-cem-mem-S6_2-U01": {},
+  "ind-arapei-cem-mem-S7_1-U04": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-arapei-cem-mem-S7_1-U05": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-arapei-cem-mem-S9_2_1-U02": {
+    "FUNCAO": "ACABAMENTO",
+    "TIPO_DE_TINTA": "ALQUÍDICA"
+  },
+  "ind-arapei-cem-quant-p001-t01-l007": {},
+  "ind-arapei-cem-quant-p001-t01-l008": {},
+  "ind-arapei-cem-quant-p001-t01-l009": {},
+  "ind-arapei-cem-quant-p001-t01-l010": {},
+  "ind-arapei-cem-quant-p001-t01-l011": {},
+  "ind-avanhandava-galpao-mem-S10_1-U01": {},
+  "ind-avanhandava-galpao-mem-S10_1-U03": {
+    "ACABAMENTO": "COM ACABAMENTO"
+  },
+  "ind-avanhandava-galpao-mem-S10_2-U01": {},
+  "ind-avanhandava-galpao-mem-S10_3-U01": {
+    "DIMENSAO": "75 MM"
+  },
+  "ind-avanhandava-galpao-mem-S11-U01": {},
+  "ind-avanhandava-galpao-mem-S13_1-U01": {
+    "TIPO_DE_ABERTURA": "CORRER"
+  },
+  "ind-avanhandava-galpao-mem-S14_2-U01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-avanhandava-galpao-mem-S14_4-U02": {
+    "FUNCAO": "ACABAMENTO"
+  },
+  "ind-avanhandava-galpao-mem-S15_2-U01": {},
+  "ind-avanhandava-galpao-mem-S15_2-U04": {},
+  "ind-avanhandava-galpao-mem-S15_2-U05": {},
+  "ind-avanhandava-galpao-mem-S15_2_1-U01": {
+    "MATERIAL": "TIJOLO MACIÇO"
+  },
+  "ind-avanhandava-galpao-mem-S15_3-U01": {
+    "TIPO_DE_EXECUCAO": "REFORÇADO"
+  },
+  "ind-avanhandava-galpao-mem-S15_3-U03": {},
+  "ind-avanhandava-galpao-mem-S15_3-U07": {
+    "FIXACAO": "SOBREPOR",
+    "POTENCIA": "18 W",
+    "TIPO": "LED"
+  },
+  "ind-avanhandava-galpao-mem-S15_3-U10": {
+    "LARGURA": "LARGURA 200 MM"
+  },
+  "ind-avanhandava-galpao-mem-S16_1-U02": {
+    "MATERIAL": "GRANITO"
+  },
+  "ind-avanhandava-galpao-mem-S16_1-U03": {
+    "MATERIAL": "GRANITO"
+  },
+  "ind-avanhandava-galpao-mem-S18_1-U01": {
+    "MATERIAL": "AÇO INOX"
+  },
+  "ind-avanhandava-galpao-mem-S18_1-U05": {
+    "TIPO": "SABONETEIRA"
+  },
+  "ind-avanhandava-galpao-mem-S18_1-U06": {
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "DISPENSER"
+  },
+  "ind-avanhandava-galpao-mem-S18_4-U01": {
+    "ARMACAO": "NÃO ARMADO"
+  },
+  "ind-avanhandava-galpao-mem-S18_4-U02": {
+    "TIPO_DE_SERVICO": "EXECUÇÃO DE JUNTAS DE CONTRAÇÃO"
+  },
+  "ind-avanhandava-galpao-mem-S3-U01": {
+    "COMPOSICAO": "ARGAMASSA COM ADITIVO IMPERMEABILIZANTE"
+  },
+  "ind-avanhandava-galpao-mem-S4_1-U01": {
+    "DIMENSAO_BLOCO": "BLOCO 14 X 19 X 39 CM (MODULAÇÃO 40)"
+  },
+  "ind-avanhandava-galpao-mem-S4_2-U01": {
+    "MATERIAL": "GRANITO"
+  },
+  "ind-avanhandava-galpao-mem-S6-U03": {
+    "TIPO_DE_TELHA": "TELHA DE AÇO/ALUMINIO"
+  },
+  "ind-avanhandava-galpao-mem-S6-U05": {
+    "MATERIAL": "AÇO",
+    "TIPO_DE_SERVICO": "RUFO"
+  },
+  "ind-avanhandava-galpao-mem-S7_1-U02": {
+    "LOCALIZACAO": "INTERNO"
+  },
+  "ind-avanhandava-galpao-mem-S7_2-U04": {},
+  "ind-avanhandava-galpao-mem-S9_1-U01": {
+    "SUBSTRATO": "SOBRE LAJE"
+  },
+  "ind-avanhandava-galpao-mem-S9_3-U03": {
+    "MATERIAL": "GRANITO"
+  },
+  "ind-avanhandava-galpao-mem-S9_4-U02": {
+    "TIPO_DE_SERVICO": "EXECUÇÃO DE JUNTAS DE CONTRAÇÃO"
+  },
+  "ind-baianopolis-forum-mem-S10_3_3": {
+    "MATERIAL": "DRYWALL OU ACARTONADO"
+  },
+  "ind-baianopolis-forum-mem-S12_1_1": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-baianopolis-forum-mem-S12_3_1": {
+    "FUNCAO": "ACABAMENTO",
+    "TIPO_DE_TINTA": "ALQUÍDICA"
+  },
+  "ind-baianopolis-forum-mem-S12_3_1-U02-ZARCAO": {
+    "FUNCAO": "FUNDO",
+    "TIPO_DE_TINTA": "ALQUÍDICA"
+  },
+  "ind-baianopolis-forum-mem-S13_1_1_1": {},
+  "ind-baianopolis-forum-mem-S19_6_1": {},
+  "ind-baianopolis-forum-mem-S19_6_2": {},
+  "ind-baianopolis-forum-mem-S19_6_4": {
+    "ACABAMENTO": "CROMADA",
+    "DIMENSAO": "LONGA",
+    "INSTALACAO": "PAREDE",
+    "TIPO": "PIA DE COZINHA"
+  },
+  "ind-baianopolis-forum-mem-S19_6_5": {},
+  "ind-baianopolis-forum-mem-S20_1_2": {
+    "COMPOSICAO": "ARGAMASSA"
+  },
+  "ind-baianopolis-forum-mem-S9_2_1_1-U02-VERNIZ": {},
+  "ind-baianopolis-forum-mem-S9_3_1": {},
+  "ind-baianopolis-forum-mem-S9_4_2": {
+    "ESPESSURA": "10 MM",
+    "TIPO_DE_VIDRO": "TEMPERADO"
+  },
+  "ind-belterra-galpao-triagem-mem-B062-U01": {},
+  "ind-belterra-galpao-triagem-mem-B063-U01": {},
+  "ind-belterra-galpao-triagem-mem-B064-U01": {
+    "MATERIAL": "GRANITO"
+  },
+  "ind-belterra-galpao-triagem-mem-B068-U01": {
+    "COMPOSICAO_DA_ARGAMASSA": "ARGAMASSA TRAÇO 1:3"
+  },
+  "ind-belterra-galpao-triagem-mem-B080-U03": {
+    "ACABAMENTO": "RODA-FORRO"
+  },
+  "ind-belterra-galpao-triagem-mem-B092-U01": {
+    "COMBINACAO_DE_COMPONENTES": "SIMPLES + TOMADA",
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "TOMADAS E INTERRUPTORES"
+  },
+  "ind-belterra-galpao-triagem-mem-B092-U02": {
+    "ALTURA_DE_INSTALACAO": "BAIXA",
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "ind-belterra-galpao-triagem-mem-B092-U03": {
+    "ALTURA_DE_INSTALACAO": "ALTA",
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "ind-belterra-galpao-triagem-mem-B095-U01": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "16A"
+  },
+  "ind-belterra-galpao-triagem-mem-B095-U02": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR",
+    "CORRENTE_NOMINAL": "10A"
+  },
+  "ind-belterra-galpao-triagem-mem-B095-U03": {
+    "CONFIGURACAO_POLOS": "TRIPOLAR",
+    "CORRENTE_NOMINAL": "40A"
+  },
+  "ind-belterra-galpao-triagem-mem-B096-U01": {
+    "SECAO": "4 MM²"
+  },
+  "ind-belterra-galpao-triagem-mem-B096-U02": {
+    "SECAO": "2,5 MM²"
+  },
+  "ind-belterra-galpao-triagem-mem-B097-U01": {
+    "DIAMETRO": "3/4”"
+  },
+  "ind-belterra-galpao-triagem-mem-B104-U01": {
+    "PADRAO": "ALTO PADRÃO",
+    "TIPO": "COM CAIXA ACOPLADA"
+  },
+  "ind-belterra-galpao-triagem-mem-B104-U02": {
+    "CONFIGURACAO": "COM COLUNA",
+    "MATERIAL": "LOUÇA",
+    "TIPO": "TORNEIRA CROMADA DE MESA"
+  },
+  "ind-belterra-galpao-triagem-mem-B105-U03": {
+    "ACABAMENTO": "COM ACABAMENTO",
+    "BITOLA": "1\""
+  },
+  "ind-belterra-galpao-triagem-mem-B105-U04": {
+    "ACABAMENTO": "SEM ACABAMENTO",
+    "BITOLA": "1\""
+  },
+  "ind-belterra-galpao-triagem-mem-B110-U01": {},
+  "ind-belterra-galpao-triagem-mem-B110-U02": {},
+  "ind-belterra-galpao-triagem-mem-B112-U01": {
+    "FUNCAO": "ACABAMENTO",
+    "METODO_DE_APLICACAO": "PULVERIZADA",
+    "SUBSTRATO": "PERFIL METÁLICO",
+    "TIPO_DE_TINTA": "ALQUÍDICA"
+  },
+  "ind-belterra-galpao-triagem-quant-p33-esgoto-02": {},
+  "ind-belterra-galpao-triagem-quant-p34-janelas-01": {},
+  "ind-belterra-galpao-triagem-quant-p34-portas-03": {
+    "LARGURA": "80 CM"
+  },
+  "ind-cafelandia-industrial-et-MET02-R20261129-PROTECAO-CORROSAO": {
+    "SUBSTRATO": "SUPERFÍCIE METÁLICA (EXCETO PERFIL)"
+  },
+  "ind-cafelandia-industrial-mem-S2_10-U06": {
+    "TIPO_DE_SERVICO": "EXECUÇÃO DE JUNTAS DE CONTRAÇÃO"
+  },
+  "ind-cafelandia-industrial-mem-S2_10-U07": {
+    "TIPO_DE_SERVICO": "BARRAS DE TRANSFERÊNCIA"
+  },
+  "ind-cafelandia-industrial-mem-S2_11-U02": {},
+  "ind-cafelandia-industrial-mem-S2_11-U03": {
+    "TIPO_DE_ABERTURA": "BASCULANTE"
+  },
+  "ind-cafelandia-industrial-mem-S2_11-U04": {
+    "TIPO_DE_ABERTURA": "MAXIM-AR"
+  },
+  "ind-cafelandia-industrial-mem-S2_11-U06": {
+    "FUNCAO": "ACABAMENTO",
+    "SUBSTRATO": "SUPERFÍCIE METÁLICA (EXCETO PERFIL)",
+    "TIPO_DE_TINTA": "ALQUÍDICA"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U02": {
+    "CAPACIDADE": "1000 LITROS",
+    "MATERIAL": "POLIETILENO"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U03": {},
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U04": {
+    "DIAMETRO_NOMINAL": "32 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U06": {},
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U07": {
+    "ACABAMENTO": "SEM ACABAMENTO"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U08": {
+    "DIAMETRO_NOMINAL": "50 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U09": {
+    "DIAMETRO": "25 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U11": {
+    "ACABAMENTO": "COM ACABAMENTO"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U12": {
+    "DIAMETRO": "25 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U13": {
+    "INSTALACAO": "MESA"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_1-U15": {
+    "TIPO": "COM CAIXA ACOPLADA"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_2-U01": {
+    "DIMENSAO_NOMINAL": "100 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_2-U03": {
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_2-U04": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_2-U05": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_3-U02-DN100": {
+    "DIMENSAO": "100 MM"
+  },
+  "ind-cafelandia-industrial-mem-S2_12_2_3-U03": {},
+  "ind-cafelandia-industrial-mem-S2_12_3_1-R20261129-FIXACAO-AF": {},
+  "ind-cafelandia-industrial-mem-S2_13_3-R20261129-CAIXA-EMBUTIDA": {},
+  "ind-cafelandia-industrial-mem-S2_13_6-U02": {
+    "CONFIGURACAO_POLOS": "TRIPOLAR"
+  },
+  "ind-cafelandia-industrial-mem-S2_13_7-U01": {},
+  "ind-cafelandia-industrial-mem-S2_13_7-U02": {},
+  "ind-cafelandia-industrial-mem-S2_13_7-U03": {},
+  "ind-cafelandia-industrial-mem-S2_13_8-U02": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "ind-cafelandia-industrial-mem-S2_13_9-U01": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "ind-cafelandia-industrial-mem-S2_13_9-U02": {
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "ind-cafelandia-industrial-mem-S2_14-U01": {
+    "TIPO": "COM CAIXA ACOPLADA"
+  },
+  "ind-cafelandia-industrial-mem-S2_14-U02": {
+    "INSTALACAO": "COM COLUNA"
+  },
+  "ind-cafelandia-industrial-mem-S2_14-U03": {},
+  "ind-cafelandia-industrial-mem-S2_14-U05": {
+    "APLICACAO": "PARA PAPEL HIGIÊNICO",
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "DISPENSER"
+  },
+  "ind-cafelandia-industrial-mem-S2_15-U01": {},
+  "ind-cafelandia-industrial-mem-S2_15-U02": {},
+  "ind-cafelandia-industrial-mem-S2_6-U01": {
+    "TIPO_DE_TELHA": "TELHA DE AÇO/ALUMINIO"
+  },
+  "ind-cafelandia-industrial-mem-S2_6-U03": {
+    "DIMENSAO": "33 CM",
+    "MATERIAL": "AÇO",
+    "TIPO_DE_SERVICO": "RUFO"
+  },
+  "ind-cafelandia-industrial-mem-S2_6-U04": {
+    "DIMENSAO": "50 CM",
+    "MATERIAL": "AÇO GALV ANIZADO",
+    "TIPO_DE_SERVICO": "CALHA"
+  },
+  "ind-cafelandia-industrial-mem-S2_7-U02": {
+    "COMPOSICAO_DA_ARGAMASSA": "ARGAMASSA TRAÇO 1:3"
+  },
+  "ind-cardeal-casas-ele-Q04": {
+    "NUMERO_DE_PONTOS": "3 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "ind-cardeal-casas-hid-Q03": {
+    "CAPACIDADE": "1000 LITROS",
+    "MATERIAL": "POLIETILENO"
+  },
+  "ind-cardeal-casas-mem-S10_1-U01": {
+    "MATERIAL": "POLIETILENO"
+  },
+  "ind-cardeal-casas-mem-S10_1-U02": {},
+  "ind-cardeal-casas-mem-S10_2-U01": {},
+  "ind-cardeal-casas-mem-S10_2-U02": {},
+  "ind-cardeal-casas-mem-S10_2-U03": {},
+  "ind-cardeal-casas-mem-S10_2-U04": {},
+  "ind-cardeal-casas-mem-S11-U01": {
+    "DIAMETRO": "25 MM",
+    "LOCAL_DE_INSTALACAO": "PAREDE"
+  },
+  "ind-cardeal-casas-mem-S11-U02": {
+    "FAIXA_DIAMETRO": "DIÂMETRO MENOR OU IGUAL A 40 MM"
+  },
+  "ind-cardeal-casas-mem-S11-U03": {},
+  "ind-cardeal-casas-mem-S11-U05": {
+    "ALTURA_DE_INSTALACAO": "MÉDIA",
+    "FORMATO": "RETANGULAR 4”X2”",
+    "MATERIAL": "PVC"
+  },
+  "ind-cardeal-casas-mem-S11-U06": {
+    "ALTURA_DE_INSTALACAO": "ALTA",
+    "FORMATO": "RETANGULAR 4”X2”",
+    "MATERIAL": "PVC"
+  },
+  "ind-cardeal-casas-mem-S11-U07": {
+    "DIMENSAO": "4” X 4”",
+    "FORMATO": "OCTOGONAL",
+    "MATERIAL": "PVC"
+  },
+  "ind-cardeal-casas-mem-S11-U08": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "ind-cardeal-casas-mem-S11-U09": {
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES"
+  },
+  "ind-cardeal-casas-mem-S5_1-U01": {
+    "COMPOSICAO_DA_ARGAMASSA": "ARGAMASSA TRAÇO 1:3"
+  },
+  "ind-cardeal-casas-mem-S5_3-U01": {
+    "FORMA_APLICACAO": "LIXAMENTO MANUAL",
+    "LOCAL_APLICACAO": "PAREDE",
+    "NUMERO_DE_DEMAOS": "UMA DEMÃO"
+  },
+  "ind-cardeal-casas-mem-S5_5-U02": {
+    "FORMA_APLICACAO": "APLICAÇÃO MANUAL",
+    "LOCAL_APLICACAO": "TETO"
+  },
+  "ind-criciuma-escola-mem-R20261129-DISPENSER-SABONETE": {
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "SABONETEIRA"
+  },
+  "ind-criciuma-escola-mem-R20261129-DISPENSER-TOALHA": {
+    "APLICACAO": "PARA PAPEL TOALHA INTERFOLHADA",
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "DISPENSER"
+  },
+  "ind-curitiba-ceasa-flores-mem-S4_31-P01": {
+    "SUBSTRATO": "PERFIL METÁLICO"
+  },
+  "ind-curitiba-ceasa-flores-mem-S4_31-U02": {
+    "SUBSTRATO": "PERFIL METÁLICO"
+  },
+  "ind-curitiba-ceasa-flores-mem-S4_35-P01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_35-U01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_36-P01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_37-U01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_37-U02": {},
+  "ind-curitiba-ceasa-flores-mem-S4_38-U01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_38-U04": {},
+  "ind-curitiba-ceasa-flores-mem-S4_39-U01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_39-U02": {},
+  "ind-curitiba-ceasa-flores-mem-S4_40-U01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_40-U03": {},
+  "ind-curitiba-ceasa-flores-mem-S4_40-U06": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "ind-curitiba-ceasa-flores-mem-S4_40-U07": {
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES"
+  },
+  "ind-curitiba-ceasa-flores-mem-S4_40-U09": {},
+  "ind-curitiba-ceasa-flores-mem-S4_41-U03": {},
+  "ind-curitiba-ceasa-flores-mem-S4_41-U04": {},
+  "ind-curitiba-ceasa-flores-mem-S4_41-U07": {},
+  "ind-curitiba-ceasa-flores-mem-S4_42-U03": {},
+  "ind-curitiba-ceasa-flores-mem-S4_43-U01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_44-U02": {},
+  "ind-curitiba-ceasa-flores-mem-S4_44-U03": {},
+  "ind-curitiba-ceasa-flores-mem-S4_48_2_1-U01": {},
+  "ind-curitiba-ceasa-flores-mem-S4_48_4_2-P01": {
+    "FINALIDADE_DE_OBRA": "RECONSTRUÇÃO DE PAVIMENTOS"
+  },
+  "ind-curitiba-ceasa-flores-mem-S4_48_4_3-P01": {
+    "FUNCAO_DA_CAMADA": "CAMADA DE ROLAMENTO",
+    "MATERIAL": "CONCRETO ASFÁLTICO"
+  },
+  "ind-curitiba-ceasa-flores-mem-S4_48_4_4-U02": {},
+  "ind-itapuranga-casas-mem-P017-U01": {
+    "TIPO_DE_MEMBRANA": "ASFÁLTICA"
+  },
+  "ind-itapuranga-casas-mem-P034-U02": {
+    "MATERIAL": "PLACAS DE GESSO",
+    "USO": "RESIDENCIAL"
+  },
+  "ind-itapuranga-casas-mem-P049-U01": {
+    "ESPESSURA": "E = 25 MM",
+    "FORMA_APLICACAO": "APLICAÇÃO MANUAL",
+    "PREPARO_ARGAMASSA": "PREPARO ARGAMASSA MANUAL"
+  },
+  "ind-itapuranga-casas-mem-P053-U01": {},
+  "ind-itapuranga-casas-mem-P060-U01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-itapuranga-casas-mem-P061-U01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-itapuranga-casas-mem-P062-U02": {
+    "CAMADA_DE_BASE": "FUNDO SELADOR ACRÍLICO"
+  },
+  "ind-itapuranga-casas-mem-P064-U02": {},
+  "ind-itapuranga-casas-mem-P079-U01": {},
+  "ind-itapuranga-casas-mem-P080-U01": {
+    "LOCAL_DE_INSTALACAO": "PAREDE"
+  },
+  "ind-itapuranga-casas-mem-P093-U01": {},
+  "ind-itapuranga-casas-mem-P097-U01": {},
+  "ind-itapuranga-casas-mem-P104-U01": {
+    "ACABAMENTO": "CROMADA",
+    "DIMENSAO": "LONGA",
+    "INSTALACAO": "PAREDE"
+  },
+  "ind-joinville-cubatao-ubs-mem-R20261129-PISO-TATIL-ALERTA-COLADO": {
+    "SISTEMA_DE_FIXACAO": "BORRACHA ASSENTADO COM COLA"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_3-P01": {
+    "ACABAMENTO": "CROMADA",
+    "ACIONAMENTO": "FECHAMENTO AUTOMÁTICO",
+    "INSTALACAO": "MESA",
+    "TIPO": "LAVATÓRIO"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_3-P02": {
+    "ACABAMENTO": "CROMADA",
+    "INSTALACAO": "MESA"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_3-P03": {},
+  "ind-joinville-cubatao-ubs-mem-S4_11_4-P01": {
+    "APLICACAO": "PARA PAPEL HIGIÊNICO",
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "DISPENSER"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_4-P02": {
+    "APLICACAO": "PARA PAPEL TOALHA INTERFOLHADA",
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "DISPENSER"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_4-P03": {
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "SABONETEIRA"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_4-P04": {
+    "TIPO": "CONVENCIONAL"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_4-P05": {},
+  "ind-joinville-cubatao-ubs-mem-S4_11_4-P06": {
+    "MATERIAL": "AÇO INOX"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_4-P07": {
+    "MATERIAL": "AÇO INOX"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_11_4-P08": {
+    "MATERIAL": "AÇO INOX"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_12_2-P01": {
+    "FIXACAO": "SOBREPOR",
+    "TIPO": "TIPO TARTARUGA"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_7_2_3-P01": {
+    "LOCAL_APLICACAO": "PAREDE",
+    "NUMERO_DE_DEMAOS": "DUAS DEMÃOS"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_7_2_3-P02": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_7_3_1-P01": {
+    "ESPESSURA": "5 CM"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01": {},
+  "ind-joinville-cubatao-ubs-mem-S4_7_3_2-P03": {},
+  "ind-joinville-cubatao-ubs-mem-S4_7_3_2-P04": {},
+  "ind-joinville-cubatao-ubs-mem-S4_7_3_6-P01": {
+    "MATERIAL": "GRANITO"
+  },
+  "ind-joinville-cubatao-ubs-mem-S4_7_3_7-P01": {},
+  "ind-joinville-cubatao-ubs-mem-S4_7_3_8-P01": {
+    "NUMERO_DE_DEMAOS": "2 DEMÃOS",
+    "SUBSTRATO": "CIMENTADO",
+    "TIPO_DE_ACABAMENTO": "ACRÍLICA"
+  },
+  "ind-leme-paco-mem-S3_10-U01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-leme-paco-mem-S3_11-U01": {
+    "TIPO": "COM CAIXA ACOPLADA"
+  },
+  "ind-leme-paco-mem-S3_11-U02": {
+    "MATERIAL": "CUBA LOUÇA",
+    "TIPO": "BANCADA LAVATÓRIO"
+  },
+  "ind-leme-paco-mem-S3_11-U03": {
+    "INSTALACAO": "COM COLUNA"
+  },
+  "ind-leme-paco-mem-S3_11-U05": {},
+  "ind-leme-paco-mem-S3_11-U06": {
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "DISPENSER"
+  },
+  "ind-leme-paco-mem-S3_11-U08": {},
+  "ind-leme-paco-mem-S3_11-U09": {},
+  "ind-leme-paco-mem-S3_11-U10": {
+    "APLICACAO": "PCD"
+  },
+  "ind-leme-paco-mem-S3_11-U11": {
+    "APLICACAO": "PCD"
+  },
+  "ind-leme-paco-mem-S3_11-U12": {
+    "APLICACAO": "PCD",
+    "INSTALACAO": "MESA"
+  },
+  "ind-leme-paco-mem-S3_11-U13": {
+    "CONFIGURACAO": "RETA",
+    "MATERIAL": "AÇO INOX"
+  },
+  "ind-leme-paco-mem-S3_11-U15": {},
+  "ind-leme-paco-mem-S3_11-U16": {
+    "APLICACAO": "BANCADA COZINHA",
+    "MATERIAL": "CUBA AÇO"
+  },
+  "ind-leme-paco-mem-S3_11-U17": {
+    "MATERIAL": "INOX"
+  },
+  "ind-leme-paco-mem-S3_11-U18": {},
+  "ind-leme-paco-mem-S3_12-U01": {
+    "ACABAMENTO": "PARA PINTURA",
+    "LARGURA": "80 CM",
+    "PRESENCA_DE_FECHADURA": "COM FECHADURA"
+  },
+  "ind-leme-paco-mem-S3_12-U02": {
+    "ACABAMENTO": "PARA PINTURA",
+    "LARGURA": "90 CM",
+    "PRESENCA_DE_FECHADURA": "COM FECHADURA"
+  },
+  "ind-leme-paco-mem-S3_12-U09": {
+    "MATERIAL": "AÇO GALVANIZADO",
+    "PRESENCA_DE_CORRIMAO": "CORRIMÃO SIMPLES"
+  },
+  "ind-leme-paco-mem-S3_12-U11": {
+    "FUNCAO": "ACABAMENTO",
+    "SUBSTRATO": "PERFIL METÁLICO"
+  },
+  "ind-leme-paco-mem-S3_14-U01": {},
+  "ind-leme-paco-mem-S3_15-U01": {},
+  "ind-leme-paco-mem-S3_15-U03": {},
+  "ind-leme-paco-mem-S3_15-U05": {
+    "MATERIAL": "PVC"
+  },
+  "ind-leme-paco-mem-S3_15-U06": {
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES"
+  },
+  "ind-leme-paco-mem-S3_15-U07": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "ind-leme-paco-mem-S3_3-U01": {
+    "TIPO_DE_MEMBRANA": "ASFÁLTICA"
+  },
+  "ind-leme-paco-mem-S3_3-U04": {
+    "DIAMETRO": "Φ 12,5 MM"
+  },
+  "ind-leme-paco-mem-S3_3-U05": {
+    "DIAMETRO": "Ø 6,3 MM"
+  },
+  "ind-leme-paco-mem-S3_5-U01": {
+    "ESPESSURA": "ESP. 14 CM",
+    "MODO_DE_PREPARO_ARGAMASSA": "ARGAMASSA PREPARO BETONEIRA"
+  },
+  "ind-leme-paco-mem-S3_5-U02": {
+    "CONFIGURACAO_DE_FACES": "DUAS FACES SIMPLES",
+    "TIPO_DE_GUIA": "GUIA SIMPLES"
+  },
+  "ind-leme-paco-mem-S3_5-U03": {
+    "MATERIAL": "COBOGÓ"
+  },
+  "ind-leme-paco-mem-S3_6-U02": {
+    "CONFIGURACAO_ESTRUTURAL": "TERÇA",
+    "MATERIAL": "MADEIRA"
+  },
+  "ind-leme-paco-mem-S3_6-U03": {
+    "TIPO_DE_TELHA": "TELHA METALICA TERMOACUSTICA"
+  },
+  "ind-leme-paco-mem-S3_6-U07": {
+    "DIMENSAO": "50 CM",
+    "MATERIAL": "AÇO GALV ANIZADO",
+    "TIPO_DE_SERVICO": "CALHA"
+  },
+  "ind-leme-paco-mem-S3_6-U11": {},
+  "ind-leme-paco-mem-S3_6-U12": {
+    "COMPOSICAO": "ARGAMASSA"
+  },
+  "ind-leme-paco-mem-S3_7-U02": {},
+  "ind-leme-paco-mem-S3_8-U01": {
+    "TIPO_DE_SERVICO": "APLICAÇÃO DE LONA"
+  },
+  "ind-leme-paco-mem-S3_8-U02": {
+    "ESPESSURA": "12 CM"
+  },
+  "ind-leme-paco-mem-S3_8-U04": {},
+  "ind-leme-paco-mem-S3_8-U05": {
+    "ACABAMENTO": "ACABAMENTO LISO"
+  },
+  "ind-leme-paco-mem-S3_8-U08": {
+    "TIPO_DE_FORMATO": "PLACA"
+  },
+  "ind-leme-paco-mem-S3_8-U10": {},
+  "ind-leme-paco-mem-S3_8-U11": {
+    "ACABAMENTO": "ACABAMENTO LISO"
+  },
+  "ind-leme-paco-mem-S3_8-U12": {
+    "SUBSTRATO": "CIMENTADO"
+  },
+  "ind-leme-paco-mem-S3_8-U13": {
+    "MATERIAL": "GRANITO"
+  },
+  "ind-leme-paco-mem-S3_9-U11": {
+    "ACABAMENTO": "SANCA DE GESSO"
+  },
+  "ind-leme-paco-mem-S3_9-U12": {
+    "MATERIAL": "FIBRA MINERAL"
+  },
+  "ind-leme-paco-mem-S5_2_4-C20261129-IMPRIMACAO": {
+    "TIPO_DE_INTERVENCAO": "CONSTRUÇÃO DE PAVIMENTOS"
+  },
+  "ind-leme-paco-mem-S5_2_7-C20261129-PAVER": {
+    "ESPESSURA": "ESPESSURA 8 CM"
+  },
+  "ind-leme-paco-mem-S5_3_3-C20261129-CAIXA": {},
+  "ind-leme-paco-mem-S5_3_3-C20261129-LUMINARIA": {},
+  "ind-leme-paco-mem-S5_3_3-C20261129-POSTE": {
+    "COMPRIMENTO": "9 M"
+  },
+  "ind-lins-escola-mem-S12-U06": {},
+  "ind-lins-escola-mem-S12-U07": {},
+  "ind-lins-escola-mem-S12-U08": {},
+  "ind-lins-escola-mem-S12-U09": {},
+  "ind-lins-escola-mem-S14_7-U01": {},
+  "ind-lins-escola-mem-S14_7-U02": {},
+  "ind-lins-escola-mem-S14_7-U03": {},
+  "ind-lins-escola-mem-S14_9-U02": {
+    "TIPO_DE_EXECUCAO": "REFORÇADO"
+  },
+  "ind-lins-escola-mem-S17-U01": {
+    "DIMENSAO": "75 MM"
+  },
+  "ind-lins-escola-mem-S18-U01": {},
+  "ind-lins-escola-mem-S18-U02-AGUA10L": {
+    "CAPACIDADE": "10 L"
+  },
+  "ind-lins-escola-mem-S18-U02-CO2BC6KG": {
+    "CAPACIDADE": "6 KG"
+  },
+  "ind-lins-escola-mem-S22-U05": {
+    "TIPO_DE_MATERIAL": "ACRÍLICA"
+  },
+  "ind-lins-escola-mem-S22-U06": {
+    "TIPO_DE_ACABAMENTO": "ACRÍLICA"
+  },
+  "ind-lins-escola-mem-S4-U03": {},
+  "ind-lins-escola-mem-S6-U03": {
+    "COMPOSICAO": "ARGAMASSA COM ADITIVO IMPERMEABILIZANTE"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_2-U04": {
+    "ARMACAO": "NÃO ARMADO",
+    "MODO_DE_PREPARO": "CONCRETO USINADO"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_3-U01": {
+    "TIPO_DE_MEMBRANA": "ASFÁLTICA"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_3-U03": {
+    "COMPOSICAO_DA_ARGAMASSA": "ARGAMASSA TRAÇO 1:3",
+    "LOCALIZACAO": "INTERNO",
+    "SUBSTRATO": "ALVENARIAS E ESTRUTURAS DE CONCRETO INTERNAS"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_4-U04": {
+    "TIPO_DE_TELHA": "TELHA ONDULADA DE FIBROCIMENTO"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_4-U05": {
+    "FUNCAO": "FUNDO",
+    "SUBSTRATO": "PERFIL METÁLICO"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_4-U06": {
+    "FUNCAO": "ACABAMENTO",
+    "SUBSTRATO": "PERFIL METÁLICO"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_5-U02": {},
+  "ind-magalhaes-feira-memorial-mem-S3_5-U03": {},
+  "ind-magalhaes-feira-memorial-mem-S3_5-U04": {},
+  "ind-magalhaes-feira-memorial-mem-S3_5-U05": {},
+  "ind-magalhaes-feira-memorial-mem-S3_5-U06": {},
+  "ind-magalhaes-feira-memorial-mem-S3_5-U09": {},
+  "ind-magalhaes-feira-memorial-mem-S3_6-U01": {},
+  "ind-magalhaes-feira-memorial-mem-S3_6-U03": {
+    "DIAMETRO": "3/4”",
+    "MATERIAL": "AÇO"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U04": {
+    "SECAO": "2,5 MM²"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U05": {
+    "SECAO": "6 MM²"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U07": {
+    "SECAO_NOMINAL": "25 MM²"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U08": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U09": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U10": {
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U11": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U12": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U13": {
+    "CONFIGURACAO_POLOS": "BIPOLAR"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U15": {
+    "CONFIGURACAO_POLOS": "TRIPOLAR"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U16": {
+    "CONFIGURACAO_POLOS": "TRIPOLAR"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U17": {
+    "CONFIGURACAO": "DUPLO"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U18": {
+    "POTENCIA": "98 A 137 W"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U19": {
+    "DIMENSOES": "0,3X0,3X 0,3"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U20": {
+    "DIAMETRO": "3/4”",
+    "MATERIAL": "ALUMÍNIO"
+  },
+  "ind-magalhaes-feira-memorial-mem-S3_6-U21": {},
+  "ind-magalhaes-feira-memorial-mem-S3_6-U22": {},
+  "ind-moju-hospital-mem-S4_1-U01": {},
+  "ind-moju-hospital-mem-S4_1-U05": {},
+  "ind-moju-hospital-mem-S4_1-U06": {},
+  "ind-moju-hospital-mem-S4_1-U10": {
+    "TIPO": "SABONETEIRA"
+  },
+  "ind-moju-hospital-mem-S4_1-U12": {
+    "APLICACAO": "PARA PAPEL TOALHA INTERFOLHADA",
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "DISPENSER"
+  },
+  "ind-moju-hospital-mem-S4_2-U03": {},
+  "ind-moju-hospital-mem-S4_2-U04": {},
+  "ind-moju-hospital-mem-S4_2-U05": {},
+  "ind-moju-hospital-mem-S4_2-U07": {},
+  "ind-moju-hospital-mem-S4_2_2-U02": {},
+  "ind-moncoes-casas-mem-S2_4-P01": {
+    "TIPO_DE_MEMBRANA": "ASFÁLTICA"
+  },
+  "ind-moncoes-casas-mem-S4_1-P01": {
+    "DIMENSAO_FACE": "FACE DO BLOCO: 19 X 19 CM",
+    "ESPESSURA": "ESP. 9 CM",
+    "MODO_DE_PREPARO_ARGAMASSA": "ARGAMASSA PREPARO BETONEIRA"
+  },
+  "ind-moncoes-casas-mem-S4_2-U01": {
+    "MATERIAL": "ALUMÍNIO"
+  },
+  "ind-moncoes-casas-mem-S4_2-U02": {},
+  "ind-moncoes-casas-mem-S5_1-P01": {
+    "CONFIGURACAO_ESTRUTURAL": "RIPA + CAIBRO + TERÇA",
+    "MATERIAL": "MADEIRA"
+  },
+  "ind-moncoes-casas-mem-S5_1-P02": {},
+  "ind-moncoes-casas-mem-S5_2-P01": {
+    "TIPO_DE_TELHA": "TELHA CERÂMICA CAPA-CANAL"
+  },
+  "ind-moncoes-casas-mem-S5_2-P02": {
+    "TIPO_DE_TELHA": "TELHA CERÂMICA"
+  },
+  "ind-moncoes-casas-mem-S5_2-P03": {
+    "NUMERO_DE_DEMAOS": "1 DEMÃO"
+  },
+  "ind-moncoes-casas-mem-S6_1-P01": {},
+  "ind-moncoes-casas-mem-S6_1-P02": {
+    "MODO_DE_APLICACAO": "APLICADO MANUALMENTE EM PAREDES"
+  },
+  "ind-moncoes-casas-mem-S6_2-U01": {
+    "FORMATO_DIMENSAO": "PLACA 20X20 CM"
+  },
+  "ind-moncoes-casas-mem-S6_3-P01": {},
+  "ind-moncoes-casas-mem-S6_3-P02": {},
+  "ind-moncoes-casas-mem-S6_3-P03": {},
+  "ind-moncoes-casas-mem-S6_3-P04": {
+    "RESINA": "ACRÍLICO"
+  },
+  "ind-moncoes-casas-mem-S6_3-P05": {
+    "GRAU_DE_BRILHO": "ACETINADO",
+    "NUMERO_DE_DEMAOS": "2 DEMÃOS",
+    "TIPO_DE_TINTA": "ALQUÍDICA - ESMALTE"
+  },
+  "ind-moncoes-casas-mem-S7_1-P01": {
+    "FORMATO_DIMENSAO": "PLACA 35X35 CM"
+  },
+  "ind-moncoes-casas-mem-S7_2-P01": {
+    "ARMACAO": "NÃO ARMADO"
+  },
+  "ind-moncoes-casas-mem-S7_3-P01": {
+    "MATERIAL": "MÁRMORE"
+  },
+  "ind-moncoes-casas-mem-S7_3-P02": {},
+  "ind-moncoes-casas-mem-S7_3-P03": {},
+  "ind-moncoes-casas-mem-S8_1-D02": {},
+  "ind-moncoes-casas-mem-S8_1-P01": {},
+  "ind-moncoes-casas-mem-S8_1-P02": {},
+  "ind-moncoes-casas-mem-S8_1-P03": {
+    "SECAO_CONDUTOR": "CABO DE 10 MM2",
+    "TIPO_CAIXA": "CAIXA DE EMBUTIR",
+    "TIPO_INSTALACAO": "AÉREA"
+  },
+  "ind-moncoes-casas-mem-S8_2-P01": {
+    "DIAMETRO": "20 MM"
+  },
+  "ind-moncoes-casas-mem-S8_2-P03": {},
+  "ind-moncoes-casas-mem-S8_2-P04": {},
+  "ind-moncoes-casas-mem-S8_2-P05": {
+    "CAPACIDADE": "500 LITROS"
+  },
+  "ind-moncoes-casas-mem-S8_2-P06": {},
+  "ind-moncoes-casas-mem-S8_2-U02": {},
+  "ind-moncoes-casas-mem-S8_3-U01": {},
+  "ind-moncoes-casas-mem-S8_3-U02-CURVAS": {},
+  "ind-moncoes-casas-mem-S8_3-U02-JUNCOES": {},
+  "ind-moncoes-casas-mem-S9_1-P01": {},
+  "ind-moncoes-casas-mem-S9_1-P02": {
+    "TIPO": "PCD"
+  },
+  "ind-moncoes-casas-mem-S9_1-U01": {},
+  "ind-moncoes-casas-mem-S9_1-U03-COZINHA": {},
+  "ind-moncoes-casas-mem-S9_1-U04-CHUVEIRO": {},
+  "ind-moncoes-casas-mem-S9_1-U05": {},
+  "ind-moncoes-casas-mem-S9_2-P02": {},
+  "ind-moncoes-casas-mem-S9_2-U01": {
+    "MATERIAL": "CUBA LOUÇA",
+    "TIPO": "BANCADA LAVATÓRIO"
+  },
+  "ind-moncoes-casas-mem-S9_3-P01": {},
+  "ind-moncoes-casas-mem-S9_3-P02": {
+    "TIPO": "BANCO"
+  },
+  "ind-moncoes-casas-mem-S9_3-U02": {},
+  "ind-moncoes-casas-mem-S9_3-U03": {
+    "TIPO": "PUXADOR"
+  },
+  "ind-navirai-upmr-mem-S10_5-P01": {},
+  "ind-navirai-upmr-mem-S10_6-N01-U01-AGUA": {},
+  "ind-navirai-upmr-mem-S10_6-N01-U02-PQS": {},
+  "ind-navirai-upmr-mem-S10_6-N01-U03-CO2": {},
+  "ind-navirai-upmr-mem-S3_1_4-P01": {
+    "TIPO_DE_TELHA": "TELHA METALICA TERMOACUSTICA"
+  },
+  "ind-navirai-upmr-mem-S3_1_4-P02": {
+    "ELEMENTO": "CUMEEIRA"
+  },
+  "ind-navirai-upmr-mem-S3_1_7-P01": {
+    "TIPO_DE_SERVICO": "CALHA"
+  },
+  "ind-navirai-upmr-mem-S3_1_7-U01": {
+    "MATERIAL": "AÇO",
+    "TIPO_DE_SERVICO": "RUFO"
+  },
+  "ind-navirai-upmr-mem-S3_1_8_1-P01": {
+    "TIPO_DE_SERVICO": "APLICAÇÃO DE LONA"
+  },
+  "ind-navirai-upmr-mem-S3_4-P01": {},
+  "ind-navirai-upmr-mem-S4_4_1-P01": {},
+  "ind-navirai-upmr-mem-S4_4_2-P01": {},
+  "ind-navirai-upmr-mem-S5_1-P01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-navirai-upmr-mem-S5_1-P02": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-navirai-upmr-mem-S5_2-P01": {
+    "LOCAL_APLICACAO": "TETO"
+  },
+  "ind-navirai-upmr-mem-S7_5-U01": {},
+  "ind-navirai-upmr-mem-S8_2_2-P01": {
+    "INSTALACAO": "MESA",
+    "TIPO": "LAVATÓRIO"
+  },
+  "ind-navirai-upmr-mem-S8_5_1-P03": {},
+  "ind-navirai-upmr-mem-S9_3-U01": {},
+  "ind-navirai-upmr-mem-S9_6-U01": {},
+  "ind-novaitarana-galpao-mem-S1_1-U01": {
+    "FORMATO_DIMENSAO": "PLACA 33X45 CM"
+  },
+  "ind-novaitarana-galpao-mem-S1_3-U01": {
+    "ACABAMENTO": "LISO",
+    "MATERIAL": "PVC"
+  },
+  "ind-novaitarana-galpao-mem-S1_4-U01": {
+    "INSTALACAO": "TORNEIRA CROMADA MESA",
+    "MATERIAL": "CUBA LOUÇA",
+    "TIPO": "BANCADA LAVATÓRIO"
+  },
+  "ind-novaitarana-galpao-mem-S1_5-U01": {
+    "ACABAMENTO": "CROMADA",
+    "INSTALACAO": "MESA"
+  },
+  "ind-novaitarana-galpao-mem-S1_5-U02": {
+    "CONFIGURACAO": "RETA",
+    "MATERIAL": "AÇO INOX"
+  },
+  "ind-novaitarana-galpao-mem-S1_7-U02": {
+    "FIXACAO": "EMBUTIR",
+    "FORMATO": "QUADRADA",
+    "POTENCIA": "18 W",
+    "TIPO": "LED"
+  },
+  "ind-novaitarana-galpao-mem-S1_8-U01": {
+    "MATERIAL": "ALUMÍNIO"
+  },
+  "ind-novaitarana-galpao-mem-S2_1-U01": {
+    "ESPESSURA": "ESPESSURA 10 CM"
+  },
+  "ind-novaitarana-galpao-mem-S2_1-U02": {},
+  "ind-novaitarana-galpao-mem-S2_1-U03": {},
+  "ind-novo-gama-escola-mem-R20261129-EXTINTOR-PQS-6KG-BC": {
+    "CAPACIDADE": "6 KG"
+  },
+  "ind-novo-gama-escola-mem-R20261129-GLP-VALVULA-ESFERA-34": {
+    "BITOLA": "3/4″",
+    "TIPO": "VÁLVULA ESFERA"
+  },
+  "ind-novo-gama-escola-mem-R20261129-SPDA-SOLDA": {},
+  "ind-novo-gama-escola-mem-S12-U04": {},
+  "ind-novo-gama-escola-mem-S13_1-U01": {},
+  "ind-novo-gama-escola-mem-S13_3-U02": {
+    "COMPOSICAO": "ARGAMASSA"
+  },
+  "ind-novo-gama-escola-mem-S15_3-U01": {},
+  "ind-novo-gama-escola-mem-S15_4-U01": {},
+  "ind-novo-gama-escola-mem-S1_2-U04": {},
+  "ind-novo-gama-escola-mem-S1_2-U07-ACESSO": {},
+  "ind-novo-gama-escola-mem-S1_2-U07-ESTACIONAMENTO": {},
+  "ind-novo-gama-escola-mem-S1_2-U12": {},
+  "ind-novo-gama-escola-mem-S1_2-U20": {
+    "TIPO_DE_SERVICO": "CALHA"
+  },
+  "ind-parnaiba-joaz-rabelo-mem-R20261129-BARRA-RETA-70CM": {
+    "CONFIGURACAO": "RETA",
+    "MATERIAL": "AÇO INOX"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_3-U02": {
+    "ELEMENTO": "GUIA E SARJETA"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_3-U04": {},
+  "ind-rio-branco-forum-civel-mem-arq-S3_6-P01": {
+    "COMPOSICAO_DA_ARGAMASSA": "ARGAMASSA TRAÇO 1:3"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_7-P01": {
+    "ESPESSURA": "2 CM"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_7-P02": {
+    "FORMATO_DIMENSAO": "PLACA 60X60 CM",
+    "TIPO_ACABAMENTO": "TIPO PORCELANATO"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_7-P03": {
+    "FORMATO_DIMENSAO": "PLACA 60X60 CM",
+    "TIPO_ACABAMENTO": "TIPO PORCELANATO"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_8-P01": {
+    "MATERIAL": "PLACAS DE GESSO"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_8-P02": {
+    "LOCAL_APLICACAO": "TETO"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_9-P01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_9-P02": {
+    "TIPO_DE_REVESTIMENTO": "TINTA TEXTURIZADA ACRÍLICA"
+  },
+  "ind-rio-branco-forum-civel-mem-arq-S3_9-U01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-rio-branco-forum-civel-mem-ele-S2_3_1-P01": {},
+  "ind-rio-branco-forum-civel-mem-ele-S3_6-U01": {},
+  "ind-rio-branco-forum-civel-mem-hid-S2_3_3-P01": {},
+  "ind-rio-branco-forum-civel-mem-hid-S2_3_3-P02": {
+    "ACABAMENTO": "COM ACABAMENTO"
+  },
+  "ind-senador-porfirio-escola-mem-R20261129-CABO-ILUMINACAO-15": {
+    "SECAO": "1,5 MM²",
+    "TENSAO_NOMINAL": "0,6/1,0 KV"
+  },
+  "ind-senador-porfirio-escola-mem-R20261129-CABO-TOMADAS-25": {
+    "SECAO": "2,5 MM²",
+    "TENSAO_NOMINAL": "0,6/1,0 KV"
+  },
+  "ind-senador-porfirio-escola-mem-S3_10-P01": {
+    "CAPACIDADE": "1000 LITROS",
+    "MATERIAL": "POLIETILENO"
+  },
+  "ind-senador-porfirio-escola-mem-S3_11-P01": {
+    "TIPO": "CONVENCIONAL"
+  },
+  "ind-senador-porfirio-escola-mem-S3_11-P02": {
+    "CONFIGURACAO": "COM COLUNA",
+    "MATERIAL": "LOUÇA",
+    "TIPO": "LAVATÓRIO"
+  },
+  "ind-senador-porfirio-escola-mem-S3_11-P03": {
+    "APLICACAO": "BANCADA COZINHA"
+  },
+  "ind-senador-porfirio-escola-mem-S3_4-P01": {
+    "DIMENSAO_FACE": "FACE DO BLOCO: 19 X 19 CM",
+    "ESPESSURA": "ESP. 11,5 CM"
+  },
+  "ind-senador-porfirio-escola-mem-S3_4-P02": {
+    "COMPOSICAO_DA_ARGAMASSA": "ARGAMASSA TRAÇO 1:3"
+  },
+  "ind-senador-porfirio-escola-mem-S3_4-P03": {
+    "FORMA_APLICACAO": "APLICAÇÃO MANUAL",
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "ind-senador-porfirio-escola-mem-S3_4-U02": {
+    "CAMADA_DE_BASE": "FUNDO SELADOR ACRÍLICO"
+  },
+  "ind-senador-porfirio-escola-mem-S3_4-U04": {
+    "NUMERO_DE_DEMAOS": "DUAS DEMÃOS"
+  },
+  "ind-senador-porfirio-escola-mem-S3_4-U06": {},
+  "ind-senador-porfirio-escola-mem-S3_5-N01": {
+    "TIPO_DE_ABERTURA": "MAXIM-AR"
+  },
+  "ind-senador-porfirio-escola-mem-S3_5-N02": {},
+  "ind-senador-porfirio-escola-mem-S3_6-P01": {},
+  "ind-senador-porfirio-escola-mem-S3_7-P01": {
+    "CONFIGURACAO_ESTRUTURAL": "INTEIRA",
+    "FAIXA_DE_VAO": "VÃO 6 M",
+    "MATERIAL": "MADEIRA NÃO APARELHADA"
+  },
+  "ind-senador-porfirio-escola-mem-S3_7-P02": {
+    "CONFIGURACAO_ESTRUTURAL": "RIPA + CAIBRO + TERÇA",
+    "MATERIAL": "MADEIRA"
+  },
+  "ind-senador-porfirio-escola-mem-S3_7-P03": {},
+  "ind-senador-porfirio-escola-mem-S3_7-U02": {
+    "ACABAMENTO": "FRISADO",
+    "MATERIAL": "PVC"
+  },
+  "ind-senador-porfirio-escola-mem-S3_8-P01": {
+    "FIXACAO": "EMBUTIR",
+    "POTENCIA": "18 W",
+    "TIPO": "LED"
+  },
+  "ind-senador-porfirio-escola-mem-S3_8-P04": {
+    "CONFIGURACAO_POLOS": "BIPOLAR"
+  },
+  "ind-senador-porfirio-escola-mem-S3_8-U01": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "ind-senador-porfirio-escola-mem-S3_9-P01": {},
+  "ind-tce-go-nova-sede-mem-S21_18-assento": {},
+  "ind-tce-go-nova-sede-mem-S21_18-barra80": {},
+  "ind-tce-go-nova-sede-mem-S21_18-l510": {
+    "INSTALACAO": "COM COLUNA"
+  },
+  "ind-tce-go-nova-sede-mem-S21_18-maxiducha": {},
+  "ind-tce-go-nova-sede-mem-S21_18-mictorio": {},
+  "ind-tce-go-nova-sede-mem-S21_18-p510": {
+    "TIPO": "CONVENCIONAL"
+  },
+  "ind-tce-go-nova-sede-mem-S21_19-torneira-lavatorio": {
+    "ACABAMENTO": "CROMADA",
+    "INSTALACAO": "MESA",
+    "TIPO": "LAVATÓRIO"
+  },
+  "ind-tce-go-nova-sede-mem-S21_6-rasgo": {},
+  "ind-tce-go-nova-sede-mem-S21_7-enchimento": {},
+  "ind-tce-go-nova-sede-mem-S23_12-caixa": {},
+  "ind-tce-go-nova-sede-mem-S23_12-haste": {
+    "DIAMETRO_NOMINAL": "5/8”"
+  },
+  "ind-tce-go-nova-sede-mem-S23_8-dr": {
+    "CORRENTE_NOMINAL": "25A"
+  },
+  "ind-tce-go-nova-sede-mem-S23_9-fita-sinalizacao": {
+    "FINALIDADE": "SUBTERRÂNEO PARA ELÉTRICA"
+  },
+  "ind-tce-go-nova-sede-mem-S23_9-pvc-forro-parede": {},
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L119": {
+    "BITOLA": "3/4″"
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L123": {
+    "ACABAMENTO": "SEM ACABAMENTO",
+    "BITOLA": "3/4″"
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L124": {
+    "ACABAMENTO": "SEM ACABAMENTO",
+    "BITOLA": "1\""
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L125": {
+    "ACABAMENTO": "COM ACABAMENTO",
+    "BITOLA": "3/4″"
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L126": {
+    "ACABAMENTO": "COM ACABAMENTO",
+    "BITOLA": "1\""
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L206": {
+    "NUMERO_DE_PONTOS": "3 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES + PARALELO"
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L207": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L208": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "PARALELO"
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L209": {
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-avanhandava-galpao-quantitativos-PLANILHA-L243": {},
+  "indep-baianopolis-forum-quantitativos-plan1-l704": {},
+  "indep-baianopolis-forum-quantitativos-plan1-l710": {},
+  "indep-baianopolis-forum-quantitativos-plan1-l713": {
+    "INSTALACAO": "MESA"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-03": {
+    "DIAMETRO": "Ø40 MM"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-04": {
+    "DIAMETRO": "25 MM"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-10": {
+    "SECAO": "4 MM²",
+    "TENSAO_NOMINAL": "450/750 V"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-14": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-15": {
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-17": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR",
+    "CORRENTE_NOMINAL": "10A"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-19": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR",
+    "CORRENTE_NOMINAL": "20A"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-22": {
+    "CONFIGURACAO_POLOS": "TRIPOLAR",
+    "CORRENTE_NOMINAL": "63A"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-23": {
+    "CORRENTE_NOMINAL": "40KA"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-24": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "25A"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-25": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "40A"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-33": {
+    "DIAMETRO": "32 MM",
+    "TIPO_DE_EXECUCAO": "NORMAL"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-37": {
+    "DIAMETRO": "Ø40 MM"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-38": {
+    "DIAMETRO": "25 MM"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-40": {
+    "TIPO": "LED"
+  },
+  "indep-cafelandia-industrial-quant-eletrica01-41": {
+    "TIPO": "LED"
+  },
+  "indep-cafelandia-industrial-quant-hidro-01": {
+    "DIAMETRO_NOMINAL": "25 MM X ¾\""
+  },
+  "indep-cafelandia-industrial-quant-hidro-02": {
+    "DIAMETRO_NOMINAL": "32 MM X 1\""
+  },
+  "indep-cafelandia-industrial-quant-hidro-03": {
+    "CONFIGURACAO_DIMENSIONAL": "50 MM X 1 1/2\""
+  },
+  "indep-cafelandia-industrial-quant-hidro-08": {
+    "CAPACIDADE": "1000 LITROS",
+    "MATERIAL": "POLIETILENO"
+  },
+  "indep-cafelandia-industrial-quant-hidro-15": {
+    "DIAMETRO": "25 MM X ½”"
+  },
+  "indep-cafelandia-industrial-quant-hidro-24": {
+    "BITOLA": "3/4″"
+  },
+  "indep-cafelandia-industrial-quant-hidro-30": {
+    "DIAMETRO": "25 MM X ½”"
+  },
+  "indep-cafelandia-industrial-quant-hidro-34": {},
+  "indep-cafelandia-industrial-quant-hidro-35": {
+    "ANGULACAO": "45 GRAUS",
+    "DIMENSAO": "150 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-36": {
+    "DIMENSAO": "150 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-43": {},
+  "indep-cafelandia-industrial-quant-hidro-45": {},
+  "indep-cafelandia-industrial-quant-hidro-46": {
+    "ANGULACAO": "CURTA 90 GRAUS",
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-47": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-48": {
+    "DIMENSAO_NOMINAL": "100 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-49": {
+    "ANGULACAO": "45 GRAUS",
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-50": {
+    "ANGULACAO": "45 GRAUS",
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-51": {
+    "ANGULACAO": "45 GRAUS",
+    "DIMENSAO_NOMINAL": "100 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-53": {
+    "ANGULACAO": "90 GRAUS",
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-54": {
+    "ANGULACAO": "90 GRAUS",
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-56": {
+    "DIMENSAO_NOMINAL": "50 X 50 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-57": {
+    "DIMENSAO_NOMINAL": "75 X 75 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-58": {
+    "DIMENSAO_NOMINAL": "100 X 100 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-59": {
+    "DIMENSAO_NOMINAL": "50 MM",
+    "TIPO": "SIMPLES"
+  },
+  "indep-cafelandia-industrial-quant-hidro-60": {
+    "DIMENSAO_NOMINAL": "75 MM",
+    "TIPO": "SIMPLES"
+  },
+  "indep-cafelandia-industrial-quant-hidro-61": {
+    "DIMENSAO_NOMINAL": "100 MM",
+    "TIPO": "SIMPLES"
+  },
+  "indep-cafelandia-industrial-quant-hidro-64": {
+    "DIMENSAO_NOMINAL": "75 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-65": {
+    "DIMENSAO_NOMINAL": "50 X 50 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-t01": {
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-t02": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-t03": {
+    "DIMENSAO_NOMINAL": "75 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-t04": {
+    "DIMENSAO_NOMINAL": "100 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-t08": {
+    "DIMENSAO": "100 MM"
+  },
+  "indep-cafelandia-industrial-quant-hidro-t09": {
+    "DIMENSAO": "150 MM"
+  },
+  "indep-campo-grande-usf-lar-memorial-p038-piso-granilite": {},
+  "indep-campo-grande-usf-lar-quantitativos-p007-lampada": {
+    "POTENCIA": "18/20 W",
+    "TIPO": "TUBULAR"
+  },
+  "indep-castanheira-feira-mem-p013-S10-9-U01": {
+    "COMPOSICAO_DA_ARGAMASSA": "ARGAMASSA INDUSTRIALIZADA",
+    "FERRAMENTA_APLICACAO": "ROLO PARA TEXTURA ACRÍLICA",
+    "MODO_DE_PREPARO": "PREPARO MANUAL"
+  },
+  "indep-castanheira-feira-mem-p017-S17-4-U01": {
+    "FORMA_APLICACAO": "APLICAÇÃO MANUAL",
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "indep-castanheira-feira-mem-p017-S17-5-U01": {
+    "LOCAL_APLICACAO": "PAREDE",
+    "NUMERO_DE_DEMAOS": "UMA DEMÃO"
+  },
+  "indep-castanheira-feira-mem-p032-S28-4-U01": {
+    "MATERIAL": "MÁRMORE SINTÉTICO"
+  },
+  "indep-criciuma-escola-mem-P056-U01": {},
+  "indep-criciuma-escola-mem-P087-U01": {},
+  "indep-criciuma-escola-mem-P102-U01": {
+    "FORMATO_DIMENSAO": "PLACA 60X60 CM",
+    "TIPO_ACABAMENTO": "TIPO PORCELANATO"
+  },
+  "indep-criciuma-escola-mem-P114-U01": {
+    "ESPESSURA": "4 CM"
+  },
+  "indep-criciuma-escola-mem-P152-U01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "indep-criciuma-escola-mem-P249-U01": {
+    "ESPESSURA": "6 MM",
+    "TIPO_DE_VIDRO": "TEMPERADO"
+  },
+  "indep-criciuma-escola-mem-P283-U01": {
+    "LOCAL_APLICACAO": "TETO"
+  },
+  "indep-criciuma-escola-mem-P337-U01": {
+    "MATERIAL": "CROMADA"
+  },
+  "indep-criciuma-escola-mem-P373-L01": {
+    "CONFIGURACAO": "RETA",
+    "MATERIAL": "AÇO INOX"
+  },
+  "indep-criciuma-escola-mem-P373-L02": {
+    "CONFIGURACAO": "RETA",
+    "MATERIAL": "AÇO INOX"
+  },
+  "indep-criciuma-escola-mem-P380-U01": {
+    "CONFIGURACAO": "RETA",
+    "MATERIAL": "AÇO INOX"
+  },
+  "indep-criciuma-escola-mem-P469-U02": {
+    "DIAMETRO_NOMINAL": "50 MM"
+  },
+  "indep-criciuma-escola-mem-P469-U03": {
+    "DIAMETRO_NOMINAL": "75 MM"
+  },
+  "indep-criciuma-escola-mem-P470-U02": {
+    "DIAMETRO_NOMINAL": "60 MM"
+  },
+  "indep-criciuma-escola-mem-P470-U04": {
+    "DIAMETRO_NOMINAL": "110 MM"
+  },
+  "indep-criciuma-escola-mem-P481-U01-BOIA": {},
+  "indep-criciuma-escola-mem-P481-U01-ESFERA": {},
+  "indep-criciuma-escola-mem-P496-U01": {},
+  "indep-criciuma-escola-mem-P513-U01-CURVA-PVC60": {
+    "DIAMETRO_NOMINAL": "60 MM"
+  },
+  "indep-criciuma-escola-mem-P513-U01-TE-PVC60": {
+    "DIAMETRO_NOMINAL": "60 MM"
+  },
+  "indep-criciuma-escola-mem-P514-U01": {
+    "DIAMETRO_NOMINAL": "63 MM"
+  },
+  "indep-criciuma-escola-mem-P515-U01": {
+    "DIAMETRO_NOMINAL": "63 MM"
+  },
+  "indep-criciuma-escola-mem-P516-U01-TE63": {
+    "DIAMETRO_NOMINAL": "63 MM"
+  },
+  "indep-criciuma-escola-mem-P522-U01": {
+    "DIAMETRO_NOMINAL": "75 MM"
+  },
+  "indep-criciuma-escola-mem-P522-U01-TE75": {
+    "DIAMETRO_NOMINAL": "75 MM"
+  },
+  "indep-criciuma-escola-mem-P525-U01": {},
+  "indep-criciuma-escola-mem-P600-U01": {},
+  "indep-criciuma-escola-mem-P724-U01-FORRO": {
+    "LOCAL_DE_INSTALACAO": "FORRO"
+  },
+  "indep-criciuma-escola-mem-P735-U01": {},
+  "indep-criciuma-escola-mem-P737-U01": {},
+  "indep-criciuma-escola-mem-P739-U01": {},
+  "indep-criciuma-escola-mem-P742-U01": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-criciuma-escola-mem-P756-U03": {},
+  "indep-criciuma-escola-mem-P758-U05": {},
+  "indep-criciuma-escola-mem-P758-U06": {},
+  "indep-criciuma-escola-mem-P758-U07": {},
+  "indep-criciuma-escola-mem-P758-U08": {
+    "FINALIDADE": "SUBTERRÂNEO PARA ELÉTRICA"
+  },
+  "indep-criciuma-escola-quant-urb-p004-estacionamento": {
+    "FUNCAO_DA_CAMADA": "CAMADA DE ROLAMENTO",
+    "MATERIAL": "CONCRETO ASFÁLTICO"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p01-l24": {
+    "DIAMETRO": "25 MM",
+    "TIPO_DE_EXECUCAO": "REFORÇADO"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p01-l30": {
+    "DIAMETRO": "32 MM",
+    "TIPO_DE_EXECUCAO": "NORMAL"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p01-l36": {
+    "DIAMETRO": "25 MM",
+    "TIPO_DE_EXECUCAO": "NORMAL"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p02-l46": {
+    "LARGURA": "LARGURA 50 MM"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p02-l61": {},
+  "indep-curitiba-ceasa-flores-quant-apoio-p03-l01": {
+    "LARGURA": "LARGURA 100 MM"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p03-l21": {
+    "LARGURA": "LARGURA 100 MM"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p03-l58": {
+    "LARGURA": "LARGURA 200 MM"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p05-l35": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p05-l40": {
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p05-l57": {
+    "FIXACAO": "FIXAÇÃO EM TETO"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p05-l62": {
+    "SECAO": "2,5 MM²"
+  },
+  "indep-curitiba-ceasa-flores-quant-apoio-p05-l65": {
+    "SECAO": "4 MM²"
+  },
+  "indep-curitiba-ceasa-flores-quant-pavilhao-p03-l41": {
+    "DIAMETRO": "1”"
+  },
+  "indep-curitiba-ceasa-flores-quant-pavilhao-p04-l30": {
+    "CONFIGURACAO_POLOS": "TETRAPOLAR",
+    "CORRENTE_NOMINAL": "25A"
+  },
+  "indep-gentio-do-ouro-mercado-mem-p007-S4-2-U02": {},
+  "indep-gentio-do-ouro-mercado-mem-p008-S4-6-U01": {},
+  "indep-gentio-do-ouro-mercado-mem-p008-S4-6-U02": {
+    "ELEMENTO": "CUMEEIRA"
+  },
+  "indep-gentio-do-ouro-mercado-mem-p008-S4-6-U03": {
+    "TIPO_DE_SERVICO": "CALHA"
+  },
+  "indep-gentio-do-ouro-mercado-mem-p008-S4-6-U04": {},
+  "indep-gentio-do-ouro-mercado-mem-p011-S10-0-U04": {},
+  "indep-gentio-do-ouro-mercado-mem-p011-S11-0-U01": {
+    "COMPOSICAO_DA_ARGAMASSA": "ARGAMASSA TRAÇO 1:3",
+    "LOCALIZACAO": "INTERNO"
+  },
+  "indep-gentio-do-ouro-mercado-mem-p011-S12-0-U01": {},
+  "indep-gentio-do-ouro-mercado-mem-p011-S9-0-U02": {
+    "CONFIGURACAO_ESTRUTURAL": "TERÇA",
+    "MATERIAL": "AÇO"
+  },
+  "indep-gentio-do-ouro-mercado-mem-p012-S13-0-U03": {},
+  "indep-gentio-do-ouro-mercado-mem-p012-S15-0-2-U02": {},
+  "indep-gentio-do-ouro-mercado-mem-p012-S15-0-2-U03": {},
+  "indep-gentio-do-ouro-mercado-quant-p012-01": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-gentio-do-ouro-mercado-quant-p012-02": {},
+  "indep-gentio-do-ouro-mercado-quant-p012-03": {
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES"
+  },
+  "indep-gentio-do-ouro-mercado-quant-p012-04": {},
+  "indep-gentio-do-ouro-mercado-quant-p012-05": {},
+  "indep-gentio-do-ouro-mercado-quant-p012-06": {},
+  "indep-gentio-do-ouro-mercado-quant-p012-07": {},
+  "indep-itapuranga-casas-quant-eletrica-EL08": {
+    "FORMATO": "RETANGULAR 4” X 2”"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL09": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL10": {
+    "COMBINACAO_DE_COMPONENTES": "SIMPLES + TOMADA",
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "TOMADAS E INTERRUPTORES"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL11": {
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL12": {
+    "NUMERO_DE_PONTOS": "3 PONTOS",
+    "TIPO_DE_COMBINACAO": "SIMPLES + TOMADA",
+    "TIPO_DE_COMPONENTE": "TOMADAS E INTERRUPTORES"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL13": {
+    "NUMERO_DE_PONTOS": "3 PONTOS",
+    "TIPO_DE_COMBINACAO": "PARALELO + TOMADA",
+    "TIPO_DE_COMPONENTE": "TOMADAS E INTERRUPTORES"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL14": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "INTERMEDIÁRIO"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL17": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR",
+    "CORRENTE_NOMINAL": "16A"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL18": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR",
+    "CORRENTE_NOMINAL": "25A"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL19": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR",
+    "CORRENTE_NOMINAL": "50A"
+  },
+  "indep-itapuranga-casas-quant-eletrica-EL20": {
+    "CORRENTE_NOMINAL": "25A"
+  },
+  "indep-itapuranga-casas-quant-hidro-CT04": {},
+  "indep-itapuranga-casas-quant-hidro-CT07": {},
+  "indep-itapuranga-casas-quant-hidro-CT11": {
+    "TIPO": "SIMPLES"
+  },
+  "indep-itapuranga-casas-quant-hidro-CT14": {},
+  "indep-itapuranga-casas-quant-hidro-CT15": {},
+  "indep-itapuranga-casas-quant-hidro-PE03": {
+    "CONFIGURACAO": "RETA"
+  },
+  "indep-itapuranga-casas-quant-hidro-PE04": {
+    "CONFIGURACAO": "RETA"
+  },
+  "indep-itapuranga-casas-quant-hidro-PE08": {
+    "CAPACIDADE": "500 LITROS"
+  },
+  "indep-itapuranga-casas-quant-hidro-PE10": {},
+  "indep-itapuranga-casas-quant-hidro-PE13": {
+    "APLICACAO": "PCD"
+  },
+  "indep-itapuranga-casas-quant-hidro-PE17": {
+    "BITOLA": "1/2\""
+  },
+  "indep-itapuranga-casas-quant-hidro-PE18": {
+    "ACABAMENTO": "CROMADA",
+    "ACIONAMENTO": "FECHAMENTO AUTOMÁTICO",
+    "TIPO": "LAVATÓRIO"
+  },
+  "indep-jaragua-sede-mem-P025-U01": {},
+  "indep-jaragua-sede-mem-P178-U01": {},
+  "indep-jaragua-sede-mem-P186-U01": {
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-jaragua-sede-mem-P316-U01": {
+    "DIAMETRO": "25 MM"
+  },
+  "indep-jaragua-sede-mem-P316-U02": {
+    "DIAMETRO": "32 MM"
+  },
+  "indep-jaragua-sede-mem-P325-U01": {
+    "ACABAMENTO": "COM ACABAMENTO",
+    "BITOLA": "3/4″"
+  },
+  "indep-jaragua-sede-mem-P325-U02": {
+    "ACABAMENTO": "COM ACABAMENTO",
+    "BITOLA": "1\""
+  },
+  "indep-jaragua-sede-mem-P328-U01": {
+    "ACABAMENTO": "COM ACABAMENTO",
+    "BITOLA": "3/4″"
+  },
+  "indep-jaragua-sede-mem-P345-U01": {
+    "DIMENSAO": "150 X 150 X 50 MM"
+  },
+  "indep-jaragua-sede-mem-P348-U01": {
+    "MATERIAL": "BLOCO DE CONCRETO"
+  },
+  "indep-jaragua-sede-mem-P367-U01": {
+    "MATERIAL": "BLOCO DE CONCRETO"
+  },
+  "indep-jaragua-sede-mem-P460-U01": {
+    "SECAO": "4 MM²",
+    "TENSAO_NOMINAL": "0,6/1,0 KV"
+  },
+  "indep-jaragua-sede-mem-P461-U01": {
+    "SECAO": "10 MM²"
+  },
+  "indep-jaragua-sede-mem-P566-U01": {
+    "SECAO_NOMINAL": "25 MM²",
+    "TENSAO_NOMINAL": "0,6/1,0 KV"
+  },
+  "indep-jaragua-sede-mem-P566-U02": {},
+  "indep-jaragua-sede-mem-P574-U01": {},
+  "indep-jaragua-sede-mem-P574-U02": {},
+  "indep-jaragua-sede-mem-P678-U01": {},
+  "indep-jaragua-sede-quant-sint-p035-16-2-6": {
+    "ACABAMENTO": "CROMADA",
+    "INSTALACAO": "MESA",
+    "TIPO": "LAVATÓRIO"
+  },
+  "indep-joinville-cubatao-quant-arq-p016-J10": {},
+  "indep-joinville-cubatao-quant-arq-p016-J11": {},
+  "indep-joinville-cubatao-quant-arq-p016-J8": {},
+  "indep-leme-paco-quant-p012-01": {
+    "CAPACIDADE": "10000 LITROS"
+  },
+  "indep-leme-paco-quant-p012-02": {},
+  "indep-lins-escola-quant-p001-ja-10": {
+    "TIPO_DE_ABERTURA": "CORRER"
+  },
+  "indep-lins-escola-quant-p001-ja-11": {
+    "TIPO_DE_ABERTURA": "MAXIM-AR"
+  },
+  "indep-lins-escola-quant-p001-ja-12": {},
+  "indep-lins-escola-quant-p001-ja-5": {
+    "TIPO_DE_ABERTURA": "MAXIM-AR"
+  },
+  "indep-lins-escola-quant-p001-ja-6": {
+    "TIPO_DE_ABERTURA": "MAXIM-AR"
+  },
+  "indep-lins-escola-quant-p001-ja-8": {
+    "TIPO_DE_ABERTURA": "MAXIM-AR"
+  },
+  "indep-lins-escola-quant-p001-pa1": {
+    "MATERIAL": "ALUMÍNIO",
+    "TIPO_DE_ABERTURA": "DE CORRER",
+    "TIPO_DE_APLICACAO": "PARA VIDRO"
+  },
+  "indep-lins-escola-quant-p001-pa5": {
+    "MATERIAL": "ALUMÍNIO",
+    "TIPO_DE_ABERTURA": "DE CORRER",
+    "TIPO_DE_APLICACAO": "PARA VIDRO"
+  },
+  "indep-magalhaes-quant-complemento-p003-13.18": {
+    "CAPACIDADE": "6 KG"
+  },
+  "indep-magalhaes-quant-complemento-p003-13.19": {
+    "CAPACIDADE": "4 KG"
+  },
+  "indep-magalhaes-quant-complemento-p003-13.20": {
+    "CAPACIDADE": "10 L"
+  },
+  "indep-moju-quant-complemento-p091-9.8": {
+    "ESPESSURA": "ESPESSURA 8 CM"
+  },
+  "indep-moju-quant-complemento-p094-13.158": {
+    "DIAMETRO": "3/4”",
+    "MATERIAL": "ALUMÍNIO"
+  },
+  "indep-moju-quant-complemento-p094-13.159": {
+    "DIAMETRO": "1”",
+    "MATERIAL": "ALUMÍNIO"
+  },
+  "indep-moju-quant-complemento-p095-13.282": {
+    "DIAMETRO": "3/4”",
+    "MATERIAL": "ALUMÍNIO"
+  },
+  "indep-moncoes-casas-quant-p001-03": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-moncoes-casas-quant-p001-04": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "25A"
+  },
+  "indep-moncoes-casas-quant-p001-05": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "32A"
+  },
+  "indep-moncoes-casas-quant-p001-06": {
+    "CONFIGURACAO_POLOS": "MONOPOLAR",
+    "CORRENTE_NOMINAL": "10A"
+  },
+  "indep-navirai-upmr-quant-26-EL-10": {
+    "FORMATO": "RETANGULAR 4”X2”"
+  },
+  "indep-navirai-upmr-quant-26-EL-109": {
+    "FIXACAO": "EMBUTIR",
+    "TIPO": "LED"
+  },
+  "indep-navirai-upmr-quant-40-AF1-06": {
+    "ACABAMENTO": "COM ACABAMENTO",
+    "BITOLA": "3/4″"
+  },
+  "indep-navirai-upmr-quant-40-AF1-10": {
+    "DIAMETRO": "25 MM X ¾”"
+  },
+  "indep-navirai-upmr-quant-40-AF3-08": {
+    "CAPACIDADE": "1000 LITROS",
+    "MATERIAL": "POLIETILENO"
+  },
+  "indep-navirai-upmr-quant-41-AP1-01": {},
+  "indep-navirai-upmr-quant-41-AP1-06": {
+    "DIMENSAO": "100 X 75 MM"
+  },
+  "indep-navirai-upmr-quant-41-AP1-07": {
+    "DIMENSAO": "150 X 150 MM"
+  },
+  "indep-navirai-upmr-quant-41-AP1-08": {
+    "DIMENSAO": "150 X 100 MM"
+  },
+  "indep-navirai-upmr-quant-41-AP1-09": {
+    "DIMENSAO": "100 X 75 MM"
+  },
+  "indep-navirai-upmr-quant-41-AP1-10": {
+    "DIMENSAO": "150 X 100 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-02": {},
+  "indep-navirai-upmr-quant-59-ES1-05": {
+    "DIMENSAO": "DIÂMETRO 1\"",
+    "MATERIAL": "PLÁSTICO"
+  },
+  "indep-navirai-upmr-quant-59-ES1-10": {
+    "ANGULACAO": "CURTA 90 GRAUS",
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-11": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-13": {
+    "ANGULACAO": "90 GRAUS",
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-15": {
+    "DIMENSAO_NOMINAL": "100 X 75 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-16": {
+    "DIMENSAO_NOMINAL": "100 X 50 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-17": {
+    "DIMENSAO_NOMINAL": "100 X 100 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-18": {
+    "DIMENSAO_NOMINAL": "50 X 50 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-19": {
+    "DIMENSAO_NOMINAL": "75 X 50 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-20": {
+    "DIMENSAO_NOMINAL": "100 MM",
+    "TIPO": "SIMPLES"
+  },
+  "indep-navirai-upmr-quant-59-ES1-23": {
+    "DIMENSAO_NOMINAL": "100 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-24": {
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-25": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES1-26": {
+    "DIMENSAO_NOMINAL": "75 MM"
+  },
+  "indep-navirai-upmr-quant-59-ES2-07": {
+    "DIMENSAO_NOMINAL": "50 MM",
+    "TIPO": "SIMPLES"
+  },
+  "indep-nova-santa-rita-memorial-p013-latex-teto": {
+    "LOCAL_APLICACAO": "TETO"
+  },
+  "indep-nova-santa-rita-memorial-p013-massa-acrilica": {
+    "NUMERO_DE_DEMAOS": "UMA DEMÃO",
+    "SUPERFICIE_DE_APLICACAO": "PAREDES EXTERNAS DE CASAS"
+  },
+  "indep-nova-santa-rita-memorial-p013-massa-pva": {
+    "LOCAL_APLICACAO": "PAREDE",
+    "NUMERO_DE_DEMAOS": "UMA DEMÃO"
+  },
+  "indep-nova-santa-rita-quantitativos-p001-din-32a-curva-b": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "32A"
+  },
+  "indep-nova-santa-rita-quantitativos-p001-din-50a-curva-c": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "50A"
+  },
+  "indep-novaitarana-galpao-quant-p044-11.4.1": {
+    "DIMENSOES": "0,6X0,6X0,6"
+  },
+  "indep-novaitarana-galpao-quant-p203-12.25": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "25A"
+  },
+  "indep-novaitarana-galpao-quant-p203-12.26": {
+    "CORRENTE_NOMINAL": "60KA"
+  },
+  "indep-novo-gama-escola-quant-p001-l023": {
+    "ACABAMENTO": "SEM ACABAMENTO",
+    "BITOLA": "1 1/2\""
+  },
+  "indep-novo-gama-escola-quant-p001-l141": {
+    "DIMENSAO_NOMINAL": "50 X 50 MM"
+  },
+  "indep-novo-gama-escola-quant-p001-l159": {},
+  "indep-novo-gama-escola-quant-p001-l180": {
+    "BITOLA": "1 1/4\""
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M030": {
+    "FUNCAO": "ACABAMENTO",
+    "TIPO_DE_TINTA": "ALQUÍDICA"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M031": {
+    "FUNCAO": "ACABAMENTO",
+    "TIPO_DE_TINTA": "ALQUÍDICA"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M040": {},
+  "indep-parnaiba-joaz-rabelo-mem-M042-DEMARCACAO": {
+    "TIPO_DE_ACABAMENTO": "ACRÍLICA"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M053": {
+    "MATERIAL": "GRANITO"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M057": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M059": {},
+  "indep-parnaiba-joaz-rabelo-mem-M063": {
+    "CONFIGURACAO_DE_COR": "UMA COR",
+    "TIPO_DE_REVESTIMENTO": "TINTA TEXTURIZADA ACRÍLICA"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M064": {},
+  "indep-parnaiba-joaz-rabelo-mem-M080": {},
+  "indep-parnaiba-joaz-rabelo-mem-M082": {},
+  "indep-parnaiba-joaz-rabelo-mem-M083": {
+    "LOCAL_DE_APLICACAO": "HORIZONTAL"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M089": {
+    "ACABAMENTO": "COM ACABAMENTO"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M092": {},
+  "indep-parnaiba-joaz-rabelo-mem-M093": {
+    "MATERIAL": "METAL",
+    "TIPO": "CABIDE - GANCHO"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M096": {},
+  "indep-parnaiba-joaz-rabelo-mem-M097": {
+    "TIPO": "SABONETEIRA"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M098": {
+    "TIPO": "DISPENSER"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M101": {},
+  "indep-parnaiba-joaz-rabelo-mem-M110": {
+    "MATERIAL": "INOX",
+    "TIPO": "BANCO"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M111": {
+    "APLICACAO": "PCD",
+    "INSTALACAO": "COM COLUNA"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M117": {},
+  "indep-parnaiba-joaz-rabelo-mem-M124": {
+    "MATERIAL": "METAL"
+  },
+  "indep-parnaiba-joaz-rabelo-mem-M141": {
+    "MATERIAL": "GRANITO"
+  },
+  "indep-parnaiba-joaz-rabelo-quant-hidro-af-11": {
+    "ACABAMENTO": "COM ACABAMENTO",
+    "BITOLA": "1/2\""
+  },
+  "indep-parnaiba-joaz-rabelo-quant-hidro-af-16": {
+    "DIAMETRO": "20 MM X ½”"
+  },
+  "indep-parnaiba-joaz-rabelo-quant-hidro-af-17": {
+    "DIAMETRO": "20 MM X ½”"
+  },
+  "indep-parnaiba-joaz-rabelo-quant-hidro-af-26": {
+    "DIAMETRO": "20 MM"
+  },
+  "indep-parnaiba-joaz-rabelo-quant-hidro-af-32": {
+    "DIAMETRO": "25 X 20 MM"
+  },
+  "indep-parnaiba-joaz-rabelo-quant-hidro-af-35": {
+    "DIAMETRO": "Ø40 MM"
+  },
+  "indep-redencao-centro-mem-S12-2-U01": {
+    "GRAU_DE_BRILHO": "FOSCO",
+    "NUMERO_DE_DEMAOS": "2 DEMÃOS"
+  },
+  "indep-redencao-centro-mem-S12-3-U01": {
+    "LOCAL_APLICACAO": "PAREDE"
+  },
+  "indep-redencao-centro-mem-S12-4-U01": {
+    "LOCAL_APLICACAO": "PAREDE",
+    "NUMERO_DE_DEMAOS": "DUAS DEMÃOS"
+  },
+  "indep-redencao-centro-mem-S12-6-U01": {
+    "TIPO_DE_REVESTIMENTO": "TINTA TEXTURIZADA ACRÍLICA"
+  },
+  "indep-redencao-centro-mem-S5-4-U01": {},
+  "indep-redencao-centro-mem-S7-2-U01": {
+    "TIPO_DE_TELHA": "TELHA CERÂMICA CAPA-CANAL"
+  },
+  "indep-redencao-centro-mem-S7-3-U01": {
+    "NUMERO_DE_DEMAOS": "1 DEMÃO"
+  },
+  "indep-redencao-centro-mem-S8-2-U01": {
+    "DIMENSAO_NOMINAL": "100 MM"
+  },
+  "indep-redencao-centro-mem-S8-2-U02": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-redencao-centro-mem-S8-2-U03": {
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-redencao-centro-quant-p183-P2": {},
+  "indep-redencao-centro-quant-p183-P3": {},
+  "indep-redencao-centro-quant-p183-P4": {},
+  "indep-rio-branco-quant-complemento-p013-19.1": {
+    "SECAO": "35 MM²"
+  },
+  "indep-sao-bento-to-20-uh-memorial-S3_13_12": {},
+  "indep-sao-bento-to-20-uh-memorial-S3_4_2": {
+    "DIMENSAO": "20X20 CM",
+    "MATERIAL": "COBOGÓ"
+  },
+  "indep-sao-bento-to-20-uh-memorial-S3_9_1": {
+    "NUMERO_DE_AGUAS": "TELHADOS COM ATÉ 2 ÁGUAS",
+    "TIPO_DE_TELHA": "TELHA CERÂMICA DE ENCAIXE"
+  },
+  "indep-sao-bento-to-20-uh-quant-SAN-CG01": {},
+  "indep-sao-bento-to-20-uh-quant-SAN-CS01": {
+    "DIMENSAO": "100 X 100 X 50 MM"
+  },
+  "indep-senador-porfirio-escola-quant-eletrica-ter-06": {
+    "TENSAO_NOMINAL": "450/750 V"
+  },
+  "indep-senador-porfirio-escola-quant-eletrica-ter-10": {
+    "SECAO": "10 MM²",
+    "TENSAO_NOMINAL": "450/750 V"
+  },
+  "indep-senador-porfirio-escola-quant-eletrica-ter-14": {
+    "SECAO": "2,5 MM²",
+    "TENSAO_NOMINAL": "450/750 V"
+  },
+  "indep-senador-porfirio-escola-quant-eletrica-ter-22": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-senador-porfirio-escola-quant-eletrica-ter-23": {
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-senador-porfirio-escola-quant-eletrica-ter-27": {
+    "DIAMETRO": "25 MM",
+    "TIPO_DE_EXECUCAO": "NORMAL"
+  },
+  "indep-senador-porfirio-escola-quant-hidraulico-sup-01": {
+    "ACABAMENTO": "SEM ACABAMENTO",
+    "BITOLA": "1\""
+  },
+  "indep-senador-porfirio-escola-quant-hidraulico-ter-01": {},
+  "indep-senador-porfirio-escola-quant-hidraulico-ter-02": {
+    "TIPO": "LAVATÓRIO"
+  },
+  "indep-senador-porfirio-escola-quant-hidraulico-ter-03": {
+    "TIPO": "COM CAIXA ACOPLADA"
+  },
+  "indep-senador-porfirio-escola-quant-hidraulico-ter-05": {
+    "DIMENSAO": "COMPRIMENTO 30 CM",
+    "MATERIAL": "PLÁSTICO"
+  },
+  "indep-senador-porfirio-escola-quant-hidraulico-ter-10": {
+    "DIAMETRO": "25 MM"
+  },
+  "indep-senador-porfirio-escola-quant-hidraulico-ter-12": {
+    "DIAMETRO": "25 MM X ½”"
+  },
+  "indep-tce-go-nova-sede-quant-p158-quadro-bomba": {},
+  "indep-tce-go-nova-sede-quant-p165-hidrantes": {},
+  "indep-varginha-mercado-mem-P042-U01": {},
+  "indep-varginha-mercado-mem-P102-U06": {},
+  "indep-varginha-mercado-mem-P183-GANCHO": {
+    "TIPO": "CABIDE - GANCHO"
+  },
+  "indep-varginha-mercado-mem-P204-U01": {
+    "MATERIAL": "GRANITO"
+  },
+  "indep-varginha-mercado-mem-P233-U01": {},
+  "indep-varginha-mercado-mem-P249-U01": {
+    "LOCAL_APLICACAO": "TETO"
+  },
+  "indep-varginha-mercado-mem-P353-SELAGEM": {},
+  "indep-varginha-mercado-mem-P364-U08": {},
+  "indep-varginha-mercado-mem-P364-U09": {},
+  "indep-varginha-mercado-mem-P364-U10": {
+    "MATERIAL": "METAL"
+  },
+  "indep-varginha-mercado-mem-P364-U11": {
+    "APLICACAO": "PARA PAPEL TOALHA INTERFOLHADA",
+    "MATERIAL": "PLÁSTICO",
+    "TIPO": "DISPENSER"
+  },
+  "indep-varginha-mercado-mem-P367-U02": {},
+  "indep-varginha-mercado-mem-P378-U01": {},
+  "indep-varginha-mercado-mem-P396-U03": {
+    "ACABAMENTO": "COM ACABAMENTO"
+  },
+  "indep-varginha-mercado-mem-P429-U03": {
+    "FUNCAO": "ACABAMENTO",
+    "SUBSTRATO": "PERFIL METÁLICO",
+    "TIPO_DE_TINTA": "POLIURETÂNICA"
+  },
+  "indep-varginha-mercado-mem-P429-U04": {
+    "FUNCAO": "FUNDO",
+    "SUBSTRATO": "PERFIL METÁLICO",
+    "TIPO_DE_TINTA": "EPÓXIDICA"
+  },
+  "indep-varginha-mercado-quant-eletrica-CC07": {
+    "SECAO_NOMINAL": "50 MM",
+    "TIPO_DE_PECA": "CURVA 90°"
+  },
+  "indep-varginha-mercado-quant-eletrica-CC08": {
+    "ANGULO": "90 GRAUS",
+    "DIAMETRO": "Ø40 MM"
+  },
+  "indep-varginha-mercado-quant-eletrica-CC09": {
+    "SECAO_NOMINAL": "50 MM",
+    "TIPO_DE_PECA": "LUVA"
+  },
+  "indep-varginha-mercado-quant-eletrica-CC10": {
+    "DIAMETRO": "Ø40 MM"
+  },
+  "indep-varginha-mercado-quant-eletrica-CC11": {
+    "DIAMETRO": "32 MM"
+  },
+  "indep-varginha-mercado-quant-eletrica-CC12": {
+    "DIAMETRO": "20 MM"
+  },
+  "indep-varginha-mercado-quant-eletrica-CC13": {
+    "DIAMETRO": "25 MM"
+  },
+  "indep-varginha-mercado-quant-eletrica-CX07": {
+    "LARGURA": "LARGURA 50 MM"
+  },
+  "indep-varginha-mercado-quant-eletrica-EC01": {
+    "LARGURA": "LARGURA 50 MM"
+  },
+  "indep-varginha-mercado-quant-eletrica-EC02": {},
+  "indep-varginha-mercado-quant-eletrica-EQ03": {
+    "DIMENSOES": "0,6X0,6X0,6"
+  },
+  "indep-varginha-mercado-quant-eletrica-IT03": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "PARALELO"
+  },
+  "indep-varginha-mercado-quant-eletrica-IT04": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-varginha-mercado-quant-eletrica-IT06": {
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-varginha-mercado-quant-eletrica-IT07": {
+    "NUMERO_DE_PONTOS": "3 PONTOS",
+    "TIPO_DE_COMPONENTE": "INTERRUPTORES",
+    "TIPO_DE_INTERRUPTOR": "SIMPLES"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME02": {
+    "FORMATO": "RETANGULAR 4”X2”",
+    "MATERIAL": "PVC"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME04": {
+    "MATERIAL": "PVC"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME16": {
+    "CONFIGURACAO_POLOS": "BIPOLAR",
+    "CORRENTE_NOMINAL": "40A"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME18": {
+    "CONFIGURACAO_POLOS": "TETRAPOLAR",
+    "CORRENTE_NOMINAL": "25A"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME19": {
+    "CONFIGURACAO_POLOS": "TETRAPOLAR",
+    "CORRENTE_NOMINAL": "40A"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME41": {},
+  "indep-varginha-mercado-quant-eletrica-ME51": {
+    "NUMERO_DE_PONTOS": "1 PONTO",
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME52": {
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME53": {
+    "NUMERO_DE_PONTOS": "2 PONTOS",
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-varginha-mercado-quant-eletrica-ME54": {
+    "NUMERO_DE_PONTOS": "4 PONTOS",
+    "TIPO_DE_COMPONENTE": "TOMADAS"
+  },
+  "indep-varginha-mercado-quant-hidro-A1": {},
+  "indep-varginha-mercado-quant-hidro-A2": {},
+  "indep-varginha-mercado-quant-hidro-A3": {},
+  "indep-varginha-mercado-quant-hidro-A4": {
+    "DIAMETRO_NOMINAL": "25 MM X ¾\""
+  },
+  "indep-varginha-mercado-quant-hidro-A40": {
+    "ANGULO": "90 GRAUS",
+    "DIAMETRO": "25 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-A5": {
+    "DIAMETRO_NOMINAL": "32 MM X 1\""
+  },
+  "indep-varginha-mercado-quant-hidro-A6": {
+    "CONFIGURACAO_DIMENSIONAL": "50 MM X 1 1/2\""
+  },
+  "indep-varginha-mercado-quant-hidro-A68": {
+    "DIAMETRO": "25 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-A7": {
+    "CONFIGURACAO_DIMENSIONAL": "60 MM X 2\""
+  },
+  "indep-varginha-mercado-quant-hidro-CA03": {
+    "BITOLA": "1/2\""
+  },
+  "indep-varginha-mercado-quant-hidro-CE03": {},
+  "indep-varginha-mercado-quant-hidro-CE08": {},
+  "indep-varginha-mercado-quant-hidro-CP08": {
+    "DIMENSAO": "DIMENSÕES 20X50 CM"
+  },
+  "indep-varginha-mercado-quant-hidro-E11": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E12": {
+    "DIMENSAO_NOMINAL": "75 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E13": {
+    "DIMENSAO_NOMINAL": "100 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E17": {
+    "ANGULACAO": "45 GRAUS",
+    "DIMENSAO_NOMINAL": "75 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E23": {
+    "ANGULACAO": "90 GRAUS",
+    "DIMENSAO_NOMINAL": "75 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E24": {
+    "ANGULACAO": "90 GRAUS",
+    "DIMENSAO_NOMINAL": "100 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E29": {
+    "DIMENSAO_NOMINAL": "40 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E3": {},
+  "indep-varginha-mercado-quant-hidro-E37": {
+    "DIMENSAO_NOMINAL": "150 MM",
+    "TIPO": "SIMPLES"
+  },
+  "indep-varginha-mercado-quant-hidro-E42": {
+    "DIMENSAO_NOMINAL": "50 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E45": {
+    "DIMENSAO_NOMINAL": "100 X 50 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E47": {
+    "DIMENSAO_NOMINAL": "75 X 75 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-E5": {
+    "DIMENSAO_NOMINAL": "75 MM"
+  },
+  "indep-varginha-mercado-quant-hidro-X01": {
+    "ACABAMENTO": "SEM ACABAMENTO",
+    "BITOLA": "3/4″"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-LOCACAO-DE-OBRAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_LOCACAO_DE_OBRAS",
+  "classes": [
+    "SERT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_LOCACAO",
+      "normalized_component_label": "LOCAÇÃO",
+      "classes": [
+        "SERT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_LOCACAO_DE_OBRAS/LOCACAO",
+          "component_label": "LOCAÇÃO",
+          "service_count": 11
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_LOCACAO_COM_USO_EXCLUSIVO_DE_EQUIPAMENTO_TOPOGRAFICO",
+      "normalized_component_label": "LOCAÇÃO COM USO EXCLUSIVO DE EQUIPAMENTO TOPOGRÁFICO",
+      "classes": [
+        "SERT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_LOCACAO_DE_OBRAS/LOCACAO_COM_USO_EXCLUSIVO_DE_EQUIPAMENTO_TOPOGRAFICO",
+          "component_label": "LOCAÇÃO COM USO EXCLUSIVO DE EQUIPAMENTO TOPOGRÁFICO",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

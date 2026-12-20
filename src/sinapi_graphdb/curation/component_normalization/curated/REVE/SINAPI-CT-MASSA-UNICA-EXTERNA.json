@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-MASSA-UNICA-EXTERNA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_MASSA_UNICA_EXTERNA",
+  "classes": [
+    "REVE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_APLICACAO_MANUAL",
+      "normalized_component_label": "APLICAÇÃO MANUAL",
+      "classes": [
+        "REVE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MASSA_UNICA_EXTERNA/APLICACAO_MANUAL",
+          "component_label": "APLICAÇÃO MANUAL",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MASSA_UNICA",
+      "normalized_component_label": "MASSA ÚNICA",
+      "classes": [
+        "REVE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MASSA_UNICA_EXTERNA/MASSA_UNICA",
+          "component_label": "MASSA ÚNICA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MASSA_UNICA_COM_TELA_METALICA",
+      "normalized_component_label": "MASSA ÚNICA (COM TELA METÁLICA)",
+      "classes": [
+        "REVE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MASSA_UNICA_EXTERNA/MASSA_UNICA_COM_TELA_METALICA",
+          "component_label": "MASSA ÚNICA (COM TELA METÁLICA)",
+          "service_count": 62
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MASSA_UNICA_SEM_TELA_METALICA",
+      "normalized_component_label": "MASSA ÚNICA (SEM TELA METÁLICA)",
+      "classes": [
+        "REVE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MASSA_UNICA_EXTERNA/MASSA_UNICA_SEM_TELA_METALICA",
+          "component_label": "MASSA ÚNICA (SEM TELA METÁLICA)",
+          "service_count": 39
+        }
+      ]
+    }
+  ]
+}

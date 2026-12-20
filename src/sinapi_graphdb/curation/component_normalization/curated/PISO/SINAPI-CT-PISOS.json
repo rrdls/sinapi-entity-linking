@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PISOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PISOS",
+  "classes": [
+    "PISO"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ESCADA",
+      "normalized_component_label": "ESCADA",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/ESCADA",
+          "component_label": "ESCADA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_ALTA_RESISTENCIA",
+      "normalized_component_label": "PISO ALTA RESISTÊNCIA",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_ALTA_RESISTENCIA",
+          "component_label": "PISO ALTA RESISTÊNCIA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_CIMENTADO",
+      "normalized_component_label": "PISO CIMENTADO",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_CIMENTADO",
+          "component_label": "PISO CIMENTADO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_DE_BORRACHA",
+      "normalized_component_label": "PISO DE BORRACHA",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_DE_BORRACHA",
+          "component_label": "PISO DE BORRACHA",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_DE_MADEIRA",
+      "normalized_component_label": "PISO DE MADEIRA",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_DE_MADEIRA",
+          "component_label": "PISO DE MADEIRA",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_DE_PEDRA",
+      "normalized_component_label": "PISO DE PEDRA",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_DE_PEDRA",
+          "component_label": "PISO DE PEDRA",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_ELEVADO",
+      "normalized_component_label": "PISO ELEVADO",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_ELEVADO",
+          "component_label": "PISO ELEVADO",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_GRANILITE",
+      "normalized_component_label": "PISO GRANILITE",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_GRANILITE",
+          "component_label": "PISO GRANILITE",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_LADRILHO_HIDRAULICO",
+      "normalized_component_label": "PISO LADRILHO HIDRÁULICO",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_LADRILHO_HIDRAULICO",
+          "component_label": "PISO LADRILHO HIDRÁULICO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_LAMINADO",
+      "normalized_component_label": "PISO LAMINADO",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_LAMINADO",
+          "component_label": "PISO LAMINADO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_PODOTATIL",
+      "normalized_component_label": "PISO PODOTÁTIL",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_PODOTATIL",
+          "component_label": "PISO PODOTÁTIL",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_TEXTIL",
+      "normalized_component_label": "PISO TEXTIL",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_TEXTIL",
+          "component_label": "PISO TEXTIL",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_VINILICO",
+      "normalized_component_label": "PISO VINÍLICO",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PISO_VINILICO",
+          "component_label": "PISO VINÍLICO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PREPARO_DE_CONTRAPISO",
+      "normalized_component_label": "PREPARO DE CONTRAPISO",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/PREPARO_DE_CONTRAPISO",
+          "component_label": "PREPARO DE CONTRAPISO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RODAPE",
+      "normalized_component_label": "RODAPE",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/RODAPE",
+          "component_label": "RODAPE",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SOLEIRA",
+      "normalized_component_label": "SOLEIRA",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PISOS/SOLEIRA",
+          "component_label": "SOLEIRA",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

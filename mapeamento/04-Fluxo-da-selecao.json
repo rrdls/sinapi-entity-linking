@@ -1,0 +1,73 @@
+{
+  "allowed_decisions": [
+    "include",
+    "exclude",
+    "unsure",
+    "not_retrieved"
+  ],
+  "allowed_stages": [
+    "title_abstract",
+    "full_text"
+  ],
+  "by_stage": {
+    "full_text": {
+      "decisions": {
+        "exclude": 18,
+        "include": 23,
+        "not_retrieved": 13,
+        "unsure": 3
+      },
+      "exclusion_reasons": {
+        "EC1": 6,
+        "IC1": 4,
+        "IC2": 6,
+        "IC3": 2
+      },
+      "total": 57,
+      "units": {
+        "records": 57,
+        "reports": 57,
+        "identified_publication_families": 1
+      }
+    },
+    "title_abstract": {
+      "advanced_to_full_text": 57,
+      "decisions": {
+        "exclude": 188,
+        "include": 11,
+        "not_retrieved": 0,
+        "unsure": 46
+      },
+      "exclusion_reasons": {
+        "EC1": 22,
+        "EC2": 16,
+        "IC1": 72,
+        "IC2": 50,
+        "IC3": 17,
+        "IC4": 11
+      },
+      "pending_disposition": 0,
+      "total": 245,
+      "units": {
+        "records": 245,
+        "reports": 0,
+        "identified_publication_families": 0
+      }
+    }
+  },
+  "distinct_units": {
+    "records": 245,
+    "reports": 57,
+    "included_publications": 23,
+    "identified_publication_families": 1
+  },
+  "exclusion_reasons": {
+    "EC1": 28,
+    "EC2": 16,
+    "IC1": 76,
+    "IC2": 56,
+    "IC3": 19,
+    "IC4": 11
+  },
+  "total_rows": 302
+}

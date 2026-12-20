@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PAVIMENTO-INTERTRAVADO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PAVIMENTO_INTERTRAVADO",
+  "classes": [
+    "PAVI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PASSEIO",
+      "normalized_component_label": "PASSEIO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAVIMENTO_INTERTRAVADO/PASSEIO",
+          "component_label": "PASSEIO",
+          "service_count": 9
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PAVIMENTO",
+      "normalized_component_label": "PAVIMENTO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAVIMENTO_INTERTRAVADO/PAVIMENTO",
+          "component_label": "PAVIMENTO",
+          "service_count": 22
+        }
+      ]
+    }
+  ]
+}

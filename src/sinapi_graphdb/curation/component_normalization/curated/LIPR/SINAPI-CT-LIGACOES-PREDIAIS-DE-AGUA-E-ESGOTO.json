@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-LIGACOES-PREDIAIS-DE-AGUA-E-ESGOTO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_LIGACOES_PREDIAIS_DE_AGUA_E_ESGOTO",
+  "classes": [
+    "LIPR"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_LIGACAO_PREDIAL_DE_ESGOTO",
+      "normalized_component_label": "LIGAÇÃO PREDIAL DE ESGOTO",
+      "classes": [
+        "LIPR"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_LIGACOES_PREDIAIS_DE_AGUA_E_ESGOTO/LIGACAO_PREDIAL_DE_ESGOTO",
+          "component_label": "LIGAÇÃO PREDIAL DE ESGOTO",
+          "service_count": 14
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_LIGACAO_PREDIAL_DE_AGUA",
+      "normalized_component_label": "LIGAÇÃO PREDIAL DE ÁGUA",
+      "classes": [
+        "LIPR"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_LIGACOES_PREDIAIS_DE_AGUA_E_ESGOTO/LIGACAO_PREDIAL_DE_AGUA",
+          "component_label": "LIGAÇÃO PREDIAL DE ÁGUA",
+          "service_count": 31
+        }
+      ]
+    }
+  ]
+}

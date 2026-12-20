@@ -1,0 +1,16 @@
+﻿metodo,k,iguais,so_ordem,codigos_diferentes,disponibilidade_divergente
+hybrid,5,857,0,5,1
+hybrid,10,854,6,2,0
+hybrid,15,851,5,6,0
+hybrid,20,846,5,11,0
+hybrid,25,847,4,11,0
+dense,5,862,0,0,0
+dense,10,862,0,0,0
+dense,15,862,0,0,0
+dense,20,862,0,0,0
+dense,25,862,0,0,0
+sparse,5,857,3,2,0
+sparse,10,847,5,10,1
+sparse,15,847,5,10,0
+sparse,20,846,10,6,0
+sparse,25,846,11,5,0

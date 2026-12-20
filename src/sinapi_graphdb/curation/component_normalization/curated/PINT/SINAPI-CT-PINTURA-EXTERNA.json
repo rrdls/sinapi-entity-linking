@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PINTURA-EXTERNA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PINTURA_EXTERNA",
+  "classes": [
+    "PINT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_MASSA_ACRILICA_PAREDE_EXTERNA",
+      "normalized_component_label": "MASSA ACRÍLICA PAREDE EXTERNA",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_EXTERNA/MASSA_ACRILICA_PAREDE_EXTERNA",
+          "component_label": "MASSA ACRÍLICA PAREDE EXTERNA",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SERVICOS_DE_PINTURA_EXTERNA",
+      "normalized_component_label": "SERVICOS DE PINTURA EXTERNA",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_EXTERNA/SERVICOS_DE_PINTURA_EXTERNA",
+          "component_label": "SERVICOS DE PINTURA EXTERNA",
+          "service_count": 16
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TINTA_ACRILICA",
+      "normalized_component_label": "TINTA ACRÍLICA",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_EXTERNA/TINTA_ACRILICA",
+          "component_label": "TINTA ACRÍLICA",
+          "service_count": 5
+        }
+      ]
+    }
+  ]
+}

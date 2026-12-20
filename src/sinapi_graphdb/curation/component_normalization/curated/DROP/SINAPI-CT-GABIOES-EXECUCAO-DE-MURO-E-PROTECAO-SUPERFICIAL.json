@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-GABIOES-EXECUCAO-DE-MURO-E-PROTECAO-SUPERFICIAL",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_GABIOES_EXECUCAO_DE_MURO_E_PROTECAO_SUPERFICIAL",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_GABIAO_TIPO_CAIXA",
+      "normalized_component_label": "GABIÃO TIPO CAIXA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "Família técnica válida no caderno de gabiões.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GABIOES_EXECUCAO_DE_MURO_E_PROTECAO_SUPERFICIAL/GABIAO_TIPO_CAIXA",
+          "component_label": "GABIÃO TIPO CAIXA",
+          "service_count": 0
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GABIOES",
+      "normalized_component_label": "GABIÕES",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GABIOES_EXECUCAO_DE_MURO_E_PROTECAO_SUPERFICIAL/GABIOES",
+          "component_label": "GABIÕES",
+          "service_count": 16
+        }
+      ]
+    }
+  ]
+}

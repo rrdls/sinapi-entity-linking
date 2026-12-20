@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-DISPOSITIVOS-AUXILIARES-VIARIOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_DISPOSITIVOS_AUXILIARES_VIARIOS",
+  "classes": [
+    "PAVI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_BARREIRA_DE_CONCRETO",
+      "normalized_component_label": "BARREIRA DE CONCRETO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Correção de erro ortográfico.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISPOSITIVOS_AUXILIARES_VIARIOS/BARREIRA_DE_CONCRETO",
+          "component_label": "BARREIRA DE CONCRETO",
+          "service_count": 7
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISPOSITIVOS_AUXILIARES_VIARIOS/BARRERA_DE_CONCRETO",
+          "component_label": "BARRERA DE CONCRETO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DEFENSA_METALICA",
+      "normalized_component_label": "DEFENSA METÁLICA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISPOSITIVOS_AUXILIARES_VIARIOS/DEFENSA_METALICA",
+          "component_label": "DEFENSA METÁLICA",
+          "service_count": 9
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DISPOSITIVOS_DE_SINALIZACAO_HORIZONTAL",
+      "normalized_component_label": "DISPOSITIVOS DE SINALIZAÇÃO HORIZONTAL",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISPOSITIVOS_AUXILIARES_VIARIOS/DISPOSITIVOS_DE_SINALIZACAO_HORIZONTAL",
+          "component_label": "DISPOSITIVOS DE SINALIZAÇÃO HORIZONTAL",
+          "service_count": 7
+        }
+      ]
+    }
+  ]
+}

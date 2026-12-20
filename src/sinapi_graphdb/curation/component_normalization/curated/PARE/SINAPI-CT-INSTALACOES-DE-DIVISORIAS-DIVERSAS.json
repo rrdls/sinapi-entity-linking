@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-INSTALACOES-DE-DIVISORIAS-DIVERSAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_INSTALACOES_DE_DIVISORIAS_DIVERSAS",
+  "classes": [
+    "PARE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_DIVISORIA_ESCRITORIO",
+      "normalized_component_label": "DIVISÓRIA ESCRITÓRIO",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_DIVISORIAS_DIVERSAS/DIVISORIA_ESCRITORIO",
+          "component_label": "DIVISÓRIA ESCRITÓRIO",
+          "service_count": 14
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DIVISORIA_SALA_LIMPA",
+      "normalized_component_label": "DIVISÓRIA SALA LIMPA",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_DIVISORIAS_DIVERSAS/DIVISORIA_SALA_LIMPA",
+          "component_label": "DIVISÓRIA SALA LIMPA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DIVISORIA_SANITARIA",
+      "normalized_component_label": "DIVISÓRIA SANITÁRIA",
+      "classes": [
+        "PARE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_DIVISORIAS_DIVERSAS/DIVISORIA_SANITARIA",
+          "component_label": "DIVISÓRIA SANITÁRIA",
+          "service_count": 6
+        }
+      ]
+    }
+  ]
+}

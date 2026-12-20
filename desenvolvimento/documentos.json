@@ -1,0 +1,512 @@
+[
+  {
+    "arquivo_zip": "praia-norte/a172eba640bf-casas.pdf",
+    "sha256_documento": "a172eba640bf1cc933a1df650e49a4119234c64efc42b54bfba0583d9f46019d",
+    "bytes_documento": 1060586,
+    "documento": "casas.pdf",
+    "obras": [
+      "praia-norte"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "praia-norte/c6c7525e76e8-sanitario.pdf",
+    "sha256_documento": "c6c7525e76e8fa8e918e10ec7dce721864bbfddcc65e5e06c515483be2f96569",
+    "bytes_documento": 404945,
+    "documento": "sanitario.pdf",
+    "obras": [
+      "praia-norte"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "gurinhem-casas-fnhis/01331fa504b8-gurinhem-casas20.pdf",
+    "sha256_documento": "01331fa504b8a11cbc3fd40b1d43a16ddcc48ed5405e9a6a11e42eb6c8c47045",
+    "bytes_documento": 15855722,
+    "documento": "gurinhem-casas20.pdf",
+    "obras": [
+      "gurinhem-casas-fnhis"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "rio-branco/d48000434538-memorial.pdf",
+    "sha256_documento": "d48000434538a2fb28d1d18bce6283a7838101d418760439edcf7d53de920154",
+    "bytes_documento": 175754,
+    "documento": "memorial.pdf",
+    "obras": [
+      "rio-branco"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "sao-manuel-casas-fnhis/37c7dbf6fced-saomanuel-casas.pdf",
+    "sha256_documento": "37c7dbf6fcedb48354fb7e0376df7c856e6f568d9dc00e0d1f1fac56c96cb1ac",
+    "bytes_documento": 22394690,
+    "documento": "saomanuel-casas.pdf",
+    "obras": [
+      "sao-manuel-casas-fnhis"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "saudades/c7e97aabd826-projetos.pdf",
+    "sha256_documento": "c7e97aabd8267f24c6977f1f996baa3fcc68be37a6465a7a692a7b7b6a290a57",
+    "bytes_documento": 9928305,
+    "documento": "projetos.pdf",
+    "obras": [
+      "saudades"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "santarem-feira-mercadao2000/217c4ee00ec9-mercadao-et-main.pdf",
+    "sha256_documento": "217c4ee00ec9a111679f199c20f8ba3c4e42743443ad1ce1a17e41f10bcd66ee",
+    "bytes_documento": 848903,
+    "documento": "mercadao-et-main.pdf",
+    "obras": [
+      "santarem-feira-mercadao2000"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "santarem-feira-mercadao2000/3a635109a53d-mercadao-esgoto.pdf",
+    "sha256_documento": "3a635109a53d8dabda913397d31fe2ed1ebafaf8687b63fc4d25a72a60101e2b",
+    "bytes_documento": 466844,
+    "documento": "mercadao-esgoto.pdf",
+    "obras": [
+      "santarem-feira-mercadao2000"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "teresina-mercado-rodoviario-sul/ccb1d8c63b11-teresina-mercado-main.pdf",
+    "sha256_documento": "ccb1d8c63b119b8ae9478965103d15b44163d56d3bdad35ac54c413afeb0b1b4",
+    "bytes_documento": 322939,
+    "documento": "teresina-mercado-main.pdf",
+    "obras": [
+      "teresina-mercado-rodoviario-sul"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "bonfinopolis-feira-arquitetura-hidraulica/23d127e42612-bonfinopolis-feira-memorial-arq.pdf",
+    "sha256_documento": "23d127e426127ecc9d8529714461afa3cede3b8dbbf385b2c5396351c886f841",
+    "bytes_documento": 2654598,
+    "documento": "bonfinopolis-feira-memorial-arq.pdf",
+    "obras": [
+      "bonfinopolis-feira-arquitetura-hidraulica"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "bonfinopolis-feira-arquitetura-hidraulica/5efd6051d4a5-bonfinopolis-001-HID-FEI-BNF-PDF-R00.pdf",
+    "sha256_documento": "5efd6051d4a596f48a65caffd5ae69301c49e2e72e0c143185226a1178f64c20",
+    "bytes_documento": 1670844,
+    "documento": "bonfinopolis-001-HID-FEI-BNF-PDF-R00.pdf",
+    "obras": [
+      "bonfinopolis-feira-arquitetura-hidraulica"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "grao-mogol/d5bb346f5f19-memorial.pdf",
+    "sha256_documento": "d5bb346f5f193e221b5a22311e9b0aaa54c7d8e10a30b3c8228eea7d1349db87",
+    "bytes_documento": 372865,
+    "documento": "memorial.pdf",
+    "obras": [
+      "grao-mogol"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "grao-mogol/4406016871ed-projetos.pdf",
+    "sha256_documento": "4406016871edbd365f6c82cd2c30c9af645c36f1c236e99928c4aa6e4faaed76",
+    "bytes_documento": 26097663,
+    "documento": "projetos.pdf",
+    "obras": [
+      "grao-mogol"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "sao-valentim-feira-produtor/c62be95043e0-sv-feira-memorial.pdf",
+    "sha256_documento": "c62be95043e0f84a7071d2c42b89fc8413d05bb5208b8b10797a4cdda7030f9e",
+    "bytes_documento": 902911,
+    "documento": "sv-feira-memorial.pdf",
+    "obras": [
+      "sao-valentim-feira-produtor"
+    ],
+    "url_documento": "https://saovalentim.rs.gov.br/uploads/anexo/1810/00-MEMORIAL%20DESCRITIVO.pdf"
+  },
+  {
+    "arquivo_zip": "novo-progresso-abatedouro/debc8cde8d03-novoprogresso-memorial.pdf",
+    "sha256_documento": "debc8cde8d0379575c782e65b51eb4996aade2cbcb7256e350b421fa50bb18b1",
+    "bytes_documento": 9932106,
+    "documento": "novoprogresso-memorial.pdf",
+    "obras": [
+      "novo-progresso-abatedouro"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "novo-progresso-abatedouro/5c921cb18305-novoprogresso-projetos.pdf",
+    "sha256_documento": "5c921cb183058a347c05e375d807e7b0313da4d25294d3a3f70a4b4ea81a396a",
+    "bytes_documento": 4737737,
+    "documento": "novoprogresso-projetos.pdf",
+    "obras": [
+      "novo-progresso-abatedouro"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "santa-luzia-abatedouro/941b4a9c6659-santaluzia-industrial.pdf",
+    "sha256_documento": "941b4a9c6659c70ce59e6839b0f70f8e03c72a4523b6e24db56cb27e75681ad2",
+    "bytes_documento": 15554780,
+    "documento": "santaluzia-industrial.pdf",
+    "obras": [
+      "santa-luzia-abatedouro"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "flores-goias-agroindustria/3a4176167e60-flores-arq.pdf",
+    "sha256_documento": "3a4176167e60b7546871ae2103839ad1a8b77e473853bc4c66d5c53d9589dfe6",
+    "bytes_documento": 40826860,
+    "documento": "flores-arq.pdf",
+    "obras": [
+      "flores-goias-agroindustria"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "flores-goias-agroindustria/5854b4fa64a5-flores-hidro.pdf",
+    "sha256_documento": "5854b4fa64a53f3e54b24c92cebc2229c204f6e2f4a90ef3416d886778c22b97",
+    "bytes_documento": 19776461,
+    "documento": "flores-hidro.pdf",
+    "obras": [
+      "flores-goias-agroindustria"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "medina-abatedouro-publico/4c12ded1e458-medina-abatedouro-main.pdf",
+    "sha256_documento": "4c12ded1e45807c8b94392370a11f2f5fd7e248d0f32ec8876447a8d0cbe7a5a",
+    "bytes_documento": 696496,
+    "documento": "medina-abatedouro-main.pdf",
+    "obras": [
+      "medina-abatedouro-publico"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "medina-abatedouro-publico/086386bf7ccf-medina-abatedouro-hidro.pdf",
+    "sha256_documento": "086386bf7ccf9ad6970eae8759f8e96a42e306868bd9306cd8f8f684d29898dd",
+    "bytes_documento": 15294909,
+    "documento": "medina-abatedouro-hidro.pdf",
+    "obras": [
+      "medina-abatedouro-publico"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "formosa-oeste-galpao-industrial/a3c354591216-formosa-projetos.pdf",
+    "sha256_documento": "a3c3545912162a6508ac5e8dff74d81ee87664518f07e5c35b9e2ab2cb6e562e",
+    "bytes_documento": 4883895,
+    "documento": "formosa-projetos.pdf",
+    "obras": [
+      "formosa-oeste-galpao-industrial"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "belterra-ubs-henry-ford/76fa0a9c3639-belterra-main.pdf",
+    "sha256_documento": "76fa0a9c36399e16aea61484c027fe3bab3685c88d1c0281e168c590cf6dda41",
+    "bytes_documento": 3620277,
+    "documento": "belterra-main.pdf",
+    "obras": [
+      "belterra-ubs-henry-ford"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "fortaleza-passare/2c5960a5f5bb-encargos.pdf",
+    "sha256_documento": "2c5960a5f5bb09c9195827f04c0aaa74e8af396ab3f91212d8cff99412319a8f",
+    "bytes_documento": 2358635,
+    "documento": "encargos.pdf",
+    "obras": [
+      "fortaleza-passare"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "fortaleza-passare/36d45b41a16d-hidrossanitario.pdf",
+    "sha256_documento": "36d45b41a16d27388057f72b520e740a40b5ce8d88b9c1233f3f70f159502900",
+    "bytes_documento": 243067,
+    "documento": "hidrossanitario.pdf",
+    "obras": [
+      "fortaleza-passare"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "taboado/9ca7ccb736b9-memorial.pdf",
+    "sha256_documento": "9ca7ccb736b9d0fbdde07d5006f501809c9cf7f6f5c27465fadd61577968a334",
+    "bytes_documento": 540420,
+    "documento": "memorial.pdf",
+    "obras": [
+      "taboado"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "taboado/51f8324c1550-arquitetura.pdf",
+    "sha256_documento": "51f8324c155041595a8580099f7389c582b8bf4434bbfe237146542e2c5cd677",
+    "bytes_documento": 27321540,
+    "documento": "arquitetura.pdf",
+    "obras": [
+      "taboado"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "betim-ubs-guanabara-arquitetura/35fb185004d3-memorial-arquitetura.pdf",
+    "sha256_documento": "35fb185004d3e0415ca3398cfa6ab024e900300adbbfa8087ad4fe2a14bec1ab",
+    "bytes_documento": 656461,
+    "documento": "memorial-arquitetura.pdf",
+    "obras": [
+      "betim-ubs-guanabara-arquitetura"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "betim-ubs-guanabara-arquitetura/6642e4efff15-lista-eletrica.pdf",
+    "sha256_documento": "6642e4efff15c428fce25a3f9fea541f4b6811c3a556aeccc807afd210a423cb",
+    "bytes_documento": 288231,
+    "documento": "lista-eletrica.pdf",
+    "obras": [
+      "betim-ubs-guanabara-arquitetura"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "betim-ubs-guanabara-arquitetura/6d3c4faa7619-lista-hidro.pdf",
+    "sha256_documento": "6d3c4faa7619b397fb4389edc4f5c45a1983b026e08eabd3a2f6adf7b011371e",
+    "bytes_documento": 234027,
+    "documento": "lista-hidro.pdf",
+    "obras": [
+      "betim-ubs-guanabara-arquitetura"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "braco-do-norte/84e4527b305f-braco-especificacoes.pdf",
+    "sha256_documento": "84e4527b305fcf9263b1e60286bc36f4b92e5c41b9ec35ba1df74b59d6c8933c",
+    "bytes_documento": 1562488,
+    "documento": "braco-especificacoes.pdf",
+    "obras": [
+      "braco-do-norte"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "braco-do-norte/4319b2d8f144-braco-terreo.xlsx",
+    "sha256_documento": "4319b2d8f14414e7e2641eff3dca8ec7df0bde81d6da16025b564e368a991a08",
+    "bytes_documento": 22543,
+    "documento": "braco-terreo.xlsx",
+    "obras": [
+      "braco-do-norte"
+    ],
+    "url_documento": "https://arquivos.portaldecompraspublicas.com.br/v1/download/ce42e9e06d46798a9d5afe0ed0d3c99ccf936d01333402b35d17de09750cf429"
+  },
+  {
+    "arquivo_zip": "braco-do-norte/8d536a802aba-braco-cobertura.xlsx",
+    "sha256_documento": "8d536a802aba8d87dbfee0395a4fa65123d3fa77ae1e194ea52cd2881c8c8a07",
+    "bytes_documento": 11056,
+    "documento": "braco-cobertura.xlsx",
+    "obras": [
+      "braco-do-norte"
+    ],
+    "url_documento": "https://arquivos.portaldecompraspublicas.com.br/v1/download/6bf3669a530e97625af36fbbc5395d3ab82b4a4ec3e53e8111c9f3b3019d1e86"
+  },
+  {
+    "arquivo_zip": "santarem-escola-maracana/8622165df4ed-santarem-main.pdf",
+    "sha256_documento": "8622165df4edc122107a2f0fdd263d0017b4d48b51739ae99ccdf7eba6a4122a",
+    "bytes_documento": 1103766,
+    "documento": "santarem-main.pdf",
+    "obras": [
+      "santarem-escola-maracana"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "santarem-escola-maracana/a7341715248b-santarem-projetos.pdf",
+    "sha256_documento": "a7341715248b9d1e99fc64103adfd5f1f2a7c88b123b99f52478dab22c47023f",
+    "bytes_documento": 12240751,
+    "documento": "santarem-projetos.pdf",
+    "obras": [
+      "santarem-escola-maracana"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "santa-rita-escola/1d08e6d7998e-projeto-basico-retomado.pdf",
+    "sha256_documento": "1d08e6d7998e23764c97b42bbb8175c71cad06f9b966c7b4d46dc903558243b2",
+    "bytes_documento": 20116955,
+    "documento": "projeto-basico-retomado.pdf",
+    "obras": [
+      "santa-rita-escola"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "sorriso-escola-mario-raiter/64c4abdbfebc-sorriso-raiter-main.pdf",
+    "sha256_documento": "64c4abdbfebca47c534b5f1dd59760ba9f19989b3cd1b56884e0e7e0b822cc0a",
+    "bytes_documento": 628256,
+    "documento": "sorriso-raiter-main.pdf",
+    "obras": [
+      "sorriso-escola-mario-raiter"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "sorriso-escola-mario-raiter/071826010600-sorriso-raiter-hidro9.pdf",
+    "sha256_documento": "07182601060086a6f43a5fd7ac010bf1e1e8ab796dbf9e7fd64e858f517db9a9",
+    "bytes_documento": 207127,
+    "documento": "sorriso-raiter-hidro9.pdf",
+    "obras": [
+      "sorriso-escola-mario-raiter"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "ibitinga-creche-tipo2-r03/27c953073970-ibitinga-TIPO2-HAF-MEC_R03.docx",
+    "sha256_documento": "27c953073970f8fe0302c43fd534509b6c76bf04ecfdb595b54db9b4373e8b90",
+    "bytes_documento": 4662094,
+    "documento": "ibitinga-TIPO2-HAF-MEC_R03.docx",
+    "obras": [
+      "ibitinga-creche-tipo2-r03"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "ibitinga-creche-tipo2-r03/d8ab2da7813e-ibitinga-tipo2-memorial.pdf",
+    "sha256_documento": "d8ab2da7813e2de8c1899e8560c0de454c775c50c3067f6f59b9fcea01775f57",
+    "bytes_documento": 2059573,
+    "documento": "ibitinga-tipo2-memorial.pdf",
+    "obras": [
+      "ibitinga-creche-tipo2-r03"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "laguna-escola-bilingue/c43307c06ffb-laguna-memorial.pdf",
+    "sha256_documento": "c43307c06ffba672fc9e2e203dc2d3c83d828f1e093f24ed4f8c2bb37767e633",
+    "bytes_documento": 427941,
+    "documento": "laguna-memorial.pdf",
+    "obras": [
+      "laguna-escola-bilingue"
+    ],
+    "url_documento": "https://laguna.sc.gov.br/uploads/sites/142/2024/07/Memorial-Descritivo.pdf"
+  },
+  {
+    "arquivo_zip": "laguna-escola-bilingue/f1458c302332-laguna-eletrica.pdf",
+    "sha256_documento": "f1458c302332cacbacd464790874a054cc4af4508a931451a1530c1699a91f4e",
+    "bytes_documento": 1085878,
+    "documento": "laguna-eletrica.pdf",
+    "obras": [
+      "laguna-escola-bilingue"
+    ],
+    "url_documento": "https://laguna.sc.gov.br/uploads/sites/142/2024/07/MD_EL_Escola_Bilingue_AMUREL.pdf"
+  },
+  {
+    "arquivo_zip": "brasileia-centro-administrativo/6deb5a373841-brasileia-main.pdf",
+    "sha256_documento": "6deb5a373841273fdda6b10cfbc60e005b6d83dc0963524ce9cd843bd82c7ce6",
+    "bytes_documento": 1424860,
+    "documento": "brasileia-main.pdf",
+    "obras": [
+      "brasileia-centro-administrativo"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "brasileia-centro-administrativo/6399ffdff7e4-brasileia-spda.pdf",
+    "sha256_documento": "6399ffdff7e47759aec2971d95ecf1ae527f09edc03e0b8251b2c91510a26c51",
+    "bytes_documento": 124711,
+    "documento": "brasileia-spda.pdf",
+    "obras": [
+      "brasileia-centro-administrativo"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "uniao-pi-novo-forum/e309f6e874e6-tjpi-uniao-main.pdf",
+    "sha256_documento": "e309f6e874e6ba171a74850a3f141506a38eb1caa665a03955c9125a2d0d29e3",
+    "bytes_documento": 1725924,
+    "documento": "tjpi-uniao-main.pdf",
+    "obras": [
+      "uniao-pi-novo-forum"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "uniao-pi-novo-forum/e81bf3817337-tjpi-uniao-hidro.pdf",
+    "sha256_documento": "e81bf38173376da0363d00e5a63a7a38a1b050bd55ce06957f0e8a89c69e9fc2",
+    "bytes_documento": 4189303,
+    "documento": "tjpi-uniao-hidro.pdf",
+    "obras": [
+      "uniao-pi-novo-forum"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "detran-go-nova-sede/d960edb17c0d-detran-main.pdf",
+    "sha256_documento": "d960edb17c0d827af88d16489a0b44d377134d7fb64f9e3524514711feee04bd",
+    "bytes_documento": 6026110,
+    "documento": "detran-main.pdf",
+    "obras": [
+      "detran-go-nova-sede"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "detran-go-nova-sede/546f38663b87-detran-hidro.pdf",
+    "sha256_documento": "546f38663b87eed1a761fd332cce778fb867371112cb0d33300459895c541b8e",
+    "bytes_documento": 27195637,
+    "documento": "detran-hidro.pdf",
+    "obras": [
+      "detran-go-nova-sede"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "vila-valerio-centro-idoso/e1db28530da2-vila-documentos.pdf",
+    "sha256_documento": "e1db28530da2e4ff8ac4e9d3f33a9f204ddb3ba1298f17984ee352ba7d2a8240",
+    "bytes_documento": 17768275,
+    "documento": "vila-documentos.pdf",
+    "obras": [
+      "vila-valerio-centro-idoso"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "ipi-itajai-arquitetura-eletrica/e0ceaad60766-memorial-arquitetonico.pdf",
+    "sha256_documento": "e0ceaad60766e52482b2b923183c57d0bc15b950e2a453ae6be9a6a1968dfc3a",
+    "bytes_documento": 330639,
+    "documento": "memorial-arquitetonico.pdf",
+    "obras": [
+      "ipi-itajai-arquitetura-eletrica"
+    ],
+    "url_documento": null
+  },
+  {
+    "arquivo_zip": "ipi-itajai-arquitetura-eletrica/52d213c7a91b-quantitativos.xlsx",
+    "sha256_documento": "52d213c7a91b59c78bc921a712f0b6b18053fd6edf5ac71afc77608f3bc41efe",
+    "bytes_documento": 45483,
+    "documento": "quantitativos.xlsx",
+    "obras": [
+      "ipi-itajai-arquitetura-eletrica"
+    ],
+    "url_documento": null
+  }
+]

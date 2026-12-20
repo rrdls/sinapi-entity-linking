@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_AUXILIAR_VALETA_CANALETA_DE_CONCRETO_MOLDADA_IN_LOCO",
+      "normalized_component_label": "AUXILIAR VALETA/ CANALETA DE CONCRETO MOLDADA IN LOCO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/AUXILIAR_VALETA_CANALETA_DE_CONCRETO_MOLDADA_IN_LOCO",
+          "component_label": "AUXILIAR VALETA/ CANALETA DE CONCRETO MOLDADA IN LOCO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CAIXA_COM_GRELHA_RETANGULAR_DE_FERRO_FUNDIDO",
+      "normalized_component_label": "CAIXA COM GRELHA RETANGULAR DE FERRO FUNDIDO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/CAIXA_COM_GRELHA_RETANGULAR_DE_FERRO_FUNDIDO",
+          "component_label": "CAIXA COM GRELHA RETANGULAR DE FERRO FUNDIDO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CANALETA_DE_CONCRETO_ARMADO_MOLDADA_IN_LOCO_GEOMETRIA_QUADRADA",
+      "normalized_component_label": "CANALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA QUADRADA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/CANALETA_DE_CONCRETO_ARMADO_MOLDADA_IN_LOCO_GEOMETRIA_QUADRADA",
+          "component_label": "CANALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA QUADRADA",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CANALETA_DE_CONCRETO_ARMADO_MOLDADA_IN_LOCO_GEOMETRIA_RETANGULAR_COM_GRELHA_DE_CONCRETO",
+      "normalized_component_label": "CANALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA RETANGULAR, COM GRELHA DE CONCRETO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/CANALETA_DE_CONCRETO_ARMADO_MOLDADA_IN_LOCO_GEOMETRIA_RETANGULAR_COM_GRELHA_DE_CONCRETO",
+          "component_label": "CANALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA RETANGULAR, COM GRELHA DE CONCRETO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CANALETA_DE_CONCRETO_POLIMERICO_COM_GRELHA",
+      "normalized_component_label": "CANALETA DE CONCRETO POLIMÉRICO COM GRELHA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/CANALETA_DE_CONCRETO_POLIMERICO_COM_GRELHA",
+          "component_label": "CANALETA DE CONCRETO POLIMÉRICO COM GRELHA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CANALETA_DE_CONCRETO_PRE_MOLDADA_GEOMETRIA_RETANGULAR_COM_GRELHA_DE_CONCRETO",
+      "normalized_component_label": "CANALETA DE CONCRETO PRÉ-MOLDADA, GEOMETRIA RETANGULAR, COM GRELHA DE CONCRETO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/CANALETA_DE_CONCRETO_PRE_MOLDADA_GEOMETRIA_RETANGULAR_COM_GRELHA_DE_CONCRETO",
+          "component_label": "CANALETA DE CONCRETO PRÉ-MOLDADA, GEOMETRIA RETANGULAR, COM GRELHA DE CONCRETO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CANALETA_MEIA_CANA",
+      "normalized_component_label": "CANALETA MEIA CANA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/CANALETA_MEIA_CANA",
+          "component_label": "CANALETA MEIA CANA",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GRELHA_ARTICULADA_PARA_CALHA_DE_PISO",
+      "normalized_component_label": "GRELHA ARTICULADA PARA CALHA DE PISO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/GRELHA_ARTICULADA_PARA_CALHA_DE_PISO",
+          "component_label": "GRELHA ARTICULADA PARA CALHA DE PISO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GRELHA_DE_FERRO_FUNDIDO_SIMPLES_COM_REQUADRO",
+      "normalized_component_label": "GRELHA DE FERRO FUNDIDO SIMPLES COM REQUADRO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/GRELHA_DE_FERRO_FUNDIDO_SIMPLES_COM_REQUADRO",
+          "component_label": "GRELHA DE FERRO FUNDIDO SIMPLES COM REQUADRO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GRELHA_PARA_CALHA_DE_PISO",
+      "normalized_component_label": "GRELHA PARA CALHA DE PISO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/GRELHA_PARA_CALHA_DE_PISO",
+          "component_label": "GRELHA PARA CALHA DE PISO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_VALETA_DE_CONCRETO_ARMADO_MOLDADA_IN_LOCO_GEOMETRIA_TRAPEZOIDAL",
+      "normalized_component_label": "VALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/VALETA_DE_CONCRETO_ARMADO_MOLDADA_IN_LOCO_GEOMETRIA_TRAPEZOIDAL",
+          "component_label": "VALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_VALETA_DE_CONCRETO_MOLDADA_IN_LOCO_GEOMETRIA_TRAPEZOIDAL",
+      "normalized_component_label": "VALETA DE CONCRETO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "As partes representam etapas da mesma família de valeta.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/VALETA_DE_CONCRETO_MOLDADA_IN_LOCO_GEOMETRIA_TRAPEZOIDAL_PARTE_1",
+          "component_label": "VALETA DE CONCRETO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL - PARTE 1",
+          "service_count": 6
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CANALETAS_GRELHAS_E_CAIXAS_COM_GRELHA_PARA_DRENAGEM/VALETA_DE_CONCRETO_MOLDADA_IN_LOCO_GEOMETRIA_TRAPEZOIDAL_PARTE_2",
+          "component_label": "VALETA DE CONCRETO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL - PARTE 2",
+          "service_count": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "reference_month": "2026-06",
+  "batch_id": "manual_REVE",
+  "status": "reviewed",
+  "api_records_sha256": "3b2bd62f927603fb89ba1789650f356fc1012c221f3931b22f65ea1114f64f85",
+  "decisions": [
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_FORROS/104757",
+      "codigo_sinapi": "104757",
+      "classe_sinapi": "REVE",
+      "caderno": "SINAPI-CT-FORROS",
+      "descricao_atual": "FORRO EM FIBRA MINERAL, PARA AMBIENTES COMERCIAIS, INCLUSIVE ESTRUTURA DE FIXAÇÃO. AF_08/2023",
+      "descricao_oficial": "FORRO EM FIBRA MINERAL, PARA AMBIENTES COMERCIAIS, INCLUSIVE ESTRUTURA DE FIXAÇÃO. AF_08/2023_PS",
+      "revisao_atual": [
+        "AF_08/2023"
+      ],
+      "revisao_oficial": [
+        "AF_08/2023_PS"
+      ],
+      "similaridade": 0.984127,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "keep_current_revision",
+      "status": "reviewed",
+      "justificativa": "O Caderno Técnico vigente registra AF_08/2023 e situação ATIVO, enquanto a API acrescenta o sufixo _PS; a descrição atual será preservada até a divergência oficial ser esclarecida.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-FORROS.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    }
+  ]
+}

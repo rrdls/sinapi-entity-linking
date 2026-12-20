@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-VALVULAS-PARA-REDES-DE-SANEAMENTO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_VALVULAS_PARA_REDES_DE_SANEAMENTO",
+  "classes": [
+    "ASTU"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_VALVULAS_PARA_REDE_DE_SANEAMENTO",
+      "normalized_component_label": "VÁLVULAS PARA REDE DE SANEAMENTO",
+      "classes": [
+        "ASTU"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_VALVULAS_PARA_REDES_DE_SANEAMENTO/VALVULAS_PARA_REDE_DE_SANEAMENTO",
+          "component_label": "VÁLVULAS PARA REDE DE SANEAMENTO",
+          "service_count": 60
+        }
+      ]
+    }
+  ]
+}

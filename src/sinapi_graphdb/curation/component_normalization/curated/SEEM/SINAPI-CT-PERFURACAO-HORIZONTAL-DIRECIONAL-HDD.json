@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PERFURACAO-HORIZONTAL-DIRECIONAL-HDD",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PERFURACAO_HORIZONTAL_DIRECIONAL_HDD",
+  "classes": [
+    "SEEM"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PERFURACAO_HORIZONTAL_DIRECIONAL_HDD",
+      "normalized_component_label": "PERFURAÇÃO HORIZONTAL DIRECIONAL (HDD)",
+      "classes": [
+        "SEEM"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PERFURACAO_HORIZONTAL_DIRECIONAL_HDD/PERFURACAO_HORIZONTAL_DIRECIONAL_HDD",
+          "component_label": "PERFURAÇÃO HORIZONTAL DIRECIONAL (HDD)",
+          "service_count": 66
+        }
+      ]
+    }
+  ]
+}

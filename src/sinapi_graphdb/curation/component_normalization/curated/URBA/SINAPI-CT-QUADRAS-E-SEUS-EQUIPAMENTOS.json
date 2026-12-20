@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-QUADRAS-E-SEUS-EQUIPAMENTOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_QUADRAS_E_SEUS_EQUIPAMENTOS",
+  "classes": [
+    "URBA"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_EQUIPAMENTOS_DE_QUADRAS",
+      "normalized_component_label": "INSTALAÇÃO DE EQUIPAMENTOS DE QUADRAS",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_QUADRAS_E_SEUS_EQUIPAMENTOS/INSTALACAO_DE_EQUIPAMENTOS_DE_QUADRAS",
+          "component_label": "INSTALAÇÃO DE EQUIPAMENTOS DE QUADRAS",
+          "service_count": 12
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_PISOS_PARA_QUADRAS_POLIESPORTIVAS",
+      "normalized_component_label": "INSTALAÇÃO DE PISOS PARA QUADRAS POLIESPORTIVAS",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_QUADRAS_E_SEUS_EQUIPAMENTOS/INSTALACAO_DE_PISOS_PARA_QUADRAS_POLIESPORTIVAS",
+          "component_label": "INSTALAÇÃO DE PISOS PARA QUADRAS POLIESPORTIVAS",
+          "service_count": 6
+        }
+      ]
+    }
+  ]
+}

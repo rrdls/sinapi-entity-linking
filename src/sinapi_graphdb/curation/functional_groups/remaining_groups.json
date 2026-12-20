@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "scope": "demais_classes",
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "methodology": "Agrupamento por função técnica, usando grupoSinapi, escopo dos cadernos, componentes e descrições dos serviços como evidência.",
+  "classes": {
+    "ASTU": {
+      "status": "reviewed",
+      "groups": {
+        "TUBOS_E_CONEXOES_PARA_REDES_DE_AGUA": {
+          "label": "Tubos e conexões para redes de água",
+          "grupos_sinapi": ["AGUA", "FLNG"],
+          "justificativa": "Reúne assentamento de tubos e conexões destinados a redes de água, incluindo sistemas com juntas convencionais e flangeadas."
+        },
+        "TUBOS_DE_CONCRETO_PARA_ESGOTO_E_DRENAGEM": {
+          "label": "Tubos de concreto para redes de esgoto e drenagem",
+          "grupos_sinapi": ["CONC"],
+          "justificativa": "Abrange fornecimento e assentamento de tubos de concreto empregados em redes coletoras e drenagem."
+        },
+        "TUBOS_PARA_REDES_DE_ESGOTO": {
+          "label": "Tubos para redes de esgoto",
+          "grupos_sinapi": ["ESGT"],
+          "justificativa": "Abrange assentamento e ligação de tubos em PVC e materiais correlatos para redes coletoras de esgoto."
+        },
+        "REDES_EM_PEAD": {
+          "label": "Redes de água e esgoto em PEAD",
+          "grupos_sinapi": ["PEAD"],
+          "justificativa": "Reúne tubos e conexões de polietileno de alta densidade, cuja técnica de execução é própria desse sistema."
+        },
+        "VALVULAS_PARA_SANEAMENTO": {
+          "label": "Válvulas para redes de saneamento",
+          "grupos_sinapi": ["VALV"],
+          "justificativa": "Abrange registros e válvulas destinados ao controle hidráulico de redes de água e esgoto."
+        }
+      }
+    },
+    "CHOR": {
+      "status": "reviewed",
+      "groups": {
+        "CUSTOS_AUXILIARES_DE_EQUIPAMENTOS": {
+          "label": "Custos auxiliares de máquinas e equipamentos",
+          "grupos_sinapi": ["AUXV", "CAUX"],
+          "justificativa": "Reúne depreciação, juros, manutenção e insumos de operação utilizados na formação do custo horário."
+        },
+        "CUSTOS_HORARIOS_IMPRODUTIVOS": {
+          "label": "Custos horários improdutivos de equipamentos",
+          "grupos_sinapi": ["CHID", "CHIV"],
+          "justificativa": "Reúne composições CHI, que representam disponibilidade improdutiva dos diferentes tipos de equipamento."
+        },
+        "CUSTOS_HORARIOS_PRODUTIVOS": {
+          "label": "Custos horários produtivos de equipamentos",
+          "grupos_sinapi": ["CHPD", "CHPV"],
+          "justificativa": "Reúne composições CHP, que representam operação produtiva dos diferentes tipos de equipamento."
+        }
+      }
+    },
+    "DROP": {
+      "status": "reviewed",
+      "groups": {
+        "GALERIAS_COM_ADUELAS": {
+          "label": "Galerias com aduelas de concreto",
+          "grupos_sinapi": ["ADUE", "MTGT"],
+          "justificativa": "Reúne fornecimento, assentamento e tratamento das juntas de aduelas pré-moldadas para galerias."
+        },
+        "BOCAS_PARA_BUEIROS": {
+          "label": "Bocas para bueiros",
+          "grupos_sinapi": ["BCPB"],
+          "justificativa": "Abrange fôrmas, armação e concretagem necessárias à execução de bocas para bueiros."
+        },
+        "DRENAGEM_SUPERFICIAL": {
+          "label": "Drenagem superficial, canaletas, caixas e sarjetas",
+          "grupos_sinapi": ["BCLB", "CNLT", "CXGR", "GUSA"],
+          "justificativa": "Reúne dispositivos de captação e condução superficial de águas, como bocas de lobo, canaletas, caixas, guias e sarjetas."
+        },
+        "DRENAGEM_SUBSUPERFICIAL": {
+          "label": "Drenagem subsuperficial e geodrenos",
+          "grupos_sinapi": ["CGDV", "DRNO", "GEOC"],
+          "justificativa": "Reúne drenos profundos, geodrenos e geocompostos empregados no controle de água no solo."
+        },
+        "DISSIPADORES_DE_ENERGIA": {
+          "label": "Dissipadores de energia hidráulica",
+          "grupos_sinapi": ["DPEN"],
+          "justificativa": "Abrange descidas d'água, escadas hidráulicas e bacias destinadas à dissipação de energia."
+        },
+        "ESGOTAMENTO_E_REBAIXAMENTO": {
+          "label": "Esgotamento de valas e rebaixamento do lençol freático",
+          "grupos_sinapi": ["ESRE"],
+          "justificativa": "Reúne sistemas de bombeamento, ponteiras e poços para controle temporário da água durante a execução."
+        },
+        "POCOS_E_CAIXAS_DE_SANEAMENTO": {
+          "label": "Poços, caixas e distribuição de vazão",
+          "grupos_sinapi": ["FOSU", "PINS", "PVIS"],
+          "justificativa": "Reúne estruturas de inspeção, visita e distribuição de vazão em redes de esgoto e drenagem."
+        },
+        "CONTENCOES_CONVENCIONAIS": {
+          "label": "Estruturas convencionais de contenção",
+          "grupos_sinapi": ["CONT"],
+          "justificativa": "Abrange perfis pranchados, cortinas e muros de arrimo utilizados na contenção de maciços."
+        },
+        "CONTENCOES_EM_GABIOES": {
+          "label": "Contenções e proteções em gabiões",
+          "grupos_sinapi": ["GABI"],
+          "justificativa": "Abrange muros e revestimentos executados com gaiolas metálicas preenchidas com pedra."
+        },
+        "SOLO_GRAMPEADO_E_CONCRETO_PROJETADO": {
+          "label": "Solo grampeado e concreto projetado",
+          "grupos_sinapi": ["GRSO", "SOGR"],
+          "justificativa": "Reúne grampos e revestimentos que atuam conjuntamente na estabilização de taludes por solo grampeado."
+        },
+        "TIRANTES_PARA_CONTENCAO": {
+          "label": "Tirantes para estruturas de contenção",
+          "grupos_sinapi": ["TIRT"],
+          "justificativa": "Abrange perfuração, instalação, injeção, protensão e proteção de tirantes."
+        },
+        "RESERVATORIOS": {
+          "label": "Reservatórios de concreto e metálicos",
+          "grupos_sinapi": ["RCEM"],
+          "justificativa": "Abrange fornecimento e instalação de reservatórios pré-fabricados e metálicos."
+        }
+      }
+    },
+    "EQUI": {
+      "status": "reviewed",
+      "groups": {
+        "EQUIPAMENTOS_DE_TRANSPORTE_VERTICAL": {
+          "label": "Equipamentos de transporte vertical de obra",
+          "grupos_sinapi": ["ELEV"],
+          "justificativa": "Abrange montagem e desmontagem de gruas e elevadores de cremalheira."
+        }
+      }
+    },
+    "ESCO": {
+      "status": "reviewed",
+      "groups": {
+        "ESCORAMENTO_DE_VALAS": {
+          "label": "Escoramento de valas",
+          "grupos_sinapi": ["VALA"],
+          "justificativa": "Abrange sistemas de contenção provisória das paredes de valas durante a execução."
+        }
+      }
+    },
+    "FUES": {
+      "status": "reviewed",
+      "groups": {
+        "TRATAMENTO_DE_JUNTAS_ESTRUTURAIS": {
+          "label": "Tratamento de juntas estruturais",
+          "grupos_sinapi": ["ADES"],
+          "justificativa": "Abrange preparação e aplicação de materiais de aderência e tratamento em juntas de concretagem."
+        },
+        "PRODUCAO_DE_CONCRETOS_E_ARGAMASSAS_ESTRUTURAIS": {
+          "label": "Produção e fornecimento de concretos e argamassas estruturais",
+          "grupos_sinapi": ["AGRC", "CONC", "COPC"],
+          "justificativa": "Reúne produção em obra e fornecimento de concretos, inclusive reciclados, ciclópicos, bombeáveis e autoadensáveis."
+        },
+        "ARMADURAS_ESTRUTURAIS": {
+          "label": "Armaduras de elementos estruturais",
+          "grupos_sinapi": ["ARMA", "ARMD"],
+          "justificativa": "Reúne corte, dobra e montagem de armaduras passivas para estruturas de concreto."
+        },
+        "PAREDES_DE_CONCRETO": {
+          "label": "Armaduras e fôrmas para paredes de concreto",
+          "grupos_sinapi": ["ARPC", "FOPC"],
+          "justificativa": "Reúne etapas específicas do sistema de paredes de concreto moldadas no local."
+        },
+        "ARMADURAS_DE_ESTACAS": {
+          "label": "Armaduras para estacas",
+          "grupos_sinapi": ["ARES"],
+          "justificativa": "Abrange montagem de armaduras longitudinais e transversais próprias de estacas."
+        },
+        "PREPARO_DE_CABECAS_DE_ESTACAS": {
+          "label": "Arrasamento e preparo de cabeças de estacas",
+          "grupos_sinapi": ["ARRA"],
+          "justificativa": "Abrange arrasamento manual ou mecânico de estacas de concreto e metálicas."
+        },
+        "ESTACAS_ESCAVADAS": {
+          "label": "Estacas escavadas e moldadas no local",
+          "grupos_sinapi": ["BROC", "EESF", "EHCM", "ESRA", "ESST", "ESTA"],
+          "justificativa": "Reúne fundações profundas executadas por perfuração e concretagem no local, preservando o método como atributo ou componente."
+        },
+        "ESTACAS_PRE_MOLDADAS_E_METALICAS": {
+          "label": "Estacas pré-moldadas e metálicas",
+          "grupos_sinapi": ["EPMC", "ESME"],
+          "justificativa": "Reúne fundações profundas formadas por elementos pré-fabricados ou perfis metálicos cravados."
+        },
+        "TUBULOES": {
+          "label": "Tubulões e alargamento de base",
+          "grupos_sinapi": ["TUBU"],
+          "justificativa": "Abrange escavação, alargamento e concretagem de fundações profundas do tipo tubulão."
+        },
+        "FUNDACOES_SUPERFICIAIS": {
+          "label": "Fundações superficiais e lastros",
+          "grupos_sinapi": ["FSUP", "LAST"],
+          "justificativa": "Reúne blocos, sapatas, vigas baldrame e camadas de lastro que apoiam fundações e estruturas."
+        },
+        "CONCRETAGEM_ESTRUTURAL": {
+          "label": "Lançamento e concretagem de estruturas",
+          "grupos_sinapi": ["CCTG"],
+          "justificativa": "Abrange lançamento, adensamento e acabamento do concreto em vigas, lajes, pilares e outras estruturas."
+        },
+        "FORMAS_E_ESCORAMENTOS_ESTRUTURAIS": {
+          "label": "Fôrmas e escoramentos para estruturas de concreto",
+          "grupos_sinapi": ["FCUR", "FOCA", "PCIR"],
+          "justificativa": "Reúne fabricação, montagem e desmontagem de fôrmas convencionais, curvas e para pilares circulares."
+        },
+        "ESTRUTURAS_DE_CONTENCAO": {
+          "label": "Estruturas de contenção",
+          "grupos_sinapi": ["CONT"],
+          "justificativa": "Abrange elementos estruturais destinados a conter solos e desníveis."
+        },
+        "ESCADAS_ESTRUTURAIS": {
+          "label": "Escadas em concreto e aço",
+          "grupos_sinapi": ["ESCA"],
+          "justificativa": "Reúne fôrmas, armaduras, concretagem e montagem de escadas estruturais."
+        },
+        "ESTRUTURAS_DE_MADEIRA": {
+          "label": "Estruturas e pisos de madeira",
+          "grupos_sinapi": ["EMAD"],
+          "justificativa": "Abrange pilares, vigas e pisos executados com elementos estruturais de madeira."
+        },
+        "GRAUTES_ESTRUTURAIS": {
+          "label": "Produção e aplicação de grautes estruturais",
+          "grupos_sinapi": ["GAUT", "GRAU"],
+          "justificativa": "Reúne preparo e aplicação de grautes para preenchimento e solidarização estrutural."
+        },
+        "LAJES_PRE_MOLDADAS": {
+          "label": "Lajes pré-moldadas",
+          "grupos_sinapi": ["LAJE"],
+          "justificativa": "Abrange montagem e concretagem de sistemas de lajes com elementos pré-moldados."
+        },
+        "ESTRUTURAS_PRE_MOLDADAS": {
+          "label": "Estruturas pré-moldadas e pré-fabricadas",
+          "grupos_sinapi": ["PREM"],
+          "justificativa": "Abrange fornecimento, içamento e montagem de peças estruturais pré-fabricadas."
+        },
+        "CONCRETO_PROTENDIDO": {
+          "label": "Estruturas em concreto protendido",
+          "grupos_sinapi": ["PROT"],
+          "justificativa": "Abrange bainhas, cordoalhas, ancoragens, injeção e protensão de elementos estruturais."
+        },
+        "RADIER_PISOS_E_LAJES_SOBRE_SOLO": {
+          "label": "Radier, pisos de concreto e lajes sobre solo",
+          "grupos_sinapi": ["RADI"],
+          "justificativa": "Reúne preparação, armação, concretagem e acabamento de elementos estruturais apoiados diretamente no solo."
+        },
+        "SOLDAGEM_ESTRUTURAL": {
+          "label": "Soldagem de elementos estruturais de aço",
+          "grupos_sinapi": ["SLDT"],
+          "justificativa": "Abrange soldas de topo em chapas, perfis e tubos utilizados em estruturas de aço."
+        },
+        "VERGAS_CONTRAVERGAS_E_CINTAS": {
+          "label": "Vergas, contravergas e cintas de amarração",
+          "grupos_sinapi": ["VERG"],
+          "justificativa": "Abrange pequenos elementos estruturais associados a vãos e à amarração de alvenarias."
+        }
+      }
+    },
+    "INES": {
+      "status": "reviewed",
+      "groups": {
+        "DUTOS_DE_AR_CONDICIONADO": {
+          "label": "Dutos e peças para ar-condicionado",
+          "grupos_sinapi": ["ARCO"],
+          "justificativa": "Abrange fabricação e instalação de dutos, peças e conexões para distribuição de ar."
+        },
+        "SISTEMAS_SPLIT_DE_CLIMATIZACAO": {
+          "label": "Sistemas split de climatização",
+          "grupos_sinapi": ["SPLI"],
+          "justificativa": "Abrange equipamentos split, tubulação frigorígena e acessórios de instalação."
+        },
+        "LOGICA_TELEFONIA_E_IMAGEM": {
+          "label": "Redes de lógica, telefonia e imagem",
+          "grupos_sinapi": ["CXTL", "LOGI", "TATL"],
+          "justificativa": "Reúne infraestrutura, cabeamento, racks, caixas e tampas destinados a telecomunicações."
+        }
+      }
+    },
+    "LIPR": {
+      "status": "reviewed",
+      "groups": {
+        "LIGACOES_PREDIAIS_DE_AGUA_E_ESGOTO": {
+          "label": "Ligações prediais de água e esgoto",
+          "grupos_sinapi": ["RMPR"],
+          "justificativa": "Abrange ramais, conexões e demais elementos necessários às ligações prediais de saneamento."
+        }
+      }
+    },
+    "MOVT": {
+      "status": "reviewed",
+      "groups": {
+        "ESCAVACAO_EM_ROCHA": {
+          "label": "Escavação e desmonte de material de terceira categoria",
+          "grupos_sinapi": ["3CAT"],
+          "justificativa": "Abrange rompimento, desmonte e retirada de rocha e outros materiais de terceira categoria."
+        },
+        "ATERRO_REATERRO_E_COMPACTACAO": {
+          "label": "Aterro, reaterro e compactação",
+          "grupos_sinapi": ["ATVA", "COMP", "REVA"],
+          "justificativa": "Reúne colocação, recomposição e compactação de materiais em valas."
+        },
+        "DRAGAGEM": {
+          "label": "Dragagem",
+          "grupos_sinapi": ["DRAG"],
+          "justificativa": "Abrange remoção subaquática de sedimentos e materiais orgânicos ou inorgânicos."
+        },
+        "ESCAVACAO_HORIZONTAL": {
+          "label": "Escavação horizontal e corte de terreno",
+          "grupos_sinapi": ["ESCH"],
+          "justificativa": "Abrange escavação e movimentação horizontal de solos em cortes e terraplenagem."
+        },
+        "ESCAVACAO_VERTICAL": {
+          "label": "Escavação vertical a céu aberto",
+          "grupos_sinapi": ["ESCV"],
+          "justificativa": "Abrange escavações verticais para edificações e infraestrutura, com ou sem transporte associado."
+        },
+        "ESCAVACAO_DE_VALAS": {
+          "label": "Escavação de valas",
+          "grupos_sinapi": ["ESVA"],
+          "justificativa": "Abrange escavação manual e mecanizada de valas em diferentes solos, larguras e profundidades."
+        },
+        "ESCAVACAO_PARA_FUNDACOES": {
+          "label": "Escavação para fundações superficiais",
+          "grupos_sinapi": ["FSUP"],
+          "justificativa": "Abrange escavação específica para blocos de coroamento, sapatas e outras fundações rasas."
+        },
+        "PREPARO_DE_FUNDO_DE_VALA": {
+          "label": "Preparo de fundo de vala",
+          "grupos_sinapi": ["VALA"],
+          "justificativa": "Abrange acerto do solo natural e execução de camadas de apoio no fundo de valas."
+        },
+        "TRANSPORTE_FLUVIAL": {
+          "label": "Transporte fluvial, carga e descarga",
+          "grupos_sinapi": ["FLUV"],
+          "justificativa": "Reúne movimentação de materiais e equipamentos por balsas e outras embarcações."
+        },
+        "MOBILIZACAO_DE_EQUIPAMENTOS": {
+          "label": "Mobilização e desmobilização de equipamentos pesados",
+          "grupos_sinapi": ["MOBL"],
+          "justificativa": "Abrange carga, descarga e transporte de equipamentos pesados entre frentes de trabalho."
+        },
+        "TRANSPORTE_TERRESTRE_DE_MATERIAIS": {
+          "label": "Transporte terrestre, carga e descarga de materiais",
+          "grupos_sinapi": ["TRAN"],
+          "justificativa": "Reúne movimentação rodoviária de solos, agregados, peças e outros materiais de obra."
+        }
+      }
+    },
+    "SEDI": {
+      "status": "reviewed",
+      "groups": {
+        "ARGAMASSAS_AUXILIARES": {
+          "label": "Produção de argamassas auxiliares",
+          "grupos_sinapi": ["ARGA"],
+          "justificativa": "Abrange preparo de argamassas empregadas em alvenaria, revestimento, chapisco e contrapiso."
+        },
+        "DETECCAO_E_ALARME_DE_INCENDIO": {
+          "label": "Detecção e alarme de incêndio",
+          "grupos_sinapi": ["DETC"],
+          "justificativa": "Abrange centrais, detectores, acionadores e sinalizadores de sistemas de alarme de incêndio."
+        },
+        "PROTECOES_COLETIVAS": {
+          "label": "Equipamentos e sistemas de proteção coletiva",
+          "grupos_sinapi": ["EPCS"],
+          "justificativa": "Abrange guarda-corpos provisórios, plataformas, linhas de vida e sinalização de segurança."
+        },
+        "LIMPEZA_DE_OBRA": {
+          "label": "Limpeza de obra e superfícies",
+          "grupos_sinapi": ["LIMP"],
+          "justificativa": "Abrange limpeza final ou intermediária de pisos, paredes, esquadrias, vias e equipamentos."
+        },
+        "TUNNEL_LINER": {
+          "label": "Execução de tunnel liner",
+          "grupos_sinapi": ["LINE"],
+          "justificativa": "Abrange escavação, acompanhamento e montagem de chapas em túneis executados pelo método tunnel liner."
+        },
+        "BENEFICIAMENTO_DE_AREIA": {
+          "label": "Peneiramento e ensacamento de areia",
+          "grupos_sinapi": ["PENE", "SACO"],
+          "justificativa": "Reúne operações de preparo e acondicionamento de areia realizadas no canteiro."
+        },
+        "REMOCAO_DE_ENTULHO": {
+          "label": "Remoção, acondicionamento e descarte de entulho",
+          "grupos_sinapi": ["RENT"],
+          "justificativa": "Abrange segregação, movimentação e acondicionamento de resíduos de construção."
+        },
+        "TRANSPORTE_INTERNO_NO_CANTEIRO": {
+          "label": "Transporte de materiais dentro do canteiro",
+          "grupos_sinapi": ["TRAN"],
+          "justificativa": "Abrange movimentação horizontal e vertical de materiais dentro da obra."
+        }
+      }
+    },
+    "SEEM": {
+      "status": "reviewed",
+      "groups": {
+        "PERFURACAO_HORIZONTAL_DIRECIONAL": {
+          "label": "Perfuração horizontal direcional",
+          "grupos_sinapi": ["RHDD"],
+          "justificativa": "Abrange perfuração não destrutiva e instalação de tubulações pelo método HDD."
+        }
+      }
+    },
+    "SERT": {
+      "status": "reviewed",
+      "groups": {
+        "LOCACAO_DE_OBRAS": {
+          "label": "Locação e controle geométrico de obras",
+          "grupos_sinapi": ["LOCA"],
+          "justificativa": "Abrange locação convencional e topográfica de edificações, vias e demais obras."
+        }
+      }
+    },
+    "TRAN": {
+      "status": "reviewed",
+      "groups": {
+        "TRANSPORTE_DE_MATERIAIS_ASFALTICOS": {
+          "label": "Transporte de materiais asfálticos em caminhão-tanque",
+          "grupos_sinapi": ["TRBT"],
+          "justificativa": "Abrange transporte rodoviário de materiais asfálticos em caminhões-tanque."
+        }
+      }
+    }
+  }
+}

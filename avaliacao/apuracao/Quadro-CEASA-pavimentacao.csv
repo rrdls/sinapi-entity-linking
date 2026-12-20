@@ -1,0 +1,2 @@
+﻿caso,tipo,chave,id,modelo,metodo,k,resultado,perda,referencia,selecionado,candidatos,primeiro_aceitavel,arquivo
+pavimentação de Curitiba,original,gemini/chain-kg/15/ind-curitiba-ceasa-flores-mem-S4_48_4_3-P01,ind-curitiba-ceasa-flores-mem-S4_48_4_3-P01,gemini,chain-kg,15,incorrect,grupo,95995,104387,104387|102098|104366,,dados-locais/campanha-costlink-corrigida/gemini/chain-kg/results/30-obras-independentes-gemini-3.1-flash-lite-independente-chain-kg-k15/ind-curitiba-ceasa-flores-mem-S4_48_4_3-P01.json

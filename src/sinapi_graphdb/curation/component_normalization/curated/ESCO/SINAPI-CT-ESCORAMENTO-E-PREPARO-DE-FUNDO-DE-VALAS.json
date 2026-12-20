@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESCORAMENTO-E-PREPARO-DE-FUNDO-DE-VALAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESCORAMENTO_E_PREPARO_DE_FUNDO_DE_VALAS",
+  "classes": [
+    "ESCO",
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_BLINDAGEM",
+      "normalized_component_label": "BLINDAGEM",
+      "classes": [
+        "ESCO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCORAMENTO_E_PREPARO_DE_FUNDO_DE_VALAS/BLINDAGEM",
+          "component_label": "BLINDAGEM",
+          "service_count": 12
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONTINUO",
+      "normalized_component_label": "CONTÍNUO",
+      "classes": [
+        "ESCO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCORAMENTO_E_PREPARO_DE_FUNDO_DE_VALAS/CONTINUO",
+          "component_label": "CONTÍNUO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DESCONTINUO",
+      "normalized_component_label": "DESCONTÍNUO",
+      "classes": [
+        "ESCO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCORAMENTO_E_PREPARO_DE_FUNDO_DE_VALAS/DESCONTINUO",
+          "component_label": "DESCONTÍNUO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESTACA_PRANCHA_METALICA_CRAVADA",
+      "normalized_component_label": "ESTACA PRANCHA METÁLICA CRAVADA",
+      "classes": [
+        "ESCO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCORAMENTO_E_PREPARO_DE_FUNDO_DE_VALAS/ESTACA_PRANCHA_METALICA_CRAVADA",
+          "component_label": "ESTACA PRANCHA METÁLICA CRAVADA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PERFIL_METALICO_U",
+      "normalized_component_label": "PERFIL METÁLICO \"U\"",
+      "classes": [
+        "ESCO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCORAMENTO_E_PREPARO_DE_FUNDO_DE_VALAS/PERFIL_METALICO_U",
+          "component_label": "PERFIL METÁLICO \"U\"",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PONTALETEAMENTO",
+      "normalized_component_label": "PONTALETEAMENTO",
+      "classes": [
+        "ESCO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCORAMENTO_E_PREPARO_DE_FUNDO_DE_VALAS/PONTALETEAMENTO",
+          "component_label": "PONTALETEAMENTO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PREPARO_DE_FUNDO_DE_VALA",
+      "normalized_component_label": "PREPARO DE FUNDO DE VALA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCORAMENTO_E_PREPARO_DE_FUNDO_DE_VALAS/PREPARO_DE_FUNDO_DE_VALA",
+          "component_label": "PREPARO DE FUNDO DE VALA",
+          "service_count": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "policy": "Somente variações ortográficas, plural, unidade ou qualificadores já representados como atributos foram agrupados. Os demais componentes permanecem como famílias normalizadas próprias.",
+  "not_applicable_classes": [
+    {
+      "class_code": "CHOR",
+      "reason": "A classe não possui recursos kg:Componente no KG."
+    }
+  ],
+  "repairs": [
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CAIXAS_ENTERRADAS/PECAS_EM_PVC",
+      "keep_normalized_uri": "https://example.org/sinapi-kg/resource/normalized_component/INHI/SINAPI_CT_CAIXAS_ENTERRADAS/COMP_NORM_PECAS_EM_PVC",
+      "remove_normalized_uris": ["https://example.org/sinapi-kg/resource/normalized_component/INEL/SINAPI_CT_CAIXAS_ENTERRADAS/COMP_NORM_PECAS_EM_PVC"],
+      "normalized_component_id": "COMP_NORM_PECAS_EM_PVC",
+      "normalized_component_label": "PEÇAS EM PVC",
+      "classes": ["INEL", "INHI"],
+      "justificativa": "O componente e o caderno são compartilhados; um único destino evita ambiguidade e permanece ligado às duas classes."
+    }
+  ],
+  "orphan_decisions": [
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/MATERIAL_DRENANTE",
+      "decision": "normalize",
+      "justificativa": "Família técnica válida no caderno de drenos."
+    },
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GABIOES_EXECUCAO_DE_MURO_E_PROTECAO_SUPERFICIAL/GABIAO_TIPO_CAIXA",
+      "decision": "normalize",
+      "justificativa": "Família técnica válida no caderno de gabiões."
+    },
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GUARDA_CORPO_CORRIMAO_E_GRADE_PARA_ESQUADRIAS/GUARDA_CORPO_CORRIMAO",
+      "decision": "normalize",
+      "justificativa": "Família técnica válida no caderno de guarda-corpos e corrimãos."
+    },
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_GAS_EM_PEX_MULTICAMADAS/REGULADOR",
+      "decision": "normalize",
+      "justificativa": "Família técnica válida no caderno de instalações de gás."
+    },
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SISTEMAS_DE_MEDICAO/PREVISAO_PARA_HIDROMETRO",
+      "decision": "normalize",
+      "justificativa": "Família técnica válida no caderno de sistemas de medição."
+    },
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/50KG",
+      "decision": "normalize",
+      "justificativa": "Preservado conservadoramente como família própria; a origem sem serviço fica registrada para revisão futura."
+    },
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/CARRINHO_DE_MAO_60_LITROS",
+      "decision": "normalize",
+      "justificativa": "Preservado conservadoramente como família própria; a origem sem serviço fica registrada para revisão futura."
+    }
+  ],
+  "rules": [
+    {
+      "caderno": "SINAPI-CT-ALVENARIAS-DIVERSAS",
+      "normalized_label": "ALVENARIAS DIVERSAS",
+      "original_labels": ["ALVENARIA DIVERSAS", "ALVENARIAS DIVERSAS"],
+      "justificativa": "Variação de singular e plural da mesma família."
+    },
+    {
+      "caderno": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES",
+      "normalized_label": "REGULARIZAÇÃO E COMPACTAÇÃO DE SUBLEITO",
+      "original_labels": ["REGULARIZAÇÃO E COMPACTAÇÃO DE SUB-LEITO", "REGULARIZAÇÃO E COMPACTAÇÃO DE SUBLEITO", "REGULARIZAÇÃO E COMPATAÇÃO DE SUB-LEITO"],
+      "justificativa": "Variações de grafia da mesma operação."
+    },
+    {
+      "caderno": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES",
+      "normalized_label": "SOLO ARENOSO COM BRITA MELHORADO COM CIMENTO",
+      "original_labels": ["SOLO (PREDOMINANTEMENTE ARENOSO) BRITA MELHORADO COM CIMENTO", "SOLO (PREDOMINENTEMENTE ARENOSO) BRITA MELHORADO COM CIMENTO"],
+      "justificativa": "Correção ortográfica sem mudança da composição funcional."
+    },
+    {
+      "caderno": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES",
+      "normalized_label": "SOLO ARENOSO MELHORADO COM CIMENTO",
+      "original_labels": ["SOLO (PREDOMINANTEMENTE ARENOSO) MELHORADO COM CIMENTO", "SOLO (PREDOMINENTEMENTE ARENOSO) MELHORADO COM CIMENTO", "SOLO PREDOMINANTEMENTE ARENOSO MELHORADO CIMENTO"],
+      "justificativa": "Variações de grafia da mesma mistura de solo melhorado."
+    },
+    {
+      "caderno": "SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM",
+      "normalized_label": "VALETA DE CONCRETO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL",
+      "original_labels": ["VALETA DE CONCRETO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL - PARTE 1", "VALETA DE CONCRETO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL - PARTE 2"],
+      "justificativa": "As partes representam etapas da mesma família de valeta."
+    },
+    {
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "normalized_label": "DEMOLIÇÃO DE ESTRUTURA DE CONCRETO ARMADO",
+      "original_labels": ["DEMOIÇÃO DE ESTRUTURA DE CONCRETO ARMADO", "DEMOLIÇÃO DE ESTRUTURA DE CONCRETO ARMADO"],
+      "justificativa": "Correção de erro ortográfico."
+    },
+    {
+      "caderno": "SINAPI-CT-DISPOSITIVOS-AUXILIARES-VIARIOS",
+      "normalized_label": "BARREIRA DE CONCRETO",
+      "original_labels": ["BARREIRA DE CONCRETO", "BARRERA DE CONCRETO"],
+      "justificativa": "Correção de erro ortográfico."
+    },
+    {
+      "caderno": "SINAPI-CT-ESCAVACAO-DE-VALAS",
+      "normalized_label": "ESCAVAÇÃO DE SOLO",
+      "original_labels": ["SOLO DE 1ª CATEGORIA", "SOLO DE 2ª CATEGORIA", "SOLO MOLE"],
+      "justificativa": "A categoria do solo permanece disponível como atributo do serviço."
+    },
+    {
+      "caderno": "SINAPI-CT-ESCAVACAO-EM-MATERIAL-DE-3ª-CATEGORIA",
+      "normalized_label": "DESMONTE COM ARGAMASSA EXPANSIVA",
+      "original_labels": ["DESMONTE DE MATERIAL DE 3ª CATEGORIA, COM USO DE ARGAMASSA EXPANSIVA – EXCLUSIVA CARGA E TRANSPORTE", "DESMONTE DE MATERIAL DE 3ª CATEGORIA, COM USO DE ARGAMASSA EXPANSIVA — EXCLUSIVE CARGA E TRANSPORTE"],
+      "justificativa": "Variações tipográficas da mesma técnica de desmonte."
+    },
+    {
+      "caderno": "SINAPI-CT-ESCAVACAO-EM-MATERIAL-DE-3ª-CATEGORIA",
+      "normalized_label": "DESMONTE COM MARTELETE PNEUMÁTICO",
+      "original_labels": ["DESMONTE DE MATERIAL DE 3ª CATEGORIA (BLOCOS DE ROCHAS OU MATACOS), COM MARTELETE PNEUMÁTICO MANUAL - EXCLUSIVE CARGA E TRANSPORTE", "DESMONTE DE MATERIAL DE 3ª CATEGORIA (BLOCOS DE ROCHAS OU MATACÕES), COM MARTELETE PNEUMÁTICO MANUAL – EXCLUSIVA CARGA E TRANSPORTE"],
+      "justificativa": "Variações ortográficas e tipográficas da mesma técnica."
+    },
+    {
+      "caderno": "SINAPI-CT-ESTRUTURA-E-TRAMA-PARA-COBERTURA",
+      "normalized_label": "RETIRADA E RECOLOCAÇÃO",
+      "original_labels": ["RETIRADA E RECOLOCAÇÃO", "RETRADA E RECOLOCAÇÃO"],
+      "justificativa": "Correção de erro ortográfico."
+    },
+    {
+      "caderno": "SINAPI-CT-ESTRUTURA-E-TRAMA-PARA-COBERTURA",
+      "normalized_label": "FABRICAÇÃO E INSTALAÇÃO DE TESOURAS",
+      "original_labels": ["FABRICAÇÃO E INSTALAÇÃO DE TESOURAS POR KG", "FABRICAÇÃO E INSTALAÇÃO DE TESOURAS POR UN"],
+      "justificativa": "A unidade de medição não altera a família técnica."
+    },
+    {
+      "caderno": "SINAPI-CT-GALERIAS-COM-ADUELAS-DE-CONCRETO",
+      "normalized_label": "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO",
+      "original_labels": ["ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO, ESPESSURA 15 CM", "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO, ESPESSURA 20 CM", "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO, ESPESSURA 25 CM", "ADUELA PRÉ-MOLDADA DE CONCRETO ARMADO, ESPESSURA 35 CM"],
+      "justificativa": "A espessura permanece disponível nos atributos."
+    },
+    {
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "normalized_label": "SISTEMA DE AR CONDICIONADO",
+      "original_labels": ["SISTEMA DE AR CONDICIONADO", "SISTEMAS DE AR CONDICIONADO"],
+      "justificativa": "Variação de singular e plural."
+    },
+    {
+      "caderno": "SINAPI-CT-MOBILIZACAO-E-DESMOBILIZACAO-DE-EQUIPAMENTOS-PESADOS",
+      "normalized_label": "CARGA E DESCARGA DE FRESADORAS E MINICARREGADEIRAS",
+      "original_labels": ["CARGA E DESCARGA DE FRESADORAS E MINCARREGADEIRAS", "CARGA E DESCARGA DE FRESADORAS E MINICARREGADEIRAS"],
+      "justificativa": "Correção de erro ortográfico."
+    },
+    {
+      "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-CONCRETAGEM",
+      "normalized_label": "CONCRETO USINADO AUTOADENSÁVEL",
+      "original_labels": ["CONCRETO USINADO AUTOADENSÁVEL", "CONCRETO USINADO AUTODENSÁVEL"],
+      "justificativa": "Correção de variação ortográfica."
+    },
+    {
+      "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-CONCRETAGEM",
+      "normalized_label": "CONCRETO USINADO AUTOADENSÁVEL REFORÇADO COM FIBRA DE POLIPROPILENO",
+      "original_labels": ["CONCRETO USINADO AUTOADENSÁVEL REFORÇADO COM FIBRA DE POLIPROPILENO", "CONCRETO USINADO AUTODENSÁVEL REFORÇADO COM FIBRA DE POLIPROPILENO"],
+      "justificativa": "Correção de variação ortográfica."
+    },
+    {
+      "caderno": "SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO",
+      "normalized_label": "ACRÉSCIMO PARA POÇO DE VISITA PARA DRENAGEM",
+      "original_labels": ["ACRÉSCIMO PARA POÇO DE VISITA PARA DRENAGEM", "ACRÉSCIMO PARA POÇO DE VISITA RETANGULAR PARA DRENAGEM"],
+      "justificativa": "A geometria permanece disponível como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO",
+      "normalized_label": "ACRÉSCIMO PARA POÇO DE VISITA PARA ESGOTO",
+      "original_labels": ["ACRESCIMO PARA POCO DE VISITA PARA ESGOTO", "ACRÉSCIMO PARA POÇO DE VISITA RETANGULAR PARA ESGOTO"],
+      "justificativa": "A geometria permanece disponível como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO",
+      "normalized_label": "BASE PARA POÇO DE VISITA PARA DRENAGEM",
+      "original_labels": ["BASE PARA POÇO DE VISITA PARA DRENAGEM", "BASE PARA POÇO DE VISITA RETANGULAR PARA DRENAGEM"],
+      "justificativa": "A geometria permanece disponível como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO",
+      "normalized_label": "BASE PARA POÇO DE VISITA PARA ESGOTO",
+      "original_labels": ["BASE PARA POÇO DE VISITA PARA ESGOTO", "BASE PARA POÇO DE VISITA RETANGULAR PARA ESGOTO"],
+      "justificativa": "A geometria permanece disponível como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-REVESTIMENTOS-CERAMICOS-INTERNOS",
+      "normalized_label": "REVESTIMENTO CERÂMICO INTERNO EM PAREDE",
+      "original_labels": ["REVESTIMENTO CERÂMICO INTERNO (PAREDE)", "REVESTIMENTO CERÂMICO INTERNO (PAREDES)"],
+      "justificativa": "Variação de singular e plural."
+    },
+    {
+      "caderno": "SINAPI-CT-SINALIZACAO-HORIZONTAL-VIARIA",
+      "normalized_label": "BARREIRA DE CONCRETO",
+      "original_labels": ["BARREIRA DE CONCRETO", "BARRERA DE CONCRETO"],
+      "justificativa": "Correção de erro ortográfico."
+    },
+    {
+      "caderno": "SINAPI-CT-SUPRESSAO-VEGETAL",
+      "normalized_label": "PODA EM ALTURA DE ÁRVORE POR DIÂMETRO DE TRONCO",
+      "original_labels": ["PODA EM ALTURA DE ÁRVORE COM DIÂMENTO DE TRONCO", "PODA EM ALTURA DE ÁRVORE COM DIÂMETO DE TRONCO", "PODA EM ALTURA DE ÁRVORE COM DIÂMETRO DE TRONCO"],
+      "justificativa": "Correções ortográficas; o diâmetro permanece como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS",
+      "normalized_label": "CARGA EM CAMINHÃO BASCULANTE",
+      "original_labels": ["CARGA - CAMINHÃO BASCULANTE - UNIDADE: M3", "CARGA - CAMINHÃO BASCULANTE - UNIDADE: TON"],
+      "justificativa": "A unidade de medição permanece como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS",
+      "normalized_label": "CARGA E DESCARGA EM CAMINHÃO BASCULANTE",
+      "original_labels": ["CARGA E DESCARGA - CAMINHÃO BASCULANTE - UNIDADE: M3", "CARGA E DESCARGA - CAMINHÃO BASCULANTE - UNIDADE: TON", "CARGA E DESCARGA - CAMINHÃO BASCULHANTE - UNIDADE: M3", "CARGA E DESCARGA - CAMINHÃO BASCULHANTE - UNIDADE: TON"],
+      "justificativa": "Unidades e erro de grafia não alteram a família operacional."
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS",
+      "normalized_label": "CARGA E DESCARGA EM CAMINHÃO CARROCERIA",
+      "original_labels": ["CARGA E DESCARGA - CAMINHÃO CARROCERIA DE 15 T", "CARGA E DESCARGA - CAMINHÃO CARROCERIA DE 9 T"],
+      "justificativa": "A capacidade permanece como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS",
+      "normalized_label": "CARGA E DESCARGA EM CAMINHÃO MUNCK",
+      "original_labels": ["CARGA E DESCARGA - CAMINHÃO MUNCK (GUINDAUTO 11,7 T) CARROCERIA DE 9 T", "CARGA E DESCARGA - CAMINHÃO MUNCK (GUINDAUTO 42,3 T) CARROCERIA DE 15 T", "CARGA E DESCARGA - CAMINHÃO MUNK (GUINDAUTO 11,7 T) CARROCERIA DE 9 T"],
+      "justificativa": "Capacidade e grafia não alteram a família do equipamento."
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS",
+      "normalized_label": "TRANSPORTE EM CAMINHÃO BASCULANTE",
+      "original_labels": ["TRANSPORTE - CAMINHÃO BASCULANTE - UNIDADE: M3 X KM", "TRANSPORTE - CAMINHÃO BASCULANTE - UNIDADE: T X KM", "TRANSPORTE - CAMINHÃO BASCULHANTE - UNIDADE: M3 X KM", "TRANSPORTE - CAMINHÃO BASCULHANTE - UNIDADE: T X KM"],
+      "justificativa": "Unidades e erro de grafia não alteram a família operacional."
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS",
+      "normalized_label": "TRANSPORTE EM CAMINHÃO CARROCERIA",
+      "original_labels": ["TRANSPORTE - CAMINHÃO CARROCERIA 15T", "TRANSPORTE - CAMINHÃO CARROCERIA 9T"],
+      "justificativa": "A capacidade permanece como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS",
+      "normalized_label": "TRANSPORTE HORIZONTAL DE TUBOS PLÁSTICOS",
+      "original_labels": ["TRANSPORTE HORIZONTAL DE TUBOS CPVC", "TRANSPORTE HORIZONTAL DE TUBOS PPR", "TRANSPORTE HORIZONTAL DE TUBOS PVC"],
+      "justificativa": "O material específico permanece nos atributos e na descrição do serviço."
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS",
+      "normalized_label": "TRANSPORTE HORIZONTAL DE TELHAS",
+      "original_labels": ["TRANSPORTE HORIZONTAL DE TELHAS", "TRANSPORTE HORIZONTAL DE TELHAS ONDULADAS OU ESTRUTURAL EM FIBROCIMENTO, TERMOACÚSTICAS"],
+      "justificativa": "O tipo de telha permanece nos atributos."
+    },
+    {
+      "caderno": "SINAPI-CT-TUNNEL-LINER",
+      "normalized_label": "CHAPA PARA TUNNEL LINER",
+      "original_labels": ["CHAPA PARA TUNNEL LINER HORIZONTAL", "CHAPA PARA TUNNEL LINER HORIZONTAL E VERTICAL", "CHAPA PARA TUNNEL LINER VERTICAL"],
+      "justificativa": "A orientação permanece disponível como atributo."
+    },
+    {
+      "caderno": "SINAPI-CT-VIDROS-E-ESPELHOS",
+      "normalized_label": "ESPELHO",
+      "original_labels": ["ESPELHOS COM MOLDURA", "ESPELHOS SEM MOLDURA"],
+      "justificativa": "A presença de moldura permanece como atributo."
+    }
+  ]
+}

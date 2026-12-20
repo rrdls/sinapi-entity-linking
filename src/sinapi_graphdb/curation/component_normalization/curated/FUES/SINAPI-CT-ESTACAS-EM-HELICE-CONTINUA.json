@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESTACAS-EM-HELICE-CONTINUA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESTACAS_EM_HELICE_CONTINUA",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ESTACA_HELICE_CONTINUA",
+      "normalized_component_label": "ESTACA HÉLICE CONTÍNUA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTACAS_EM_HELICE_CONTINUA/ESTACA_HELICE_CONTINUA",
+          "component_label": "ESTACA HÉLICE CONTÍNUA",
+          "service_count": 20
+        }
+      ]
+    }
+  ]
+}

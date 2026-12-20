@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM",
+  "classes": [
+    "INES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_BASTIDOR_PARA_BLOCO_M10",
+      "normalized_component_label": "BASTIDOR PARA BLOCO M10",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/BASTIDOR_PARA_BLOCO_M10",
+          "component_label": "BASTIDOR PARA BLOCO M10",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BLOCO_DE_ENGATE_RAPIDO",
+      "normalized_component_label": "BLOCO DE ENGATE RÁPIDO",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/BLOCO_DE_ENGATE_RAPIDO",
+          "component_label": "BLOCO DE ENGATE RÁPIDO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CABO_TELEFONICO",
+      "normalized_component_label": "CABO TELEFONICO",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/CABO_TELEFONICO",
+          "component_label": "CABO TELEFONICO",
+          "service_count": 42
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CABOS_COAXIAIS",
+      "normalized_component_label": "CABOS COAXIAIS",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/CABOS_COAXIAIS",
+          "component_label": "CABOS COAXIAIS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CAIXA_DE_PASSAGEM_PARA_TELEFONE_DE_SOBREPOR",
+      "normalized_component_label": "CAIXA DE PASSAGEM PARA TELEFONE DE SOBREPOR",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/CAIXA_DE_PASSAGEM_PARA_TELEFONE_DE_SOBREPOR",
+          "component_label": "CAIXA DE PASSAGEM PARA TELEFONE DE SOBREPOR",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CAIXA_DE_PISO_DUPLA_PARA_2_TOMADAS_RJ45_E_2_TOMADAS_ELETRICAS",
+      "normalized_component_label": "CAIXA DE PISO DUPLA PARA 2 TOMADAS RJ45 E 2 TOMADAS ELÉTRICAS",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/CAIXA_DE_PISO_DUPLA_PARA_2_TOMADAS_RJ45_E_2_TOMADAS_ELETRICAS",
+          "component_label": "CAIXA DE PISO DUPLA PARA 2 TOMADAS RJ45 E 2 TOMADAS ELÉTRICAS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PATCH_PANEL",
+      "normalized_component_label": "PATCH PANEL",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/PATCH_PANEL",
+          "component_label": "PATCH PANEL",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PORTEIRO_ELETRONICO_INTERFONE",
+      "normalized_component_label": "PORTEIRO ELETRÔNICO/INTERFONE",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/PORTEIRO_ELETRONICO_INTERFONE",
+          "component_label": "PORTEIRO ELETRÔNICO/INTERFONE",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_QUADRO_DE_DISTRIBUICAO_PARA_TELEFONE",
+      "normalized_component_label": "QUADRO DE DISTRIBUIÇÃO PARA TELEFONE",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/QUADRO_DE_DISTRIBUICAO_PARA_TELEFONE",
+          "component_label": "QUADRO DE DISTRIBUIÇÃO PARA TELEFONE",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RACK_PARA_SERVIDOR",
+      "normalized_component_label": "RACK PARA SERVIDOR",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/RACK_PARA_SERVIDOR",
+          "component_label": "RACK PARA SERVIDOR",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TOMADA",
+      "normalized_component_label": "TOMADA",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/TOMADA",
+          "component_label": "TOMADA",
+          "service_count": 4
+        }
+      ]
+    }
+  ]
+}

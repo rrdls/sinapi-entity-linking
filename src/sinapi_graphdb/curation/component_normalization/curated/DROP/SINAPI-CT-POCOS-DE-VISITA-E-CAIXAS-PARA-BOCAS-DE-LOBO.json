@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO",
+  "classes": [
+    "DROP",
+    "INES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ACRESCIMO_PARA_POCO_DE_VISITA_PARA_DRENAGEM",
+      "normalized_component_label": "ACRÉSCIMO PARA POÇO DE VISITA PARA DRENAGEM",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A geometria permanece disponível como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/ACRESCIMO_PARA_POCO_DE_VISITA_PARA_DRENAGEM",
+          "component_label": "ACRÉSCIMO PARA POÇO DE VISITA PARA DRENAGEM",
+          "service_count": 8
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/ACRESCIMO_PARA_POCO_DE_VISITA_RETANGULAR_PARA_DRENAGEM",
+          "component_label": "ACRÉSCIMO PARA POÇO DE VISITA RETANGULAR PARA DRENAGEM",
+          "service_count": 28
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ACRESCIMO_PARA_POCO_DE_VISITA_PARA_ESGOTO",
+      "normalized_component_label": "ACRÉSCIMO PARA POÇO DE VISITA PARA ESGOTO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A geometria permanece disponível como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/ACRESCIMO_PARA_POCO_DE_VISITA_PARA_ESGOTO",
+          "component_label": "ACRESCIMO PARA POCO DE VISITA PARA ESGOTO",
+          "service_count": 8
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/ACRESCIMO_PARA_POCO_DE_VISITA_RETANGULAR_PARA_ESGOTO",
+          "component_label": "ACRÉSCIMO PARA POÇO DE VISITA RETANGULAR PARA ESGOTO",
+          "service_count": 28
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BASE_PARA_POCO_DE_VISITA_PARA_DRENAGEM",
+      "normalized_component_label": "BASE PARA POÇO DE VISITA PARA DRENAGEM",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A geometria permanece disponível como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/BASE_PARA_POCO_DE_VISITA_PARA_DRENAGEM",
+          "component_label": "BASE PARA POÇO DE VISITA PARA DRENAGEM",
+          "service_count": 8
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/BASE_PARA_POCO_DE_VISITA_RETANGULAR_PARA_DRENAGEM",
+          "component_label": "BASE PARA POÇO DE VISITA RETANGULAR PARA DRENAGEM",
+          "service_count": 28
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BASE_PARA_POCO_DE_VISITA_PARA_ESGOTO",
+      "normalized_component_label": "BASE PARA POÇO DE VISITA PARA ESGOTO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A geometria permanece disponível como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/BASE_PARA_POCO_DE_VISITA_PARA_ESGOTO",
+          "component_label": "BASE PARA POÇO DE VISITA PARA ESGOTO",
+          "service_count": 8
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/BASE_PARA_POCO_DE_VISITA_RETANGULAR_PARA_ESGOTO",
+          "component_label": "BASE PARA POÇO DE VISITA RETANGULAR PARA ESGOTO",
+          "service_count": 28
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BASE_PARA_POCO_DE_VISITA_PARA_ESGOTO_E_DRENAGEM_EM_CONCRETO_ESTRUTURAL",
+      "normalized_component_label": "BASE PARA POÇO DE VISITA PARA ESGOTO E DRENAGEM EM CONCRETO ESTRUTURAL",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/BASE_PARA_POCO_DE_VISITA_PARA_ESGOTO_E_DRENAGEM_EM_CONCRETO_ESTRUTURAL",
+          "component_label": "BASE PARA POÇO DE VISITA PARA ESGOTO E DRENAGEM EM CONCRETO ESTRUTURAL",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CAIXAS_RETANGULARES",
+      "normalized_component_label": "CAIXAS RETANGULARES",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/CAIXAS_RETANGULARES",
+          "component_label": "CAIXAS RETANGULARES",
+          "service_count": 16
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CHAMINE_CIRCULAR_PARA_POCO_DE_VISITA_PARA_DRENAGEM",
+      "normalized_component_label": "CHAMINE CIRCULAR PARA POCO DE VISITA PARA DRENAGEM",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/CHAMINE_CIRCULAR_PARA_POCO_DE_VISITA_PARA_DRENAGEM",
+          "component_label": "CHAMINE CIRCULAR PARA POCO DE VISITA PARA DRENAGEM",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CHAMINE_CIRCULAR_PARA_POCO_DE_VISITA_PARA_ESGOTO",
+      "normalized_component_label": "CHAMINÉ CIRCULAR PARA POÇO DE VISITA PARA ESGOTO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/CHAMINE_CIRCULAR_PARA_POCO_DE_VISITA_PARA_ESGOTO",
+          "component_label": "CHAMINÉ CIRCULAR PARA POÇO DE VISITA PARA ESGOTO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_POCO_DE_INSPECAO_CIRCULAR_PARA_DRENAGEM",
+      "normalized_component_label": "POÇO DE INSPEÇÃO CIRCULAR PARA DRENAGEM",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/POCO_DE_INSPECAO_CIRCULAR_PARA_DRENAGEM",
+          "component_label": "POÇO DE INSPEÇÃO CIRCULAR PARA DRENAGEM",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_POCO_DE_INSPECAO_CIRCULAR_PARA_ESGOTO",
+      "normalized_component_label": "POÇO DE INSPEÇÃO CIRCULAR PARA ESGOTO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/POCO_DE_INSPECAO_CIRCULAR_PARA_ESGOTO",
+          "component_label": "POÇO DE INSPEÇÃO CIRCULAR PARA ESGOTO",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TAMPA_DE_FERRO_FUNDIDO_PARA_INSTALACOES_TELEFONICAS",
+      "normalized_component_label": "TAMPA DE FERRO FUNDIDO PARA INSTALAÇÕES TELEFÔNICAS",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_POCOS_DE_VISITA_E_CAIXAS_PARA_BOCAS_DE_LOBO/TAMPA_DE_FERRO_FUNDIDO_PARA_INSTALACOES_TELEFONICAS",
+          "component_label": "TAMPA DE FERRO FUNDIDO PARA INSTALAÇÕES TELEFÔNICAS",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

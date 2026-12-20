@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-DISSIPADORES-DE-ENERGIA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_DISSIPADORES_DE_ENERGIA",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ARMACAO",
+      "normalized_component_label": "ARMAÇÃO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISSIPADORES_DE_ENERGIA/ARMACAO",
+          "component_label": "ARMAÇÃO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BACIA_DE_DISSIPACAO",
+      "normalized_component_label": "BACIA DE DISSIPAÇÃO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISSIPADORES_DE_ENERGIA/BACIA_DE_DISSIPACAO",
+          "component_label": "BACIA DE DISSIPAÇÃO",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DESCIDA_D_AGUA",
+      "normalized_component_label": "DESCIDA D'ÁGUA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISSIPADORES_DE_ENERGIA/DESCIDA_D_AGUA",
+          "component_label": "DESCIDA D'ÁGUA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESTRUTURA",
+      "normalized_component_label": "ESTRUTURA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISSIPADORES_DE_ENERGIA/ESTRUTURA",
+          "component_label": "ESTRUTURA",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FABRICACAO_DE_FORMAS_DE_MADEIRA",
+      "normalized_component_label": "FABRICAÇÃO DE FÔRMAS DE MADEIRA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DISSIPADORES_DE_ENERGIA/FABRICACAO_DE_FORMAS_DE_MADEIRA",
+          "component_label": "FABRICAÇÃO DE FÔRMAS DE MADEIRA",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "scope": "arquitetura",
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "methodology": "Agrupamento por função técnica, usando grupoSinapi, escopo dos cadernos, componentes e descrições dos serviços como evidência.",
+  "classes": {
+    "PARE": {
+      "status": "reviewed",
+      "groups": {
+        "ALVENARIA_ESTRUTURAL": {
+          "label": "Alvenaria estrutural em blocos cerâmicos e de concreto",
+          "grupos_sinapi": ["AECE", "AECO"],
+          "justificativa": "Reúne serviços cuja função principal é executar alvenaria com função estrutural; o material do bloco permanece como atributo discriminativo."
+        },
+        "ALVENARIA_DE_VEDACAO": {
+          "label": "Alvenaria de vedação e alvenarias não estruturais",
+          "grupos_sinapi": ["ALVD", "ALVE"],
+          "justificativa": "Reúne alvenarias destinadas à vedação, incluindo blocos convencionais e soluções diversas sem função estrutural."
+        },
+        "DIVISORIAS": {
+          "label": "Divisórias internas e sanitárias",
+          "grupos_sinapi": ["DIVI"],
+          "justificativa": "Abrange sistemas leves de divisão de ambientes em painéis, vidro e divisórias sanitárias."
+        },
+        "PAREDES_EM_DRYWALL": {
+          "label": "Paredes e complementos em drywall",
+          "grupos_sinapi": ["DRWL"],
+          "justificativa": "Abrange paredes em chapas de gesso, reforços e isolamento associados ao sistema drywall."
+        }
+      }
+    },
+    "ESQV": {
+      "status": "reviewed",
+      "groups": {
+        "BRISES_E_PROTECOES_DE_FACHADA": {
+          "label": "Brises e proteções metálicas de fachada",
+          "grupos_sinapi": ["BRIS"],
+          "justificativa": "Abrange elementos de sombreamento e proteção instalados na fachada."
+        },
+        "GUARDA_CORPOS_CORRIMAOS_E_GRADES": {
+          "label": "Guarda-corpos, corrimãos e grades de proteção",
+          "grupos_sinapi": ["CORR", "GCAL", "GCFE", "GDAL", "GDFE"],
+          "justificativa": "Reúne elementos de proteção contra quedas e controle de vãos; material e configuração permanecem como atributos."
+        },
+        "VIDROS_E_ESPELHOS": {
+          "label": "Vidros, espelhos e ferragens associadas",
+          "grupos_sinapi": ["ESPL", "VIDR"],
+          "justificativa": "Reúne instalação, remoção e acabamento de vidros e espelhos, preservando a aplicação específica nos componentes."
+        },
+        "FACHADAS_ENVIDRACADAS": {
+          "label": "Fachadas cortina e sistemas envidraçados",
+          "grupos_sinapi": ["FCHV"],
+          "justificativa": "Abrange sistemas completos de fachada envidraçada, distintos da instalação pontual de vidros."
+        },
+        "JANELAS": {
+          "label": "Janelas, caixilhos e complementos",
+          "grupos_sinapi": ["JANE"],
+          "justificativa": "Abrange fornecimento e instalação de janelas, caixilhos, contramarcos e guarnições."
+        },
+        "PORTAS_E_FERRAGENS": {
+          "label": "Portas, kits, batentes e ferragens",
+          "grupos_sinapi": ["PORT"],
+          "justificativa": "Abrange folhas, kits, batentes, alizares, fechaduras e demais elementos funcionais de portas."
+        }
+      }
+    },
+    "PISO": {
+      "status": "reviewed",
+      "groups": {
+        "ACESSIBILIDADE_E_PISOS_PODOTATEIS": {
+          "label": "Acessibilidade, rampas e pisos podotáteis",
+          "grupos_sinapi": ["ACES"],
+          "justificativa": "Reúne serviços cuja função principal é garantir acessibilidade e sinalização tátil."
+        },
+        "PISOS_CERAMICOS": {
+          "label": "Revestimentos cerâmicos de pisos",
+          "grupos_sinapi": ["CINT"],
+          "justificativa": "Abrange assentamento de placas cerâmicas em pisos internos."
+        },
+        "PASSEIOS_E_CALCADAS": {
+          "label": "Passeios e calçadas de concreto",
+          "grupos_sinapi": ["PASS"],
+          "justificativa": "Abrange execução de passeios e calçadas em concreto convencional, estampado ou pré-fabricado."
+        },
+        "PISOS_E_RODAPES": {
+          "label": "Pisos, revestimentos de piso e rodapés",
+          "grupos_sinapi": ["PISO"],
+          "justificativa": "Reúne soluções de acabamento de piso e rodapés não cobertas pelos grupos especializados."
+        },
+        "CONTRAPISOS_E_REGULARIZACAO": {
+          "label": "Contrapisos, regularização e reforço superficial",
+          "grupos_sinapi": ["RGCP"],
+          "justificativa": "Abrange camadas de preparação e regularização que antecedem ou suportam o acabamento final."
+        }
+      }
+    },
+    "REVE": {
+      "status": "reviewed",
+      "groups": {
+        "REVESTIMENTOS_CERAMICOS": {
+          "label": "Revestimentos cerâmicos internos, externos e rodapés",
+          "grupos_sinapi": ["CEXT", "CINT", "RODA"],
+          "justificativa": "Reúne revestimentos aderidos em placas cerâmicas; posição e aplicação permanecem nos cadernos e atributos."
+        },
+        "REVESTIMENTOS_ARGAMASSADOS": {
+          "label": "Chapisco, emboço, massa única e revestimento monocamada",
+          "grupos_sinapi": ["CHAP", "EMBO", "MUEI", "RDMC"],
+          "justificativa": "Reúne camadas de revestimento contínuo à base de argamassa, da preparação ao acabamento."
+        },
+        "GESSO_E_ESTUCAMENTO": {
+          "label": "Revestimentos em gesso e estucamento de superfícies",
+          "grupos_sinapi": ["ESTU", "GSSO"],
+          "justificativa": "Reúne tratamentos contínuos de regularização e acabamento fino em paredes e tetos."
+        },
+        "FORROS": {
+          "label": "Forros e acabamentos associados",
+          "grupos_sinapi": ["FORR"],
+          "justificativa": "Abrange instalação de forros em diferentes materiais e seus complementos."
+        },
+        "FACHADAS_COM_PLACAS": {
+          "label": "Fachadas com placas cerâmicas, porcelanato e granito",
+          "grupos_sinapi": ["INST"],
+          "justificativa": "Abrange revestimentos de fachada em placas de grande formato, aderidas ou fixadas mecanicamente."
+        },
+        "PEITORIS_E_CHAPINS": {
+          "label": "Peitoris e chapins",
+          "grupos_sinapi": ["PEIT"],
+          "justificativa": "Abrange elementos lineares de acabamento e proteção de vãos e muros."
+        }
+      }
+    },
+    "PINT": {
+      "status": "reviewed",
+      "groups": {
+        "PINTURA_EXTERNA": {
+          "label": "Preparação e pintura de superfícies externas",
+          "grupos_sinapi": ["ACRI", "EXTE", "TINT"],
+          "justificativa": "Reúne massa, selador e pintura de acabamento em fachadas e demais superfícies externas."
+        },
+        "PINTURA_INTERNA": {
+          "label": "Preparação e pintura de paredes e tetos internos",
+          "grupos_sinapi": ["INTE"],
+          "justificativa": "Abrange emassamento, selador, textura e pintura de acabamento em ambientes internos."
+        },
+        "PINTURA_DE_PISOS_E_SINALIZACAO": {
+          "label": "Pintura de pisos, demarcação e sinalização horizontal",
+          "grupos_sinapi": ["PISO"],
+          "justificativa": "Abrange preparo, pintura e demarcação aplicados sobre pisos e superfícies horizontais."
+        },
+        "PINTURA_EM_MADEIRA": {
+          "label": "Preparação e pintura de superfícies de madeira",
+          "grupos_sinapi": ["PMAD"],
+          "justificativa": "Abrange lixamento, fundos, massas, vernizes e tintas aplicados em madeira."
+        },
+        "PINTURA_EM_METAIS": {
+          "label": "Preparação e pintura de superfícies metálicas",
+          "grupos_sinapi": ["PMET"],
+          "justificativa": "Abrange limpeza, preparação anticorrosiva e pintura de elementos metálicos."
+        }
+      }
+    },
+    "COBE": {
+      "status": "reviewed",
+      "groups": {
+        "ESTRUTURAS_E_TRAMAS_DE_COBERTURA": {
+          "label": "Estruturas, tesouras e tramas para cobertura",
+          "grupos_sinapi": ["ETMM"],
+          "justificativa": "Abrange fabricação, montagem e manutenção dos elementos estruturais que suportam a cobertura."
+        },
+        "TELHAMENTOS_E_COMPLEMENTOS": {
+          "label": "Telhamentos e serviços complementares de cobertura",
+          "grupos_sinapi": ["TELH"],
+          "justificativa": "Abrange instalação, retirada e recomposição de telhas e complementos do sistema de cobertura."
+        }
+      }
+    },
+    "IMPE": {
+      "status": "reviewed",
+      "groups": {
+        "IMPERMEABILIZACAO_RIGIDA": {
+          "label": "Impermeabilização rígida",
+          "grupos_sinapi": ["ARGA"],
+          "justificativa": "Abrange impermeabilização executada com argamassas e sistemas rígidos."
+        },
+        "IMPERMEABILIZACAO_FLEXIVEL": {
+          "label": "Impermeabilização flexível com mantas e membranas",
+          "grupos_sinapi": ["MANT"],
+          "justificativa": "Abrange sistemas flexíveis aplicados em mantas ou membranas."
+        },
+        "PROTECAO_MECANICA": {
+          "label": "Proteção mecânica de impermeabilizações",
+          "grupos_sinapi": ["MECA"],
+          "justificativa": "Abrange camadas destinadas a proteger mecanicamente o sistema impermeabilizante."
+        }
+      }
+    },
+    "URBA": {
+      "status": "reviewed",
+      "groups": {
+        "CERCAMENTOS_E_ALAMBRADOS": {
+          "label": "Cercas, alambrados e elementos de fechamento externo",
+          "grupos_sinapi": ["CERC"],
+          "justificativa": "Abrange cercamentos, telas, mourões, montantes e travessas de proteção externa."
+        },
+        "MOBILIARIO_URBANO": {
+          "label": "Mobiliário urbano",
+          "grupos_sinapi": ["MOBI"],
+          "justificativa": "Abrange instalação de bancos, lixeiras e outros equipamentos de uso urbano."
+        },
+        "PLAYGROUNDS_E_GINASTICA": {
+          "label": "Playgrounds e equipamentos de ginástica ao ar livre",
+          "grupos_sinapi": ["PAGI"],
+          "justificativa": "Abrange instalação de equipamentos recreativos e de exercício ao ar livre."
+        },
+        "PAISAGISMO_E_SUPRESSAO_VEGETAL": {
+          "label": "Paisagismo, plantio e manejo vegetal",
+          "grupos_sinapi": ["PAIS"],
+          "justificativa": "Abrange preparo do solo, plantio, manutenção e supressão de vegetação."
+        },
+        "QUADRAS_E_EQUIPAMENTOS_ESPORTIVOS": {
+          "label": "Quadras e equipamentos esportivos",
+          "grupos_sinapi": ["QUAD"],
+          "justificativa": "Abrange pisos e equipamentos destinados à implantação de quadras esportivas."
+        }
+      }
+    },
+    "PAVI": {
+      "status": "reviewed",
+      "groups": {
+        "PAVIMENTACAO_ASFALTICA": {
+          "label": "Pavimentação asfáltica e tratamentos superficiais",
+          "grupos_sinapi": ["ASFT", "TSUP"],
+          "justificativa": "Reúne execução e tratamento de camadas de pavimento com ligantes asfálticos."
+        },
+        "BASES_SUBBASES_E_IMPRIMACOES": {
+          "label": "Bases, sub-bases, reforços e imprimações",
+          "grupos_sinapi": ["BASE"],
+          "justificativa": "Abrange preparação e execução das camadas estruturais inferiores do pavimento."
+        },
+        "PAVIMENTACAO_EM_PEDRAS": {
+          "label": "Pavimentação em paralelepípedos e pedras poliédricas",
+          "grupos_sinapi": ["DIVE"],
+          "justificativa": "Abrange execução de pavimentos em peças pétreas e respectivos rejuntamentos."
+        },
+        "DISPOSITIVOS_E_SINALIZACAO_HORIZONTAL": {
+          "label": "Dispositivos viários e sinalização horizontal",
+          "grupos_sinapi": ["HORI", "SINA"],
+          "justificativa": "Reúne demarcações horizontais e dispositivos auxiliares instalados sobre ou junto ao pavimento."
+        },
+        "PAVIMENTOS_INTERTRAVADOS_E_PERMEAVEIS": {
+          "label": "Pavimentos intertravados e soluções permeáveis",
+          "grupos_sinapi": ["INTE", "PERM"],
+          "justificativa": "Abrange blocos intertravados e placas permeáveis empregados em pavimentos e passeios."
+        },
+        "PAVIMENTOS_RIGIDOS_DE_CONCRETO": {
+          "label": "Pavimentos rígidos e pisos industriais de concreto",
+          "grupos_sinapi": ["PAVC"],
+          "justificativa": "Abrange execução de placas e pisos estruturais em concreto."
+        },
+        "RECOMPOSICAO_DE_PAVIMENTOS": {
+          "label": "Recomposição e reparo de pavimentos",
+          "grupos_sinapi": ["RCOM"],
+          "justificativa": "Abrange fechamento de valas, reassentamento, tapa-buracos e recomposição de camadas."
+        },
+        "USINAGEM_DE_MATERIAIS": {
+          "label": "Usinagem de misturas e materiais para pavimentação",
+          "grupos_sinapi": ["USIN"],
+          "justificativa": "Abrange produção em usina de misturas asfálticas, concretos e materiais para bases."
+        },
+        "SINALIZACAO_VERTICAL": {
+          "label": "Sinalização vertical e suportes",
+          "grupos_sinapi": ["VERT"],
+          "justificativa": "Abrange placas, pórticos, semipórticos e suportes de sinalização viária."
+        }
+      }
+    },
+    "SERP": {
+      "status": "reviewed",
+      "groups": {
+        "DEMOLICOES_E_REMOCOES": {
+          "label": "Demolições, desmontagens e remoções",
+          "grupos_sinapi": ["DERE"],
+          "justificativa": "Abrange retirada controlada de revestimentos, instalações, estruturas e elementos construtivos."
+        }
+      }
+    },
+    "CANT": {
+      "status": "reviewed",
+      "groups": {
+        "INSTALACOES_DE_CANTEIRO": {
+          "label": "Instalações temporárias e organização do canteiro de obras",
+          "grupos_sinapi": ["CANT"],
+          "justificativa": "Abrange tapumes, módulos, instalações e equipamentos temporários necessários ao canteiro."
+        }
+      }
+    }
+  }
+}

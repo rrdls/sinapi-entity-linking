@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "scope": "description_curation_without_chor",
+  "reference_month": "2026-06",
+  "status": "reviewed",
+  "api_records_sha256": "3b2bd62f927603fb89ba1789650f356fc1012c221f3931b22f65ea1114f64f85",
+  "source_audit": "src/sinapi_graphdb/audits/descriptions/2026-06/audit.json",
+  "source_audit_file_sha256": "5a5e7502aa750e407bfb8de2340cd596ae38483992a7d9bf38b2d7e23e088f4d",
+  "entries": [
+    {
+      "batch_id": "automatic_non_significant",
+      "file": "automatic_non_significant.json",
+      "status": "reviewed",
+      "decision_count": 295,
+      "action_counts": {
+        "update_to_official": 295
+      }
+    },
+    {
+      "batch_id": "automatic_significant",
+      "file": "automatic_significant.json",
+      "status": "reviewed",
+      "decision_count": 137,
+      "action_counts": {
+        "update_to_official": 137
+      }
+    },
+    {
+      "batch_id": "manual_COBE",
+      "file": "manual_COBE.json",
+      "status": "reviewed",
+      "decision_count": 44,
+      "action_counts": {
+        "update_to_official": 44
+      }
+    },
+    {
+      "batch_id": "manual_FUES",
+      "file": "manual_FUES.json",
+      "status": "reviewed",
+      "decision_count": 26,
+      "action_counts": {
+        "update_to_official": 26
+      }
+    },
+    {
+      "batch_id": "manual_INES",
+      "file": "manual_INES.json",
+      "status": "reviewed",
+      "decision_count": 44,
+      "action_counts": {
+        "update_to_official": 44
+      }
+    },
+    {
+      "batch_id": "manual_REVE",
+      "file": "manual_REVE.json",
+      "status": "reviewed",
+      "decision_count": 1,
+      "action_counts": {
+        "keep_current_revision": 1
+      }
+    },
+    {
+      "batch_id": "missing_in_api",
+      "file": "missing_in_api.json",
+      "status": "reviewed",
+      "decision_count": 11,
+      "action_counts": {
+        "keep_current_revision": 11
+      }
+    }
+  ],
+  "summary": {
+    "decisions": 558,
+    "updates": 546,
+    "kept": 12,
+    "needs_caderno_refresh": 0,
+    "needs_review": 0
+  }
+}

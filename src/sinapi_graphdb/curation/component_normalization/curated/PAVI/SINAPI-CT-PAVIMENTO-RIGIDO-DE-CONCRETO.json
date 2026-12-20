@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PAVIMENTO-RIGIDO-DE-CONCRETO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PAVIMENTO_RIGIDO_DE_CONCRETO",
+  "classes": [
+    "PAVI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PCA",
+      "normalized_component_label": "PCA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAVIMENTO_RIGIDO_DE_CONCRETO/PCA",
+          "component_label": "PCA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PCS",
+      "normalized_component_label": "PCS",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAVIMENTO_RIGIDO_DE_CONCRETO/PCS",
+          "component_label": "PCS",
+          "service_count": 14
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_INDUSTRIAL_DE_CONCRETO_ARMADO",
+      "normalized_component_label": "PISO INDUSTRIAL DE CONCRETO ARMADO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAVIMENTO_RIGIDO_DE_CONCRETO/PISO_INDUSTRIAL_DE_CONCRETO_ARMADO",
+          "component_label": "PISO INDUSTRIAL DE CONCRETO ARMADO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_INDUSTRIAL_REFORCADO_COM_FIBRAS",
+      "normalized_component_label": "PISO INDUSTRIAL REFORÇADO COM FIBRAS",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAVIMENTO_RIGIDO_DE_CONCRETO/PISO_INDUSTRIAL_REFORCADO_COM_FIBRAS",
+          "component_label": "PISO INDUSTRIAL REFORÇADO COM FIBRAS",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SERVICOS_AUXILIARES_PARA_EXECUCAO_DE_PAVIMENTO_DE_CONCRETO",
+      "normalized_component_label": "SERVIÇOS AUXILIARES PARA EXECUÇÃO DE PAVIMENTO DE CONCRETO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAVIMENTO_RIGIDO_DE_CONCRETO/SERVICOS_AUXILIARES_PARA_EXECUCAO_DE_PAVIMENTO_DE_CONCRETO",
+          "component_label": "SERVIÇOS AUXILIARES PARA EXECUÇÃO DE PAVIMENTO DE CONCRETO",
+          "service_count": 8
+        }
+      ]
+    }
+  ]
+}

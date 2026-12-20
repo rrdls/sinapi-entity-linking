@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-MOBILIZACAO-E-DESMOBILIZACAO-DE-EQUIPAMENTOS-PESADOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS",
+  "classes": [
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_DE_ESCAVADEIRAS_E_RETROESCAVADEIRAS",
+      "normalized_component_label": "CARGA E DESCARGA DE ESCAVADEIRAS E RETROESCAVADEIRAS",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS/CARGA_E_DESCARGA_DE_ESCAVADEIRAS_E_RETROESCAVADEIRAS",
+          "component_label": "CARGA E DESCARGA DE ESCAVADEIRAS E RETROESCAVADEIRAS",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_DE_FRESADORAS_E_MINICARREGADEIRAS",
+      "normalized_component_label": "CARGA E DESCARGA DE FRESADORAS E MINICARREGADEIRAS",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Correção de erro ortográfico.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS/CARGA_E_DESCARGA_DE_FRESADORAS_E_MINCARREGADEIRAS",
+          "component_label": "CARGA E DESCARGA DE FRESADORAS E MINCARREGADEIRAS",
+          "service_count": 1
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS/CARGA_E_DESCARGA_DE_FRESADORAS_E_MINICARREGADEIRAS",
+          "component_label": "CARGA E DESCARGA DE FRESADORAS E MINICARREGADEIRAS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_DE_GUINDASTES_MOTONIVELADORAS_E_RECICLADORAS",
+      "normalized_component_label": "CARGA E DESCARGA DE GUINDASTES, MOTONIVELADORAS E RECICLADORAS",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS/CARGA_E_DESCARGA_DE_GUINDASTES_MOTONIVELADORAS_E_RECICLADORAS",
+          "component_label": "CARGA E DESCARGA DE GUINDASTES, MOTONIVELADORAS E RECICLADORAS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_DE_ROLOS_COMPACTADORES",
+      "normalized_component_label": "CARGA E DESCARGA DE ROLOS COMPACTADORES",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS/CARGA_E_DESCARGA_DE_ROLOS_COMPACTADORES",
+          "component_label": "CARGA E DESCARGA DE ROLOS COMPACTADORES",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_DE_TRATORES",
+      "normalized_component_label": "CARGA E DESCARGA DE TRATORES",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS/CARGA_E_DESCARGA_DE_TRATORES",
+          "component_label": "CARGA E DESCARGA DE TRATORES",
+          "service_count": 12
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_DE_VIBROACABADORAS_E_CARREGADEIRAS",
+      "normalized_component_label": "CARGA E DESCARGA DE VIBROACABADORAS E CARREGADEIRAS",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS/CARGA_E_DESCARGA_DE_VIBROACABADORAS_E_CARREGADEIRAS",
+          "component_label": "CARGA E DESCARGA DE VIBROACABADORAS E CARREGADEIRAS",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE",
+      "normalized_component_label": "TRANSPORTE",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MOBILIZACAO_E_DESMOBILIZACAO_DE_EQUIPAMENTOS_PESADOS/TRANSPORTE",
+          "component_label": "TRANSPORTE",
+          "service_count": 49
+        }
+      ]
+    }
+  ]
+}

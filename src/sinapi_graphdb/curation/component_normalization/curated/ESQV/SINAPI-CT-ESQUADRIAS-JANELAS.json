@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESQUADRIAS-JANELAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESQUADRIAS_JANELAS",
+  "classes": [
+    "ESQV"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CONTRAMARCO",
+      "normalized_component_label": "CONTRAMARCO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_JANELAS/CONTRAMARCO",
+          "component_label": "CONTRAMARCO",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GUARNICAO_DE_ALUMINIO",
+      "normalized_component_label": "GUARNIÇÃO DE ALUMÍNIO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_JANELAS/GUARNICAO_DE_ALUMINIO",
+          "component_label": "GUARNIÇÃO DE ALUMÍNIO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_JANELA_FIXA_DE_ALUMINIO_PARA_VIDRO",
+      "normalized_component_label": "JANELA FIXA DE ALUMÍNIO PARA VIDRO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_JANELAS/JANELA_FIXA_DE_ALUMINIO_PARA_VIDRO",
+          "component_label": "JANELA FIXA DE ALUMÍNIO PARA VIDRO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_JANELAS_DE_MADEIRA",
+      "normalized_component_label": "JANELAS DE MADEIRA",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_JANELAS/JANELAS_DE_MADEIRA",
+          "component_label": "JANELAS DE MADEIRA",
+          "service_count": 9
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_JANELAS_DE_PVC",
+      "normalized_component_label": "JANELAS DE PVC",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_JANELAS/JANELAS_DE_PVC",
+          "component_label": "JANELAS DE PVC",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_JANELAS_METALICAS",
+      "normalized_component_label": "JANELAS METÁLICAS",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESQUADRIAS_JANELAS/JANELAS_METALICAS",
+          "component_label": "JANELAS METÁLICAS",
+          "service_count": 12
+        }
+      ]
+    }
+  ]
+}

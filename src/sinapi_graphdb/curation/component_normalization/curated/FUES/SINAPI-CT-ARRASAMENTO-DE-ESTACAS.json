@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ARRASAMENTO-DE-ESTACAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ARRASAMENTO_DE_ESTACAS",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ARRASAMENTO_DE_ESTACA_DE_CONCRETO_ARMADO",
+      "normalized_component_label": "ARRASAMENTO DE ESTACA DE CONCRETO ARMADO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARRASAMENTO_DE_ESTACAS/ARRASAMENTO_DE_ESTACA_DE_CONCRETO_ARMADO",
+          "component_label": "ARRASAMENTO DE ESTACA DE CONCRETO ARMADO",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARRASAMENTO_DE_ESTACA_METALICA",
+      "normalized_component_label": "ARRASAMENTO DE ESTACA METÁLICA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARRASAMENTO_DE_ESTACAS/ARRASAMENTO_DE_ESTACA_METALICA",
+          "component_label": "ARRASAMENTO DE ESTACA METÁLICA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARRASAMENTO_MECANICO_DE_ESTACA_BARRETE_DE_CONCRETO",
+      "normalized_component_label": "ARRASAMENTO MECÂNICO DE ESTACA BARRETE DE CONCRETO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARRASAMENTO_DE_ESTACAS/ARRASAMENTO_MECANICO_DE_ESTACA_BARRETE_DE_CONCRETO",
+          "component_label": "ARRASAMENTO MECÂNICO DE ESTACA BARRETE DE CONCRETO",
+          "service_count": 3
+        }
+      ]
+    }
+  ]
+}

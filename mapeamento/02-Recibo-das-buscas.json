@@ -1,0 +1,96 @@
+{
+  "corte_de_publicacao": "2026-12-18",
+  "data_de_execucao": "2026-12-19",
+  "bases": {
+    "web-of-science": {
+      "fonte": "Web of Science Core Collection",
+      "arquivo": "savedrecs (2).xls",
+      "sha256": "9b21779f38b9f11dc238cc3d28f27f510084cc670181d3b97a3e0c8417118a32",
+      "registros_exportados": 97,
+      "identificadores_wos_distintos": 97,
+      "arquivo_modificado_em": "2026-12-19T14:43:43.153975-03:00",
+      "proveniencia": "A busca na Web of Science Core Collection exibiu 97 resultados. A exportação XLS contém os 97 registros, com identificadores UT distintos.",
+      "consulta_submetida": {
+        "confirmacao": "Pesquisador",
+        "arquivo": "consulta-prevista-no-protocolo.txt",
+        "sha256": "25aabe4b613c74212300a25b6d26a5ca59c80ca099630938d834d6b8cca8c503"
+      },
+      "total_exibido": 97,
+      "evidencia_do_total": "Contagem na interface conferida pelo pesquisador na execução da busca."
+    },
+    "scopus": {
+      "caminho": "dados-locais/buscas/2026-12-19-scopus/recibo.json",
+      "sha256": "6fc1b8fc2f610318142a9da8ecf6eb57e638f089fbb26a3c44a5a0da40ebfaba",
+      "fonte": "Scopus",
+      "arquivo": "captura-nativa.json",
+      "registros_exportados": 161,
+      "identificadores_distintos": 161,
+      "tipo": "Captura da interface",
+      "proveniencia": "Capturas nativas de 1 consultas. 161 identificadores distintos."
+    },
+    "ieee": {
+      "caminho": "dados-locais/buscas/2026-12-19-ieee/recibo.json",
+      "sha256": "64547083ca8860b79f0e766aac015ffe8c1e8a9f24971e2bef7f4301cd91cb1a",
+      "fonte": "IEEE Xplore",
+      "arquivo": "captura-nativa.json",
+      "registros_exportados": 63,
+      "identificadores_distintos": 61,
+      "tipo": "Captura da interface",
+      "proveniencia": "Capturas nativas de 6 consultas. 61 identificadores distintos."
+    },
+    "acm": {
+      "caminho": "dados-locais/buscas/2026-12-19-acm/recibo.json",
+      "sha256": "fc794cc8440f45fa8a67ad08cb1894799557ddc2c381ada93bb240a61b47c895",
+      "fonte": "ACM Digital Library",
+      "arquivo": "captura-nativa.json",
+      "registros_exportados": 9,
+      "identificadores_distintos": 8,
+      "tipo": "Captura da interface",
+      "proveniencia": "Capturas nativas de 5 consultas. 8 identificadores distintos."
+    }
+  },
+  "capturas_por_consulta": {
+    "Scopus": [
+      161
+    ],
+    "IEEE Xplore": [
+      14,
+      30,
+      5,
+      11,
+      1,
+      2
+    ],
+    "ACM Digital Library": [
+      3,
+      1,
+      4,
+      0,
+      1
+    ]
+  },
+  "fontes_complementares": {
+    "Matriz exploratória": 19,
+    "Pesquisa complementar de trabalhos de controle": 2
+  },
+  "validacao_do_protocolo": {
+    "validacao_semantica_automatica": "O verificador espera seções e marcadores do template em inglês. O protocolo vigente tem estrutura própria em português.",
+    "procedimento": "Conferência direta das fontes, coleção, idioma, corte, consultas, critérios de seleção, extração e completude no protocolo vigente. Consultas aceitas nas interfaces conferidas com as expressões do protocolo; para WoS, preservado o XLS recebido."
+  },
+  "escopo_de_verificacao_de_buscas": {
+    "Web of Science": "A expressão TS do protocolo foi submetida na Web of Science Core Collection. Os 97 resultados exibidos na interface correspondem aos 97 registros com identificadores UT distintos no XLS.",
+    "Scopus": "Busca por TITLE_ABS_KEY na interface e conferência da consulta compilada no modo Advanced query. Captura da lista por indisponibilidade do exportador sem conta pessoal.",
+    "IEEE Xplore": "Command Search, seis consultas e reconciliados todos os IDs retornados por consulta.",
+    "ACM": "ACM Full-Text Collection exibida para cinco consultas, incluindo consulta sem resultados."
+  },
+  "calibracao": {
+    "trabalhos_de_controle": 12,
+    "recuperados_pelas_bases": 8,
+    "detalhes": "../controles.json"
+  },
+  "deduplicacao": {
+    "ocorrencias_e_indicacoes": 351,
+    "duplicatas": 106,
+    "registros_unicos": 245
+  }
+}

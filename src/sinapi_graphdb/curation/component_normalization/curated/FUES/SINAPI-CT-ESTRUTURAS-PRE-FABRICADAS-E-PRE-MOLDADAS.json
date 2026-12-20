@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESTRUTURAS-PRE-FABRICADAS-E-PRE-MOLDADAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESTRUTURAS_PRE_FABRICADAS_E_PRE_MOLDADAS",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_FORNECIMENTO_E_MONTAGEM_DE_PRE_FABRICADOS",
+      "normalized_component_label": "FORNECIMENTO E MONTAGEM DE PRÉ-FABRICADOS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURAS_PRE_FABRICADAS_E_PRE_MOLDADAS/FORNECIMENTO_E_MONTAGEM_DE_PRE_FABRICADOS",
+          "component_label": "FORNECIMENTO E MONTAGEM DE PRÉ-FABRICADOS",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PECAS_PRE_MOLDADAS",
+      "normalized_component_label": "PEÇAS PRÉ-MOLDADAS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURAS_PRE_FABRICADAS_E_PRE_MOLDADAS/PECAS_PRE_MOLDADAS",
+          "component_label": "PEÇAS PRÉ-MOLDADAS",
+          "service_count": 8
+        }
+      ]
+    }
+  ]
+}

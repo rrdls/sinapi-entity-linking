@@ -1,0 +1,5 @@
+﻿modelo,grupos,respostas,servicos,mudou_codigo,mudou_acerto_bruto,codigo_mudou_acerto_constante,codigo_mudou_todas_corretas,rota_coincidente,rota_coincidente_mudou_acerto,grupos_com_2_respostas,grupos_com_3_respostas,grupos_com_4_respostas,grupos_com_5_respostas,grupos_com_7_respostas,grupos_com_6_respostas,grupos_com_8_respostas,grupos_com_9_respostas,grupos_com_10_respostas,grupos_com_12_respostas,grupos_com_13_respostas,grupos_com_18_respostas
+gemini,760,3372,759,13,4,9,9,568,0,40,72,166,481,1,,,,,,,
+nano,750,3295,745,185,80,105,77,750,80,42,93,155,456,,1,1,2,,,,
+qwen,779,3499,772,182,47,135,119,779,47,37,65,161,513,1,1,1,,,,,
+inkling,822,3668,782,94,23,71,55,64,5,69,79,141,516,3,5,4,,1,1,2,1

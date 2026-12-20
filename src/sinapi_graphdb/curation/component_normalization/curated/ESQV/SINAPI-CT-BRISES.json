@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-BRISES",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_BRISES",
+  "classes": [
+    "ESQV"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_BRISES",
+      "normalized_component_label": "INSTALAÇÃO DE BRISES",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_BRISES/INSTALACAO_DE_BRISES",
+          "component_label": "INSTALAÇÃO DE BRISES",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_CAIXA_PARA_AR_CONDICIONADO",
+      "normalized_component_label": "INSTALAÇÃO DE CAIXA PARA AR-CONDICIONADO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_BRISES/INSTALACAO_DE_CAIXA_PARA_AR_CONDICIONADO",
+          "component_label": "INSTALAÇÃO DE CAIXA PARA AR-CONDICIONADO",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

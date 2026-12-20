@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PINTURA-PARA-PISOS-E-PARA-SINALIZACAO-HORIZONTAL-E-VERTICAL",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL",
+  "classes": [
+    "PAVI",
+    "PINT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ENCERAMENTO",
+      "normalized_component_label": "ENCERAMENTO",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL/ENCERAMENTO",
+          "component_label": "ENCERAMENTO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PINTURA_DE_MEIO_FIO",
+      "normalized_component_label": "PINTURA DE MEIO-FIO",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL/PINTURA_DE_MEIO_FIO",
+          "component_label": "PINTURA DE MEIO-FIO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PINTURA_DE_PISO",
+      "normalized_component_label": "PINTURA DE PISO",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL/PINTURA_DE_PISO",
+          "component_label": "PINTURA DE PISO",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PINTURA_DE_RODAPE",
+      "normalized_component_label": "PINTURA DE RODAPÉ",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL/PINTURA_DE_RODAPE",
+          "component_label": "PINTURA DE RODAPÉ",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PREPARO_DE_SUPERFICIE",
+      "normalized_component_label": "PREPARO DE SUPERFÍCIE",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL/PREPARO_DE_SUPERFICIE",
+          "component_label": "PREPARO DE SUPERFÍCIE",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SH_FAIXAS",
+      "normalized_component_label": "SH FAIXAS",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL/SH_FAIXAS",
+          "component_label": "SH FAIXAS",
+          "service_count": 13
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SH_SIMBOLOS",
+      "normalized_component_label": "SH SÍMBOLOS",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL/SH_SIMBOLOS",
+          "component_label": "SH SÍMBOLOS",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SV_FAIXAS",
+      "normalized_component_label": "SV FAIXAS",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_PARA_PISOS_E_PARA_SINALIZACAO_HORIZONTAL_E_VERTICAL/SV_FAIXAS",
+          "component_label": "SV FAIXAS",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

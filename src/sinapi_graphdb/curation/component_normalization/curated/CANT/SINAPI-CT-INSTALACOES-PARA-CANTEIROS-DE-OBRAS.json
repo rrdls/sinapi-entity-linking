@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-INSTALACOES-PARA-CANTEIROS-DE-OBRAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS",
+  "classes": [
+    "CANT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CATRACA_ELETRONICA",
+      "normalized_component_label": "CATRACA ELETRÔNICA",
+      "classes": [
+        "CANT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/CATRACA_ELETRONICA",
+          "component_label": "CATRACA ELETRÔNICA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONCERTINA",
+      "normalized_component_label": "CONCERTINA",
+      "classes": [
+        "CANT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/CONCERTINA",
+          "component_label": "CONCERTINA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONTAINER",
+      "normalized_component_label": "CONTAINER",
+      "classes": [
+        "CANT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/CONTAINER",
+          "component_label": "CONTAINER",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PAREDE_DE_MADEIRA_PARA_CONSTRUCAO_TEMPORARIA",
+      "normalized_component_label": "PAREDE DE MADEIRA PARA CONSTRUÇÃO TEMPORÁRIA",
+      "classes": [
+        "CANT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/PAREDE_DE_MADEIRA_PARA_CONSTRUCAO_TEMPORARIA",
+          "component_label": "PAREDE DE MADEIRA PARA CONSTRUÇÃO TEMPORÁRIA",
+          "service_count": 24
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PILARETES",
+      "normalized_component_label": "PILARETES",
+      "classes": [
+        "CANT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/PILARETES",
+          "component_label": "PILARETES",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_PARA_CONSTRUCAO_TEMPORARIA_EM_MADEIRA_SEM_REAPROVEITAMENTO",
+      "normalized_component_label": "PISO PARA CONSTRUÇÃO TEMPORÁRIA EM MADEIRA, SEM REAPROVEITAMENTO",
+      "classes": [
+        "CANT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/PISO_PARA_CONSTRUCAO_TEMPORARIA_EM_MADEIRA_SEM_REAPROVEITAMENTO",
+          "component_label": "PISO PARA CONSTRUÇÃO TEMPORÁRIA EM MADEIRA, SEM REAPROVEITAMENTO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SUPORTE_DE_CAIXA_D_AGUA_ELEVADA",
+      "normalized_component_label": "SUPORTE DE CAIXA D'ÁGUA ELEVADA",
+      "classes": [
+        "CANT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/SUPORTE_DE_CAIXA_D_AGUA_ELEVADA",
+          "component_label": "SUPORTE DE CAIXA D'ÁGUA ELEVADA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TAPUME",
+      "normalized_component_label": "TAPUME",
+      "classes": [
+        "CANT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/TAPUME",
+          "component_label": "TAPUME",
+          "service_count": 4
+        }
+      ]
+    }
+  ]
+}

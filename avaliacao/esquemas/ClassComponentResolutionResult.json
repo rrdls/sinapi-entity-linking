@@ -1,0 +1,110 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "schema": {
+      "$defs": {
+        "ClosedCandidate": {
+          "properties": {
+            "caderno": {
+              "description": "Identificador exato do caderno técnico de origem. Copie somente o valor do campo caderno listado, sem componente, classe, grupo, separadores ou metadados.",
+              "enum": [
+                "SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM"
+              ],
+              "pattern": "^[^|=]+$",
+              "title": "Caderno",
+              "type": "string"
+            },
+            "componente": {
+              "description": "Componente normalizado exato do caderno técnico. Copie somente o valor do campo componente listado, sem caderno, grupo, separadores ou metadados.",
+              "enum": [
+                "AUXILIAR VALETA/ CANALETA DE CONCRETO MOLDADA IN LOCO",
+                "CAIXA COM GRELHA RETANGULAR DE FERRO FUNDIDO",
+                "CANALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA QUADRADA",
+                "CANALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA RETANGULAR, COM GRELHA DE CONCRETO",
+                "CANALETA DE CONCRETO POLIMÉRICO COM GRELHA",
+                "CANALETA DE CONCRETO PRÉ-MOLDADA, GEOMETRIA RETANGULAR, COM GRELHA DE CONCRETO",
+                "CANALETA MEIA CANA",
+                "GRELHA ARTICULADA PARA CALHA DE PISO",
+                "GRELHA DE FERRO FUNDIDO SIMPLES COM REQUADRO",
+                "GRELHA PARA CALHA DE PISO",
+                "VALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL",
+                "VALETA DE CONCRETO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL"
+              ],
+              "pattern": "^[^|=]+$",
+              "title": "Componente",
+              "type": "string"
+            },
+            "grupo_funcional_id": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "DRENAGEM_SUPERFICIAL"
+                  ],
+                  "pattern": "^[^|=]+$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Identificador exato do grupo funcional quando listado na entrada; não inclua rótulo, classe ou outros metadados.",
+              "title": "Grupo Funcional Id"
+            },
+            "grupo_funcional_label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Rótulo do grupo funcional quando listado na entrada",
+              "title": "Grupo Funcional Label"
+            },
+            "rationale": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Justificativa curta",
+              "title": "Rationale"
+            }
+          },
+          "required": [
+            "caderno",
+            "componente",
+            "grupo_funcional_id",
+            "grupo_funcional_label",
+            "rationale"
+          ],
+          "title": "ClassComponentResolutionCandidate",
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "properties": {
+        "component_candidates": {
+          "description": "Pares caderno/componente candidatos para o texto do chunk",
+          "items": {
+            "$ref": "#/$defs/ClosedCandidate"
+          },
+          "title": "Component Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "component_candidates"
+      ],
+      "title": "ClassComponentResolutionResult",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "name": "ClassComponentResolutionResult",
+    "strict": true
+  }
+}

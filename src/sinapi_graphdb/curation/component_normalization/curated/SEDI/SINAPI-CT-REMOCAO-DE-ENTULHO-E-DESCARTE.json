@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-REMOCAO-DE-ENTULHO-E-DESCARTE",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE",
+  "classes": [
+    "SEDI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_BALDES_NAO_CONTAMINADOS_29_LITROS",
+      "normalized_component_label": "BALDES NÃO CONTAMINADOS - 29 LITROS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE/BALDES_NAO_CONTAMINADOS_29_LITROS",
+          "component_label": "BALDES NÃO CONTAMINADOS - 29 LITROS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CLASSE_A",
+      "normalized_component_label": "CLASSE A",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE/CLASSE_A",
+          "component_label": "CLASSE A",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FRAGMENTOS_DE_MADEIRA",
+      "normalized_component_label": "FRAGMENTOS DE MADEIRA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE/FRAGMENTOS_DE_MADEIRA",
+          "component_label": "FRAGMENTOS DE MADEIRA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GESSO_ACARTONADO",
+      "normalized_component_label": "GESSO ACARTONADO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE/GESSO_ACARTONADO",
+          "component_label": "GESSO ACARTONADO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GESSO_LISO_E_FRAGMENTOS_PEQUENOS",
+      "normalized_component_label": "GESSO LISO E FRAGMENTOS PEQUENOS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE/GESSO_LISO_E_FRAGMENTOS_PEQUENOS",
+          "component_label": "GESSO LISO E FRAGMENTOS PEQUENOS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_LATAS_E_BALDES_NAO_CONTAMINADOS_18_LITROS",
+      "normalized_component_label": "LATAS E BALDES NÃO CONTAMINADOS - 18 LITROS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE/LATAS_E_BALDES_NAO_CONTAMINADOS_18_LITROS",
+          "component_label": "LATAS E BALDES NÃO CONTAMINADOS - 18 LITROS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PAINEIS_E_PECAS_LONGAS_DE_MADEIRA",
+      "normalized_component_label": "PAINÉIS E PEÇAS LONGAS DE MADEIRA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE/PAINEIS_E_PECAS_LONGAS_DE_MADEIRA",
+          "component_label": "PAINÉIS E PEÇAS LONGAS DE MADEIRA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLASTICO_PAPELAO_METAL",
+      "normalized_component_label": "PLÁSTICO/ PAPELÃO/ METAL",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REMOCAO_DE_ENTULHO_E_DESCARTE/PLASTICO_PAPELAO_METAL",
+          "component_label": "PLÁSTICO/ PAPELÃO/ METAL",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

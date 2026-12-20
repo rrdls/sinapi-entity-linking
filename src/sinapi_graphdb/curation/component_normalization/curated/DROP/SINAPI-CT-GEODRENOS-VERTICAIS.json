@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-GEODRENOS-VERTICAIS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_GEODRENOS_VERTICAIS",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_GEODRENO_VERTICAL",
+      "normalized_component_label": "EXECUÇÃO DE GEODRENO VERTICAL",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GEODRENOS_VERTICAIS/EXECUCAO_DE_GEODRENO_VERTICAL",
+          "component_label": "EXECUÇÃO DE GEODRENO VERTICAL",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_PRE_FURO_PARA_GEODRENO_VERTICAL",
+      "normalized_component_label": "EXECUÇÃO DE PRÉ-FURO PARA GEODRENO VERTICAL",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GEODRENOS_VERTICAIS/EXECUCAO_DE_PRE_FURO_PARA_GEODRENO_VERTICAL",
+          "component_label": "EXECUÇÃO DE PRÉ-FURO PARA GEODRENO VERTICAL",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-EXECUCAO-DE-GRAMPO-PARA-SOLO-GRAMPEADO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_EXECUCAO_DE_GRAMPO_PARA_SOLO_GRAMPEADO",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_GRAMPO",
+      "normalized_component_label": "GRAMPO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EXECUCAO_DE_GRAMPO_PARA_SOLO_GRAMPEADO/GRAMPO",
+          "component_label": "GRAMPO",
+          "service_count": 6
+        }
+      ]
+    }
+  ]
+}

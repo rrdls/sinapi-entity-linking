@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-INSTALACOES-DE-GAS-EM-PEX-MULTICAMADAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_INSTALACOES_DE_GAS_EM_PEX_MULTICAMADAS",
+  "classes": [
+    "INHI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_REGULADOR",
+      "normalized_component_label": "REGULADOR",
+      "classes": [
+        "INHI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "Família técnica válida no caderno de instalações de gás.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_INSTALACOES_DE_GAS_EM_PEX_MULTICAMADAS/REGULADOR",
+          "component_label": "REGULADOR",
+          "service_count": 0
+        }
+      ]
+    }
+  ]
+}

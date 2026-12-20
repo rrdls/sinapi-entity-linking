@@ -1,0 +1,1109 @@
+{
+  "schema_version": 1,
+  "reference_month": "2026-06",
+  "batch_id": "manual_COBE",
+  "status": "reviewed",
+  "api_records_sha256": "3b2bd62f927603fb89ba1789650f356fc1012c221f3931b22f65ea1114f64f85",
+  "decisions": [
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100325",
+      "codigo_sinapi": "100325",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CUMEEIRA SHED PARA TELHA ONDULADA DE FIBROCIMENTO, E = 6 MM, INCLUSO ACESSÓRIOS DE FIXAÇÃO E IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "CUMEEIRA SHED PARA TELHA ONDULADA DE FIBROCIMENTO, E = 6 MM, INCLUSO ACESSÓRIOS DE FIXAÇÃO E IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.973451,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100326",
+      "codigo_sinapi": "100326",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CUMEEIRA NORMAL PARA TELHA TRAPEZOIDAL DE AÇO, E = 0,5 MM, INCLUSO ACESSÓRIOS DE FIXAÇÃO E IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "CUMEEIRA NORMAL PARA TELHA TRAPEZOIDAL DE AÇO, E = 0,5 MM, INCLUSO ACESSÓRIOS DE FIXAÇÃO E IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972973,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100327",
+      "codigo_sinapi": "100327",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "RUFO EXTERNO/INTERNO EM CHAPA DE AÇO GALVANIZADO NÚMERO 26, CORTE DE 33 CM, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "RUFO EXTERNO/INTERNO EM CHAPA DE AÇO GALVANIZADO NÚMERO 26, CORTE DE 33 CM, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.971154,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100328",
+      "codigo_sinapi": "100328",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "RETIRADA E RECOLOCAÇÃO DE TELHA CERÂMICA DE ENCAIXE, COM ATÉ DUAS ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "RETIRADA E RECOLOCAÇÃO DE TELHA CERÂMICA DE ENCAIXE, COM ATÉ DUAS ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.970297,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100329",
+      "codigo_sinapi": "100329",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "RETIRADA E RECOLOCAÇÃO DE TELHA CERÂMICA DE ENCAIXE, COM MAIS DE DUAS ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "RETIRADA E RECOLOCAÇÃO DE TELHA CERÂMICA DE ENCAIXE, COM MAIS DE DUAS ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.971429,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100330",
+      "codigo_sinapi": "100330",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "RETIRADA E RECOLOCAÇÃO DE TELHA CERÂMICA CAPA-CANAL, COM ATÉ DUAS ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "RETIRADA E RECOLOCAÇÃO DE TELHA CERÂMICA CAPA-CANAL, COM ATÉ DUAS ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.970297,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100331",
+      "codigo_sinapi": "100331",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "RETIRADA E RECOLOCAÇÃO DE TELHA CERÂMICA CAPA-CANAL, COM MAIS DE DUAS ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "RETIRADA E RECOLOCAÇÃO DE TELHA CERÂMICA CAPA-CANAL, COM MAIS DE DUAS ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.971429,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100434",
+      "codigo_sinapi": "100434",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CALHA DE BEIRAL, SEMICIRCULAR DE PVC, DIAMETRO 125 MM, INCLUINDO CABECEIRAS, EMENDAS, BOCAIS, SUPORTES E VEDAÇÕES, EXCLUINDO CONDUTORES, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "CALHA DE BEIRAL, SEMICIRCULAR DE PVC, DIAMETRO 125 MM, INCLUINDO CABECEIRAS, EMENDAS, BOCAIS, SUPORTES E VEDAÇÕES, EXCLUINDO CONDUTORES, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.982955,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/100435",
+      "codigo_sinapi": "100435",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "RUFO EM FIBROCIMENTO PARA TELHA ONDULADA E = 6 MM, ABA DE 26 CM, INCLUSO TRANSPORTE VERTICAL, EXCETO CONTRARRUFO. AF_07/2019",
+      "descricao_oficial": "RUFO EM FIBROCIMENTO PARA TELHA ONDULADA E = 6 MM, ABA DE 26 CM, INCLUSO TRANSPORTE VERTICAL, EXCETO CONTRARRUFO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.975806,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/102653",
+      "codigo_sinapi": "102653",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "ISOLAMENTO TERMOACÚSTICO COM LÃ MINERAL NA SUBCOBERTURA, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "ISOLAMENTO TERMOACÚSTICO COM LÃ MINERAL NA SUBCOBERTURA, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.96875,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94189",
+      "codigo_sinapi": "94189",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA DE CONCRETO DE ENCAIXE, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA DE CONCRETO DE ENCAIXE, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.970297,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94192",
+      "codigo_sinapi": "94192",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA DE CONCRETO DE ENCAIXE, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA DE CONCRETO DE ENCAIXE, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.971429,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94195",
+      "codigo_sinapi": "94195",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO PORTUGUESA, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO PORTUGUESA, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.969432,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94198",
+      "codigo_sinapi": "94198",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO PORTUGUESA, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO PORTUGUESA, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.97479,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94201",
+      "codigo_sinapi": "94201",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO COLONIAL, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO COLONIAL, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.968889,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94204",
+      "codigo_sinapi": "94204",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO COLONIAL, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO COLONIAL, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.974359,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94207",
+      "codigo_sinapi": "94207",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA ONDULADA DE FIBROCIMENTO E = 6 MM, COM RECOBRIMENTO LATERAL DE 1/4 DE ONDA PARA TELHADO COM INCLINAÇÃO MAIOR QUE 10°, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA ONDULADA DE FIBROCIMENTO E = 6 MM, COM RECOBRIMENTO LATERAL DE 1/4 DE ONDA PARA TELHADO COM INCLINAÇÃO MAIOR QUE 10°, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.983696,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94210",
+      "codigo_sinapi": "94210",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA ONDULADA DE FIBROCIMENTO E = 6 MM, COM RECOBRIMENTO LATERAL DE 1 1/4 DE ONDA PARA TELHADO COM INCLINAÇÃO MÁXIMA DE 10°, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA ONDULADA DE FIBROCIMENTO E = 6 MM, COM RECOBRIMENTO LATERAL DE 1 1/4 DE ONDA PARA TELHADO COM INCLINAÇÃO MÁXIMA DE 10°, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.983871,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94213",
+      "codigo_sinapi": "94213",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA DE AÇO/ALUMÍNIO E = 0,5 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA DE AÇO/ALUMÍNIO E = 0,5 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.968085,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94216",
+      "codigo_sinapi": "94216",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA METÁLICA TERMOACÚSTICA E = 30 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA METÁLICA TERMOACÚSTICA E = 30 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.97,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94218",
+      "codigo_sinapi": "94218",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA ESTRUTURAL DE FIBROCIMENTO E= 8 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019_PS",
+      "descricao_oficial": "TELHAMENTO COM TELHA ESTRUTURAL DE FIBROCIMENTO E= 8 MM, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019_PS"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.956522,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94219",
+      "codigo_sinapi": "94219",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CUMEEIRA E ESPIGÃO PARA TELHA CERÂMICA EMBOÇADA COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA), PARA TELHADOS COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "CUMEEIRA E ESPIGÃO PARA TELHA CERÂMICA EMBOÇADA COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA), PARA TELHADOS COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.979592,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94220",
+      "codigo_sinapi": "94220",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CUMEEIRA E ESPIGÃO PARA TELHA DE CONCRETO EMBOÇADA COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA), PARA TELHADOS COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "CUMEEIRA E ESPIGÃO PARA TELHA DE CONCRETO EMBOÇADA COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA), PARA TELHADOS COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.979943,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94221",
+      "codigo_sinapi": "94221",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CUMEEIRA PARA TELHA CERÂMICA EMBOÇADA COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA) PARA TELHADOS COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "CUMEEIRA PARA TELHA CERÂMICA EMBOÇADA COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA) PARA TELHADOS COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.980892,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94222",
+      "codigo_sinapi": "94222",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CUMEEIRA PARA TELHA DE CONCRETO EMBOÇADA COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA) PARA TELHADOS COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "CUMEEIRA PARA TELHA DE CONCRETO EMBOÇADA COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA) PARA TELHADOS COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.98125,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94223",
+      "codigo_sinapi": "94223",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CUMEEIRA PARA TELHA DE FIBROCIMENTO ONDULADA E = 6 MM, INCLUSO ACESSÓRIOS DE FIXAÇÃO E IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "CUMEEIRA PARA TELHA DE FIBROCIMENTO ONDULADA E = 6 MM, INCLUSO ACESSÓRIOS DE FIXAÇÃO E IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.971963,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94224",
+      "codigo_sinapi": "94224",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "EMBOÇAMENTO COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA). AF_07/2019",
+      "descricao_oficial": "EMBOÇAMENTO COM ARGAMASSA TRAÇO 1:2:9 (CIMENTO, CAL E AREIA). AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.958333,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94226",
+      "codigo_sinapi": "94226",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "SUBCOBERTURA COM MANTA PLÁSTICA REVESTIDA POR PELÍCULA DE ALUMÍNO, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "SUBCOBERTURA COM MANTA PLÁSTICA REVESTIDA POR PELÍCULA DE ALUMÍNO, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.971698,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94227",
+      "codigo_sinapi": "94227",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CALHA EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, DESENVOLVIMENTO DE 33 CM, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "CALHA EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, DESENVOLVIMENTO DE 33 CM, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.968037,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94228",
+      "codigo_sinapi": "94228",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CALHA EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, DESENVOLVIMENTO DE 50 CM, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "CALHA EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, DESENVOLVIMENTO DE 50 CM, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.968037,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94229",
+      "codigo_sinapi": "94229",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CALHA EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, DESENVOLVIMENTO DE 100 CM, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "CALHA EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, DESENVOLVIMENTO DE 100 CM, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.968326,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94231",
+      "codigo_sinapi": "94231",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "RUFO EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, CORTE DE 25 CM, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "RUFO EM CHAPA DE AÇO GALVANIZADO NÚMERO 24, CORTE DE 25 CM, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.969697,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94232",
+      "codigo_sinapi": "94232",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "AMARRAÇÃO AF_07/2019 DE TELHAS CERÂMICAS OU DE CONCRETO",
+      "descricao_oficial": "AMARRAÇÃO DE TELHAS CERÂMICAS OU DE CONCRETO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.792793,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94440",
+      "codigo_sinapi": "94440",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO FRANCESA, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO FRANCESA, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.973451,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94441",
+      "codigo_sinapi": "94441",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO FRANCESA, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO FRANCESA, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.969957,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94442",
+      "codigo_sinapi": "94442",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO ROMANA, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO ROMANA, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972973,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94443",
+      "codigo_sinapi": "94443",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO ROMANA, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA DE ENCAIXE, TIPO ROMANA, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.969432,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94444",
+      "codigo_sinapi": "94444",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA DE ENCAIXE, TIPO FRANCESA DE VIDRO, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA DE ENCAIXE, TIPO FRANCESA DE VIDRO, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.973451,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94445",
+      "codigo_sinapi": "94445",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO PLAN, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO PLAN, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972477,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94446",
+      "codigo_sinapi": "94446",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO PLAN, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO PLAN, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.968889,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94447",
+      "codigo_sinapi": "94447",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO PAULISTA, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO PAULISTA, COM ATÉ 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.973451,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94448",
+      "codigo_sinapi": "94448",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO PAULISTA, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA CERÂMICA CAPA-CANAL, TIPO PAULISTA, COM MAIS DE 2 ÁGUAS, INCLUSO TRANSPORTE VERTICAL. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.969957,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94449",
+      "codigo_sinapi": "94449",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "TELHAMENTO COM TELHA ONDULADA DE FIBRA DE VIDRO E = 0,6 MM, PARA TELHADO COM INCLINAÇÃO MAIOR QUE 10°, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "TELHAMENTO COM TELHA ONDULADA DE FIBRA DE VIDRO E = 0,6 MM, PARA TELHADO COM INCLINAÇÃO MAIOR QUE 10°, COM ATÉ 2 ÁGUAS, INCLUSO IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.97973,
+      "significativa": false,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/94451",
+      "codigo_sinapi": "94451",
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "descricao_atual": "CUMEEIRA PARA TELHA DE FIBROCIMENTO ESTRUTURAL E = 6 MM, INCLUSO ACESSÓRIOS DE FIXAÇÃO E IÇAMENTO. AF_07/2019",
+      "descricao_oficial": "CUMEEIRA PARA TELHA DE FIBROCIMENTO ESTRUTURAL E = 6 MM, INCLUSO ACESSÓRIOS DE FIXAÇÃO E IÇAMENTO. AF_06/2026",
+      "revisao_atual": [
+        "AF_07/2019"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972477,
+      "significativa": false,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    }
+  ]
+}

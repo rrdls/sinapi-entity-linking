@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ATERRO-E-REATERRO-DE-VALAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ATERRO_E_REATERRO_DE_VALAS",
+  "classes": [
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ATERRO",
+      "normalized_component_label": "ATERRO",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERRO_E_REATERRO_DE_VALAS/ATERRO",
+          "component_label": "ATERRO",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ATERRO_MECANIZADO",
+      "normalized_component_label": "ATERRO MECANIZADO",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERRO_E_REATERRO_DE_VALAS/ATERRO_MECANIZADO",
+          "component_label": "ATERRO MECANIZADO",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_COMPACTACAO",
+      "normalized_component_label": "COMPACTAÇÃO",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERRO_E_REATERRO_DE_VALAS/COMPACTACAO",
+          "component_label": "COMPACTAÇÃO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REATERRO_MANUAL",
+      "normalized_component_label": "REATERRO MANUAL",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERRO_E_REATERRO_DE_VALAS/REATERRO_MANUAL",
+          "component_label": "REATERRO MANUAL",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REATERRO_MECANIZADO",
+      "normalized_component_label": "REATERRO MECANIZADO",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERRO_E_REATERRO_DE_VALAS/REATERRO_MECANIZADO",
+          "component_label": "REATERRO MECANIZADO",
+          "service_count": 20
+        }
+      ]
+    }
+  ]
+}

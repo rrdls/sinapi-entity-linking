@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-EXECUCAO-DE-TIRANTES",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_EXECUCAO_DE_TIRANTES",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_PERFURACAO_PARA_TIRANTES",
+      "normalized_component_label": "EXECUCAO DE PERFURACAO PARA TIRANTES",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EXECUCAO_DE_TIRANTES/EXECUCAO_DE_PERFURACAO_PARA_TIRANTES",
+          "component_label": "EXECUCAO DE PERFURACAO PARA TIRANTES",
+          "service_count": 24
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_LONGARINA",
+      "normalized_component_label": "EXECUÇÃO DE LONGARINA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EXECUCAO_DE_TIRANTES/EXECUCAO_DE_LONGARINA",
+          "component_label": "EXECUÇÃO DE LONGARINA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_PROTECAO_DA_CABECA_DE_TIRANTE",
+      "normalized_component_label": "EXECUÇÃO DE PROTEÇÃO DA CABEÇA DE TIRANTE",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EXECUCAO_DE_TIRANTES/EXECUCAO_DE_PROTECAO_DA_CABECA_DE_TIRANTE",
+          "component_label": "EXECUÇÃO DE PROTEÇÃO DA CABEÇA DE TIRANTE",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INJECAO_DE_CALDA_DE_CIMENTO_PARA_CHUMBAMENTO_DE_TIRANTE",
+      "normalized_component_label": "INJEÇÃO DE CALDA DE CIMENTO PARA CHUMBAMENTO DE TIRANTE",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EXECUCAO_DE_TIRANTES/INJECAO_DE_CALDA_DE_CIMENTO_PARA_CHUMBAMENTO_DE_TIRANTE",
+          "component_label": "INJEÇÃO DE CALDA DE CIMENTO PARA CHUMBAMENTO DE TIRANTE",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_E_PROTENSAO_DE_TIRANTES",
+      "normalized_component_label": "INSTALAÇÃO E PROTENSÃO DE TIRANTES",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EXECUCAO_DE_TIRANTES/INSTALACAO_E_PROTENSAO_DE_TIRANTES",
+          "component_label": "INSTALAÇÃO E PROTENSÃO DE TIRANTES",
+          "service_count": 18
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PERFURACAO_DE_CONTENCAO",
+      "normalized_component_label": "PERFURAÇÃO DE CONTENÇÃO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EXECUCAO_DE_TIRANTES/PERFURACAO_DE_CONTENCAO",
+          "component_label": "PERFURAÇÃO DE CONTENÇÃO",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

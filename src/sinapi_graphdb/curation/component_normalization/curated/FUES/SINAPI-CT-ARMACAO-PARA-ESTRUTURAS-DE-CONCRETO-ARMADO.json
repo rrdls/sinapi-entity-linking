@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ARMACAO-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ARMACAO_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ARMACAO_MONTAGEM",
+      "normalized_component_label": "ARMAÇÃO - MONTAGEM",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARMACAO_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/ARMACAO_MONTAGEM",
+          "component_label": "ARMAÇÃO - MONTAGEM",
+          "service_count": 39
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CORTE_E_DOBRA",
+      "normalized_component_label": "CORTE E DOBRA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARMACAO_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/CORTE_E_DOBRA",
+          "component_label": "CORTE E DOBRA",
+          "service_count": 17
+        }
+      ]
+    }
+  ]
+}

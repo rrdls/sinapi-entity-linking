@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-TRANSPORTE-FLUVIAL-CARGA-E-DESCARGA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_TRANSPORTE_FLUVIAL_CARGA_E_DESCARGA",
+  "classes": [
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA",
+      "normalized_component_label": "CARGA E DESCARGA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_FLUVIAL_CARGA_E_DESCARGA/CARGA_E_DESCARGA",
+          "component_label": "CARGA E DESCARGA",
+          "service_count": 100
+        }
+      ]
+    }
+  ]
+}

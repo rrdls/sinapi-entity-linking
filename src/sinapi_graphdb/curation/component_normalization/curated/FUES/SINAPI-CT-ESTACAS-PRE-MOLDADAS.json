@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESTACAS-PRE-MOLDADAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESTACAS_PRE_MOLDADAS",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ESTACA_PRE_MOLDADA_DE_CONCRETO",
+      "normalized_component_label": "ESTACA PRÉ-MOLDADA DE CONCRETO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTACAS_PRE_MOLDADAS/ESTACA_PRE_MOLDADA_DE_CONCRETO",
+          "component_label": "ESTACA PRÉ-MOLDADA DE CONCRETO",
+          "service_count": 3
+        }
+      ]
+    }
+  ]
+}

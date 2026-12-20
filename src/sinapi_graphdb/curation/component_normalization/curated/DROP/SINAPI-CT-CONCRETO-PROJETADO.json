@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-CONCRETO-PROJETADO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_CONCRETO_PROJETADO",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PAREDE_DE_CONCRETO_PROJETADO",
+      "normalized_component_label": "PAREDE DE CONCRETO PROJETADO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONCRETO_PROJETADO/PAREDE_DE_CONCRETO_PROJETADO",
+          "component_label": "PAREDE DE CONCRETO PROJETADO",
+          "service_count": 32
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SOLO_GRAMPEADO_VERDE",
+      "normalized_component_label": "SOLO GRAMPEADO VERDE",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONCRETO_PROJETADO/SOLO_GRAMPEADO_VERDE",
+          "component_label": "SOLO GRAMPEADO VERDE",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ARGAMASSAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ARGAMASSAS",
+  "classes": [
+    "SEDI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ARGAMASSAS_AUXILIARES",
+      "normalized_component_label": "ARGAMASSAS AUXILIARES",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARGAMASSAS/ARGAMASSAS_AUXILIARES",
+          "component_label": "ARGAMASSAS AUXILIARES",
+          "service_count": 30
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARGAMASSAS_AUXILIARES_PARA_CHAPISCO",
+      "normalized_component_label": "ARGAMASSAS AUXILIARES PARA CHAPISCO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARGAMASSAS/ARGAMASSAS_AUXILIARES_PARA_CHAPISCO",
+          "component_label": "ARGAMASSAS AUXILIARES PARA CHAPISCO",
+          "service_count": 47
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARGAMASSAS_AUXILIARES_PARA_CONTRAPISO",
+      "normalized_component_label": "ARGAMASSAS AUXILIARES PARA CONTRAPISO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARGAMASSAS/ARGAMASSAS_AUXILIARES_PARA_CONTRAPISO",
+          "component_label": "ARGAMASSAS AUXILIARES PARA CONTRAPISO",
+          "service_count": 31
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARGAMASSAS_AUXILIARES_PARA_EMBOCO_MASSA_UNICA_ALVENARIA",
+      "normalized_component_label": "ARGAMASSAS AUXILIARES PARA EMBOÇO / MASSA ÚNICA / ALVENARIA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARGAMASSAS/ARGAMASSAS_AUXILIARES_PARA_EMBOCO_MASSA_UNICA_ALVENARIA",
+          "component_label": "ARGAMASSAS AUXILIARES PARA EMBOÇO / MASSA ÚNICA / ALVENARIA",
+          "service_count": 49
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARGAMASSAS_AUXILIARES_PARA_GESSO",
+      "normalized_component_label": "ARGAMASSAS AUXILIARES PARA GESSO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARGAMASSAS/ARGAMASSAS_AUXILIARES_PARA_GESSO",
+          "component_label": "ARGAMASSAS AUXILIARES PARA GESSO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARGAMASSAS_AUXILIARES_PARA_MONOCAPA",
+      "normalized_component_label": "ARGAMASSAS AUXILIARES PARA MONOCAPA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARGAMASSAS/ARGAMASSAS_AUXILIARES_PARA_MONOCAPA",
+          "component_label": "ARGAMASSAS AUXILIARES PARA MONOCAPA",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ARGAMASSAS_INDUSTRIALIZADAS_PARA_REVESTIMENTOS",
+      "normalized_component_label": "ARGAMASSAS INDUSTRIALIZADAS PARA REVESTIMENTOS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ARGAMASSAS/ARGAMASSAS_INDUSTRIALIZADAS_PARA_REVESTIMENTOS",
+          "component_label": "ARGAMASSAS INDUSTRIALIZADAS PARA REVESTIMENTOS",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

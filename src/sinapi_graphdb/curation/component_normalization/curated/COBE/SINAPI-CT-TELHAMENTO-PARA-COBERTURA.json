@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_TELHAMENTO_PARA_COBERTURA",
+  "classes": [
+    "COBE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_RETIRADA_E_RECOLOCACAO_DE_TELHAS_CERAMICAS",
+      "normalized_component_label": "RETIRADA E RECOLOCAÇÃO DE TELHAS CERÂMICAS",
+      "classes": [
+        "COBE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/RETIRADA_E_RECOLOCACAO_DE_TELHAS_CERAMICAS",
+          "component_label": "RETIRADA E RECOLOCAÇÃO DE TELHAS CERÂMICAS",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SERVICOS_COMPLEMENTARES_COBERTURA",
+      "normalized_component_label": "SERVIÇOS COMPLEMENTARES COBERTURA",
+      "classes": [
+        "COBE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/SERVICOS_COMPLEMENTARES_COBERTURA",
+          "component_label": "SERVIÇOS COMPLEMENTARES COBERTURA",
+          "service_count": 19
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TELHAMENTO",
+      "normalized_component_label": "TELHAMENTO",
+      "classes": [
+        "COBE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TELHAMENTO_PARA_COBERTURA/TELHAMENTO",
+          "component_label": "TELHAMENTO",
+          "service_count": 21
+        }
+      ]
+    }
+  ]
+}

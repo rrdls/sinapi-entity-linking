@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-USINAGENS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_USINAGENS",
+  "classes": [
+    "PAVI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_USINAGEM_ASFALTICA",
+      "normalized_component_label": "USINAGEM ASFALTICA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_USINAGENS/USINAGEM_ASFALTICA",
+          "component_label": "USINAGEM ASFALTICA",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_USINAGEM_DE_AGREGADOS",
+      "normalized_component_label": "USINAGEM DE AGREGADOS",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_USINAGENS/USINAGEM_DE_AGREGADOS",
+          "component_label": "USINAGEM DE AGREGADOS",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_USINAGEM_DE_CONCRETO",
+      "normalized_component_label": "USINAGEM DE CONCRETO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_USINAGENS/USINAGEM_DE_CONCRETO",
+          "component_label": "USINAGEM DE CONCRETO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_USINAGEM_DE_SOLOS_DE_JAZIDA_PARA_BASES_E_SUB_BASES",
+      "normalized_component_label": "USINAGEM DE SOLOS DE JAZIDA PARA BASES E SUB-BASES",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_USINAGENS/USINAGEM_DE_SOLOS_DE_JAZIDA_PARA_BASES_E_SUB_BASES",
+          "component_label": "USINAGEM DE SOLOS DE JAZIDA PARA BASES E SUB-BASES",
+          "service_count": 13
+        }
+      ]
+    }
+  ]
+}

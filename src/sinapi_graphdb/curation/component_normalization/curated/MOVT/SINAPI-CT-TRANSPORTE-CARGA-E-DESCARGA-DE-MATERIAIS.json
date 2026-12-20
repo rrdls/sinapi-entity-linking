@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS",
+  "classes": [
+    "MOVT",
+    "TRAN"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_CAMINHAO_PIPA",
+      "normalized_component_label": "CARGA - CAMINHÃO PIPA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_CAMINHAO_PIPA",
+          "component_label": "CARGA - CAMINHÃO PIPA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_CAMINHAO_PIPA",
+      "normalized_component_label": "CARGA E DESCARGA - CAMINHÃO PIPA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_PIPA",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO PIPA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_CAMINHAO_POLIGUINDASTE_8_M3",
+      "normalized_component_label": "CARGA E DESCARGA - CAMINHÃO POLIGUINDASTE 8 M3",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_POLIGUINDASTE_8_M3",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO POLIGUINDASTE 8 M3",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_CAVALO_MECANICO_COM_SEMIRREBOQUE_30_T",
+      "normalized_component_label": "CARGA E DESCARGA - CAVALO MECÂNICO COM SEMIRREBOQUE 30 T",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAVALO_MECANICO_COM_SEMIRREBOQUE_30_T",
+          "component_label": "CARGA E DESCARGA - CAVALO MECÂNICO COM SEMIRREBOQUE 30 T",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_MECANIZADA_EM_CAMINHAO_CARROCERIA_DE_9_T",
+      "normalized_component_label": "CARGA E DESCARGA - MECANIZADA EM CAMINHÃO CARROCERIA DE 9 T",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_MECANIZADA_EM_CAMINHAO_CARROCERIA_DE_9_T",
+          "component_label": "CARGA E DESCARGA - MECANIZADA EM CAMINHÃO CARROCERIA DE 9 T",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_EM_CAMINHAO_BASCULANTE",
+      "normalized_component_label": "CARGA E DESCARGA EM CAMINHÃO BASCULANTE",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Unidades e erro de grafia não alteram a família operacional.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_BASCULANTE_UNIDADE_M3",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO BASCULANTE - UNIDADE: M3",
+          "service_count": 3
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_BASCULANTE_UNIDADE_TON",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO BASCULANTE - UNIDADE: TON",
+          "service_count": 2
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_BASCULHANTE_UNIDADE_M3",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO BASCULHANTE - UNIDADE: M3",
+          "service_count": 9
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_BASCULHANTE_UNIDADE_TON",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO BASCULHANTE - UNIDADE: TON",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_EM_CAMINHAO_CARROCERIA",
+      "normalized_component_label": "CARGA E DESCARGA EM CAMINHÃO CARROCERIA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A capacidade permanece como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_CARROCERIA_DE_15_T",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO CARROCERIA DE 15 T",
+          "service_count": 11
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_CARROCERIA_DE_9_T",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO CARROCERIA DE 9 T",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_E_DESCARGA_EM_CAMINHAO_MUNCK",
+      "normalized_component_label": "CARGA E DESCARGA EM CAMINHÃO MUNCK",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Capacidade e grafia não alteram a família do equipamento.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_MUNCK_GUINDAUTO_11_7_T_CARROCERIA_DE_9_T",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO MUNCK (GUINDAUTO 11,7 T) CARROCERIA DE 9 T",
+          "service_count": 31
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_MUNCK_GUINDAUTO_42_3_T_CARROCERIA_DE_15_T",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO MUNCK (GUINDAUTO 42,3 T) CARROCERIA DE 15 T",
+          "service_count": 33
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_E_DESCARGA_CAMINHAO_MUNK_GUINDAUTO_11_7_T_CARROCERIA_DE_9_T",
+          "component_label": "CARGA E DESCARGA - CAMINHÃO MUNK (GUINDAUTO 11,7 T) CARROCERIA DE 9 T",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CARGA_EM_CAMINHAO_BASCULANTE",
+      "normalized_component_label": "CARGA EM CAMINHÃO BASCULANTE",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A unidade de medição permanece como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_CAMINHAO_BASCULANTE_UNIDADE_M3",
+          "component_label": "CARGA - CAMINHÃO BASCULANTE - UNIDADE: M3",
+          "service_count": 4
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/CARGA_CAMINHAO_BASCULANTE_UNIDADE_TON",
+          "component_label": "CARGA - CAMINHÃO BASCULANTE - UNIDADE: TON",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_CAMINHAO_CARROCERIA_COM_GUINDAUTO_MUNCK_9T",
+      "normalized_component_label": "TRANSPORTE - CAMINHÃO CARROCERIA COM GUINDAUTO (MUNCK) 9T",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_CARROCERIA_COM_GUINDAUTO_MUNCK_9T",
+          "component_label": "TRANSPORTE - CAMINHÃO CARROCERIA COM GUINDAUTO (MUNCK) 9T",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_CAMINHAO_MUNCK_GUINDAUTO_42_3_T_CARROCERIA_DE_15_T",
+      "normalized_component_label": "TRANSPORTE - CAMINHÃO MUNCK (GUINDAUTO 42,3 T) CARROCERIA DE 15 T",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_MUNCK_GUINDAUTO_42_3_T_CARROCERIA_DE_15_T",
+          "component_label": "TRANSPORTE - CAMINHÃO MUNCK (GUINDAUTO 42,3 T) CARROCERIA DE 15 T",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_CAMINHAO_PIPA",
+      "normalized_component_label": "TRANSPORTE - CAMINHÃO PIPA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_PIPA",
+          "component_label": "TRANSPORTE - CAMINHÃO PIPA",
+          "service_count": 15
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_CAMINHAO_POLIGUINDASTE_8_M3",
+      "normalized_component_label": "TRANSPORTE - CAMINHÃO POLIGUINDASTE 8 M3",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_POLIGUINDASTE_8_M3",
+          "component_label": "TRANSPORTE - CAMINHÃO POLIGUINDASTE 8 M3",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_CAMINHAO_TANQUE",
+      "normalized_component_label": "TRANSPORTE - CAMINHÃO TANQUE",
+      "classes": [
+        "TRAN"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_TANQUE",
+          "component_label": "TRANSPORTE - CAMINHÃO TANQUE",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_CAVALO_MECANICO_COM_SEMIRREBOQUE_30_T",
+      "normalized_component_label": "TRANSPORTE - CAVALO MECÂNICO COM SEMIRREBOQUE 30 T",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAVALO_MECANICO_COM_SEMIRREBOQUE_30_T",
+          "component_label": "TRANSPORTE - CAVALO MECÂNICO COM SEMIRREBOQUE 30 T",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_EM_CAMINHAO_BASCULANTE",
+      "normalized_component_label": "TRANSPORTE EM CAMINHÃO BASCULANTE",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Unidades e erro de grafia não alteram a família operacional.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_BASCULANTE_UNIDADE_M3_X_KM",
+          "component_label": "TRANSPORTE - CAMINHÃO BASCULANTE - UNIDADE: M3 X KM",
+          "service_count": 2
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_BASCULANTE_UNIDADE_T_X_KM",
+          "component_label": "TRANSPORTE - CAMINHÃO BASCULANTE - UNIDADE: T X KM",
+          "service_count": 14
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_BASCULHANTE_UNIDADE_M3_X_KM",
+          "component_label": "TRANSPORTE - CAMINHÃO BASCULHANTE - UNIDADE: M3 X KM",
+          "service_count": 18
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_BASCULHANTE_UNIDADE_T_X_KM",
+          "component_label": "TRANSPORTE - CAMINHÃO BASCULHANTE - UNIDADE: T X KM",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRANSPORTE_EM_CAMINHAO_CARROCERIA",
+      "normalized_component_label": "TRANSPORTE EM CAMINHÃO CARROCERIA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A capacidade permanece como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_CARROCERIA_15T",
+          "component_label": "TRANSPORTE - CAMINHÃO CARROCERIA 15T",
+          "service_count": 5
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TRANSPORTE_CARGA_E_DESCARGA_DE_MATERIAIS/TRANSPORTE_CAMINHAO_CARROCERIA_9T",
+          "component_label": "TRANSPORTE - CAMINHÃO CARROCERIA 9T",
+          "service_count": 5
+        }
+      ]
+    }
+  ]
+}

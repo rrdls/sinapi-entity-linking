@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-CONTRAPISO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_CONTRAPISO",
+  "classes": [
+    "PISO"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CONTRAPISO_ACUSTICO",
+      "normalized_component_label": "CONTRAPISO ACÚSTICO",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONTRAPISO/CONTRAPISO_ACUSTICO",
+          "component_label": "CONTRAPISO ACÚSTICO",
+          "service_count": 12
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONTRAPISO_AUTONIVELANTE",
+      "normalized_component_label": "CONTRAPISO AUTONIVELANTE",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONTRAPISO/CONTRAPISO_AUTONIVELANTE",
+          "component_label": "CONTRAPISO AUTONIVELANTE",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONTRAPISO_COMUM",
+      "normalized_component_label": "CONTRAPISO COMUM",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONTRAPISO/CONTRAPISO_COMUM",
+          "component_label": "CONTRAPISO COMUM",
+          "service_count": 40
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REFORCO_SUPERFICIAL",
+      "normalized_component_label": "REFORÇO SUPERFICIAL",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONTRAPISO/REFORCO_SUPERFICIAL",
+          "component_label": "REFORÇO SUPERFICIAL",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

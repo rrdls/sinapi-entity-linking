@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESCAVACAO-EM-MATERIAL-DE-3ª-CATEGORIA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA",
+  "classes": [
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_DESMONTE_COM_ARGAMASSA_EXPANSIVA",
+      "normalized_component_label": "DESMONTE COM ARGAMASSA EXPANSIVA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Variações tipográficas da mesma técnica de desmonte.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA/DESMONTE_DE_MATERIAL_DE_3A_CATEGORIA_COM_USO_DE_ARGAMASSA_EXPANSIVA_EXCLUSIVA_CARGA_E_TRANSPORTE",
+          "component_label": "DESMONTE DE MATERIAL DE 3ª CATEGORIA, COM USO DE ARGAMASSA EXPANSIVA – EXCLUSIVA CARGA E TRANSPORTE",
+          "service_count": 1
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA/DESMONTE_DE_MATERIAL_DE_3A_CATEGORIA_COM_USO_DE_ARGAMASSA_EXPANSIVA_EXCLUSIVE_CARGA_E_TRANSPORTE",
+          "component_label": "DESMONTE DE MATERIAL DE 3ª CATEGORIA, COM USO DE ARGAMASSA EXPANSIVA — EXCLUSIVE CARGA E TRANSPORTE",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DESMONTE_COM_MARTELETE_PNEUMATICO",
+      "normalized_component_label": "DESMONTE COM MARTELETE PNEUMÁTICO",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Variações ortográficas e tipográficas da mesma técnica.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA/DESMONTE_DE_MATERIAL_DE_3A_CATEGORIA_BLOCOS_DE_ROCHAS_OU_MATACOES_COM_MARTELETE_PNEUMATICO_MANUAL_EXCLUSIVA_CARGA_E_TRANSPORTE",
+          "component_label": "DESMONTE DE MATERIAL DE 3ª CATEGORIA (BLOCOS DE ROCHAS OU MATACÕES), COM MARTELETE PNEUMÁTICO MANUAL – EXCLUSIVA CARGA E TRANSPORTE",
+          "service_count": 1
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA/DESMONTE_DE_MATERIAL_DE_3A_CATEGORIA_BLOCOS_DE_ROCHAS_OU_MATACOS_COM_MARTELETE_PNEUMATICO_MANUAL_EXCLUSIVE_CARGA_E_TRANSPORTE",
+          "component_label": "DESMONTE DE MATERIAL DE 3ª CATEGORIA (BLOCOS DE ROCHAS OU MATACOS), COM MARTELETE PNEUMÁTICO MANUAL - EXCLUSIVE CARGA E TRANSPORTE",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DESMONTE_DE_MATERIAL_DE_3A_CATEGORIA_COM_USO_DE_EMULSAO_EXPLOSIVA_ENCARTUCHADA_EXCLUSIVE_CARGA_E_TRANSPORTE",
+      "normalized_component_label": "DESMONTE DE MATERIAL DE 3ª CATEGORIA, COM USO DE EMULSÃO EXPLOSIVA ENCARTUCHADA – EXCLUSIVE CARGA E TRANSPORTE",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA/DESMONTE_DE_MATERIAL_DE_3A_CATEGORIA_COM_USO_DE_EMULSAO_EXPLOSIVA_ENCARTUCHADA_EXCLUSIVE_CARGA_E_TRANSPORTE",
+          "component_label": "DESMONTE DE MATERIAL DE 3ª CATEGORIA, COM USO DE EMULSÃO EXPLOSIVA ENCARTUCHADA – EXCLUSIVE CARGA E TRANSPORTE",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCAVACAO_VERTICAL_COM_ROMPEDOR_ACOPLADO_EM_ESCAVADEIRA_HIDRAULICA",
+      "normalized_component_label": "ESCAVAÇÃO (VERTICAL) COM ROMPEDOR ACOPLADO EM ESCAVADEIRA HIDRÁULICA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA/ESCAVACAO_VERTICAL_COM_ROMPEDOR_ACOPLADO_EM_ESCAVADEIRA_HIDRAULICA",
+          "component_label": "ESCAVAÇÃO (VERTICAL) COM ROMPEDOR ACOPLADO EM ESCAVADEIRA HIDRÁULICA",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCAVACAO_EM_VALA",
+      "normalized_component_label": "ESCAVAÇÃO EM VALA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA/ESCAVACAO_EM_VALA",
+          "component_label": "ESCAVAÇÃO EM VALA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RETIRADA_DE_MATERIAL_DE_3A_CATEGORIA_APOS_ESCAVACAO_DESMONTE_EM_VALAS",
+      "normalized_component_label": "RETIRADA DE MATERIAL DE 3ª CATEGORIA (APÓS ESCAVAÇÃO/DESMONTE) EM VALAS",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_EM_MATERIAL_DE_3A_CATEGORIA/RETIRADA_DE_MATERIAL_DE_3A_CATEGORIA_APOS_ESCAVACAO_DESMONTE_EM_VALAS",
+          "component_label": "RETIRADA DE MATERIAL DE 3ª CATEGORIA (APÓS ESCAVAÇÃO/DESMONTE) EM VALAS",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

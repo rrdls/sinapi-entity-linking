@@ -1,0 +1,17 @@
+﻿modelo,k_inicial,k_final,transicoes_previstas,corpo_identico_estrito,corpo_identico_com_uso,lista_igual_com_mudanca_de_acerto,mudancas_corpo_identico_estrito,mudancas_corpo_identico_e_rota_estrito,mudancas_corpo_identico_com_uso,mudancas_corpo_identico_e_rota_com_uso
+gemini,10,15,862,3,3,2,0,0,0,0
+gemini,15,20,862,2,2,2,0,0,0,0
+gemini,20,25,862,9,9,2,0,0,0,0
+gemini,5,10,862,2,2,2,0,0,0,0
+inkling,10,15,862,594,638,6,4,3,6,4
+inkling,15,20,862,651,702,8,4,1,7,2
+inkling,20,25,862,685,741,9,6,3,8,3
+inkling,5,10,862,470,509,4,3,0,4,0
+nano,10,15,862,545,610,29,14,14,29,29
+nano,15,20,862,624,703,41,28,28,41,41
+nano,20,25,862,654,739,45,26,26,45,45
+nano,5,10,862,417,455,19,10,10,19,19
+qwen,10,15,862,637,675,18,11,11,18,18
+qwen,15,20,862,695,739,21,10,10,21,21
+qwen,20,25,862,728,772,28,19,19,28,28
+qwen,5,10,862,490,515,12,11,11,12,12

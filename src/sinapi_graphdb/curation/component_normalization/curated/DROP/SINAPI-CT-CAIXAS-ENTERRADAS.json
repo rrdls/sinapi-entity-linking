@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-CAIXAS-ENTERRADAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_CAIXAS_ENTERRADAS",
+  "classes": [
+    "DROP",
+    "INES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CAIXA_ENTERRADA_PARA_INSTALACOES_TELEFONICAS",
+      "normalized_component_label": "CAIXA ENTERRADA PARA INSTALAÇÕES TELEFÔNICAS",
+      "classes": [
+        "INES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CAIXAS_ENTERRADAS/CAIXA_ENTERRADA_PARA_INSTALACOES_TELEFONICAS",
+          "component_label": "CAIXA ENTERRADA PARA INSTALAÇÕES TELEFÔNICAS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CAIXA_PARA_RALO_COM_GRELHA_DE_FERRO_FUNDIDO",
+      "normalized_component_label": "CAIXA PARA RALO COM GRELHA DE FERRO FUNDIDO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CAIXAS_ENTERRADAS/CAIXA_PARA_RALO_COM_GRELHA_DE_FERRO_FUNDIDO",
+          "component_label": "CAIXA PARA RALO COM GRELHA DE FERRO FUNDIDO",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+"""Run the frozen independent evaluation with a shared OpenRouter balance."""
+import argparse
+from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+import fcntl
+from hashlib import sha256
+import json
+import multiprocessing
+import os
+from pathlib import Path
+import sys
+from time import monotonic, sleep
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import httpx
+from jsonschema import Draft202012Validator
+from qdrant_client.http.exceptions import ResponseHandlingException
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent / name) for name in ("campanha-modelos-20261126", "campanha-gemini-20261126")]
+import executar as reference
+from executar_modelo import retrieve_with_retry
+from orcamento import available_credit
+from disambiguation_prompt_common import service_input_context
+from evaluation_kg.benchmark_artifacts import current_result, digest_file
+from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout as RequestsTimeout
+
+ROOT = reference.ROOT
+REGISTER = HERE / "REGISTRO-AVALIACAO-INDEPENDENTE.json"
+WORK = ROOT / "dados-locais/campanha-independente-30-obras"
+PROJECT = "30-obras-independentes"
+RESERVE = .03
+RETRY_STATUS = {408, 429, 500, 502, 503, 504}
+STOP_REASON = None
+PARALLEL_BUDGET = None
+PARALLEL_SETTINGS = None
+PARALLEL_PLANS = None
+NEW_CAMPAIGN = False
+STOP_REASONS = (None, "saldo", "http_401", "http_403", "http_404")
+read = reference.read
+write = reference.atomic_json
+
+
+def checked(artifact):
+    path = ROOT / artifact["caminho"]
+    if digest_file(path) != artifact["sha256"]:
+        raise ValueError(f"SHA-256 divergente: {path}")
+    return path
+
+
+def load_registered(new_catalog=None):
+    receipt = read(REGISTER)
+    if receipt["estado"] not in {"configuracao_experimental_fechada_antes_da_inferencia",
+                                "configuracao_congelada_acervo_revisado"}:
+        raise ValueError("Acervo independente em recomposição")
+    for item in receipt["base_documental"].values():
+        checked(item)
+    impl = receipt["implementacao"]
+    if new_catalog is None:
+        for path, digest in impl["arquivos_sha256"].items():
+            checked({"caminho": path, "sha256": digest})
+    checked(receipt["acervo"]["encerramento"])
+    settings = receipt["configuracao"]
+    infra = receipt["catalogo_e_indice"]
+    native = reference.baseline
+    graph = reference.GraphDBKGStore(reference.ENDPOINT).snapshot_provenance(settings["classes"])
+    index = native._collection_identity(native.DEFAULT_QDRANT_URL, native.DEFAULT_COLLECTION,
+                                        native.DEFAULT_DENSE_PROVIDER, native.DEFAULT_DENSE_MODEL, None)
+    if new_catalog is None:
+        if graph != infra["graphdb"] or index != infra["qdrant_identidade"] or native.DEFAULT_COLLECTION != infra["qdrant_colecao"]:
+            raise ValueError("Identidade do GraphDB ou Qdrant diverge do registro")
+    else:
+        freeze_new_campaign(new_catalog, receipt, graph, index)
+    rows = []
+    for project, work in receipt["acervo"]["obras"].items():
+        for origin, group in work["origens"].items():
+            checked(group["integracao"])
+            assert group["n"] > 0, (project, origin)
+            chunks = [json.loads(line) for line in checked(group["entradas"]).read_text().splitlines() if line.strip()]
+            golds = read(checked(group["gold"]))
+            ids = set(group["ids"])
+            assert len(ids) == len(chunks) == len(golds) == group["n"]
+            assert {c["chunk_id"] for c in chunks} == {g["chunk_id"] for g in golds} == ids
+            gold = {g["chunk_id"]: g for g in golds}
+            for chunk in chunks:
+                assert chunk["input_origin"] == origin and reference.chain.has_coded_gold(gold[chunk["chunk_id"]])
+                rows.append(dict(chunk=chunk, gold=gold[chunk["chunk_id"]], project=project, region=work["regiao"]))
+    assert len(rows) == len({row["chunk"]["chunk_id"] for row in rows}) == receipt["acervo"]["totais"]["total"]
+    assert len({row["project"] for row in rows}) == 30
+    assert dict(Counter(row["chunk"]["input_origin"] for row in rows)) == {
+        k: v for k, v in receipt["acervo"]["totais"].items() if k != "total"
+    }
+    # Interleave works deterministically so a credit stop does not concentrate all records in one work.
+    by_work = {work: [] for work in receipt["acervo"]["obras"]}
+    for row in rows:
+        by_work[row["project"]].append(row)
+    rows = [items[i] for i in range(max(map(len, by_work.values()))) for items in by_work.values() if i < len(items)]
+    assert settings["condicoes"] == len(settings["modelos"]) * len(settings["k"]) * len(settings["metodos"]) == 80
+    assert settings["registros_planejados"] == len(rows) * settings["condicoes"]
+    return receipt, rows, graph
+
+
+def freeze_new_campaign(kg_path, receipt, graph, index):
+    seed = (index or {}).get("seed") or {}
+    original = receipt["catalogo_e_indice"]
+    initial_seed = original["qdrant_identidade"]["seed"]
+    if (not seed.get("recreated") or seed.get("input_limit") is not None
+            or seed["kg_sha256"] != digest_file(kg_path)
+            or seed["point_count"] != initial_seed["point_count"]
+            or index["points_count"] != seed["point_count"]):
+        raise ValueError("A nova coleção deve ser integral e derivada do JSON-LD informado.")
+    if graph["kg_snapshot_sha256"] == original["graphdb"]["kg_snapshot_sha256"]:
+        raise ValueError("O repositório GraphDB ainda contém o grafo da avaliação original.")
+    registered_window = seed.get("ollama_context")
+    if not registered_window or index.get("embedding_digest") != seed.get("model_digest"):
+        raise ValueError("Confirme a janela e o pacote local dos embeddings da nova coleção.")
+    from config.ollama_embeddings import WindowedOllamaEmbeddings
+    window = WindowedOllamaEmbeddings(
+        base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+        model=seed["model"], dimensions=seed["dimensions"], num_ctx=registered_window["num_ctx"],
+    ).verify_loaded_model()
+    if window != registered_window:
+        raise ValueError("A configuração dos embeddings difere da usada na indexação.")
+
+    paths = set(receipt["implementacao"]["arquivos_sha256"])
+    paths.update(str(path.relative_to(ROOT)) for path in (
+        Path(__file__).resolve(), Path(reference.__file__).resolve(), ROOT / "src/selection_schema.py",
+        ROOT / "src/config/ollama_embeddings.py", ROOT / "src/sinapi/embeddings_factory.py",
+        ROOT / "src/sinapi/bm25_settings.py",
+    ))
+    stamp = dict(
+        input_register=digest_file(REGISTER),
+        graph=graph,
+        index=index,
+        collection=reference.baseline.DEFAULT_COLLECTION,
+        implementation={path: digest_file(ROOT / path) for path in sorted(paths)},
+    )
+    path = WORK / "configuracao-nova.json"
+    if path.exists():
+        if read(path) != stamp:
+            raise ValueError(f"Configuração alterada em {path}.")
+    else:
+        if {item.name for item in WORK.iterdir()} - {"campaign.lock"}:
+            raise ValueError("Use uma pasta vazia para iniciar uma campanha nova.")
+        write(path, stamp)
+
+
+def validate_service_inputs(rows):
+    failures = []
+    for row in rows:
+        chunk = row["chunk"]
+        try:
+            with service_input_context(chunk["text"]):
+                pass
+        except ValueError as error:
+            failures.append(dict(chunk_id=chunk["chunk_id"], origin=chunk["input_origin"],
+                                 project=row["project"], error=str(error)))
+    path = WORK / "validacao-entradas.json"
+    write(path, dict(registro_sha256=digest_file(REGISTER), total=len(rows), falhas=failures))
+    if failures:
+        raise ValueError(f"{len(failures)}/{len(rows)} entradas violam o contrato do serviço-alvo. Veja {path}.")
+
+
+def request_body(request, model):
+    body = json.loads(request.content)
+    assert body["model"] == model["model"]
+    assert body["max_tokens"] == model["max_tokens"] and body["reasoning"] == model["reasoning"]
+    assert body.get("service_tier") == model.get("service_tier")
+    assert body["temperature"] == 0
+    assert body["provider"].get("require_parameters") is True
+    if "temperature" not in model:
+        del body["temperature"]
+    body["provider"].update(model["provider"])
+    assert body["provider"] == model["provider"]
+    body["usage"] = {"include": True}
+    if model["model_key"] == "gemini-3.1-flash-lite":
+        reference.cache_catalog_prefix(body)
+    return body
+
+
+def reusable_response(payload, body):
+    choices = payload.get("choices") or []
+    if len(choices) != 1 or choices[0].get("finish_reason") != "stop":
+        return False
+    message = choices[0].get("message") or {}
+    if message.get("refusal"):
+        return False
+    try:
+        value = json.loads(message.get("content"))
+    except (ValueError, TypeError):
+        return False
+    return Draft202012Validator(body["response_format"]["json_schema"]["schema"]).is_valid(value)
+
+
+def completion_status(status, payload):
+    """Classify unusable completions before the SDK tries to parse them."""
+    if status != 200:
+        return status, None
+    error = payload.get("error")
+    choices = payload.get("choices") or []
+    if not isinstance(choices, list) or not all(isinstance(item, dict) for item in choices):
+        return 502, "invalid_completion"
+    if not error:
+        for item in choices:
+            if item.get("finish_reason") == "error":
+                error = item.get("error") or {"message": "Erro na geração."}
+                break
+    if error:
+        code = error.get("code") if isinstance(error, dict) else None
+        return (code if isinstance(code, int) and 400 <= code < 600 else 502), "provider_error"
+    if any(item.get("finish_reason") == "length" for item in choices):
+        return 422, "generation_limit"
+    if len(choices) != 1:
+        return 502, "missing_completion"
+    message = choices[0].get("message") or {}
+    if not isinstance(message, dict):
+        return 502, "invalid_completion"
+    if message.get("refusal") or choices[0].get("finish_reason") == "content_filter":
+        return 422, "provider_refusal"
+    try:
+        value = json.loads(message.get("content"))
+    except (TypeError, ValueError):
+        return 502, "invalid_completion"
+    return (200, None) if isinstance(value, dict) else (502, "invalid_completion")
+
+
+def stop(reason):
+    global STOP_REASON
+    if STOP_REASON is None:
+        STOP_REASON = reason
+    if PARALLEL_BUDGET is not None:
+        PARALLEL_BUDGET.record_stop(reason)
+    reference.STOP.set()
+
+
+class Budget(reference.Budget):
+    def __init__(self, cap=None):
+        self.cap = cap
+        self.spent = 0.
+        self.inflight = 0.
+        for path in WORK.glob("*/http/*/*-reservation.json"):
+            receipt = path.with_name(path.name.replace("-reservation", "-receipt"))
+            self.spent += read(receipt)["charged_usd"] if receipt.exists() else read(path)["bound"]
+
+    def reserve(self, bound):
+        with reference.LOCK:
+            if reference.STOP.is_set():
+                raise RuntimeError("Campanha interrompida")
+            if self.spent + bound > self.cap:
+                stop("saldo")
+                raise RuntimeError("Saldo insuficiente para reservar a próxima chamada")
+            if self.spent + self.inflight + bound > self.cap:
+                return False
+            self.inflight += bound
+            return True
+
+
+class SharedBudget:
+    """Use one cap and one set of call reservations across the model processes."""
+
+    def __init__(self, context, initial_spend, cap):
+        self.values = context.Array("d", [initial_spend, 0., cap])
+        self.reason = context.Value("i", 0)
+        self.event = context.Event()
+
+    @property
+    def spent(self):
+        return self.values[0]
+
+    def tighten(self, cap):
+        with self.values.get_lock():
+            self.values[2] = min(self.values[2], cap)
+
+    def record_stop(self, reason):
+        with self.reason.get_lock():
+            if not self.reason.value:
+                self.reason.value = STOP_REASONS.index(reason)
+        self.event.set()
+
+    def reserve(self, bound):
+        with self.values.get_lock():
+            if self.event.is_set():
+                raise RuntimeError("Campanha interrompida")
+            spent, inflight, cap = self.values[:]
+            if spent + bound > cap:
+                stop("saldo")
+                raise RuntimeError("Saldo insuficiente para reservar a próxima chamada")
+            if spent + inflight + bound > cap:
+                return False
+            self.values[1] += bound
+            return True
+
+    def settle(self, bound, charged):
+        with self.values.get_lock():
+            self.values[1] -= bound
+            self.values[0] += charged
+
+
+class Transport(reference.Capture):
+    """Persist reservations and receipts in the same layout used by previous campaigns."""
+
+    def send_recorded(self, request, body, digest):
+        rates = self.model["provider"]["max_price"]
+        cache_write = .20 if self.model["model_key"] == "qwen3.8-flash" else 0
+        bound = ((len(request.content) + 4096) * (rates["prompt"] + cache_write)
+                 + body["max_tokens"] * rates["completion"]) / 1e6
+        while not self.budget.reserve(bound):
+            sleep(.25)
+        self.tail += 1
+        prefix = self.folder / f"{self.tail:04d}"
+        stage = body["response_format"]["json_schema"]["name"]
+        charged = bound
+        started = monotonic()
+        try:
+            write(prefix.with_name(prefix.name + "-request.json"), body)
+            write(prefix.with_name(prefix.name + "-reservation.json"), dict(bound=bound, hash=digest, stage=stage))
+            try:
+                if self.model["model_key"] == "gemini-3.1-flash-lite":
+                    response = reference.CachedTransport.handle_request(self, request)
+                else:
+                    response = httpx.HTTPTransport.handle_request(self, request)
+                response.read()
+            except httpx.TransportError as error:
+                if isinstance(error, (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)):
+                    charged = 0
+                write(prefix.with_name(prefix.name + "-receipt.json"),
+                      dict(hash=digest, stage=stage, charged_usd=charged, usage={}, http=None,
+                           finish=[], transport_error=type(error).__name__, elapsed_seconds=monotonic() - started))
+                raise
+            try:
+                payload = response.json()
+            except ValueError:
+                payload = {"non_json": response.text}
+            if not isinstance(payload, dict):
+                payload = {"unexpected_payload": payload}
+            usage = payload.get("usage") or {}
+            cost = usage.get("cost")
+            if isinstance(cost, (int, float)) and cost >= 0:
+                charged = cost
+            choices = payload.get("choices") or []
+            finish = [item.get("finish_reason") for item in choices if isinstance(item, dict)] if isinstance(choices, list) else []
+            status = response.status_code
+            status, failure = completion_status(status, payload)
+            if failure:
+                response = httpx.Response(
+                    status, json={"error": {"message": failure}},
+                    headers={"retry-after": response.headers.get("retry-after", "")}, request=request,
+                )
+            if status in (400, 401, 402, 403, 404, 422, 429) and not usage and failure not in (
+                "generation_limit", "provider_refusal",
+            ):
+                charged = 0
+            response_path = prefix.with_name(prefix.name + "-response.json")
+            write(response_path, payload)
+            write(prefix.with_name(prefix.name + "-receipt.json"),
+                  dict(hash=digest, stage=stage, charged_usd=charged, usage=usage, http=status, finish=finish,
+                       failure=failure,
+                       provider=payload.get("provider"), response_model=payload.get("model"),
+                       response_id=payload.get("id"), elapsed_seconds=monotonic() - started))
+            if self.reuse_identical and status == 200 and reusable_response(payload, body):
+                self.replay.setdefault(digest, []).append(response_path)
+            if status in (401, 402, 403, 404):
+                stop("saldo" if status == 402 else f"http_{status}")
+            return response
+        finally:
+            self.budget.settle(bound, charged)
+
+    def handle_request(self, request):
+        body = request_body(request, self.model)
+        digest = sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        while not NEW_CAMPAIGN and self.replay.get(digest):
+            path = self.replay[digest][0] if self.reuse_identical else self.replay[digest].pop(0)
+            payload = read(path)
+            if not reusable_response(payload, body):
+                if self.reuse_identical:
+                    self.replay[digest].pop(0)
+                continue
+            # Reuse is recorded apart from paid attempts and adds no reservation.
+            with (self.folder / "reuses.jsonl").open("a") as log:
+                log.write(json.dumps(dict(hash=digest, response=path.name)) + "\n")
+            return httpx.Response(200, json=payload)
+        headers = {name: value for name, value in request.headers.items() if name != "content-length"}
+        wire = httpx.Request(request.method, request.url, headers=headers, json=body, extensions=request.extensions)
+        wait_hint = 0
+        for attempt, delay in enumerate((0, 15, 30, 60)):
+            if delay:
+                sleep(max(delay, wait_hint))
+            if reference.STOP.is_set():
+                raise RuntimeError("Campanha interrompida")
+            try:
+                response = self.send_recorded(wire, body, digest)
+            except httpx.TransportError:
+                if attempt == 3:
+                    raise
+                continue
+            if response.status_code not in RETRY_STATUS:
+                return response
+            header = response.headers.get("retry-after", "")
+            wait_hint = min(120, int(header)) if header.isdecimal() else 0
+        return response
+
+
+def configure(slug, model, settings):
+    reference.MODEL = model["model_key"]
+    native = reference.models.MODELS[reference.MODEL]
+    assert native["model"] == model["model"] and native["provider"] == "openrouter"
+    native.update(reasoning=model["reasoning"], max_output_tokens=model["max_tokens"])
+    if "service_tier" in model:
+        native["service_tier"] = model["service_tier"]
+    reference.WORK = WORK / slug
+    reference.PROJECT = PROJECT
+    reference.CLASSES = settings["classes"]
+    reference.K = settings["k"]
+    reference.EXPERIMENTS = {arm: {k: f"independente-{arm}-k{k}" for k in reference.K}
+                             for arm in settings["metodos"]}
+    for method, native in (("chain-kg", reference.chain), ("baseline", reference.baseline)):
+        native.RESULTS_DIR = reference.WORK / method / "results"
+        native.TRACES_DIR = reference.WORK / method / "traces"
+
+
+def create_plans(rows, slug, model, settings, graph):
+    configure(slug, model, settings)
+    stamp = dict(registro_sha256=digest_file(REGISTER), modelo=model, acervo=PROJECT,
+                 sinapi_classes=settings["classes"], disambiguation_top_k=1)
+    manifest_path = reference.WORK / "setup.json"
+    if manifest_path.exists() and read(manifest_path) != stamp:
+        raise ValueError(f"Configuração alterada em {manifest_path}")
+    if not manifest_path.exists():
+        write(manifest_path, stamp)
+    chunks = [row["chunk"] for row in rows]
+    golds = {row["chunk"]["chunk_id"]: row["gold"] for row in rows}
+    plans = {}
+    for arm, variants in reference.EXPERIMENTS.items():
+        native = reference.chain if arm == "chain-kg" else reference.baseline
+        plans[arm] = {k: native.save_plan(
+            native.RESULTS_DIR / native.get_experiment_folder(reference.MODEL, variant, PROJECT),
+            chunks, golds, dict(stamp, arm=arm, candidate_k=k), 1, True)
+            for k, variant in variants.items()}
+    assert sum(len(plan) for variants in plans.values() for plan in variants.values()) == len(rows) * 20
+    return rows, graph, plans
+
+
+def observe(batch, plans):
+    counts = Counter()
+    for arm, variants in reference.EXPERIMENTS.items():
+        native = reference.chain if arm == "chain-kg" else reference.baseline
+        for k, variant in variants.items():
+            for row in batch:
+                ident = row["chunk"]["chunk_id"]
+                result = current_result(native.get_result_path(reference.MODEL, ident, variant, PROJECT),
+                                        ident, plans[arm][k][ident])
+                counts[result["status"] if result else "missing"] += 1
+    return counts
+
+
+def try_with_local_retry(call):
+    for delay in (1, 3, 9, None):
+        try:
+            return call()
+        except (httpx.TransportError, RequestsConnectionError, RequestsTimeout):
+            if delay is None:
+                raise
+            sleep(delay)
+        except httpx.HTTPStatusError as error:
+            if delay is None or error.response.status_code not in RETRY_STATUS:
+                raise
+            sleep(delay)
+
+
+def run_batch(slug, start, settings, plans_by_model, workers, budget):
+    model = settings["modelos"][slug]
+    configure(slug, model, settings)
+    registered_plan = plans_by_model[slug]
+    rows, _, plans = registered_plan
+    end = min(start + 16, len(rows))
+    batch = rows[start:end]
+    expected = len(batch) * 20
+    counts = observe(batch, plans)
+    if counts["success"] == expected:
+        return True
+
+    opts = SimpleNamespace(pilot=False, start=start, end=end, workers=workers,
+                           arms=list(reference.EXPERIMENTS), cap=0)
+    for _ in range(2):
+        if reference.STOP.is_set():
+            break
+        try:
+            with (patch.object(reference, "Capture", type("ModelTransport", (Transport,), {"model": model})),
+                  patch.object(reference, "Budget", lambda _: budget),
+                  patch.object(reference, "load_plan", lambda: registered_plan),
+                  patch.object(reference, "retrieve", retrieve_with_retry),
+                  patch.object(reference.chain, "save_report", lambda *args: None),
+                  patch.object(reference.baseline, "save_report", lambda *args: None)):
+                reference.main(opts)
+        except (httpx.TransportError, RequestsConnectionError, RequestsTimeout) as error:
+            print(f"Falha de transporte em {slug} {start+1}-{end}: {type(error).__name__}", flush=True)
+        except ResponseHandlingException as error:
+            if not isinstance(error.source, httpx.TransportError):
+                raise
+            print(f"Falha de conexão com Qdrant em {slug} {start+1}-{end}", flush=True)
+        counts = observe(batch, plans)
+        checkpoint = reference.WORK / "lotes" / f"{start+1:03d}-{end:03d}.json"
+        write(checkpoint, dict(modelo=slug, inicio=start + 1, fim=end, contagens=dict(counts)))
+        print(f"LOTE {slug} {start+1}-{end} {dict(counts)} USD {budget.spent:.5f}", flush=True)
+        if counts["success"] == expected:
+            return True
+    return False
+
+
+def record_launch(started_spend, credit, workers, parallel_models):
+    launch = WORK / "lancamentos.json"
+    launches = read(launch) if launch.exists() else []
+    launches.append(dict(registro_sha256=digest_file(REGISTER), executor_sha256=digest_file(Path(__file__)),
+                         saldo_usd=credit, reserva_usd=RESERVE, registrado_antes_usd=started_spend,
+                         workers=workers, modelos_em_paralelo=parallel_models, fila_por_modelo=parallel_models))
+    write(launch, launches)
+    print(f"Saldo OpenRouter US$ {credit:.6f}, reserva US$ {RESERVE:.2f}", flush=True)
+
+
+def run_campaign(rows, graph, settings, plans_by_model, workers):
+    budget = Budget()
+    started_spend = budget.spent
+    credit = try_with_local_retry(available_credit)
+    record_launch(started_spend, credit, workers, False)
+    if credit <= RESERVE:
+        stop("saldo")
+        return
+    authorized_cap = started_spend + credit - RESERVE
+    starts = range(0, len(rows), 16)
+    pending = [(slug, start) for start in starts for slug in settings["modelos"]]
+    while pending:
+        remaining = []
+        for slug, start in pending:
+            if reference.STOP.is_set():
+                return
+            configure(slug, settings["modelos"][slug], settings)
+            batch = rows[start:start + 16]
+            if observe(batch, plans_by_model[slug][2])["success"] == len(batch) * 20:
+                continue
+            recent_credit = try_with_local_retry(available_credit)
+            budget.cap = max(budget.spent, min(authorized_cap, budget.spent + recent_credit - RESERVE))
+            if budget.cap <= budget.spent:
+                stop("saldo")
+                return
+            if not run_batch(slug, start, settings, plans_by_model, workers, budget):
+                remaining.append((slug, start))
+        pending = [] if NEW_CAMPAIGN else remaining
+        if pending and not reference.STOP.is_set():
+            print(f"Nova tentativa para {len(pending)} lotes pendentes em 60 s.", flush=True)
+            sleep(60)
+
+
+def parallel_worker_start(work, budget, settings, plans, new_campaign, endpoint, collection):
+    global WORK, PARALLEL_BUDGET, PARALLEL_SETTINGS, PARALLEL_PLANS, NEW_CAMPAIGN
+    WORK = work
+    PARALLEL_BUDGET = budget
+    PARALLEL_SETTINGS = settings
+    PARALLEL_PLANS = plans
+    NEW_CAMPAIGN = new_campaign
+    reference.ENDPOINT = endpoint
+    reference.baseline.DEFAULT_COLLECTION = collection
+    reference.STOP = budget.event
+
+
+def parallel_model(slug, pending, workers):
+    budget = PARALLEL_BUDGET
+    while pending and not budget.event.is_set():
+        remaining = []
+        for start in pending:
+            if budget.event.is_set():
+                return
+            if not run_batch(slug, start, PARALLEL_SETTINGS, PARALLEL_PLANS, workers, budget):
+                remaining.append(start)
+        pending = [] if NEW_CAMPAIGN else remaining
+        if pending and not budget.event.is_set():
+            print(f"Nova tentativa para {len(pending)} lotes de {slug} em 60 s.", flush=True)
+            budget.event.wait(60)
+
+
+def run_parallel(rows, settings, plans_by_model, workers):
+    started_spend = Budget().spent
+    credit = try_with_local_retry(available_credit)
+    record_launch(started_spend, credit, workers, True)
+    if credit <= RESERVE:
+        stop("saldo")
+        return
+
+    pending = {}
+    for slug, model in settings["modelos"].items():
+        configure(slug, model, settings)
+        unfinished = []
+        for start in range(0, len(rows), 16):
+            batch = rows[start:start + 16]
+            counts = observe(batch, plans_by_model[slug][2])
+            if counts["success"] != len(batch) * 20:
+                unfinished.append(start)
+        if unfinished:
+            pending[slug] = unfinished
+    if not pending:
+        return
+
+    context = multiprocessing.get_context("spawn")
+    budget = SharedBudget(context, started_spend, started_spend + credit - RESERVE)
+    with ProcessPoolExecutor(max_workers=len(pending), mp_context=context,
+                             initializer=parallel_worker_start,
+                             initargs=(WORK, budget, settings, plans_by_model, NEW_CAMPAIGN,
+                                       reference.ENDPOINT, reference.baseline.DEFAULT_COLLECTION)) as pool:
+        try:
+            running = {pool.submit(parallel_model, slug, batches, workers)
+                       for slug, batches in pending.items()}
+            while running:
+                done, running = wait(running, timeout=30, return_when=FIRST_COMPLETED)
+                for future in done:
+                    future.result()
+                if running and not budget.event.is_set():
+                    recent_credit = try_with_local_retry(available_credit)
+                    if recent_credit <= RESERVE:
+                        budget.record_stop("saldo")
+                    else:
+                        budget.tighten(budget.spent + recent_credit - RESERVE)
+        except BaseException:
+            budget.event.set()
+            raise
+    if budget.reason.value:
+        stop(STOP_REASONS[budget.reason.value])
+
+
+def finalize(rows, settings, plans_by_model):
+    results = {}
+    for slug, model in settings["modelos"].items():
+        configure(slug, model, settings)
+        counts = observe(rows, plans_by_model[slug][2])
+        results[slug] = dict(counts)
+        if counts["success"] == 0 and counts["error"] == 0:
+            continue
+        for arm, variants in reference.EXPERIMENTS.items():
+            native = reference.chain if arm == "chain-kg" else reference.baseline
+            for variant in variants.values():
+                native.save_report(reference.MODEL, variant, PROJECT)
+    assert sum(sum(counts.values()) for counts in results.values()) == settings["registros_planejados"]
+    complete = all(counts.get("success", 0) == len(rows) * 20 for counts in results.values())
+    state = dict(completa=complete, parada=STOP_REASON, resultados=results, custo_contabilizado_usd=Budget().spent)
+    write(WORK / "estado.json", state)
+    print(json.dumps(state, ensure_ascii=False), flush=True)
+
+
+def main():
+    global WORK, NEW_CAMPAIGN
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preflight", action="store_true")
+    parser.add_argument("--workers", type=int, default=10, help="Trabalhadores por modelo")
+    parser.add_argument("--parallel-models", action="store_true")
+    parser.add_argument("--work-dir", type=Path)
+    parser.add_argument("--new-campaign", action="store_true")
+    parser.add_argument("--graphdb-endpoint")
+    parser.add_argument("--collection")
+    parser.add_argument("--kg-path", type=Path)
+    args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers deve ser positivo")
+    revised = read(REGISTER)["estado"] == "configuracao_congelada_acervo_revisado"
+    NEW_CAMPAIGN = args.new_campaign
+    if NEW_CAMPAIGN:
+        if not all((args.work_dir, args.graphdb_endpoint, args.collection, args.kg_path)):
+            parser.error("--new-campaign requer --work-dir, --graphdb-endpoint, --collection e --kg-path")
+        if (args.graphdb_endpoint.rstrip("/") == reference.ENDPOINT.rstrip("/")
+                or args.collection == reference.baseline.DEFAULT_COLLECTION):
+            parser.error("Use um novo repositório GraphDB e uma nova coleção Qdrant.")
+        reference.ENDPOINT = args.graphdb_endpoint
+        reference.baseline.DEFAULT_COLLECTION = args.collection
+    elif any((args.graphdb_endpoint, args.collection, args.kg_path)):
+        parser.error("A seleção de novos artefatos requer --new-campaign")
+    WORK = (args.work_dir or (WORK / "revisada" if revised else WORK)).resolve()
+    WORK.mkdir(parents=True, exist_ok=True)
+    with (WORK / "campaign.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        receipt, rows, graph = try_with_local_retry(lambda: load_registered(args.kg_path))
+        validate_service_inputs(rows)
+        settings = receipt["configuracao"]
+        assert settings["desambiguacao"] == {"modo": "llm", "max_codigos": 1}
+        assert all(value is None for value in settings["tetos_intermediarios"].values())
+        assert settings["api"] == "OpenRouter"
+        plans = {slug: create_plans(rows, slug, model, settings, graph) for slug, model in settings["modelos"].items()}
+        print(f"Pré-checagem: {len(rows)} serviços e {settings['condicoes']} condições", flush=True)
+        if args.preflight:
+            return
+        if revised and not NEW_CAMPAIGN:
+            transfer = read(WORK / "reaproveitamento.json")
+            assert transfer["registro_atual_sha256"] == digest_file(REGISTER)
+            assert transfer["resultados_reaproveitados"] == 220
+        try:
+            if args.parallel_models:
+                run_parallel(rows, settings, plans, args.workers)
+            else:
+                run_campaign(rows, graph, settings, plans, args.workers)
+        finally:
+            finalize(rows, settings, plans)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,162 @@
+﻿publicacao,criterio,julgamento,localizacao,justificativa
+SM006dda1df15672851933a381,QA1,Completo,§5.2,Inferência de vínculos candidatos e uso pelo especialista são expressos.
+SM006dda1df15672851933a381,QA2,Completo,§§5.2 e 6; Tabelas 3–4,"Detalha consulta, meta, vocabulário e códigos de exemplo."
+SM006dda1df15672851933a381,QA3,Completo,§5.2,"Implementação, escores, exclusão das passagens RAG e revisão explícitas."
+SM006dda1df15672851933a381,QA4,Completo,§6 e Tabela 5,"Caso real, fonte de dados, número de tarefas/itens e pares."
+SM006dda1df15672851933a381,QA5,Completo,"§7.2, pp. 1607–1608",Construção cega da referência e condições de comparação definidas.
+SM006dda1df15672851933a381,QA6,Completo,"§7.2, Tabelas 5–6","Distingue saídas, resultados binários e sensibilidade retrospectiva."
+SM006dda1df15672851933a381,QA7,Completo,§9,"Limites de método, cobertura, linguagem, referência e implantação."
+SM0111c31ae6acb3c832f29eb2,QA1,Completo,§§1–3,Define associação textual de CBS a código individual de catálogo.
+SM0111c31ae6acb3c832f29eb2,QA2,Completo,"§§2–3; Tabs. 3–6, 16–17","Caracteriza origem, idioma, contexto e catálogo de destino."
+SM0111c31ae6acb3c832f29eb2,QA3,Completo,§§2–3,"Segmentação, dicionário, modelo vetorial, ordenação, limiar, verificações manuais."
+SM0111c31ae6acb3c832f29eb2,QA4,Completo,"§3, abertura; §4","Caso, contratante, tipo de obra, total de linhas e data da base."
+SM0111c31ae6acb3c832f29eb2,QA5,Parcial,"§3, análise; §4",Configurações e calibração identificáveis; referência independente e procedimento completo de verificação NR.
+SM0111c31ae6acb3c832f29eb2,QA6,Completo,"HTML §§3.2–3.5 e 4, Tabelas 16–17","Publica o total de linhas, números de atribuições e taxas por configuração e registra o tempo aproximado. Esses resultados permitem interpretar rendimento de busca sob limiar; não há medida de acurácia independente."
+SM0111c31ae6acb3c832f29eb2,QA7,Completo,§4,"Discute cobertura, restrições do caso e necessidade de validação adicional."
+SM0f7a18033566348c30649a78,QA1,Completo,"§§1, 3 e 5",Localiza a associação de produtos a itens codificados no processo de orçamento.
+SM0f7a18033566348c30649a78,QA2,Completo,§3.1; Figs. 12 e 15,"Produtos e características, estrutura de códigos e subitem ilustrado."
+SM0f7a18033566348c30649a78,QA3,Completo,§4; Figs. 11–12,"Explicita formalização, conversão e inferência."
+SM0f7a18033566348c30649a78,QA4,Parcial,§§5.1–5.2,"Identifica a origem e a lista real, com pouca caracterização da própria amostra."
+SM0f7a18033566348c30649a78,QA5,Completo,§§5.1–5.2,"As instâncias de teste, regras executadas e resultados esperados do exemplo estão localizados."
+SM0f7a18033566348c30649a78,QA6,Completo,Figs. 12 e 15,Os exemplos mostram a associação alcançada pelo motor.
+SM0f7a18033566348c30649a78,QA7,Completo,§6,Reconhece a escassez de dados e avaliação ainda limitada.
+SM198b25ac7a2f1561d960191b,QA1,Completo,"pp. 1 e 13, objetivo e figura 5",A publicação delimita o problema como associar elementos IFC aos códigos de um BoQ de referência.
+SM198b25ac7a2f1561d960191b,QA2,Completo,"pp. 13–16 e 18, §4.2 e tabela 3","Os autores definem dados textuais, geométricos e categóricos, a lista de itens e a saída com códigos e unidades."
+SM198b25ac7a2f1561d960191b,QA3,Completo,"pp. 13–20, §§4.2–4.4, figura 5 e tabelas 2–4","O fluxo, representações de entrada, estimadores, espaços de busca, regra de decisão e agregação são descritos o suficiente para interpretar a associação. O checkpoint do encoder permanece NR no texto principal."
+SM198b25ac7a2f1561d960191b,QA4,Completo,"pp. 8–11 e 17–20, §§3 e 4.3, tabela 3; p. 27, tabela 8","Os objetos, origem dos BoQs, anotações, base de referência, contagens e condições de representação são caracterizados de modo suficiente para ler os desfechos."
+SM198b25ac7a2f1561d960191b,QA5,Completo,"pp. 16–22, tabelas 1–5; p. 29, tabela 9","São descritos o hold-out, o ajuste original e corrigido, os critérios de classificação e quantidade e os cinco limiares. As correções de pares e a mistura de elementos de treino são explícitas."
+SM198b25ac7a2f1561d960191b,QA6,Completo,"pp. 20–29, tabelas 5 e 9; pp. 29 e 33, §§6–7","Os resultados centrais têm denominadores, estimadores, limiares, intervalos e distinção entre ajuste diagnóstico e automático. A acurácia Top-3 não aparece na tabela principal."
+SM198b25ac7a2f1561d960191b,QA7,Completo,"pp. 29–34, §§6–7","As limitações de dado, procedimento, calibração, rótulo único, referência e generalização são explicitamente atribuídas aos autores."
+SM1e32914a9b681a7c071c62e5,QA1,Completo,"PDF §§3a–3c, pp. 4–6 [publicadas 81–83], Equações 2, 4–8 e Figs. 1–2",Define a correspondência de posições novas a registros históricos.
+SM1e32914a9b681a7c071c62e5,QA2,Completo,"PDF §§3a–3c, pp. 4–6 [publicadas 81–83], Equações 2, 4–8 e Figs. 1–2","Caracteriza descrições, campos da planilha e atributos da posição histórica."
+SM1e32914a9b681a7c071c62e5,QA3,Completo,"PDF §§3a–3c, pp. 4–6 [publicadas 81–83], Equações 2, 4–8 e Figs. 1–2","Descreve a cadeia, a similaridade e a revisão. Identificadores de alguns modelos e limiar numérico não são informados."
+SM1e32914a9b681a7c071c62e5,QA4,Parcial,"PDF §§3c–4, pp. 5–7 [publicadas 82–84]","Origem e tamanho aproximado em planilhas são fornecidos, mas faltam número de posições e divisão de treino/teste."
+SM1e32914a9b681a7c071c62e5,QA5,Parcial,"PDF §§3c–4, pp. 5–7 [publicadas 82–84]","As grandezas a medir foram declaradas; faltam protocolo de validação, critério de acerto e controle de divisão."
+SM1e32914a9b681a7c071c62e5,QA6,Parcial,"PDF §4, p. 7 [84]","Os valores de acurácia, esforço e preenchimento não têm denominadores exatos nem procedimento de cálculo."
+SM1e32914a9b681a7c071c62e5,QA7,Parcial,"PDF §§4–5, pp. 7–8 [84–85]","Expõe dependências de dados e escopo futuro, mas não explicita limites centrais do desenho de avaliação."
+SM2aa9e5f01c2f4b1804b0aaad,QA1,Completo,"§§1.2 e 3, Figura 4","Problema, operação de associação e finalidade orçamentária estão descritos."
+SM2aa9e5f01c2f4b1804b0aaad,QA2,Completo,"§§3.2, 3.3.5 e 3.4, Figuras 6 e 16","Caracterização da especificação e dos registros de saída com exemplos de atributos, identificadores e preços."
+SM2aa9e5f01c2f4b1804b0aaad,QA3,Completo,"§§3.1–3.4 e 4.2, Figura 10","O fluxo, os recursos de tratamento textual e a condição de localização no cadastro permitem interpretar a associação."
+SM2aa9e5f01c2f4b1804b0aaad,QA4,Completo,"§§4, 4.1–4.3 e Tabela 5","As especificações de oito edificações residenciais de madeira em Detroit, a origem em escritórios locais, a divisão A–B para desenvolvimento e C–H para avaliação, a referência dos especialistas e os denominadores por projeto caracterizam o conjunto em que se mede a associação. O tamanho global do cadastro RSMeans/MySQL é uma informação da base-alvo, distinta dos dados avaliados."
+SM2aa9e5f01c2f4b1804b0aaad,QA5,Completo,"§§3.3.6, 4, 4.3–4.3.1.1 e 4.5.1; Tabelas 1–2 e 5",Quatro orçamentistas produziram listas independentes usando o mesmo resumo de custos; a mais abrangente de cada projeto serve de referência. A associação é julgada pela concordância do material identificado com a lista humana de referência; as métricas e os totais de itens verdadeiros e retornados estão definidos. O estudo avalia uma referência fixa e não testa um conjunto de códigos tecnicamente equivalentes.
+SM2aa9e5f01c2f4b1804b0aaad,QA6,Completo,"§4.5.1, Tabelas 4–5 e §§4.5.2 e 6","A Tabela 5 apresenta acertos, saídas, denominadores e precisão, revocação e F1 por projeto para a associação. A Tabela 4 apresenta o estágio de extração textual. A separação torna interpretáveis os resultados da tarefa elegível, com pequenas diferenças de arredondamento conservadas e limitações de cronometragem registradas à parte."
+SM2aa9e5f01c2f4b1804b0aaad,QA7,Completo,§§4.5.1 e 6,"Explicita limites de tipos de elementos, do padrão das especificações e de diferenças terminológicas."
+SM37282ef6b8fdea8e29371db3,QA1,Completo,"PDF §§2.1 e 2.3, pp. 4–6; §4 e Fig. 4, p. 9",O papel da seleção de código no fluxo de recuperação está explícito.
+SM37282ef6b8fdea8e29371db3,QA2,Completo,"PDF §§2.1 e 2.3, pp. 4–6; §4 e Fig. 4, p. 9","Descreve entrada em linguagem natural e destino identificado em exemplos de código, unidade e métricas."
+SM37282ef6b8fdea8e29371db3,QA3,Parcial,"PDF §§2.1 e 2.3, pp. 4–6; §4 e Fig. 4, p. 9","Explica a orquestração GPT/OpenAPI, mas não detalha a busca ou o critério de identificação quando há vários códigos candidatos."
+SM37282ef6b8fdea8e29371db3,QA4,Parcial,"PDF §1 p. 4, §§3–5 pp. 7–10, Figs. 3–4","A base de limpeza é caracterizada, mas há apenas exemplos sem amostra definida das consultas de associação."
+SM37282ef6b8fdea8e29371db3,QA5,Parcial,"PDF §2.3 p. 6 e §§3–5 pp. 7–10, Figs. 3–4",Descreve a avaliação da limpeza e a comparação manual da resposta com o registro correspondente. Faltam critérios independentes de acerto para o vínculo pergunta→código e protocolo de amostragem das consultas.
+SM37282ef6b8fdea8e29371db3,QA6,Parcial,"PDF §1 p. 4, §§3–5 pp. 7–10, Figs. 3–4",Exemplos são interpretáveis; não se sabe frequência de erros de associação nem tamanho do grupo das métricas PCA.
+SM37282ef6b8fdea8e29371db3,QA7,Completo,"PDF §5.3, p. 10","Caracteriza limites de contexto, dados e ajuste fino e indica validação futura."
+SM3a4981902e47f4d2fc372677,QA1,Completo,"pp. 840–841, §§3–4",Objetivo e tarefa de consultar descrição de serviço para recuperar recursos são explícitos.
+SM3a4981902e47f4d2fc372677,QA2,Completo,"pp. 841–843, §§5 e Tabela 1",Caracteriza a origem textual e os resultados identificados por código e descrição.
+SM3a4981902e47f4d2fc372677,QA3,Completo,"pp. 841–843, §§4–5 e Figuras 2–5","Explicita vetorização, busca, ordenação e validação."
+SM3a4981902e47f4d2fc372677,QA4,Completo,"pp. 841–844, §5 e Tabela 2","Especifica edição da base, amostras de serviços e tamanho dos recortes de recursos."
+SM3a4981902e47f4d2fc372677,QA5,Parcial,"pp. 843–845, §§5–6",Definição top-1 e verificação humana estão descritas. Protocolo de decisão e quantidade de avaliadores são insuficientes.
+SM3a4981902e47f4d2fc372677,QA6,Parcial,"p. 845, Tabela 4 e §7","A tabela traz resultados por recorte, mas a amostra de concreto tem totais incompatíveis com o número de consultas. O percentual condicionado não tem denominador inequívoco."
+SM3a4981902e47f4d2fc372677,QA7,Completo,"pp. 844–845, §§6–7","Explicita riscos de descrições heterogêneas, ausência de recursos e necessidade de intervenção humana."
+SM40a7de360db519390c0dfd21,QA1,Completo,"HTML §§3.2–3.5, Equações 1–9 e Figs. 2–8",Delimita explicitamente a seleção de uma linha ou abstenção antes da síntese monetária.
+SM40a7de360db519390c0dfd21,QA2,Completo,"HTML §§3.2–3.5, Equações 1–9 e Figs. 2–8","Caracteriza campos IFC, papel do texto padronizado, pistas VLM e dados do registro unitário."
+SM40a7de360db519390c0dfd21,QA3,Completo,"HTML §§3.2–3.5, Equações 1–9 e Figs. 2–8; HTML §4.2","Formula recuperação, filtros, escores, limiares, reranqueamento e política alternativa."
+SM40a7de360db519390c0dfd21,QA4,Completo,"HTML §§4–6, Tabelas 1–9 e Figs. 9–17","Caracteriza caso, modelo, catálogo e quatro diagnósticos, embora não quantifique o conjunto interno da figura de ablação."
+SM40a7de360db519390c0dfd21,QA5,Parcial,"HTML §§4–6, Tabelas 1–9 e Figs. 9–17","Documenta casos e comparação de variantes, sem critério independente validado em nível de item nem denom. da ablação."
+SM40a7de360db519390c0dfd21,QA6,Parcial,"HTML §§4–6, Tabelas 1–9 e Figs. 9–17",Resultados monetários e cobertura estão nas tabelas e figuras. A descrição generaliza cobertura das variantes e a ablação não informa o total de registros.
+SM40a7de360db519390c0dfd21,QA7,Completo,HTML §6,Expõe escopo de um modelo/catálogo e falta de validação de vínculo com referência adjudicada.
+SM42685947b195310d1c4a021b,QA1,Completo,§§3.1–3.3,A consulta a preço pressupõe seleção de linha e especificação correspondentes.
+SM42685947b195310d1c4a021b,QA2,Completo,§§3.1 e 4.1–4.2,"Caracteriza aviso, objeto, esquema e origem da linha unitária."
+SM42685947b195310d1c4a021b,QA3,Completo,§§3.2–3.3 e §4.2,"Informa recuperação exata e difusa, ordenação, modelo e desambiguação."
+SM42685947b195310d1c4a021b,QA4,Completo,§4.1,"Avisos, base, escala, origem e pré-processamento identificados."
+SM42685947b195310d1c4a021b,QA5,Completo,§§4.3–4.4,"Identifica configurações e regra de concordância com liquidação, com taxas condicionais claras na comparação principal."
+SM42685947b195310d1c4a021b,QA6,Completo,"§§4.3–4.4, Tabela 1","Tamanhos, taxas, resultados externos e causas de erro reportados."
+SM42685947b195310d1c4a021b,QA7,Completo,§§5.2 e 6,"Aponta dependência da base, formato/qualidade dos dados e validade externa."
+SM4d0d0b35dec7fc4d0452b250,QA1,Completo,§III e Fig. 4,A associação codificada é distinguível da desagregação e da síntese.
+SM4d0d0b35dec7fc4d0452b250,QA2,Completo,§V-A e Fig. 4,"Indica fontes, tipos de obra, esquema de itens e código exemplo."
+SM4d0d0b35dec7fc4d0452b250,QA3,Completo,§§III–IV,"Etapas, modelo, mecanismo de recuperação, limiares e exceções documentados."
+SM4d0d0b35dec7fc4d0452b250,QA4,Completo,§V-A Tab. 1,"Origem, volumes e disciplinas do corpus caracterizados."
+SM4d0d0b35dec7fc4d0452b250,QA5,Parcial,"§V-A, Eqs. 5–9",Validação por especialista e fórmulas relatadas; procedimento e composição do teste insuficientes para reproduzir.
+SM4d0d0b35dec7fc4d0452b250,QA6,Parcial,"PDF §V, p. 103, Eqs. 5–9 e Tabelas 2–3","Os resultados estão separados por métrica e configuração, mas faltam n por partição e agregação e a Tabela 3 equipara redução de taxa de intervenção a economia de tempo sem medida temporal."
+SM4d0d0b35dec7fc4d0452b250,QA7,Completo,§V-B e §VI,"Reconhece termos raros, latência, exigências de GPU e integração."
+SM57743cdc228d5ac80c216168,QA1,Completo,"§§3.5 e 4.4, pp. 19–23 e 34–41",O problema de estruturar serviços e identificar composições para orçamentos está delimitado.
+SM57743cdc228d5ac80c216168,QA2,Completo,"§3.5, pp. 20–22; Apêndices A e C, pp. 57 e 61","O artigo caracteriza briefing, banco, saída e a discrepância entre a carga e o SINAPI oficial."
+SM57743cdc228d5ac80c216168,QA3,Parcial,"pp. 17–18, §3.4; pp. 20–23, §3.5 e Figura 1; p. 57, Apêndice A; pp. 58–59, Apêndice B, trechos 1–2.","O relato explica como o banco com código, descrição, unidade e preço é inserido no prompt, como Claude produz o JSON e como o programa recalcula totais. A execução avaliada com claude-sonnet-4-6 usou 4.096 tokens, enquanto o código final apresenta 16.000. O prompt integral do Apêndice A é identificado como o da versão final. Sem a configuração completa do prompt efetivamente usado no piloto, não se pode determinar se suas instruções de seleção eram idênticas. O parser descrito verifica a estrutura e recalcula valores, sem demonstrar conferência do vínculo de cada código com a composição."
+SM57743cdc228d5ac80c216168,QA4,Completo,"§3.6, pp. 23–25; §4.5, p. 42; Apêndice C, pp. 61–62","O piloto, o briefing, a proposta, os agrupamentos e as quantidades de instâncias são caracterizados."
+SM57743cdc228d5ac80c216168,QA5,Completo,"pp. 23–25, §3.6; pp. 42–46, §4.5; pp. 61–62, Apêndice C.","O protocolo distingue a demonstração funcional da avaliação de um orçamento-piloto. Identifica a proposta comercial do próprio autor, a execução única, o briefing sem preços, o avaliador único e o agrupamento das 12 unidades. Define desvio, MAPE, WAPE, cobertura de escopo, consistência aritmética e origem dos preços. Esse detalhamento permite interpretar a comparação financeira e de cobertura que o TCC executou. A correção individual dos códigos não foi um desfecho avaliado por esse desenho."
+SM57743cdc228d5ac80c216168,QA6,Completo,"pp. 42–46, §4.5, Tabelas 4–5; p. 62, Tabela 6 do Apêndice C.","O trabalho apresenta valores de referência, valores gerados, desvio total, erros por unidade e por etapa e 12/12 unidades com item correspondente. A Tabela 6 explicita os agrupamentos, e a discussão distingue cobertura do briefing, correspondência técnica, origem do preço e rastreabilidade. O exemplo do código 88497 evidencia essa distinção: foi usado com dois preços e sua descrição no cadastro diverge da oficial. Cobertura de escopo e parcela de custos com código permitem interpretar os desfechos avaliados, mas não são taxas de acerto de associação."
+SM57743cdc228d5ac80c216168,QA7,Completo,"§4.5, pp. 44–46; Considerações finais, pp. 47–49","O autor explicita limitações de escopo, base de custos, códigos, variabilidade e avaliação."
+SM65cd4fca77e110c3397789d2,QA1,Completo,§§3.2.2–3.2.4,Distingue associação à composição preexistente e inventário posterior.
+SM65cd4fca77e110c3397789d2,QA2,Completo,§3.2; Tabelas 1–2 e 4,Caracteriza epígrafe espanhola e identidade do elemento/código.
+SM65cd4fca77e110c3397789d2,QA3,Completo,§3.2.3,"Detalha criação de vetores, filtro de categoria e maximização."
+SM65cd4fca77e110c3397789d2,QA4,Completo,"§4, Tabelas 3 e 6","Caso, fonte e número de observações/itens caracterizados."
+SM65cd4fca77e110c3397789d2,QA5,Parcial,"§4, Tabela 3",Explica medida interna e referência BC3 de quantidades. Validação de identidade de item não descrita.
+SM65cd4fca77e110c3397789d2,QA6,Completo,"§4, Tabelas 3–7","Cossenos, códigos e avaliação posterior de quantitativos estão explicitados."
+SM65cd4fca77e110c3397789d2,QA7,Completo,§§5–6,Expõe dependência de terminologia comum e dificuldades de generalização.
+SM7225429c15c91f5ba02ac134,QA1,Completo,"PDF p. 1, resumo e introdução; pp. 4–5, §4",Identifica o objetivo de ligar IFC a itens de custo e a motivação da tarefa.
+SM7225429c15c91f5ba02ac134,QA2,Completo,"PDF pp. 5–6, §§5.1–5.2, Tabelas 1–3; p. 9, Figura 4","As entradas textuais e complementares estão exemplificadas, e a saída identifica registros no catálogo regional com campos de custos."
+SM7225429c15c91f5ba02ac134,QA3,Completo,"PDF pp. 4–5, §4 e Figura 2; pp. 7–9, §§5.3–5.4, Figuras 3–4","A composição do prompt, modelo e papéis da extração por regex e da consulta SQL são demonstrados com uma passagem de ponta a ponta."
+SM7225429c15c91f5ba02ac134,QA4,Completo,"PDF pp. 5–7, §§5.1–5.2 e Tabelas 1–3; PDF p. 9, Figura 4","A demonstração identifica seis paredes Revit/IFC e informa para cada uma o tipo de objeto, função portante, largura e material. Descreve a origem oficial lombarda das linhas de preço, explicita os campos do banco e exibe uma entrada retornada. A edição e o tamanho total do catálogo permanecem lacunas bibliográficas da base e não impedem caracterizar os seis casos demonstrados."
+SM7225429c15c91f5ba02ac134,QA5,Parcial,"PDF p. 5, §5; p. 7, §§5.4 e 6; p. 9, Figura 4",Demonstra como se executa a consulta e o que ela retorna em um caso. Não descreve regra independente de validação dos vínculos nem o procedimento de verificação dos outros casos.
+SM7225429c15c91f5ba02ac134,QA6,Parcial,"PDF pp. 7–9, §6 e Figura 4","Há afirmação global de sucesso e um exemplo ilustrado, sem resultados por parede. A discordância entre a largura consultada e a espessura escrita da linha exibida limita a confirmação material do resultado."
+SM7225429c15c91f5ba02ac134,QA7,Completo,"PDF pp. 3–4, §3; pp. 7–8, §6","Os autores explicitam a necessidade de estruturar a base, a complexidade do prompt e o alcance limitado da demonstração."
+SM7be7a7c316d808293b02fae6,QA1,Completo,"Method, Steps 1–3",Define associação automática como etapa da estimativa.
+SM7be7a7c316d808293b02fae6,QA2,Completo,Figs. 2–4,"Explicita camadas IFC, atributos e objeto de preço unitário."
+SM7be7a7c316d808293b02fae6,QA3,Completo,"Method, Steps 1–3; Fig. 3","Detalha catálogo, nome, parâmetros e exceções."
+SM7be7a7c316d808293b02fae6,QA4,Completo,"Experimental Results, Steps 3–4","Caracteriza o caso de madeira, LOD e fontes de preço do comparador."
+SM7be7a7c316d808293b02fae6,QA5,Parcial,"Step 4, p. 7",Há comparador e duas dimensões; procedimentos para cálculo da diferença e controle de fontes não são detalhados.
+SM7be7a7c316d808293b02fae6,QA6,Completo,"Step 4, p. 7; Fig. 5",Relata resultado da avaliação de custo e mudanças na operação manual.
+SM7be7a7c316d808293b02fae6,QA7,Completo,"Conclusions, p. 8; Step 4, p. 7",Discute transferibilidade das cadeias de busca e distinção das fontes de preço.
+SM911f93632d2e6ea964c54cee,QA1,Completo,"Habitat International, §§3.2.1–3.2.3, Figura 3",A relação entre QTO e item BCI é declarada explicitamente.
+SM911f93632d2e6ea964c54cee,QA2,Completo,"Habitat International, §§3.2.1–3.2.3, Figura 3; Habitat International, §§4 e 5.1, Figura 8","Entradas textuais, classificação, referência de preços e saídas por linha são caracterizadas."
+SM911f93632d2e6ea964c54cee,QA3,Parcial,"Habitat International, §§3.2.1–3.2.3, Figura 3","Explica o fluxo de similaridade, normalização e voto. A configuração de desempate e o cálculo fino de escores estão menos detalhados neste relatório."
+SM911f93632d2e6ea964c54cee,QA4,Completo,"Habitat International, §5.1, Figura 8","Identifica BoQ de referência, CostX/ASMM, referência BCI de Melbourne, 592 itens e retenção de 19 das 34 classes. O conjunto de avaliação está caracterizado."
+SM911f93632d2e6ea964c54cee,QA5,Parcial,"Habitat International, §§4 e 5.1, Figura 8","O BoQ de referência e a comparação por concordância são identificados. O relatório não detalha procedimentos do nível de item, desempates ou separação entre ajustes e teste."
+SM911f93632d2e6ea964c54cee,QA6,Parcial,"Habitat International, §§4 e 5.1, Figura 8","O gráfico por classe é legível, mas o relatório não fornece um percentual geral exato para a associação. O valor de reconstrução e a avaliação de mercado constituem resultados diferentes."
+SM911f93632d2e6ea964c54cee,QA7,Completo,"Habitat International, §6.3, limitações e pesquisa futura",Explicita restrições da amostra e da extensão a outras condições.
+SMc09568b33def33f4b85b543d,QA1,Completo,"PDF pp. 4–6, Pay Item Analysis, Figs. 2–3",Define a harmonização dos registros individuais no fluxo do HCCI.
+SMc09568b33def33f4b85b543d,QA2,Completo,"PDF pp. 4–6, Pay Item Analysis, Figs. 2–3","Descreve as representações em duas edições, as grandezas normalizadas e o registro de saída."
+SMc09568b33def33f4b85b543d,QA3,Completo,"PDF pp. 4–6, Pay Item Analysis, Figs. 2–3",A Fig. 3 documenta a sequência determinística e os critérios de aceitação.
+SMc09568b33def33f4b85b543d,QA4,Completo,"PDF pp. 8–12, Results e Discussion, Tabela 4/Fig. 10","Fornece parceiro, período, tipo de contrato, linhas de dados e tamanhos de catálogos."
+SMc09568b33def33f4b85b543d,QA5,Parcial,"PDF pp. 4–6, Pay Item Analysis, Figs. 2–3; PDF pp. 8–12, Results e Discussion, Tabela 4/Fig. 10",O procedimento de comparação de índices é explícito; falta uma avaliação de acerto dos pares.
+SMc09568b33def33f4b85b543d,QA6,Completo,"PDF pp. 8–12, Results e Discussion, Tabela 4/Fig. 10",Relata contagens da harmonização e diferenças de índices com bases interpretáveis.
+SMc09568b33def33f4b85b543d,QA7,Parcial,"PDF pp. 11–13, Discussion e Conclusions","Expõe restrições da cobertura nos índices regionais, mas não delimita amplamente os efeitos das regras na avaliação do vínculo."
+SMc7bea6099a737c87ffbf28e9,QA1,Completo,§§1 e 3.2.3,A tarefa de vincular componentes BIM a registros de custos é explícita.
+SMc7bea6099a737c87ffbf28e9,QA2,Completo,§§3.2.1–3.2.3 e 4.2.2–4.2.3,"Atributos BIM, categorias da tabela e linha resultante são identificáveis."
+SMc7bea6099a737c87ffbf28e9,QA3,Completo,"§3.2.3, Eq. 1, Tabela 3 e §4.2.3","O fluxo torna compreensíveis a busca, os filtros, a pontuação, o desempate e a abstenção."
+SMc7bea6099a737c87ffbf28e9,QA4,Completo,§§4.1 e 4.2.2–4.2.3,"Há tipo de projeto, componentes, unidade de associação e tamanho do catálogo."
+SMc7bea6099a737c87ffbf28e9,QA5,Parcial,§§3.2–3.3 e 5.3,"O especialista verifica adequação, mas não se documenta a validação técnica de cada linha com uma referência verificável, em especial ante diferenças entre especificação e seleção."
+SMc7bea6099a737c87ffbf28e9,QA6,Parcial,"§§3.3, 4.1, 4.2.3–4.2.4 e 5.1–5.4","Resultado por três tipos com ambiguidades em amperagem e polos. Os totais, regimes de indiretos e percentuais resumidos de orçamento/tempo não se conciliam pelas informações publicadas."
+SMc7bea6099a737c87ffbf28e9,QA7,Completo,§§5.4 e 6,Escopo de um projeto e limitações geométricas e de generalização são declarados.
+SMcccd18bd0d9eb57b48af71a5,QA1,Completo,"PDF §§3.1–3.7, pp. 7–11; Figs. 1–5; Tabelas 1–2",Define a correspondência de itens como operação anterior à comparação de preços.
+SMcccd18bd0d9eb57b48af71a5,QA2,Completo,"PDF §§3.1–3.7, pp. 7–11; Figs. 1–5; Tabelas 1–2","Identifica as linhas de entrada, termos e base de itens disponíveis para consulta."
+SMcccd18bd0d9eb57b48af71a5,QA3,Completo,"PDF §§3.1–3.7, pp. 7–11; Figs. 1–5; Tabelas 1–2","Explica a consulta, o ranking, a regra de aceitação e a abstenção na importação."
+SMcccd18bd0d9eb57b48af71a5,QA4,Parcial,"PDF §§3.7 e 4.1–4.2, pp. 11–13; Figs. 7–13","Conta as consultas por base, com variação de tamanho, mas não caracteriza precisamente sua procedência nem a anotação de relevância."
+SMcccd18bd0d9eb57b48af71a5,QA5,Parcial,"PDF §§3.7 e 4.1–4.2, pp. 11–13; Figs. 7–13","Explica NDCG, k e os quatro modelos, mas a origem do ranking ideal e os graus de relevância não estão determinados."
+SMcccd18bd0d9eb57b48af71a5,QA6,Parcial,"PDF §§3.7 e 4.1–4.2, pp. 11–13; Figs. 7–13","As curvas permitem comparar modelos por base e k, embora não tragam tabelas, agregação precisa ou resultado de acerto do vínculo automático."
+SMcccd18bd0d9eb57b48af71a5,QA7,Parcial,"PDF §§3.1 e 5, pp. 7, 13",Registra desafios de texto e sugere melhoria. A apresentação não delimita a validade da comparação de relevância.
+SMcffc9422eb7022b2d32873ff,QA1,Completo,"PDF pp. 6–10, Automated quantity take-off, Figs. 4–6 e Tabelas 3–4",Delimita a associação operacional entre modelos proprietários e a base de tarefas de obra.
+SMcffc9422eb7022b2d32873ff,QA2,Completo,"PDF pp. 6–10, Automated quantity take-off, Figs. 4–6 e Tabelas 3–4",Expõe propriedades que determinam a associação e exemplos de código individual de trabalho.
+SMcffc9422eb7022b2d32873ff,QA3,Completo,"PDF pp. 6–10, Automated quantity take-off, Figs. 4–6 e Tabelas 3–4","Documenta seis etapas e os filtros e ferramentas usados, com evidências do caminho até a base ISY."
+SMcffc9422eb7022b2d32873ff,QA4,Completo,"PDF pp. 3–5, 9–12, Methodology, Findings, Experiences; Tabelas 1–4","Descreve as fontes do caso, modelos, itens de BoQ e observação e entrevistas."
+SMcffc9422eb7022b2d32873ff,QA5,Completo,"PDF pp. 3–5, 9–12, Methodology, Findings, Experiences; Tabelas 1–4","Explica o desenho de pesquisa-ação, a análise descritiva e as unidades de reúso e transferência."
+SMcffc9422eb7022b2d32873ff,QA6,Completo,"PDF pp. 3–5, 9–12, Methodology, Findings, Experiences; Tabelas 1–4",Tabelas distinguem contagens de criação manual e automatizada; ausência de medição de acerto é clara no desenho.
+SMcffc9422eb7022b2d32873ff,QA7,Completo,PDF pp. 4 e 10–12,"Explicita os limites de contexto, granularidade, disponibilidade, transferência e avaliação."
+SMdbc883e1d62fee51d6e27e20,QA1,Completo,"IJCM, pp. 1512–1516, método e Figuras 1–5",A relação entre QTO e item BCI é declarada explicitamente.
+SMdbc883e1d62fee51d6e27e20,QA2,Completo,"IJCM, pp. 1512–1516, método e Figuras 1–5; IJCM, pp. 1516–1520, Tabelas 1–3 e Figura 6","Entradas textuais, classificação, referência de preços e saídas por linha são caracterizadas."
+SMdbc883e1d62fee51d6e27e20,QA3,Completo,"IJCM, pp. 1512–1516, método e Figuras 1–5","Descreve a normalização, os embeddings, a sobreposição de termos, as hipóteses por modelo e a decisão final."
+SMdbc883e1d62fee51d6e27e20,QA4,Completo,"IJCM, pp. 1516–1518, Tabela 1","Origem e seleção das 592 linhas de avaliação, por 19 classes com contagem individual; edifício residencial, CostX/ASMM e edição do BCI identificados."
+SMdbc883e1d62fee51d6e27e20,QA5,Parcial,"IJCM, pp. 1516–1520, Tabelas 1–3 e Figura 6",A comparação com o BoQ e o comparador entre modelos são definidos. A publicação não esclarece de modo suficiente a separação entre a referência usada na ponderação e a avaliação de concordância.
+SMdbc883e1d62fee51d6e27e20,QA6,Completo,"IJCM, pp. 1516–1520, Tabelas 1–3 e Figura 6","A concordância geral, as 592 unidades e as taxas por classificação permitem interpretar o resultado. A Tabela 2 identifica separadamente a diferença de custo."
+SMdbc883e1d62fee51d6e27e20,QA7,Completo,"IJCM, pp. 1521–1523, Study limitations e Future work",Explicita restrições da amostra e da extensão a outras condições.
+SMe7936c80116694bd3f29eb40,QA1,Completo,"PDF §3.2–3.3, pp. 3–5",Apresenta a resolução de item SINAPI individual como tarefa principal.
+SMe7936c80116694bd3f29eb40,QA2,Completo,"PDF §3.2–3.3, pp. 3–5",Descreve os campos textuais e a base de serviços com possibilidades de vínculo.
+SMe7936c80116694bd3f29eb40,QA3,Completo,"PDF §3.2–3.3, pp. 3–5; PDF §§4.1–4.4, pp. 5–8","Os estágios, a recuperação híbrida do comparador e os limites operacionais estão explicitados."
+SMe7936c80116694bd3f29eb40,QA4,Completo,"PDF §§4.1–4.4, pp. 5–8","Identifica fontes e subconjuntos, filtro de escopo e contagens das unidades."
+SMe7936c80116694bd3f29eb40,QA5,Completo,"PDF §§4.1–4.4, pp. 5–8","Descreve a referência manual, os critérios por estágio e o desenho comparativo."
+SMe7936c80116694bd3f29eb40,QA6,Completo,"PDF §§5.1–5.4, Tabelas 1–3","Separa resultados finais, etapas intermediárias e consumo por configuração."
+SMe7936c80116694bd3f29eb40,QA7,Completo,"PDF §5.4, pp. 10–11","Explicita escopo, validade, completude do grafo e comportamento do LLM."
+SMfad41893a3c97bc9cb1863c3,QA1,Completo,"PDF p. 1, Introduction e Fuzzy String Matching",A necessidade de identificar códigos em histórico operacional é explícita.
+SMfad41893a3c97bc9cb1863c3,QA2,Completo,"PDF pp. 1–2, Dataset e Figura 1","Define consulta em texto, atividades com códigos e saída de confirmação."
+SMfad41893a3c97bc9cb1863c3,QA3,Parcial,"PDF p. 1, Fuzzy String Matching e p. 2, Figura 1","Descreve a cadeia e a regra qualitativa, mas omite função detalhada, limiar e tamanho da lista."
+SMfad41893a3c97bc9cb1863c3,QA4,Parcial,"PDF pp. 1–2, Dataset e Experimental Evaluation",Origem e tamanho do histórico são fornecidos. As 50 consultas não são discriminadas por estrato nem disponibilizadas.
+SMfad41893a3c97bc9cb1863c3,QA5,Parcial,"PDF p. 2, Experimental Evaluation","Há quatro critérios, mas não se descreve como o código correto ou outras referências foram estabelecidos."
+SMfad41893a3c97bc9cb1863c3,QA6,Parcial,"PDF p. 2, Tabela 1 e conclusão",Os resultados 48/50 e 93% divergem. A comparação com baseline é qualitativa.
+SMfad41893a3c97bc9cb1863c3,QA7,Completo,"PDF p. 2, Discussion e Conclusion","Explicita casos de abreviação, possíveis ganhos de sinônimos e agenda de validação."

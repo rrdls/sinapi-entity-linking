@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESTRUTURA-E-TRAMA-PARA-COBERTURA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESTRUTURA_E_TRAMA_PARA_COBERTURA",
+  "classes": [
+    "COBE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_FABRICACAO_E_INSTALACAO_DE_PONTALETES",
+      "normalized_component_label": "FABRICAÇÃO E INSTALAÇÃO DE PONTALETES",
+      "classes": [
+        "COBE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURA_E_TRAMA_PARA_COBERTURA/FABRICACAO_E_INSTALACAO_DE_PONTALETES",
+          "component_label": "FABRICAÇÃO E INSTALAÇÃO DE PONTALETES",
+          "service_count": 21
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FABRICACAO_E_INSTALACAO_DE_TESOURAS",
+      "normalized_component_label": "FABRICAÇÃO E INSTALAÇÃO DE TESOURAS",
+      "classes": [
+        "COBE"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A unidade de medição não altera a família técnica.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURA_E_TRAMA_PARA_COBERTURA/FABRICACAO_E_INSTALACAO_DE_TESOURAS_POR_KG",
+          "component_label": "FABRICAÇÃO E INSTALAÇÃO DE TESOURAS POR KG",
+          "service_count": 2
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURA_E_TRAMA_PARA_COBERTURA/FABRICACAO_E_INSTALACAO_DE_TESOURAS_POR_UN",
+          "component_label": "FABRICAÇÃO E INSTALAÇÃO DE TESOURAS POR UN",
+          "service_count": 60
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_TESOURAS",
+      "normalized_component_label": "INSTALAÇÃO DE TESOURAS",
+      "classes": [
+        "COBE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURA_E_TRAMA_PARA_COBERTURA/INSTALACAO_DE_TESOURAS",
+          "component_label": "INSTALAÇÃO DE TESOURAS",
+          "service_count": 11
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RETIRADA_E_RECOLOCACAO",
+      "normalized_component_label": "RETIRADA E RECOLOCAÇÃO",
+      "classes": [
+        "COBE"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Correção de erro ortográfico.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURA_E_TRAMA_PARA_COBERTURA/RETIRADA_E_RECOLOCACAO",
+          "component_label": "RETIRADA E RECOLOCAÇÃO",
+          "service_count": 7
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURA_E_TRAMA_PARA_COBERTURA/RETRADA_E_RECOLOCACAO",
+          "component_label": "RETRADA E RECOLOCAÇÃO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TRAMA",
+      "normalized_component_label": "TRAMA",
+      "classes": [
+        "COBE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURA_E_TRAMA_PARA_COBERTURA/TRAMA",
+          "component_label": "TRAMA",
+          "service_count": 19
+        }
+      ]
+    }
+  ]
+}

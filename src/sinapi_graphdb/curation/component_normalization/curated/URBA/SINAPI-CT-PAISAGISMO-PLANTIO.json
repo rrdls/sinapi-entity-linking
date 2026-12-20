@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PAISAGISMO-PLANTIO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PAISAGISMO_PLANTIO",
+  "classes": [
+    "URBA"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PLANTIO_DE_ARBUSTO_OU_CERCA_VIVA",
+      "normalized_component_label": "PLANTIO DE ARBUSTO OU CERCA VIVA",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAISAGISMO_PLANTIO/PLANTIO_DE_ARBUSTO_OU_CERCA_VIVA",
+          "component_label": "PLANTIO DE ARBUSTO OU CERCA VIVA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLANTIO_DE_ESPECIE_VEGETAL",
+      "normalized_component_label": "PLANTIO DE ESPÉCIE VEGETAL",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAISAGISMO_PLANTIO/PLANTIO_DE_ESPECIE_VEGETAL",
+          "component_label": "PLANTIO DE ESPÉCIE VEGETAL",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLANTIO_DE_FORRACAO",
+      "normalized_component_label": "PLANTIO DE FORRAÇÃO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAISAGISMO_PLANTIO/PLANTIO_DE_FORRACAO",
+          "component_label": "PLANTIO DE FORRAÇÃO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLANTIO_DE_GRAMA",
+      "normalized_component_label": "PLANTIO DE GRAMA",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAISAGISMO_PLANTIO/PLANTIO_DE_GRAMA",
+          "component_label": "PLANTIO DE GRAMA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLANTIO_DE_PALMEIRA",
+      "normalized_component_label": "PLANTIO DE PALMEIRA",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAISAGISMO_PLANTIO/PLANTIO_DE_PALMEIRA",
+          "component_label": "PLANTIO DE PALMEIRA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLANTIO_DE_ARVORE_FRUTIFERA",
+      "normalized_component_label": "PLANTIO DE ÁRVORE FRUTÍFERA",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAISAGISMO_PLANTIO/PLANTIO_DE_ARVORE_FRUTIFERA",
+          "component_label": "PLANTIO DE ÁRVORE FRUTÍFERA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLANTIO_DE_ARVORE_ORNAMENTAL",
+      "normalized_component_label": "PLANTIO DE ÁRVORE ORNAMENTAL",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAISAGISMO_PLANTIO/PLANTIO_DE_ARVORE_ORNAMENTAL",
+          "component_label": "PLANTIO DE ÁRVORE ORNAMENTAL",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PREPARO_DO_SOLO",
+      "normalized_component_label": "PREPARO DO SOLO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAISAGISMO_PLANTIO/PREPARO_DO_SOLO",
+          "component_label": "PREPARO DO SOLO",
+          "service_count": 4
+        }
+      ]
+    }
+  ]
+}

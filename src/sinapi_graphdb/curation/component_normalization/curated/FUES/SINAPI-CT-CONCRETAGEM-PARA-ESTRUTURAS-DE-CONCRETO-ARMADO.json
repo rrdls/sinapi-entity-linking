@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-CONCRETAGEM-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_CONCRETAGEM_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETAGEM_DE_ESTRUTURAS_DIVERSAS",
+      "normalized_component_label": "CONCRETAGEM DE ESTRUTURAS DIVERSAS",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONCRETAGEM_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/CONCRETAGEM_DE_ESTRUTURAS_DIVERSAS",
+          "component_label": "CONCRETAGEM DE ESTRUTURAS DIVERSAS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETAGEM_DE_PILARES",
+      "normalized_component_label": "CONCRETAGEM DE PILARES",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONCRETAGEM_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/CONCRETAGEM_DE_PILARES",
+          "component_label": "CONCRETAGEM DE PILARES",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETAGEM_DE_VIGAS_E_LAJES",
+      "normalized_component_label": "CONCRETAGEM DE VIGAS E LAJES",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONCRETAGEM_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/CONCRETAGEM_DE_VIGAS_E_LAJES",
+          "component_label": "CONCRETAGEM DE VIGAS E LAJES",
+          "service_count": 10
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_LANCAMENTO_COM_USO_DE_BALDES_ADENSAMENTO_E_ACABAMENTO_DE_CONCRETO_EM_ESTRUTURAS",
+      "normalized_component_label": "LANÇAMENTO COM USO DE BALDES, ADENSAMENTO E ACABAMENTO DE CONCRETO EM ESTRUTURAS.",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONCRETAGEM_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/LANCAMENTO_COM_USO_DE_BALDES_ADENSAMENTO_E_ACABAMENTO_DE_CONCRETO_EM_ESTRUTURAS",
+          "component_label": "LANÇAMENTO COM USO DE BALDES, ADENSAMENTO E ACABAMENTO DE CONCRETO EM ESTRUTURAS.",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_LANCAMENTO_COM_USO_DE_BOMBA_ADENSAMENTO_E_ACABAMENTO_DE_CONCRETO_EM_ESTRUTURAS",
+      "normalized_component_label": "LANÇAMENTO COM USO DE BOMBA, ADENSAMENTO E ACABAMENTO DE CONCRETO EM ESTRUTURAS.",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CONCRETAGEM_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/LANCAMENTO_COM_USO_DE_BOMBA_ADENSAMENTO_E_ACABAMENTO_DE_CONCRETO_EM_ESTRUTURAS",
+          "component_label": "LANÇAMENTO COM USO DE BOMBA, ADENSAMENTO E ACABAMENTO DE CONCRETO EM ESTRUTURAS.",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-DRENOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_DRENOS",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_DRENO",
+      "normalized_component_label": "EXECUÇÃO DE DRENO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/EXECUCAO_DE_DRENO",
+          "component_label": "EXECUÇÃO DE DRENO",
+          "service_count": 15
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_DRENO_BARBACA",
+      "normalized_component_label": "EXECUÇÃO DE DRENO BARBACA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/EXECUCAO_DE_DRENO_BARBACA",
+          "component_label": "EXECUÇÃO DE DRENO BARBACA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_DRENO_ESPINHA_DE_PEIXE",
+      "normalized_component_label": "EXECUÇÃO DE DRENO ESPINHA DE PEIXE",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/EXECUCAO_DE_DRENO_ESPINHA_DE_PEIXE",
+          "component_label": "EXECUÇÃO DE DRENO ESPINHA DE PEIXE",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_DRENO_NO_PE_DO_MURO",
+      "normalized_component_label": "EXECUÇÃO DE DRENO NO PE DO MURO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/EXECUCAO_DE_DRENO_NO_PE_DO_MURO",
+          "component_label": "EXECUÇÃO DE DRENO NO PE DO MURO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_DRENO_PROFUNDO",
+      "normalized_component_label": "EXECUÇÃO DE DRENO PROFUNDO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/EXECUCAO_DE_DRENO_PROFUNDO",
+          "component_label": "EXECUÇÃO DE DRENO PROFUNDO",
+          "service_count": 14
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_DE_DRENO_SUBSUPERFICIAL",
+      "normalized_component_label": "EXECUÇÃO DE DRENO SUBSUPERFICIAL",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/EXECUCAO_DE_DRENO_SUBSUPERFICIAL",
+          "component_label": "EXECUÇÃO DE DRENO SUBSUPERFICIAL",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_GEOCOMPOSTO_EM_MURO_DE_CONTENCAO_EXCLUSIVE_DRENO_NO_PE_DO_MURO",
+      "normalized_component_label": "INSTALAÇÃO DE GEOCOMPOSTO EM MURO DE CONTENÇÃO - EXCLUSIVE DRENO NO PÉ DO MURO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/INSTALACAO_DE_GEOCOMPOSTO_EM_MURO_DE_CONTENCAO_EXCLUSIVE_DRENO_NO_PE_DO_MURO",
+          "component_label": "INSTALAÇÃO DE GEOCOMPOSTO EM MURO DE CONTENÇÃO - EXCLUSIVE DRENO NO PÉ DO MURO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MATERIAL_DRENANTE",
+      "normalized_component_label": "MATERIAL DRENANTE",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "Família técnica válida no caderno de drenos.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DRENOS/MATERIAL_DRENANTE",
+          "component_label": "MATERIAL DRENANTE",
+          "service_count": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PASSEIOS-DE-CONCRETO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PASSEIOS_DE_CONCRETO",
+  "classes": [
+    "PISO"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PASSEIO_CALCADA_CONVENCIONAL",
+      "normalized_component_label": "PASSEIO (CALÇADA) - CONVENCIONAL",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PASSEIOS_DE_CONCRETO/PASSEIO_CALCADA_CONVENCIONAL",
+          "component_label": "PASSEIO (CALÇADA) - CONVENCIONAL",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PASSEIO_CALCADA_ESTAMPADO",
+      "normalized_component_label": "PASSEIO (CALÇADA) - ESTAMPADO",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PASSEIOS_DE_CONCRETO/PASSEIO_CALCADA_ESTAMPADO",
+          "component_label": "PASSEIO (CALÇADA) - ESTAMPADO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PASSEIO_CALCADA_PLACAS_DE_CONCRETO_PRE_FABRICADAS",
+      "normalized_component_label": "PASSEIO (CALÇADA) – PLACAS DE CONCRETO PRÉ-FABRICADAS",
+      "classes": [
+        "PISO"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PASSEIOS_DE_CONCRETO/PASSEIO_CALCADA_PLACAS_DE_CONCRETO_PRE_FABRICADAS",
+          "component_label": "PASSEIO (CALÇADA) – PLACAS DE CONCRETO PRÉ-FABRICADAS",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

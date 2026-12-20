@@ -1,0 +1,642 @@
+{
+  "conferencia": {
+    "responsavel": "Pesquisador responsável pelo mapeamento",
+    "situacao": "Concluída e aprovada pelo pesquisador",
+    "escopo": [
+      "Informações bibliográficas",
+      "Análises",
+      "Resultados",
+      "Decisões metodológicas"
+    ]
+  },
+  "publications": [
+    {
+      "report_id": "SM006dda1df15672851933a381",
+      "source_sha256": "5a091f9bd146b177d57f7348ae72b3d4d7725fd4e661d07422a108e72ced387c",
+      "title": "A knowledge graph framework for consistency checking across cost, scheduling, and resource domains in construction projects with LLM-supported semantic linking",
+      "authors": [
+        "Jacopo Cassandro",
+        "Philipp Hagedorn",
+        "Katharina Sigalov",
+        "Claudio Mirarchi",
+        "Alberto Pavan",
+        "Markus König"
+      ],
+      "year": 2026,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Journal of Information Technology in Construction",
+      "doi_or_url": "10.36680/j.itcon.2026.063",
+      "sources": [
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1 e cabeçalho do ITcon, v. 31, pp. 1587–1623. O cabeçalho informa dezembro de 2026. A data on-line de 8 de dezembro está no depósito Crossref do DOI.",
+        "first_eligible_publication_date": "2026-12-08",
+        "body_language": "PDF §1 e prosa de §§2–3 em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://www.itcon.org/paper/2026/63",
+          "https://api.crossref.org/works/10.36680/j.itcon.2026.063"
+        ]
+      }
+    },
+    {
+      "report_id": "SM0111c31ae6acb3c832f29eb2",
+      "source_sha256": "260a67d5d0edd8cb4a5eb25ff74f1a57e41fd5cc153b42da1c5378a088aa386b",
+      "title": "Advanced CBS (Cost Breakdown Structure) Code Search Technology Applying NLP (Natural Language Processing) of Artificial Intelligence",
+      "authors": [
+        "HanDo Kim",
+        "JeongYong Nam"
+      ],
+      "year": 2024,
+      "language": "Coreano",
+      "publication_type": "Artigo de periódico",
+      "venue": "KSCE Journal of Civil and Environmental Engineering Research",
+      "doi_or_url": "10.12652/ksce.2024.44.5.0719",
+      "sources": [
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "Cabeçalho do HTML editorial, v. 44, n. 5, pp. 719–731. A edição é de outubro de 2024; o dia da primeira publicação não foi confirmado. A linha genérica de copyright 2021 é divergente da identificação do fascículo e não foi usada como ano bibliográfico. Autoria também grafada 김한도 e 남정용. Título paralelo em coreano: 인공지능 자연어 처리 기법을 이용한 개선된 내역코드 탐색방법.",
+        "first_eligible_publication_date": null,
+        "body_language": "Introdução §1 (서 론), seções metodológicas e conclusão em coreano. O título e o resumo têm também versão em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://kscejournal.or.kr/jksce/XmlViewer/f431842",
+          "https://www.riss.kr/link?id=A109268238"
+        ]
+      }
+    },
+    {
+      "report_id": "SM0f7a18033566348c30649a78",
+      "source_sha256": "3907f9b14cd2d05d603deddaa09e8ecb432d53b3395b46d0c3e8c5a93c38f3ff",
+      "title": "Ontology-Based Representation and Reasoning in Building Construction Cost Estimation in China",
+      "authors": [
+        "Xin Liu",
+        "Zhongfu Li",
+        "Shaohua Jiang"
+      ],
+      "year": 2016,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Future Internet",
+      "doi_or_url": "10.3390/fi8030039",
+      "sources": [
+        "Web of Science",
+        "Scopus"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1, cabeçalho editorial e linha Published: 3 August 2016.",
+        "first_eligible_publication_date": "2016-08-03",
+        "body_language": "PDF §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM198b25ac7a2f1561d960191b",
+      "source_sha256": "772149965b8d15fe5b553cb7331d985db1760a67ae7dec53da59c039b551c0eb",
+      "title": "Digital Building Models and Machine Learning Utilization for Bill of Quantities Creation",
+      "authors": [
+        "Jan Šebelle",
+        "Josef Žák"
+      ],
+      "year": 2026,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Architecture",
+      "doi_or_url": "10.3390/architecture6040236",
+      "sources": [
+        "Pesquisa complementar de trabalhos de controle"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1, Architecture 2026, v. 6, artigo 236, linha Published: 7 December 2026.",
+        "first_eligible_publication_date": "2026-12-07",
+        "body_language": "PDF §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM1e32914a9b681a7c071c62e5",
+      "source_sha256": "e0e6b9ac9f5c5931c81e5f3d8a324005f0b06506fe84bea6e0bced3f1b77ffe1",
+      "title": "AN LLM-BASED FRAMEWORK FOR AUTOMATED RECOGNITION AND STRUCTURING OF CONSTRUCTION COST ESTIMATES",
+      "authors": [
+        "Oskars Bagants",
+        "Raita Rollande",
+        "Juris Klonovs"
+      ],
+      "year": 2026,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Baltic Journal of Economic Studies",
+      "doi_or_url": "10.30525/2256-0742/2026-12-5-78-85",
+      "sources": [
+        "Web of Science"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1, v. 12, n. 5, pp. 78–85. A ficha editorial preservada junto ao PDF informa Published: Nov 2, 2026.",
+        "first_eligible_publication_date": "2026-11-02",
+        "body_language": "PDF §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://baltijapublishing.lv/index.php/issue/article/view/4933"
+        ]
+      }
+    },
+    {
+      "report_id": "SM2aa9e5f01c2f4b1804b0aaad",
+      "source_sha256": "833784ab4b7cd60fd5ad366394c02cd557cc58f9a5695b6da6a323db4d67b13c",
+      "title": "Design information extraction from construction specifications to support cost estimation",
+      "authors": [
+        "Temitope Akanbi",
+        "Jiansong Zhang"
+      ],
+      "year": 2021,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Automation in Construction",
+      "doi_or_url": "10.1016/j.autcon.2021.103835",
+      "sources": [
+        "Matriz exploratória",
+        "Web of Science",
+        "Scopus"
+      ],
+      "evidence": {
+        "publication": "HTML editorial, cabeçalho e metadados citation_online_date=2021/08/17 e citation_publication_date=2021/11/01. Novembro é a data da edição do v. 131, artigo 103835.",
+        "first_eligible_publication_date": "2021-08-17",
+        "body_language": "HTML §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM37282ef6b8fdea8e29371db3",
+      "source_sha256": "21178de4acb927fde0ae28b002de421bcb6725497353645b0209243bbbb28b6b",
+      "title": "Agentic generative AI for context-aware outlier removal and historical cost optimization in construction",
+      "authors": [
+        "Vamsi Sai Kalasapudi",
+        "Krishna Pranay Angara",
+        "Charles Tofferi",
+        "Naga Sai Aditya Varanasi"
+      ],
+      "year": 2025,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Frontiers in Built Environment",
+      "doi_or_url": "10.3389/fbuil.2025.1678156",
+      "sources": [
+        "Scopus",
+        "Web of Science"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1, Brief Research Report, v. 11, artigo 1678156, Published 07 October 2025.",
+        "first_eligible_publication_date": "2025-10-07",
+        "body_language": "PDF §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM3a4981902e47f4d2fc372677",
+      "source_sha256": "a0fe6832f50ace783bc8000bb9b5cbdec6a921dd1a1593e2f2b0c06b7bf2c7e5",
+      "title": "An Automated Framework for Ensuring Information Consistency in Price List Tendering Document",
+      "authors": [
+        "Chiara Gatto",
+        "Maryam Gholamzadehmir",
+        "Marta Zampogna",
+        "Claudio Mirarchi",
+        "Alberto Pavan"
+      ],
+      "year": 2023,
+      "language": "Inglês",
+      "publication_type": "Artigo de conferência",
+      "venue": "CONVR 2023 – Proceedings of the 23rd International Conference on Construction Applications of Virtual Reality",
+      "doi_or_url": "10.36253/979-12-215-0289-3.83",
+      "sources": [
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "PDF p. 837 e identificação editorial FUP. Texto completo de conferência nos anais CONVR 2023, pp. 837–847. O depósito do DOI informa 2023 sem mês ou dia.",
+        "first_eligible_publication_date": null,
+        "body_language": "PDF §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://books.fupress.com/catalogue/an-automated-framework-for-ensuring-information-consistency-in-price-list-tendering-document/14470",
+          "https://api.crossref.org/works/10.36253/979-12-215-0289-3.83"
+        ]
+      }
+    },
+    {
+      "report_id": "SM40a7de360db519390c0dfd21",
+      "source_sha256": "26df0476a1e8aafb46961f1b9cc909dc47a582f4353fdc077e183987cd090fa2",
+      "title": "A Multimodal Model- and Retrieval-Guided Framework for BIM Model Cost Estimation",
+      "authors": [
+        "Hassan Al-Derham",
+        "Ruchika Jagannath Chaudhari",
+        "Lu Gao",
+        "Ahmed Senouci"
+      ],
+      "year": 2026,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Buildings",
+      "doi_or_url": "10.3390/buildings16112103",
+      "sources": [
+        "Web of Science",
+        "Matriz exploratória",
+        "Scopus"
+      ],
+      "evidence": {
+        "publication": "HTML editorial, citation_online_date=2026/05/25 e citation_publication_date=2026/6, v. 16, n. 11, artigo 2103.",
+        "first_eligible_publication_date": "2026-05-25",
+        "body_language": "HTML §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM42685947b195310d1c4a021b",
+      "source_sha256": "fa5251b5e5baa8ebea7546841e53402b74553562478c31f60731d7030c55e542",
+      "title": "Intelligent Processing of Design Notices in Engineering Procurement Construction Projects",
+      "authors": [
+        "Zhiqi Chen",
+        "Ling Zhang",
+        "Xing Su"
+      ],
+      "year": 2025,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Buildings",
+      "doi_or_url": "10.3390/buildings15050805",
+      "sources": [
+        "Scopus",
+        "Web of Science",
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "HTML editorial, citation_online_date=2025/03/02, v. 15, n. 5, artigo 805.",
+        "first_eligible_publication_date": "2025-03-02",
+        "body_language": "HTML §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM4d0d0b35dec7fc4d0452b250",
+      "source_sha256": "829c2d90a30b5704089ff4656480a50b0a454fd6924202102e191df2261e1d40",
+      "title": "LLM-Based Semantic Transformation for Construction Cost-Revenue",
+      "authors": [
+        "Chun Li",
+        "Shanshan Lu",
+        "Meng Wang",
+        "Yufei Hu"
+      ],
+      "year": 2025,
+      "language": "Inglês",
+      "publication_type": "Artigo de conferência",
+      "venue": "2025 International Conference on Artificial Intelligence and Engineering Management (ICAIEM)",
+      "doi_or_url": "10.1109/icaiem66060.2025.11139311",
+      "sources": [
+        "IEEE Xplore",
+        "Scopus",
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1, cabeçalho dos anais IEEE de 2025 com DOI e autoria. Registro Crossref do DOI fornece 27 de junho de 2025 no campo published; não informa data on-line separada.",
+        "first_eligible_publication_date": "2025-06-27",
+        "body_language": "PDF §I e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://api.crossref.org/works/10.1109/ICAIEM66060.2025.11139311"
+        ]
+      }
+    },
+    {
+      "report_id": "SM57743cdc228d5ac80c216168",
+      "source_sha256": "af3e5e3f5a4170e2e35d1b80230e50a468b914d6782aa36bffc4d8389271fe52",
+      "title": "Integração de inteligência artificial no processo de orçamentação de obras: uma abordagem inovadora",
+      "authors": [
+        "Jhonny Gabriel Ferreira Sobreira"
+      ],
+      "year": 2026,
+      "language": "Português",
+      "publication_type": "TCC",
+      "venue": "Instituto Federal de Educação, Ciência e Tecnologia de Rondônia (IFRO), Campus Porto Velho Calama",
+      "doi_or_url": "https://repositorio.ifro.edu.br/items/dcf6ae51-09d7-4331-a40a-a21c15f078d1",
+      "sources": [
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "PDF, capa, folha de rosto, ficha catalográfica e aprovação em 9 de novembro de 2026. A ficha de repositório preservada no recibo R-14b1025bc2213bca indica disponibilização de 1 de dezembro de 2026; a defesa é data distinta.",
+        "first_eligible_publication_date": "2026-12-01",
+        "body_language": "PDF Introdução, Metodologia e demais seções em português; há abstract em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM65cd4fca77e110c3397789d2",
+      "source_sha256": "170551b4a121c4f1cb5d95e9a5aa128d32d872a8a835155399bd172a03d81ef4",
+      "title": "Text-based algorithms for automating life cycle inventory analysis in building sector life cycle assessment studies",
+      "authors": [
+        "Sadaf Gachkar",
+        "Darya Gachkar",
+        "Erfan Ghofrani",
+        "Antonio García Martínez",
+        "Cecilio Angulo Bahón"
+      ],
+      "year": 2024,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Journal of Cleaner Production",
+      "doi_or_url": "10.1016/j.jclepro.2024.144448",
+      "sources": [
+        "Web of Science",
+        "Matriz exploratória",
+        "Scopus"
+      ],
+      "evidence": {
+        "publication": "HTML editorial, citation_online_date=2024/12/16 e citation_publication_date=2025/01/01. Usa-se 2024, ano da publicação on-line da versão elegível, embora a edição do v. 486, artigo 144448, seja de 2025.",
+        "first_eligible_publication_date": "2024-12-16",
+        "body_language": "HTML §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM7225429c15c91f5ba02ac134",
+      "source_sha256": "ebe6820cc390268077168a9ba35089c73cba6d0de583bcd0e245965bf5a37585",
+      "title": "LLM based automatic relation between cost domain descriptions and IFC objects",
+      "authors": [
+        "Chiara Gatto",
+        "Jacopo Cassandro",
+        "Claudio Mirarchi",
+        "Alberto Pavan"
+      ],
+      "year": 2024,
+      "language": "Inglês",
+      "publication_type": "Artigo de conferência",
+      "venue": "Proceedings of the CIB W78 Conference 2024",
+      "doi_or_url": "https://re.public.polimi.it/handle/11311/1280791",
+      "sources": [
+        "Pesquisa complementar de trabalhos de controle"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1, título, autoria e rodapé dos anais CIB W78 Conference 2024, Marrakesh, 1–3 de outubro. As datas se referem ao evento; a data editorial exata dos anais não foi confirmada. Registro Polimi 11311/1280791 identifica a publicação.",
+        "first_eligible_publication_date": null,
+        "body_language": "PDF §1 Introduction e prosa subsequente em inglês; exemplos de materiais incluem termos italianos.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SM7be7a7c316d808293b02fae6",
+      "source_sha256": "0d87ad2fefcd8f9645bc5bb5d8a114aec8c65d0a3ac8f88da8f726c668ff1d6e",
+      "title": "Automated Item Matching and Pricing (IMP) for Wood Building Elements to Support BIM-Based Wood Construction Cost Estimation",
+      "authors": [
+        "Temitope Akanbi",
+        "Jiansong Zhang",
+        "Yong-Cheol Lee"
+      ],
+      "year": 2019,
+      "language": "Inglês",
+      "publication_type": "Artigo de conferência",
+      "venue": "Computing in Civil Engineering 2019: Visualization, Information Modeling, and Simulation",
+      "doi_or_url": "10.1061/9780784482421.051",
+      "sources": [
+        "Web of Science",
+        "Matriz exploratória",
+        "Scopus"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1, cópia com referência à versão publicada nos anais ASCE, pp. 402–409. Depósito do DOI registra publicação on-line em 13 de junho de 2019.",
+        "first_eligible_publication_date": "2019-06-13",
+        "body_language": "PDF Introduction & Background e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://api.crossref.org/works/10.1061/9780784482421.051"
+        ]
+      }
+    },
+    {
+      "report_id": "SM911f93632d2e6ea964c54cee",
+      "source_sha256": "1f613aff72574b7ee406adfb15a904fd6bd1ceb0d65a1d702ec3e72a969784a4",
+      "title": "AI, machine learning and BIM for enhanced property valuation: Integration of cost and market approaches through a hybrid model",
+      "authors": [
+        "Peyman Jafary",
+        "Davood Shojaei",
+        "Abbas Rajabifard",
+        "Tuan Ngo"
+      ],
+      "year": 2025,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Habitat International",
+      "doi_or_url": "10.1016/j.habitatint.2025.103515",
+      "sources": [
+        "Scopus",
+        "Web of Science"
+      ],
+      "evidence": {
+        "publication": "HTML editorial, citation_online_date=2025/07/16 e citation_publication_date=2025/10/01, v. 164, artigo 103515.",
+        "first_eligible_publication_date": "2025-07-16",
+        "body_language": "HTML §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SMc09568b33def33f4b85b543d",
+      "source_sha256": "ce1b052d8984b6da0e00dec05c76c66b3c608ac507c492545d8ce880282f668b",
+      "title": "Holistic Framework for Highway Construction Cost Index Development Based on Inconsistent Pay Items",
+      "authors": [
+        "Hexu Liu",
+        "Valerian Kwigizile",
+        "Wei-Chiao Huang"
+      ],
+      "year": 2021,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Journal of Construction Engineering and Management",
+      "doi_or_url": "10.1061/(asce)co.1943-7862.0002080",
+      "sources": [
+        "Scopus",
+        "Web of Science",
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1, DOI, autoria, abreviatura do periódico no rodapé e nota de publicação on-line em 19 de abril de 2021.",
+        "first_eligible_publication_date": "2021-04-19",
+        "body_language": "PDF Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SMc7bea6099a737c87ffbf28e9",
+      "source_sha256": "2361f2d18896650c5a0eae51a7c7a5890601071d0660a75960c0df22fa130f87",
+      "title": "AI-Driven Automation of Construction Cost Estimation: Integrating BIM with Large Language Models",
+      "authors": [
+        "Mohamed Abdelsalam",
+        "Amr Ashmawi",
+        "Phuong H. D. Nguyen"
+      ],
+      "year": 2026,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Buildings",
+      "doi_or_url": "10.3390/buildings16030485",
+      "sources": [
+        "Scopus",
+        "Web of Science",
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "HTML editorial, citation_online_date=2026/01/24 e citation_publication_date=2026/2. Buildings v. 16, n. 3, artigo 485.",
+        "first_eligible_publication_date": "2026-01-24",
+        "body_language": "HTML §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SMcccd18bd0d9eb57b48af71a5",
+      "source_sha256": "622938f3be6b0dbe2da8983c708bb4d19ef70d7044944b06a0219d825c031d82",
+      "title": "Detecção de sobrepreço e subpreço em auditoria de licitações",
+      "authors": [
+        "Lucian Julio Felix da Costa"
+      ],
+      "year": 2024,
+      "language": "Português",
+      "publication_type": "TCC",
+      "venue": "Universidade Federal de Campina Grande (UFCG), Centro de Engenharia Elétrica e Informática",
+      "doi_or_url": "https://dspace.sti.ufcg.edu.br/handle/riufcg/38064",
+      "sources": [
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "PDF pp. 1–3, capa, folha de rosto de TCC em Ciência da Computação e aprovação em 15 de maio de 2024. O registro institucional riufcg/38064 identifica o trabalho de 2024; não confirma dia de disponibilização pública.",
+        "first_eligible_publication_date": null,
+        "body_language": "PDF Introdução e prosa subsequente em português; há abstract em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SMcffc9422eb7022b2d32873ff",
+      "source_sha256": "0758b8f5004f4a9e503d374e04b2597d6af016d325bee1e46b11f023682f0bb8",
+      "title": "Automated quantity take-off in a Norwegian road project",
+      "authors": [
+        "David Fürstenberg",
+        "Eilif Hjelseth",
+        "Ole Jonny Klakegg",
+        "Jardar Lohne",
+        "Ola Lædre"
+      ],
+      "year": 2024,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Scientific Reports",
+      "doi_or_url": "10.1038/s41598-023-50486-6",
+      "sources": [
+        "Web of Science"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1 e rodapés, Scientific Reports 14:458 (2024). O depósito do DOI informa publicação on-line em 3 de janeiro de 2024; o aceite registrado no PDF ocorreu em dezembro de 2023.",
+        "first_eligible_publication_date": "2024-01-03",
+        "body_language": "PDF p. 1, prosa após o resumo, e seções de resultados em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://api.crossref.org/works/10.1038/s41598-023-50486-6"
+        ]
+      }
+    },
+    {
+      "report_id": "SMdbc883e1d62fee51d6e27e20",
+      "source_sha256": "fee90afdaa36585ec4c15927bd3fe0019b4893d4271dade32d79a8370c96c054",
+      "title": "AI-augmented construction cost estimation: an ensemble Natural Language Processing (NLP) model to align quantity take-offs with cost indexes",
+      "authors": [
+        "Peyman Jafary",
+        "Davood Shojaei",
+        "Abbas Rajabifard",
+        "Tuan Ngo"
+      ],
+      "year": 2025,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "International Journal of Construction Management",
+      "doi_or_url": "10.1080/15623599.2025.2558070",
+      "sources": [
+        "Matriz exploratória",
+        "Scopus",
+        "Web of Science"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1: Published online: 11 Sep 2025. A referência sugerida para o fascículo é de 2026, v. 26, n. 8, pp. 1508–1526. Usa-se 2025, ano da primeira publicação elegível.",
+        "first_eligible_publication_date": "2025-09-11",
+        "body_language": "PDF Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": []
+      }
+    },
+    {
+      "report_id": "SMe7936c80116694bd3f29eb40",
+      "source_sha256": "8d3400cb361a586e1eb77d20e2a574daec25f24bade50f978028f92e268095df",
+      "title": "Knowledge Graph-Guided Entity Linking with LLMs for the Identification of Construction Cost Items",
+      "authors": [
+        "Renato Ramos",
+        "Renato Fileto",
+        "Diego Calvetti"
+      ],
+      "year": 2026,
+      "language": "Inglês",
+      "publication_type": "Artigo de conferência",
+      "venue": "Anais do XXIII Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2026)",
+      "doi_or_url": "10.5753/eniac.2026.31314",
+      "sources": [
+        "Matriz exploratória"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1 confirma título e os três autores. A ficha editorial SBC preservada no recibo R-d294c1d7474418ca e o depósito do DOI identificam os Anais do XXIII ENIAC e a publicação on-line de 19 de outubro de 2026.",
+        "first_eligible_publication_date": "2026-10-19",
+        "body_language": "PDF §1 Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://sol.sbc.org.br/index.php/eniac/article/view/46918",
+          "https://api.crossref.org/works/10.5753/eniac.2026.31314"
+        ]
+      }
+    },
+    {
+      "report_id": "SMfad41893a3c97bc9cb1863c3",
+      "source_sha256": "bc94a13c787957a31e13d503f93bb132fc6d4f9a71dec13b2a8ab8e42c16b426",
+      "title": "Semantic Conversational AI for Construction Cost Analytics",
+      "authors": [
+        "Sneha Ganupa",
+        "Alekhya Seelam",
+        "Vamsi Sai Kalasapudi",
+        "Sandeep Reddivari"
+      ],
+      "year": 2026,
+      "language": "Inglês",
+      "publication_type": "Artigo de conferência",
+      "venue": "The International FLAIRS Conference Proceedings",
+      "doi_or_url": "10.32473/flairs.39.1.141857",
+      "sources": [
+        "Scopus"
+      ],
+      "evidence": {
+        "publication": "PDF p. 1 confirma título e autoria. Metadados editoriais preservados no recibo R-ca62e932f4de77f1 e Crossref indicam publicação on-line em 6 de maio de 2026. A ficha editorial identifica os anais FLAIRS-39, v. 39, n. 1, seção Posters; o rótulo Crossref journal-article decorre do formato serial. A autora Alekhya Seelam no PDF consta como Alekhya Reddy Seelam na ficha.",
+        "first_eligible_publication_date": "2026-05-06",
+        "body_language": "PDF Introduction e prosa subsequente em inglês.",
+        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
+        "verification_links": [
+          "https://journals.flvc.org/FLAIRS/article/view/141857",
+          "https://api.crossref.org/works/10.32473/flairs.39.1.141857"
+        ]
+      }
+    }
+  ]
+}

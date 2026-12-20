@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESTRUTURAS-DE-MADEIRA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESTRUTURAS_DE_MADEIRA",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_PILAR_DE_MADEIRA_ROLICA",
+      "normalized_component_label": "PILAR DE MADEIRA ROLIÇA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURAS_DE_MADEIRA/PILAR_DE_MADEIRA_ROLICA",
+          "component_label": "PILAR DE MADEIRA ROLIÇA",
+          "service_count": 24
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PILAR_DE_MADEIRA_SERRADA",
+      "normalized_component_label": "PILAR DE MADEIRA SERRADA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURAS_DE_MADEIRA/PILAR_DE_MADEIRA_SERRADA",
+          "component_label": "PILAR DE MADEIRA SERRADA",
+          "service_count": 18
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PISO_DE_MADEIRA",
+      "normalized_component_label": "PISO DE MADEIRA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURAS_DE_MADEIRA/PISO_DE_MADEIRA",
+          "component_label": "PISO DE MADEIRA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_VIGA_DE_MADEIRA_ROLICA",
+      "normalized_component_label": "VIGA DE MADEIRA ROLIÇA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURAS_DE_MADEIRA/VIGA_DE_MADEIRA_ROLICA",
+          "component_label": "VIGA DE MADEIRA ROLIÇA",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_VIGA_DE_MADEIRA_SERRADA",
+      "normalized_component_label": "VIGA DE MADEIRA SERRADA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTRUTURAS_DE_MADEIRA/VIGA_DE_MADEIRA_SERRADA",
+          "component_label": "VIGA DE MADEIRA SERRADA",
+          "service_count": 15
+        }
+      ]
+    }
+  ]
+}

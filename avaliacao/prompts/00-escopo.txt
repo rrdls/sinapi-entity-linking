@@ -1,0 +1,5 @@
+ESCOPO DA UNIDADE CURADA (aplicável a esta chamada)
+Interprete somente o Serviço-alvo identificado na entrada.
+Use o Contexto documental para recuperar características e condições que se aplicam a esse alvo, sem transferir atributos de outros serviços.
+Quando as regras da etapa se referirem ao texto do chunk ou aos seus itens, aplique-as a esse alvo com seu contexto, não aos outros serviços mencionados.
+Não classifique, extraia atributos ou selecione códigos para outros serviços do contexto.

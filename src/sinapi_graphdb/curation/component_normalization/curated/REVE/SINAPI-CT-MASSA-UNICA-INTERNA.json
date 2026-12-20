@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-MASSA-UNICA-INTERNA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_MASSA_UNICA_INTERNA",
+  "classes": [
+    "REVE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_EMBOCO_INTERNO",
+      "normalized_component_label": "EMBOÇO INTERNO",
+      "classes": [
+        "REVE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MASSA_UNICA_INTERNA/EMBOCO_INTERNO",
+          "component_label": "EMBOÇO INTERNO",
+          "service_count": 26
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MASSA_UNICA_INTERNA",
+      "normalized_component_label": "MASSA ÚNICA INTERNA",
+      "classes": [
+        "REVE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MASSA_UNICA_INTERNA/MASSA_UNICA_INTERNA",
+          "component_label": "MASSA ÚNICA INTERNA",
+          "service_count": 24
+        }
+      ]
+    }
+  ]
+}

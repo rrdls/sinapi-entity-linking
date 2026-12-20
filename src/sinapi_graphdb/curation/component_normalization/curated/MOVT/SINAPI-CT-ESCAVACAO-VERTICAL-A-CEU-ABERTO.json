@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESCAVACAO-VERTICAL-A-CEU-ABERTO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESCAVACAO_VERTICAL_A_CEU_ABERTO",
+  "classes": [
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_OBRAS_DE_EDIFICACAO",
+      "normalized_component_label": "OBRAS DE EDIFICAÇÃO",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_VERTICAL_A_CEU_ABERTO/OBRAS_DE_EDIFICACAO",
+          "component_label": "OBRAS DE EDIFICAÇÃO",
+          "service_count": 36
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_OBRAS_DE_INFRAESTRUTURA",
+      "normalized_component_label": "OBRAS DE INFRAESTRUTURA",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_VERTICAL_A_CEU_ABERTO/OBRAS_DE_INFRAESTRUTURA",
+          "component_label": "OBRAS DE INFRAESTRUTURA",
+          "service_count": 36
+        }
+      ]
+    }
+  ]
+}

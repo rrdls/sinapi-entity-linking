@@ -1,0 +1,17 @@
+﻿modelo,k,comparador,origem,faixa,n,ambos,so_kg,so_comparador,nenhum,saldo,delta_pp
+gemini,15,dense,quantitativos,ate,134,101,20,10,3,10,7.462686567164178
+gemini,15,dense,quantitativos,acima,127,97,20,4,6,16,12.598425196850393
+gemini,15,dense,memorial,ate,307,219,53,26,9,27,8.794788273615636
+gemini,15,dense,memorial,acima,294,173,79,22,20,57,19.387755102040817
+nano,15,dense,quantitativos,ate,134,94,12,20,8,-8,-5.970149253731343
+nano,15,dense,quantitativos,acima,127,83,19,17,8,2,1.574803149606299
+nano,15,dense,memorial,ate,307,186,44,53,24,-9,-2.9315960912052117
+nano,15,dense,memorial,acima,294,151,65,40,38,25,8.503401360544217
+qwen,15,dense,quantitativos,ate,134,103,8,14,9,-6,-4.477611940298507
+qwen,15,dense,quantitativos,acima,127,94,23,7,3,16,12.598425196850393
+qwen,15,dense,memorial,ate,307,215,52,26,14,26,8.469055374592834
+qwen,15,dense,memorial,acima,294,179,81,20,14,61,20.74829931972789
+inkling,15,dense,quantitativos,ate,134,104,13,12,5,1,0.7462686567164178
+inkling,15,dense,quantitativos,acima,127,87,19,15,6,4,3.149606299212598
+inkling,15,dense,memorial,ate,307,219,45,27,16,18,5.863192182410423
+inkling,15,dense,memorial,acima,294,174,74,23,23,51,17.346938775510203

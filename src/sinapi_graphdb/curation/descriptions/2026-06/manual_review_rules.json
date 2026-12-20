@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-31",
+  "reference_month": "2026-06",
+  "rules": [
+    {
+      "classe_sinapi": "COBE",
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "expected_count": 44,
+      "decisao": "update_to_official",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; os qualificadores estruturados permanecem compatíveis.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "expected_count": 44,
+      "decisao": "update_to_official",
+      "justificativa": "As 44 descrições oficiais foram localizadas integralmente no Caderno Técnico vigente; capacidades, tecnologias e ciclos continuam representados nos atributos atuais.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE",
+      "expected_count": 5,
+      "decisao": "update_to_official",
+      "justificativa": "A estrutura foi atualizada com perfuratriz montada sobre caminhão, concreto FCK 25 MPa, páginas e itens da composição; a descrição AF_05/2026 pode ser aplicada sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "codigos_sinapi": [
+        "89993",
+        "89994",
+        "89995"
+      ],
+      "expected_count": 3,
+      "decisao": "update_to_official",
+      "justificativa": "A estrutura foi atualizada com resistência FGK 20 MPa, páginas e itens da composição; as descrições AF_06/2026 podem ser aplicadas sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "codigos_sinapi": [
+        "89996",
+        "89997",
+        "89998",
+        "89999",
+        "90000",
+        "90278",
+        "90279",
+        "90280",
+        "90281",
+        "90282",
+        "90283",
+        "90284",
+        "90285",
+        "102920",
+        "102921",
+        "102922",
+        "102923",
+        "103088"
+      ],
+      "expected_count": 18,
+      "decisao": "update_to_official",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "classe_sinapi": "REVE",
+      "caderno": "SINAPI-CT-FORROS",
+      "codigos_sinapi": [
+        "104757"
+      ],
+      "expected_count": 1,
+      "decisao": "keep_current_revision",
+      "justificativa": "O Caderno Técnico vigente registra AF_08/2023 e situação ATIVO, enquanto a API acrescenta o sufixo _PS; a descrição atual será preservada até a divergência oficial ser esclarecida.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-FORROS.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    }
+  ]
+}

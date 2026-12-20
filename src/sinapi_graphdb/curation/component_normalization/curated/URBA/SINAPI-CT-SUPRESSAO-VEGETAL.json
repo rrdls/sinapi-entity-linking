@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-SUPRESSAO-VEGETAL",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_SUPRESSAO_VEGETAL",
+  "classes": [
+    "URBA"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CORTE_RASO_E_RECORTE_DE_ARVORE",
+      "normalized_component_label": "CORTE RASO E RECORTE DE ÁRVORE",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SUPRESSAO_VEGETAL/CORTE_RASO_E_RECORTE_DE_ARVORE",
+          "component_label": "CORTE RASO E RECORTE DE ÁRVORE",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_LIMPEZA_VEGETAL",
+      "normalized_component_label": "LIMPEZA VEGETAL",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SUPRESSAO_VEGETAL/LIMPEZA_VEGETAL",
+          "component_label": "LIMPEZA VEGETAL",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PODA_EM_ALTURA_DE_ARVORE_POR_DIAMETRO_DE_TRONCO",
+      "normalized_component_label": "PODA EM ALTURA DE ÁRVORE POR DIÂMETRO DE TRONCO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Correções ortográficas; o diâmetro permanece como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SUPRESSAO_VEGETAL/PODA_EM_ALTURA_DE_ARVORE_COM_DIAMENTO_DE_TRONCO",
+          "component_label": "PODA EM ALTURA DE ÁRVORE COM DIÂMENTO DE TRONCO",
+          "service_count": 1
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SUPRESSAO_VEGETAL/PODA_EM_ALTURA_DE_ARVORE_COM_DIAMETO_DE_TRONCO",
+          "component_label": "PODA EM ALTURA DE ÁRVORE COM DIÂMETO DE TRONCO",
+          "service_count": 2
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SUPRESSAO_VEGETAL/PODA_EM_ALTURA_DE_ARVORE_COM_DIAMETRO_DE_TRONCO",
+          "component_label": "PODA EM ALTURA DE ÁRVORE COM DIÂMETRO DE TRONCO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCAO_DE_RAIZES_REMANESCENTES_DE_TRONCO",
+      "normalized_component_label": "REMOÇÃO DE RAÍZES REMANESCENTES DE TRONCO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SUPRESSAO_VEGETAL/REMOCAO_DE_RAIZES_REMANESCENTES_DE_TRONCO",
+          "component_label": "REMOÇÃO DE RAÍZES REMANESCENTES DE TRONCO",
+          "service_count": 3
+        }
+      ]
+    }
+  ]
+}

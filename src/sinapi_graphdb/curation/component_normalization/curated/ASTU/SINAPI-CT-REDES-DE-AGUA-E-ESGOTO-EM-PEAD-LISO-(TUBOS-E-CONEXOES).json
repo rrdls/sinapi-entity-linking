@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-REDES-DE-AGUA-E-ESGOTO-EM-PEAD-LISO-(TUBOS-E-CONEXOES)",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_REDES_DE_AGUA_E_ESGOTO_EM_PEAD_LISO_TUBOS_E_CONEXOES",
+  "classes": [
+    "ASTU"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_POLIETILENO_DE_ALTA_DENSIDADE_PEAD",
+      "normalized_component_label": "POLIETILENO DE ALTA DENSIDADE (PEAD)",
+      "classes": [
+        "ASTU"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_REDES_DE_AGUA_E_ESGOTO_EM_PEAD_LISO_TUBOS_E_CONEXOES/POLIETILENO_DE_ALTA_DENSIDADE_PEAD",
+          "component_label": "POLIETILENO DE ALTA DENSIDADE (PEAD)",
+          "service_count": 114
+        }
+      ]
+    }
+  ]
+}

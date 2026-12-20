@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-TUBULOES",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_TUBULOES",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ALARGAMENTO_DA_BASE_DO_TUBULAO",
+      "normalized_component_label": "ALARGAMENTO DA BASE DO TUBULÃO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUBULOES/ALARGAMENTO_DA_BASE_DO_TUBULAO",
+          "component_label": "ALARGAMENTO DA BASE DO TUBULÃO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TUBULAO",
+      "normalized_component_label": "TUBULÃO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUBULOES/TUBULAO",
+          "component_label": "TUBULÃO",
+          "service_count": 16
+        }
+      ]
+    }
+  ]
+}

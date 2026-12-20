@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PINTURA-INTERNA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PINTURA_INTERNA",
+  "classes": [
+    "PINT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_APLICACAO_DE_TEXTURA",
+      "normalized_component_label": "APLICAÇÃO DE TEXTURA",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_INTERNA/APLICACAO_DE_TEXTURA",
+          "component_label": "APLICAÇÃO DE TEXTURA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EMASSAMENTO",
+      "normalized_component_label": "EMASSAMENTO",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_INTERNA/EMASSAMENTO",
+          "component_label": "EMASSAMENTO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PINTURA_DE_ACABAMENTO",
+      "normalized_component_label": "PINTURA DE ACABAMENTO",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_INTERNA/PINTURA_DE_ACABAMENTO",
+          "component_label": "PINTURA DE ACABAMENTO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SELADOR",
+      "normalized_component_label": "SELADOR",
+      "classes": [
+        "PINT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PINTURA_INTERNA/SELADOR",
+          "component_label": "SELADOR",
+          "service_count": 4
+        }
+      ]
+    }
+  ]
+}

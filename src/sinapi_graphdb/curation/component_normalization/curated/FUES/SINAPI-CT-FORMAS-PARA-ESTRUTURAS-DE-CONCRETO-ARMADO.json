@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-FORMAS-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_FORMAS_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ESCORAMENTO_DE_MADEIRA",
+      "normalized_component_label": "ESCORAMENTO DE MADEIRA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FORMAS_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/ESCORAMENTO_DE_MADEIRA",
+          "component_label": "ESCORAMENTO DE MADEIRA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FABRICACAO_DE_ESCORAS_DO_TIPO_PONTALETE_EM_MADEIRA_PARA_PE_DIREITO_DUPLO",
+      "normalized_component_label": "FABRICAÇÃO DE ESCORAS DO TIPO PONTALETE, EM MADEIRA, PARA PÉ-DIREITO DUPLO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FORMAS_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/FABRICACAO_DE_ESCORAS_DO_TIPO_PONTALETE_EM_MADEIRA_PARA_PE_DIREITO_DUPLO",
+          "component_label": "FABRICAÇÃO DE ESCORAS DO TIPO PONTALETE, EM MADEIRA, PARA PÉ-DIREITO DUPLO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FABRICACAO_DE_FORMAS_DE_MADEIRA",
+      "normalized_component_label": "FABRICAÇÃO DE FORMAS DE MADEIRA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FORMAS_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/FABRICACAO_DE_FORMAS_DE_MADEIRA",
+          "component_label": "FABRICAÇÃO DE FORMAS DE MADEIRA",
+          "service_count": 11
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MONTAGEM_E_DESMONTAGEM_DE_FORMAS_PARA_LAJES",
+      "normalized_component_label": "MONTAGEM E DESMONTAGEM DE FORMAS PARA LAJES",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FORMAS_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/MONTAGEM_E_DESMONTAGEM_DE_FORMAS_PARA_LAJES",
+          "component_label": "MONTAGEM E DESMONTAGEM DE FORMAS PARA LAJES",
+          "service_count": 33
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MONTAGEM_E_DESMONTAGEM_DE_FORMAS_PARA_PILARES_RETANGULARES_E_ESTRUTURAS_SIMILARES",
+      "normalized_component_label": "MONTAGEM E DESMONTAGEM DE FORMAS PARA PILARES RETANGULARES E ESTRUTURAS SIMILARES",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FORMAS_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/MONTAGEM_E_DESMONTAGEM_DE_FORMAS_PARA_PILARES_RETANGULARES_E_ESTRUTURAS_SIMILARES",
+          "component_label": "MONTAGEM E DESMONTAGEM DE FORMAS PARA PILARES RETANGULARES E ESTRUTURAS SIMILARES",
+          "service_count": 19
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MONTAGEM_E_DESMONTAGEM_DE_FORMAS_PARA_VIGA",
+      "normalized_component_label": "MONTAGEM E DESMONTAGEM DE FORMAS PARA VIGA",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_FORMAS_PARA_ESTRUTURAS_DE_CONCRETO_ARMADO/MONTAGEM_E_DESMONTAGEM_DE_FORMAS_PARA_VIGA",
+          "component_label": "MONTAGEM E DESMONTAGEM DE FORMAS PARA VIGA",
+          "service_count": 35
+        }
+      ]
+    }
+  ]
+}

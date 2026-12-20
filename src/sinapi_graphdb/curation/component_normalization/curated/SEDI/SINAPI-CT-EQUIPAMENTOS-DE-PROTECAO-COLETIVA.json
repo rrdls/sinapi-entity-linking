@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-EQUIPAMENTOS-DE-PROTECAO-COLETIVA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA",
+  "classes": [
+    "SEDI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ANDAIME",
+      "normalized_component_label": "ANDAIME",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/ANDAIME",
+          "component_label": "ANDAIME",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_COBERTURA_PARA_PROTECAO_DE_PEDESTRES_SOBRE_ESTRUTURA_DE_ANDAIME",
+      "normalized_component_label": "COBERTURA PARA PROTEÇÃO DE PEDESTRES SOBRE ESTRUTURA DE ANDAIME",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/COBERTURA_PARA_PROTECAO_DE_PEDESTRES_SOBRE_ESTRUTURA_DE_ANDAIME",
+          "component_label": "COBERTURA PARA PROTEÇÃO DE PEDESTRES SOBRE ESTRUTURA DE ANDAIME",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GUARDA_CORPO_FIXADO_EM_FORMA_DE_MADEIRA",
+      "normalized_component_label": "GUARDA-CORPO FIXADO EM FORMA DE MADEIRA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/GUARDA_CORPO_FIXADO_EM_FORMA_DE_MADEIRA",
+          "component_label": "GUARDA-CORPO FIXADO EM FORMA DE MADEIRA",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GUARDA_CORPO_FIXADO_EM_LAJE_POS_DESFORMA_PARA_ESTRUTURA_EM_CONCRETO",
+      "normalized_component_label": "GUARDA-CORPO FIXADO EM LAJE PÓS DESFORMA PARA ESTRUTURA EM CONCRETO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/GUARDA_CORPO_FIXADO_EM_LAJE_POS_DESFORMA_PARA_ESTRUTURA_EM_CONCRETO",
+          "component_label": "GUARDA-CORPO FIXADO EM LAJE PÓS DESFORMA PARA ESTRUTURA EM CONCRETO",
+          "service_count": 16
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GUARDA_CORPO_PARA_ALVENARIA_ESTRUTURAL",
+      "normalized_component_label": "GUARDA-CORPO PARA ALVENARIA ESTRUTURAL",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/GUARDA_CORPO_PARA_ALVENARIA_ESTRUTURAL",
+          "component_label": "GUARDA-CORPO PARA ALVENARIA ESTRUTURAL",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_LINHA_DE_VIDA",
+      "normalized_component_label": "LINHA DE VIDA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/LINHA_DE_VIDA",
+          "component_label": "LINHA DE VIDA",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLATAFORMA_DE_PROTECAO",
+      "normalized_component_label": "PLATAFORMA DE PROTEÇÃO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/PLATAFORMA_DE_PROTECAO",
+          "component_label": "PLATAFORMA DE PROTEÇÃO",
+          "service_count": 14
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PLATAFORMA_DE_PROTECAO_PRINCIPAL_PARA_ALVENARIA_ESTRUTURAL_APOIADA_SOBRE_ANDAIME",
+      "normalized_component_label": "PLATAFORMA DE PROTEÇÃO PRINCIPAL PARA ALVENARIA ESTRUTURAL APOIADA SOBRE ANDAIME",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/PLATAFORMA_DE_PROTECAO_PRINCIPAL_PARA_ALVENARIA_ESTRUTURAL_APOIADA_SOBRE_ANDAIME",
+          "component_label": "PLATAFORMA DE PROTEÇÃO PRINCIPAL PARA ALVENARIA ESTRUTURAL APOIADA SOBRE ANDAIME",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PONTEIRAS_DE_PROTECAO",
+      "normalized_component_label": "PONTEIRAS DE PROTEÇÃO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/PONTEIRAS_DE_PROTECAO",
+          "component_label": "PONTEIRAS DE PROTEÇÃO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PROTECAO_CREMALHEIRA",
+      "normalized_component_label": "PROTEÇÃO CREMALHEIRA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/PROTECAO_CREMALHEIRA",
+          "component_label": "PROTEÇÃO CREMALHEIRA",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PROTECAO_DE_VAOS",
+      "normalized_component_label": "PROTEÇÃO DE VÃOS",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/PROTECAO_DE_VAOS",
+          "component_label": "PROTEÇÃO DE VÃOS",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REDE_DE_PROTECAO_PISO_A_PISO",
+      "normalized_component_label": "REDE DE PROTEÇÃO PISO A PISO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/REDE_DE_PROTECAO_PISO_A_PISO",
+          "component_label": "REDE DE PROTEÇÃO PISO A PISO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SINALIZACAO",
+      "normalized_component_label": "SINALIZAÇÃO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/SINALIZACAO",
+          "component_label": "SINALIZAÇÃO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SISTEMA_DE_PROTECAO_DE_PILARES_DE_PERIFERIA",
+      "normalized_component_label": "SISTEMA DE PROTEÇÃO DE PILARES DE PERIFERIA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/SISTEMA_DE_PROTECAO_DE_PILARES_DE_PERIFERIA",
+          "component_label": "SISTEMA DE PROTEÇÃO DE PILARES DE PERIFERIA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SLQA",
+      "normalized_component_label": "SLQA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/SLQA",
+          "component_label": "SLQA",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_TELA_FACHADEIRA",
+      "normalized_component_label": "TELA FACHADEIRA",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/TELA_FACHADEIRA",
+          "component_label": "TELA FACHADEIRA",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

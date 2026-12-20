@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ESCAVACAO-DE-VALAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ESCAVACAO_DE_VALAS",
+  "classes": [
+    "MOVT"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ESCAVACAO_DE_SOLO",
+      "normalized_component_label": "ESCAVAÇÃO DE SOLO",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A categoria do solo permanece disponível como atributo do serviço.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_DE_VALAS/SOLO_DE_1A_CATEGORIA",
+          "component_label": "SOLO DE 1ª CATEGORIA",
+          "service_count": 24
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_DE_VALAS/SOLO_DE_2A_CATEGORIA",
+          "component_label": "SOLO DE 2ª CATEGORIA",
+          "service_count": 24
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_DE_VALAS/SOLO_MOLE",
+          "component_label": "SOLO MOLE",
+          "service_count": 24
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCAVACAO_MANUAL",
+      "normalized_component_label": "ESCAVAÇÃO MANUAL",
+      "classes": [
+        "MOVT"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESCAVACAO_DE_VALAS/ESCAVACAO_MANUAL",
+          "component_label": "ESCAVAÇÃO MANUAL",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

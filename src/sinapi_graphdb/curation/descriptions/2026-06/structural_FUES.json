@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reference_month": "2026-06",
+  "scope": "structural_refresh_FUES_without_CHOR",
+  "api_records_sha256": "3b2bd62f927603fb89ba1789650f356fc1012c221f3931b22f65ea1114f64f85",
+  "evidence": [
+    "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE.pdf",
+    "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+    "API de descrições SINAPI 2026-06"
+  ],
+  "new_values": [
+    {
+      "uri": "https://example.org/sinapi-kg/resource/valor/EQUIPAMENTO/PERFURATRIZ_MONTADA_SOBRE_CAMINHAO",
+      "attribute": "EQUIPAMENTO",
+      "label": "PERFURATRIZ MONTADA SOBRE CAMINHÃO"
+    },
+    {
+      "uri": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA_CONCRETO/FCK_25MPA",
+      "attribute": "RESISTENCIA_CONCRETO",
+      "label": "FCK 25MPA"
+    }
+  ],
+  "component_attributes": [
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/ESTACA_ESCAVADA_MECANICAMENTE_SEM_FLUIDO",
+      "attributes": [
+        "EQUIPAMENTO",
+        "RESISTENCIA_CONCRETO"
+      ]
+    },
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GRAUTE_E_ARMACAO/GRAUTE",
+      "attributes": [
+        "RESISTENCIA"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "codigo_sinapi": "100896",
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100896",
+      "pagina_atual": 6,
+      "pagina_oficial": 10,
+      "expected_current_items_sha256": "aa0380def93b7f0a046b2aba60c0b3f64dd0e5982ca3d54aee953c6f7d192497",
+      "attributes": {
+        "EQUIPAMENTO": "https://example.org/sinapi-kg/resource/valor/EQUIPAMENTO/PERFURATRIZ_MONTADA_SOBRE_CAMINHAO",
+        "RESISTENCIA_CONCRETO": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA_CONCRETO/FCK_25MPA"
+      },
+      "item_descriptions": [
+        "SERVENTE COM ENCARGOS COMPLEMENTARES",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHP DIURNO. AF_06/2015",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHI DIURNO. AF_06/2015",
+        "ENGENHEIRO CIVIL DE OBRA PLENO COM ENCARGOS COMPLEMENTARES",
+        "MONTAGEM DE ARMADURA DE ESTACAS, DIÂMETRO = 12,5 MM. AF_09/2021_PS",
+        "TRANSPORTE COM CAMINHÃO BASCULANTE DE 6 M³, EM VIA URBANA EM REVESTIMENTO PRIMÁRIO (UNIDADE: M3XKM). AF_02/2026",
+        "CARGA, MANOBRA E DESCARGA DE SOLOS E MATERIAIS GRANULARES EM CAMINHÃO BASCULANTE 6 M³ - CARGA COM PÁ CARREGADEIRA (CAÇAMBA DE 1,7 A 2,8 M³ / 128 HP) E DESCARGA LIVRE (UNIDADE: M3). AF_02/2026",
+        "CONCRETO USINADO BOMBEAVEL, CLASSE DE RESISTENCIA C25, COM BRITA 0 E 1, SLUMP = 130 +/- 20 MM, EXCLUI SERVICO DE BOMBEAMENTO (NBR 8953)"
+      ]
+    },
+    {
+      "codigo_sinapi": "100897",
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100897",
+      "pagina_atual": 9,
+      "pagina_oficial": 13,
+      "expected_current_items_sha256": "ff2b5fb014d8517e075e951a2d0ed773bbe240e66393ddb18cc5bdc92ef8841f",
+      "attributes": {
+        "EQUIPAMENTO": "https://example.org/sinapi-kg/resource/valor/EQUIPAMENTO/PERFURATRIZ_MONTADA_SOBRE_CAMINHAO",
+        "RESISTENCIA_CONCRETO": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA_CONCRETO/FCK_25MPA"
+      },
+      "item_descriptions": [
+        "SERVENTE COM ENCARGOS COMPLEMENTARES",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHP DIURNO. AF_06/2015",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHI DIURNO. AF_06/2015",
+        "ENGENHEIRO CIVIL DE OBRA PLENO COM ENCARGOS COMPLEMENTARES",
+        "MONTAGEM DE ARMADURA DE ESTACAS, DIÂMETRO = 16,0 MM. AF_09/2021_PS",
+        "TRANSPORTE COM CAMINHÃO BASCULANTE DE 6 M³, EM VIA URBANA EM REVESTIMENTO PRIMÁRIO (UNIDADE: M3XKM). AF_02/2026",
+        "CARGA, MANOBRA E DESCARGA DE SOLOS E MATERIAIS GRANULARES EM CAMINHÃO BASCULANTE 6 M³ - CARGA COM PÁ CARREGADEIRA (CAÇAMBA DE 1,7 A 2,8 M³ / 128 HP) E DESCARGA LIVRE (UNIDADE: M3). AF_02/2026",
+        "CONCRETO USINADO BOMBEAVEL, CLASSE DE RESISTENCIA C25, COM BRITA 0 E 1, SLUMP = 130 +/- 20 MM, EXCLUI SERVICO DE BOMBEAMENTO (NBR 8953)"
+      ]
+    },
+    {
+      "codigo_sinapi": "100898",
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100898",
+      "pagina_atual": 12,
+      "pagina_oficial": 16,
+      "expected_current_items_sha256": "fd663386685ca80448be7850534fc5d8e2b19cdfafe4ee8b9189aafc71f23d57",
+      "attributes": {
+        "EQUIPAMENTO": "https://example.org/sinapi-kg/resource/valor/EQUIPAMENTO/PERFURATRIZ_MONTADA_SOBRE_CAMINHAO",
+        "RESISTENCIA_CONCRETO": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA_CONCRETO/FCK_25MPA"
+      },
+      "item_descriptions": [
+        "SERVENTE COM ENCARGOS COMPLEMENTARES",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHP DIURNO. AF_06/2015",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHI DIURNO. AF_06/2015",
+        "ENGENHEIRO CIVIL DE OBRA PLENO COM ENCARGOS COMPLEMENTARES",
+        "MONTAGEM DE ARMADURA DE ESTACAS, DIÂMETRO = 20,0 MM. AF_09/2021_PS",
+        "TRANSPORTE COM CAMINHÃO BASCULANTE DE 6 M³, EM VIA URBANA EM REVESTIMENTO PRIMÁRIO (UNIDADE: M3XKM). AF_02/2026",
+        "CARGA, MANOBRA E DESCARGA DE SOLOS E MATERIAIS GRANULARES EM CAMINHÃO BASCULANTE 6 M³ - CARGA COM PÁ CARREGADEIRA (CAÇAMBA DE 1,7 A 2,8 M³ / 128 HP) E DESCARGA LIVRE (UNIDADE: M3). AF_02/2026",
+        "CONCRETO USINADO BOMBEAVEL, CLASSE DE RESISTENCIA C25, COM BRITA 0 E 1, SLUMP = 130 +/- 20 MM, EXCLUI SERVICO DE BOMBEAMENTO (NBR 8953)"
+      ]
+    },
+    {
+      "codigo_sinapi": "100899",
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100899",
+      "pagina_atual": 15,
+      "pagina_oficial": 19,
+      "expected_current_items_sha256": "d286719f5024925e3add7314a029b2a098a8b72feed20506da59913fc2b629d1",
+      "attributes": {
+        "EQUIPAMENTO": "https://example.org/sinapi-kg/resource/valor/EQUIPAMENTO/PERFURATRIZ_MONTADA_SOBRE_CAMINHAO",
+        "RESISTENCIA_CONCRETO": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA_CONCRETO/FCK_25MPA"
+      },
+      "item_descriptions": [
+        "SERVENTE COM ENCARGOS COMPLEMENTARES",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHP DIURNO. AF_06/2015",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHI DIURNO. AF_06/2015",
+        "ENGENHEIRO CIVIL DE OBRA PLENO COM ENCARGOS COMPLEMENTARES",
+        "MONTAGEM DE ARMADURA DE ESTACAS, DIÂMETRO = 12,5 MM. AF_09/2021_PS",
+        "TRANSPORTE COM CAMINHÃO BASCULANTE DE 6 M³, EM VIA URBANA EM REVESTIMENTO PRIMÁRIO (UNIDADE: M3XKM). AF_02/2026",
+        "CARGA, MANOBRA E DESCARGA DE SOLOS E MATERIAIS GRANULARES EM CAMINHÃO BASCULANTE 6 M³ - CARGA COM PÁ CARREGADEIRA (CAÇAMBA DE 1,7 A 2,8 M³ / 128 HP) E DESCARGA LIVRE (UNIDADE: M3). AF_02/2026",
+        "CONCRETO USINADO BOMBEAVEL, CLASSE DE RESISTENCIA C25, COM BRITA 0 E 1, SLUMP = 130 +/- 20 MM, EXCLUI SERVICO DE BOMBEAMENTO (NBR 8953)"
+      ]
+    },
+    {
+      "codigo_sinapi": "100900",
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100900",
+      "pagina_atual": 18,
+      "pagina_oficial": 22,
+      "expected_current_items_sha256": "35d4b7ba2b2f18a989a6e0450f51368c302419c12bab3db24e89793fd380dad5",
+      "attributes": {
+        "EQUIPAMENTO": "https://example.org/sinapi-kg/resource/valor/EQUIPAMENTO/PERFURATRIZ_MONTADA_SOBRE_CAMINHAO",
+        "RESISTENCIA_CONCRETO": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA_CONCRETO/FCK_25MPA"
+      },
+      "item_descriptions": [
+        "SERVENTE COM ENCARGOS COMPLEMENTARES",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHP DIURNO. AF_06/2015",
+        "PERFURATRIZ HIDRÁULICA SOBRE CAMINHÃO COM TRADO CURTO ACOPLADO, PROFUNDIDADE MÁXIMA DE 20 M, DIÂMETRO MÁXIMO DE 1500 MM, POTÊNCIA INSTALADA DE 137 HP, MESA ROTATIVA COM TORQUE MÁXIMO DE 30 KNM - CHI DIURNO. AF_06/2015",
+        "ENGENHEIRO CIVIL DE OBRA PLENO COM ENCARGOS COMPLEMENTARES",
+        "MONTAGEM DE ARMADURA DE ESTACAS, DIÂMETRO = 20,0 MM. AF_09/2021_PS",
+        "TRANSPORTE COM CAMINHÃO BASCULANTE DE 6 M³, EM VIA URBANA EM REVESTIMENTO PRIMÁRIO (UNIDADE: M3XKM). AF_02/2026",
+        "CARGA, MANOBRA E DESCARGA DE SOLOS E MATERIAIS GRANULARES EM CAMINHÃO BASCULANTE 6 M³ - CARGA COM PÁ CARREGADEIRA (CAÇAMBA DE 1,7 A 2,8 M³ / 128 HP) E DESCARGA LIVRE (UNIDADE: M3). AF_02/2026",
+        "CONCRETO USINADO BOMBEAVEL, CLASSE DE RESISTENCIA C25, COM BRITA 0 E 1, SLUMP = 130 +/- 20 MM, EXCLUI SERVICO DE BOMBEAMENTO (NBR 8953)"
+      ]
+    },
+    {
+      "codigo_sinapi": "89993",
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89993",
+      "pagina_atual": 7,
+      "pagina_oficial": 80,
+      "expected_current_items_sha256": "0caa6f0dbd3bed281ff44adf8c54abe34d40234c8bce7f83d5b84d9a9759f738",
+      "attributes": {
+        "RESISTENCIA": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA/FGK_20_MPA"
+      },
+      "item_descriptions": [
+        "PEDREIRO COM ENCARGOS COMPLEMENTARES",
+        "SERVENTE COM ENCARGOS COMPLEMENTARES",
+        "GRAUTE FGK=20 MPA; TRAÇO 1:0,04:1,8:2,1 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026"
+      ]
+    },
+    {
+      "codigo_sinapi": "89994",
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89994",
+      "pagina_atual": 9,
+      "pagina_oficial": 78,
+      "expected_current_items_sha256": "0caa6f0dbd3bed281ff44adf8c54abe34d40234c8bce7f83d5b84d9a9759f738",
+      "attributes": {
+        "RESISTENCIA": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA/FGK_20_MPA"
+      },
+      "item_descriptions": [
+        "PEDREIRO COM ENCARGOS COMPLEMENTARES",
+        "SERVENTE COM ENCARGOS COMPLEMENTARES",
+        "GRAUTE FGK=20 MPA; TRAÇO 1:0,04:1,8:2,1 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026"
+      ]
+    },
+    {
+      "codigo_sinapi": "89995",
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89995",
+      "pagina_atual": 11,
+      "pagina_oficial": 76,
+      "expected_current_items_sha256": "0caa6f0dbd3bed281ff44adf8c54abe34d40234c8bce7f83d5b84d9a9759f738",
+      "attributes": {
+        "RESISTENCIA": "https://example.org/sinapi-kg/resource/valor/RESISTENCIA/FGK_20_MPA"
+      },
+      "item_descriptions": [
+        "PEDREIRO COM ENCARGOS COMPLEMENTARES",
+        "SERVENTE COM ENCARGOS COMPLEMENTARES",
+        "GRAUTE FGK=20 MPA; TRAÇO 1:0,04:1,8:2,1 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026"
+      ]
+    }
+  ]
+}

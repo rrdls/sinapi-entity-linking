@@ -1,0 +1,1691 @@
+{
+  "schema_version": 1,
+  "scope": "expansao_normalizacao_componentes",
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "source_inventory": "src/sinapi_graphdb/curation/component_normalization/inventory.json",
+  "entries": [
+    {
+      "caderno": "SINAPI-CT-ACESSIBILIDADE",
+      "classes": [
+        "PISO"
+      ],
+      "status": "reviewed",
+      "file": "curated/PISO/SINAPI-CT-ACESSIBILIDADE.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ALVENARIA-DE-VEDACAO",
+      "classes": [
+        "PARE"
+      ],
+      "status": "reviewed",
+      "file": "curated/PARE/SINAPI-CT-ALVENARIA-DE-VEDACAO.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-CERAMICOS",
+      "classes": [
+        "PARE"
+      ],
+      "status": "reviewed",
+      "file": "curated/PARE/SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-CERAMICOS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-DE-CONCRETO",
+      "classes": [
+        "PARE"
+      ],
+      "status": "reviewed",
+      "file": "curated/PARE/SINAPI-CT-ALVENARIA-ESTRUTURAL-BLOCOS-DE-CONCRETO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ALVENARIAS-DIVERSAS",
+      "classes": [
+        "PARE"
+      ],
+      "status": "reviewed",
+      "file": "curated/PARE/SINAPI-CT-ALVENARIAS-DIVERSAS.json",
+      "component_count": 2,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ARGAMASSAS",
+      "classes": [
+        "SEDI"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEDI/SINAPI-CT-ARGAMASSAS.json",
+      "component_count": 7,
+      "normalized_component_count": 7,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ARMACAO-DE-ESTACAS",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ARMACAO-DE-ESTACAS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ARMACAO-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ARMACAO-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ARRASAMENTO-DE-ESTACAS",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ARRASAMENTO-DE-ESTACAS.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ASFALTO",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-ASFALTO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-ESGOTO-EM-PVC-E-PEAD",
+      "classes": [
+        "ASTU"
+      ],
+      "status": "reviewed",
+      "file": "curated/ASTU/SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-ESGOTO-EM-PVC-E-PEAD.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-ESGOTO-OU-DRENAGEM-PLUVIAL-EM-CONCRETO",
+      "classes": [
+        "ASTU"
+      ],
+      "status": "reviewed",
+      "file": "curated/ASTU/SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-ESGOTO-OU-DRENAGEM-PLUVIAL-EM-CONCRETO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA",
+      "classes": [
+        "ASTU"
+      ],
+      "status": "reviewed",
+      "file": "curated/ASTU/SINAPI-CT-ASSENTAMENTO-DE-TUBOS-DE-PVC-E-METALICOS-EM-REDES-DE-AGUA.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ATERRO-E-REATERRO-DE-VALAS",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-ATERRO-E-REATERRO-DE-VALAS.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES.json",
+      "component_count": 24,
+      "normalized_component_count": 19,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-BOCAS-PARA-BUEIROS",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-BOCAS-PARA-BUEIROS.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-BRISES",
+      "classes": [
+        "ESQV"
+      ],
+      "status": "reviewed",
+      "file": "curated/ESQV/SINAPI-CT-BRISES.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-CAIXAS-ENTERRADAS",
+      "classes": [
+        "DROP",
+        "INES"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-CAIXAS-ENTERRADAS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM.json",
+      "component_count": 13,
+      "normalized_component_count": 12,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-CERCAS-PROTETORES-E-ALAMBRADOS",
+      "classes": [
+        "URBA"
+      ],
+      "status": "reviewed",
+      "file": "curated/URBA/SINAPI-CT-CERCAS-PROTETORES-E-ALAMBRADOS.json",
+      "component_count": 11,
+      "normalized_component_count": 11,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-CHAPISCO",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-CHAPISCO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-CONCRETAGEM-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-CONCRETAGEM-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-CONCRETO-PROJETADO",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-CONCRETO-PROJETADO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-CONCRETO-PROTENDIDO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-CONCRETO-PROTENDIDO.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-CONTRAPISO",
+      "classes": [
+        "PISO"
+      ],
+      "status": "reviewed",
+      "file": "curated/PISO/SINAPI-CT-CONTRAPISO.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "classes": [
+        "SERP"
+      ],
+      "status": "reviewed",
+      "file": "curated/SERP/SINAPI-CT-DEMOLICOES-E-REMOCOES.json",
+      "component_count": 20,
+      "normalized_component_count": 19,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-DETECCAO-DE-INCENDIO-E-ALARME",
+      "classes": [
+        "SEDI"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEDI/SINAPI-CT-DETECCAO-DE-INCENDIO-E-ALARME.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-DISPOSITIVOS-AUXILIARES-VIARIOS",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-DISPOSITIVOS-AUXILIARES-VIARIOS.json",
+      "component_count": 4,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-DISSIPADORES-DE-ENERGIA",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-DISSIPADORES-DE-ENERGIA.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-DRAGAGEM",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-DRAGAGEM.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-DRENAGEM-COM-GEOCOMPOSTOS",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-DRENAGEM-COM-GEOCOMPOSTOS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-DRENOS",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-DRENOS.json",
+      "component_count": 8,
+      "normalized_component_count": 8,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-DUTOS-PARA-AR-CONDICIONADO",
+      "classes": [
+        "INES"
+      ],
+      "status": "reviewed",
+      "file": "curated/INES/SINAPI-CT-DUTOS-PARA-AR-CONDICIONADO.json",
+      "component_count": 7,
+      "normalized_component_count": 7,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-EQUIPAMENTOS-DE-PROTECAO-COLETIVA",
+      "classes": [
+        "SEDI"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEDI/SINAPI-CT-EQUIPAMENTOS-DE-PROTECAO-COLETIVA.json",
+      "component_count": 16,
+      "normalized_component_count": 16,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESCADAS",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESCADAS.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESCAVACAO-DE-VALAS",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-ESCAVACAO-DE-VALAS.json",
+      "component_count": 4,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESCAVACAO-EM-MATERIAL-DE-3ª-CATEGORIA",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-ESCAVACAO-EM-MATERIAL-DE-3ª-CATEGORIA.json",
+      "component_count": 8,
+      "normalized_component_count": 6,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESCAVACAO-HORIZONTAL",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-ESCAVACAO-HORIZONTAL.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESCAVACAO-VERTICAL-A-CEU-ABERTO",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-ESCAVACAO-VERTICAL-A-CEU-ABERTO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESCORAMENTO-E-PREPARO-DE-FUNDO-DE-VALAS",
+      "classes": [
+        "ESCO",
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/ESCO/SINAPI-CT-ESCORAMENTO-E-PREPARO-DE-FUNDO-DE-VALAS.json",
+      "component_count": 7,
+      "normalized_component_count": 7,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESGOTAMENTO-DE-VALA-E-REBAIXAMENTO-DO-LENCOL-FREATICO",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-ESGOTAMENTO-DE-VALA-E-REBAIXAMENTO-DO-LENCOL-FREATICO.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESQUADRIAS-JANELAS",
+      "classes": [
+        "ESQV"
+      ],
+      "status": "reviewed",
+      "file": "curated/ESQV/SINAPI-CT-ESQUADRIAS-JANELAS.json",
+      "component_count": 6,
+      "normalized_component_count": 6,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESQUADRIAS-PORTAS",
+      "classes": [
+        "ESQV"
+      ],
+      "status": "reviewed",
+      "file": "curated/ESQV/SINAPI-CT-ESQUADRIAS-PORTAS.json",
+      "component_count": 18,
+      "normalized_component_count": 18,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTACAS-BROCA-STRAUSS-E-ESCAVADA-COM-FLUIDO-ESTABILIZANTE",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTACAS-BROCA-STRAUSS-E-ESCAVADA-COM-FLUIDO-ESTABILIZANTE.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTACAS-EM-HELICE-CONTINUA",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTACAS-EM-HELICE-CONTINUA.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTACAS-METALICAS",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTACAS-METALICAS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTACAS-PRE-MOLDADAS",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTACAS-PRE-MOLDADAS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTACAS-RAIZ",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTACAS-RAIZ.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTRUTURA-E-TRAMA-PARA-COBERTURA",
+      "classes": [
+        "COBE"
+      ],
+      "status": "reviewed",
+      "file": "curated/COBE/SINAPI-CT-ESTRUTURA-E-TRAMA-PARA-COBERTURA.json",
+      "component_count": 7,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTRUTURAS-DE-CONTENCAO-ESTACAS-PAREDES-DIAFRAGMA-E-MURETA-GUIA",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTRUTURAS-DE-CONTENCAO-ESTACAS-PAREDES-DIAFRAGMA-E-MURETA-GUIA.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTRUTURAS-DE-CONTENCAO-PERFIS-PRANCHADOS-CORTINAS-E-MUROS-DE-ARRIMO",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-ESTRUTURAS-DE-CONTENCAO-PERFIS-PRANCHADOS-CORTINAS-E-MUROS-DE-ARRIMO.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTRUTURAS-DE-MADEIRA",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTRUTURAS-DE-MADEIRA.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-ESTRUTURAS-PRE-FABRICADAS-E-PRE-MOLDADAS",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-ESTRUTURAS-PRE-FABRICADAS-E-PRE-MOLDADAS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-EXECUCAO-DE-GRAMPO-PARA-SOLO-GRAMPEADO",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-EXECUCAO-DE-GRAMPO-PARA-SOLO-GRAMPEADO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-EXECUCAO-DE-TIRANTES",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-EXECUCAO-DE-TIRANTES.json",
+      "component_count": 6,
+      "normalized_component_count": 6,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-FACHADAS-COM-PLACAS-CERAMICAS-E-GRANITO-INSERTADAS",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-FACHADAS-COM-PLACAS-CERAMICAS-E-GRANITO-INSERTADAS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-FORMAS-CURVAS-PARA-PAREDES-DE-RESERVATORIOS-DE-CONCRETO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-FORMAS-CURVAS-PARA-PAREDES-DE-RESERVATORIOS-DE-CONCRETO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-FORMAS-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-FORMAS-PARA-ESTRUTURAS-DE-CONCRETO-ARMADO.json",
+      "component_count": 6,
+      "normalized_component_count": 6,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-FORMAS-PARA-PILARES-CIRCULARES",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-FORMAS-PARA-PILARES-CIRCULARES.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-FORROS",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-FORROS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-FOSSAS-E-SUMIDOUROS",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-FOSSAS-E-SUMIDOUROS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-FUNDACOES-RASAS-(BLOCOS-SAPATAS-VIGAS-BALDRAME)",
+      "classes": [
+        "FUES",
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-FUNDACOES-RASAS-(BLOCOS-SAPATAS-VIGAS-BALDRAME).json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-GABIOES-EXECUCAO-DE-MURO-E-PROTECAO-SUPERFICIAL",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-GABIOES-EXECUCAO-DE-MURO-E-PROTECAO-SUPERFICIAL.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-GALERIAS-COM-ADUELAS-DE-CONCRETO",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-GALERIAS-COM-ADUELAS-DE-CONCRETO.json",
+      "component_count": 5,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-GEODRENOS-VERTICAIS",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-GEODRENOS-VERTICAIS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-GESSO",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-GESSO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-GRAUTE-E-ARMACAO.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-GUARDA-CORPO-CORRIMAO-E-GRADE-PARA-ESQUADRIAS",
+      "classes": [
+        "ESQV"
+      ],
+      "status": "reviewed",
+      "file": "curated/ESQV/SINAPI-CT-GUARDA-CORPO-CORRIMAO-E-GRADE-PARA-ESQUADRIAS.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-GUIAS-E-SARJETAS",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-GUIAS-E-SARJETAS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-IMPERMEABILIZACAO-PROTECAO-MECANICA-E-TRATAMENTO-DE-JUNTA",
+      "classes": [
+        "FUES",
+        "IMPE"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-IMPERMEABILIZACAO-PROTECAO-MECANICA-E-TRATAMENTO-DE-JUNTA.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO",
+      "classes": [
+        "INES"
+      ],
+      "status": "reviewed",
+      "file": "curated/INES/SINAPI-CT-INSTALACOES-DE-AR-CONDICIONADO.json",
+      "component_count": 10,
+      "normalized_component_count": 9,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-INSTALACOES-DE-DIVISORIAS-DIVERSAS",
+      "classes": [
+        "PARE"
+      ],
+      "status": "reviewed",
+      "file": "curated/PARE/SINAPI-CT-INSTALACOES-DE-DIVISORIAS-DIVERSAS.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-INSTALACOES-DE-GAS-EM-PEX-MULTICAMADAS",
+      "classes": [
+        "INHI"
+      ],
+      "status": "reviewed",
+      "file": "curated/INHI/SINAPI-CT-INSTALACOES-DE-GAS-EM-PEX-MULTICAMADAS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-INSTALACOES-PARA-CANTEIROS-DE-OBRAS",
+      "classes": [
+        "CANT"
+      ],
+      "status": "reviewed",
+      "file": "curated/CANT/SINAPI-CT-INSTALACOES-PARA-CANTEIROS-DE-OBRAS.json",
+      "component_count": 8,
+      "normalized_component_count": 8,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-LAJES-PRE-MOLDADAS",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-LAJES-PRE-MOLDADAS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-LASTRO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-LASTRO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-LIGACOES-PREDIAIS-DE-AGUA-E-ESGOTO",
+      "classes": [
+        "LIPR"
+      ],
+      "status": "reviewed",
+      "file": "curated/LIPR/SINAPI-CT-LIGACOES-PREDIAIS-DE-AGUA-E-ESGOTO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-LIMPEZA-DE-OBRA",
+      "classes": [
+        "SEDI"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEDI/SINAPI-CT-LIMPEZA-DE-OBRA.json",
+      "component_count": 9,
+      "normalized_component_count": 9,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-LOCACAO-DE-OBRAS",
+      "classes": [
+        "SERT"
+      ],
+      "status": "reviewed",
+      "file": "curated/SERT/SINAPI-CT-LOCACAO-DE-OBRAS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-MASSA-UNICA-EXTERNA",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-MASSA-UNICA-EXTERNA.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-MASSA-UNICA-INTERNA",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-MASSA-UNICA-INTERNA.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-MOBILIARIO-URBANO",
+      "classes": [
+        "URBA"
+      ],
+      "status": "reviewed",
+      "file": "curated/URBA/SINAPI-CT-MOBILIARIO-URBANO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-MOBILIZACAO-E-DESMOBILIZACAO-DE-EQUIPAMENTOS-PESADOS",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-MOBILIZACAO-E-DESMOBILIZACAO-DE-EQUIPAMENTOS-PESADOS.json",
+      "component_count": 8,
+      "normalized_component_count": 7,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-MONOCAPA",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-MONOCAPA.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-MONTAGEM-DE-GRUAS-E-CREMALHEIRAS",
+      "classes": [
+        "EQUI"
+      ],
+      "status": "reviewed",
+      "file": "curated/EQUI/SINAPI-CT-MONTAGEM-DE-GRUAS-E-CREMALHEIRAS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAISAGISMO-PLANTIO",
+      "classes": [
+        "URBA"
+      ],
+      "status": "reviewed",
+      "file": "curated/URBA/SINAPI-CT-PAISAGISMO-PLANTIO.json",
+      "component_count": 8,
+      "normalized_component_count": 8,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-ARMACAO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-PAREDES-DE-CONCRETO-ARMACAO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-CONCRETAGEM",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-PAREDES-DE-CONCRETO-CONCRETAGEM.json",
+      "component_count": 5,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-ESTUCAMENTO",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-PAREDES-DE-CONCRETO-ESTUCAMENTO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-FORMAS",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-PAREDES-DE-CONCRETO-FORMAS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAREDES-EM-DRYWALL",
+      "classes": [
+        "PARE"
+      ],
+      "status": "reviewed",
+      "file": "curated/PARE/SINAPI-CT-PAREDES-EM-DRYWALL.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PARQUINHOS-E-EQUIPAMENTOS-DE-GINASTICA-AO-AR-LIVRE",
+      "classes": [
+        "URBA"
+      ],
+      "status": "reviewed",
+      "file": "curated/URBA/SINAPI-CT-PARQUINHOS-E-EQUIPAMENTOS-DE-GINASTICA-AO-AR-LIVRE.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PASSEIOS-DE-CONCRETO",
+      "classes": [
+        "PISO"
+      ],
+      "status": "reviewed",
+      "file": "curated/PISO/SINAPI-CT-PASSEIOS-DE-CONCRETO.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAVIMENTACOES-DIVERSAS-PARALELEPIPEDOS-E-PEDRAS-POLIEDRICAS",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-PAVIMENTACOES-DIVERSAS-PARALELEPIPEDOS-E-PEDRAS-POLIEDRICAS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAVIMENTO-INTERTRAVADO",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-PAVIMENTO-INTERTRAVADO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PAVIMENTO-RIGIDO-DE-CONCRETO",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-PAVIMENTO-RIGIDO-DE-CONCRETO.json",
+      "component_count": 5,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PEITORIS-E-CHAPINS",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-PEITORIS-E-CHAPINS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PELE-DE-VIDRO-EM-FACHADAS",
+      "classes": [
+        "ESQV"
+      ],
+      "status": "reviewed",
+      "file": "curated/ESQV/SINAPI-CT-PELE-DE-VIDRO-EM-FACHADAS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PENEIRAMENTO-E-ENSACAMENTO-DE-AREIA-EM-OBRA",
+      "classes": [
+        "SEDI"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEDI/SINAPI-CT-PENEIRAMENTO-E-ENSACAMENTO-DE-AREIA-EM-OBRA.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PERFURACAO-HORIZONTAL-DIRECIONAL-HDD",
+      "classes": [
+        "SEEM"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEEM/SINAPI-CT-PERFURACAO-HORIZONTAL-DIRECIONAL-HDD.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PINTURA-EM-MADEIRA",
+      "classes": [
+        "PINT"
+      ],
+      "status": "reviewed",
+      "file": "curated/PINT/SINAPI-CT-PINTURA-EM-MADEIRA.json",
+      "component_count": 7,
+      "normalized_component_count": 7,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PINTURA-EM-SUPERFICIES-METALICAS",
+      "classes": [
+        "PINT"
+      ],
+      "status": "reviewed",
+      "file": "curated/PINT/SINAPI-CT-PINTURA-EM-SUPERFICIES-METALICAS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PINTURA-EXTERNA",
+      "classes": [
+        "PINT"
+      ],
+      "status": "reviewed",
+      "file": "curated/PINT/SINAPI-CT-PINTURA-EXTERNA.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PINTURA-INTERNA",
+      "classes": [
+        "PINT"
+      ],
+      "status": "reviewed",
+      "file": "curated/PINT/SINAPI-CT-PINTURA-INTERNA.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PINTURA-PARA-PISOS-E-PARA-SINALIZACAO-HORIZONTAL-E-VERTICAL",
+      "classes": [
+        "PAVI",
+        "PINT"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-PINTURA-PARA-PISOS-E-PARA-SINALIZACAO-HORIZONTAL-E-VERTICAL.json",
+      "component_count": 8,
+      "normalized_component_count": 8,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PISOS",
+      "classes": [
+        "PISO"
+      ],
+      "status": "reviewed",
+      "file": "curated/PISO/SINAPI-CT-PISOS.json",
+      "component_count": 16,
+      "normalized_component_count": 16,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO",
+      "classes": [
+        "DROP",
+        "INES"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-POCOS-DE-VISITA-E-CAIXAS-PARA-BOCAS-DE-LOBO.json",
+      "component_count": 15,
+      "normalized_component_count": 11,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PRODUCAO-DE-CONCRETO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-PRODUCAO-DE-CONCRETO.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-PRODUCAO-DE-CONCRETOS-E-ARGAMASSAS-UTILIZANDO-AGREGADO-RECICLADO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-PRODUCAO-DE-CONCRETOS-E-ARGAMASSAS-UTILIZANDO-AGREGADO-RECICLADO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-QUADRAS-E-SEUS-EQUIPAMENTOS",
+      "classes": [
+        "URBA"
+      ],
+      "status": "reviewed",
+      "file": "curated/URBA/SINAPI-CT-QUADRAS-E-SEUS-EQUIPAMENTOS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-RADIER-PISO-DE-CONCRETO-E-LAJE-SOBRE-SOLO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-RADIER-PISO-DE-CONCRETO-E-LAJE-SOBRE-SOLO.json",
+      "component_count": 10,
+      "normalized_component_count": 10,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-RECOMPOSICAO-DE-PAVIMENTOS",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-RECOMPOSICAO-DE-PAVIMENTOS.json",
+      "component_count": 6,
+      "normalized_component_count": 6,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-REDES-DE-AGUA-E-ESGOTO-EM-PEAD-LISO-(TUBOS-E-CONEXOES)",
+      "classes": [
+        "ASTU"
+      ],
+      "status": "reviewed",
+      "file": "curated/ASTU/SINAPI-CT-REDES-DE-AGUA-E-ESGOTO-EM-PEAD-LISO-(TUBOS-E-CONEXOES).json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM",
+      "classes": [
+        "INES"
+      ],
+      "status": "reviewed",
+      "file": "curated/INES/SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM.json",
+      "component_count": 11,
+      "normalized_component_count": 11,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-REMOCAO-DE-ENTULHO-E-DESCARTE",
+      "classes": [
+        "SEDI"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEDI/SINAPI-CT-REMOCAO-DE-ENTULHO-E-DESCARTE.json",
+      "component_count": 8,
+      "normalized_component_count": 8,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-RESERVATORIOS-DE-CONCRETO-E-METALICOS",
+      "classes": [
+        "DROP"
+      ],
+      "status": "reviewed",
+      "file": "curated/DROP/SINAPI-CT-RESERVATORIOS-DE-CONCRETO-E-METALICOS.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-REVESTIMENTOS-CERAMICOS-EXTERNOS",
+      "classes": [
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/REVE/SINAPI-CT-REVESTIMENTOS-CERAMICOS-EXTERNOS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-REVESTIMENTOS-CERAMICOS-INTERNOS",
+      "classes": [
+        "PISO",
+        "REVE"
+      ],
+      "status": "reviewed",
+      "file": "curated/PISO/SINAPI-CT-REVESTIMENTOS-CERAMICOS-INTERNOS.json",
+      "component_count": 3,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-SINALIZACAO-HORIZONTAL-VIARIA",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-SINALIZACAO-HORIZONTAL-VIARIA.json",
+      "component_count": 4,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA.json",
+      "component_count": 6,
+      "normalized_component_count": 6,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-SISTEMAS-DE-MEDICAO",
+      "classes": [
+        "INHI"
+      ],
+      "status": "reviewed",
+      "file": "curated/INHI/SINAPI-CT-SISTEMAS-DE-MEDICAO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-SOLDA-DE-TOPO-EM-ELEMENTOS-DE-ACO",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-SOLDA-DE-TOPO-EM-ELEMENTOS-DE-ACO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-SUPRESSAO-VEGETAL",
+      "classes": [
+        "URBA"
+      ],
+      "status": "reviewed",
+      "file": "curated/URBA/SINAPI-CT-SUPRESSAO-VEGETAL.json",
+      "component_count": 6,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TELHAMENTO-PARA-COBERTURA",
+      "classes": [
+        "COBE"
+      ],
+      "status": "reviewed",
+      "file": "curated/COBE/SINAPI-CT-TELHAMENTO-PARA-COBERTURA.json",
+      "component_count": 3,
+      "normalized_component_count": 3,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS",
+      "classes": [
+        "MOVT",
+        "TRAN"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-TRANSPORTE-CARGA-E-DESCARGA-DE-MATERIAIS.json",
+      "component_count": 28,
+      "normalized_component_count": 17,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS",
+      "classes": [
+        "SEDI"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEDI/SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS.json",
+      "component_count": 26,
+      "normalized_component_count": 23,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-FLUVIAL-CARGA-E-DESCARGA",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-TRANSPORTE-FLUVIAL-CARGA-E-DESCARGA.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TRANSPORTE-FLUVIAL-MOMENTO-DE-TRANSPORTE",
+      "classes": [
+        "MOVT"
+      ],
+      "status": "reviewed",
+      "file": "curated/MOVT/SINAPI-CT-TRANSPORTE-FLUVIAL-MOMENTO-DE-TRANSPORTE.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TRATAMENTOS-SUPERFICIAIS",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-TRATAMENTOS-SUPERFICIAIS.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TUBULACAO-FLANGEADA-PARA-REDES-DE-AGUA",
+      "classes": [
+        "ASTU"
+      ],
+      "status": "reviewed",
+      "file": "curated/ASTU/SINAPI-CT-TUBULACAO-FLANGEADA-PARA-REDES-DE-AGUA.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TUBULOES",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-TUBULOES.json",
+      "component_count": 2,
+      "normalized_component_count": 2,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-TUNNEL-LINER",
+      "classes": [
+        "SEDI"
+      ],
+      "status": "reviewed",
+      "file": "curated/SEDI/SINAPI-CT-TUNNEL-LINER.json",
+      "component_count": 7,
+      "normalized_component_count": 5,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-USINAGENS",
+      "classes": [
+        "PAVI"
+      ],
+      "status": "reviewed",
+      "file": "curated/PAVI/SINAPI-CT-USINAGENS.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-VALVULAS-PARA-REDES-DE-SANEAMENTO",
+      "classes": [
+        "ASTU"
+      ],
+      "status": "reviewed",
+      "file": "curated/ASTU/SINAPI-CT-VALVULAS-PARA-REDES-DE-SANEAMENTO.json",
+      "component_count": 1,
+      "normalized_component_count": 1,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA",
+      "classes": [
+        "FUES"
+      ],
+      "status": "reviewed",
+      "file": "curated/FUES/SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA.json",
+      "component_count": 4,
+      "normalized_component_count": 4,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    },
+    {
+      "caderno": "SINAPI-CT-VIDROS-E-ESPELHOS",
+      "classes": [
+        "ESQV"
+      ],
+      "status": "reviewed",
+      "file": "curated/ESQV/SINAPI-CT-VIDROS-E-ESPELHOS.json",
+      "component_count": 7,
+      "normalized_component_count": 6,
+      "reviewed_at": "2026-07-30",
+      "applied_at": null
+    }
+  ],
+  "repairs": [
+    {
+      "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CAIXAS_ENTERRADAS/PECAS_EM_PVC",
+      "keep_normalized_uri": "https://example.org/sinapi-kg/resource/normalized_component/INHI/SINAPI_CT_CAIXAS_ENTERRADAS/COMP_NORM_PECAS_EM_PVC",
+      "remove_normalized_uris": [
+        "https://example.org/sinapi-kg/resource/normalized_component/INEL/SINAPI_CT_CAIXAS_ENTERRADAS/COMP_NORM_PECAS_EM_PVC"
+      ],
+      "normalized_component_id": "COMP_NORM_PECAS_EM_PVC",
+      "normalized_component_label": "PEÇAS EM PVC",
+      "classes": [
+        "INEL",
+        "INHI"
+      ],
+      "justificativa": "O componente e o caderno são compartilhados; um único destino evita ambiguidade e permanece ligado às duas classes."
+    }
+  ],
+  "not_applicable_classes": [
+    {
+      "class_code": "CHOR",
+      "reason": "A classe não possui recursos kg:Componente no KG."
+    }
+  ],
+  "summary": {
+    "cadernos": 137,
+    "components": 612,
+    "normalized_components": 565,
+    "merged_groups": 34,
+    "singleton_groups": 531,
+    "repairs": 1
+  }
+}

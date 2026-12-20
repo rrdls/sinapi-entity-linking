@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-CERCAS-PROTETORES-E-ALAMBRADOS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS",
+  "classes": [
+    "URBA"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ALAMBRADO_PARA_CERCAS",
+      "normalized_component_label": "ALAMBRADO PARA CERCAS",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/ALAMBRADO_PARA_CERCAS",
+          "component_label": "ALAMBRADO PARA CERCAS",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ALAMBRADO_PARA_QUADRA_POLIESPORTIVA",
+      "normalized_component_label": "ALAMBRADO PARA QUADRA POLIESPORTIVA",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/ALAMBRADO_PARA_QUADRA_POLIESPORTIVA",
+          "component_label": "ALAMBRADO PARA QUADRA POLIESPORTIVA",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CERCA",
+      "normalized_component_label": "CERCA",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/CERCA",
+          "component_label": "CERCA",
+          "service_count": 16
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCORAS_EM_TUBO_DE_ACO",
+      "normalized_component_label": "ESCORAS EM TUBO DE AÇO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/ESCORAS_EM_TUBO_DE_ACO",
+          "component_label": "ESCORAS EM TUBO DE AÇO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_MONTANTE_EM_TUBO_DE_ACO_PARA_ALAMBRADO",
+      "normalized_component_label": "INSTALAÇÃO MONTANTE EM TUBO DE AÇO PARA ALAMBRADO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/INSTALACAO_MONTANTE_EM_TUBO_DE_ACO_PARA_ALAMBRADO",
+          "component_label": "INSTALAÇÃO MONTANTE EM TUBO DE AÇO PARA ALAMBRADO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_MOURAO_DE_CONCRETO",
+      "normalized_component_label": "INSTALAÇÃO MOURÃO DE CONCRETO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/INSTALACAO_MOURAO_DE_CONCRETO",
+          "component_label": "INSTALAÇÃO MOURÃO DE CONCRETO",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_TELA",
+      "normalized_component_label": "INSTALAÇÃO TELA",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/INSTALACAO_TELA",
+          "component_label": "INSTALAÇÃO TELA",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_TRAVESSA_EM_TUBO_DE_ACO_PARA_ALAMBRADO",
+      "normalized_component_label": "INSTALAÇÃO TRAVESSA EM TUBO DE AÇO PARA ALAMBRADO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/INSTALACAO_TRAVESSA_EM_TUBO_DE_ACO_PARA_ALAMBRADO",
+          "component_label": "INSTALAÇÃO TRAVESSA EM TUBO DE AÇO PARA ALAMBRADO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PORTAO_COM_MOUROES_DE_MADEIRA",
+      "normalized_component_label": "PORTÃO COM MOURÕES DE MADEIRA",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/PORTAO_COM_MOUROES_DE_MADEIRA",
+          "component_label": "PORTÃO COM MOURÕES DE MADEIRA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PORTAO_COM_TUBOS_DE_ACO",
+      "normalized_component_label": "PORTÃO COM TUBOS DE AÇO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/PORTAO_COM_TUBOS_DE_ACO",
+          "component_label": "PORTÃO COM TUBOS DE AÇO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_RECOMPOSICAO_ARAME_FARPADO",
+      "normalized_component_label": "RECOMPOSIÇÃO ARAME FARPADO",
+      "classes": [
+        "URBA"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_CERCAS_PROTETORES_E_ALAMBRADOS/RECOMPOSICAO_ARAME_FARPADO",
+          "component_label": "RECOMPOSIÇÃO ARAME FARPADO",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

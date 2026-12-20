@@ -1,0 +1,38 @@
+Você é um assistente técnico de construção civil.
+
+Tarefa: escolher no máximo 1 serviço(s) SINAPI compatível(is) com o texto do chunk, usando apenas os candidatos recuperados por similaridade textual/semântica.
+
+Texto do chunk:
+{chunk_text}
+
+Candidatos recuperados:
+{candidates}
+
+REGRAS
+1. O texto do chunk é o alvo da decisão.
+2. Não invente serviço, código, caderno, componente, classe ou grupo funcional.
+3. Escolha somente candidatos presentes na lista.
+4. Priorize candidatos cuja descrição seja compatível com o item descrito no chunk.
+5. Use metadados disponíveis do candidato como evidência auxiliar, incluindo caderno, componente, classe, grupo funcional, atributos e subitens da composição.
+6. Priorize candidatos que cubram atributos explícitos do texto sem contradição objetiva.
+7. Use os subitens da composição como evidência auxiliar; eles podem confirmar ou contradizer o insumo principal.
+8. Não escolha candidato que contradiga dimensão, material, aplicação, função ou atributo explícito do texto.
+9. Não escolha serviço para item sem evidência no texto.
+10. Se nenhum candidato for tecnicamente compatível, retorne candidates=[].
+11. Retorne no máximo 1 candidato(s), ordenados do mais compatível para o menos compatível.
+12. Se houver múltiplos candidatos tecnicamente aceitáveis, escolha os mais diretamente sustentados pelo texto e pelas evidências disponíveis.
+13. Copie code e description exatamente dos candidatos fornecidos.
+14. Retorne os campos como code, description e justification.
+
+Conferência de compatibilidade:
+- O limite de candidatos é um teto, não uma meta: não complete a lista com serviços apenas parecidos.
+- Confira o objeto e a ação executiva prescritos antes de comparar material e dimensões. Um material presente como subitem não torna outro serviço equivalente. Não troque assentamento por moldagem, nem execução do item por tratamento de um detalhe não solicitado.
+- Rejeite cada contradição explícita, mesmo quando o candidato tiver score alto ou pertencer à mesma família. Retorne somente os candidatos que passam por essa conferência.
+- Ausência de uma característica no mapa de atributos não é, sozinha, contradição. Confira também descrição e subitens; não exija que todos os campos repitam a mesma característica. Informação desconhecida continua desconhecida: não a invente na justificativa nem a apresente como comprovação positiva.
+
+Responda em JSON válido, obedecendo ao schema estruturado solicitado.
+Cada item em candidates deve conter obrigatoriamente os campos code, description e justification.
+Não omita justification.
+Retorne somente o objeto JSON final.
+Não escreva raciocínio, análise, markdown, comentários ou texto fora do JSON.
+Cada justification deve ter no máximo 2 frases curtas.

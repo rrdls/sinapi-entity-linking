@@ -1,0 +1,64 @@
+{
+  "development_input_sha256": "8edbf820eebb30f45486fcc9bcfba233d95147ea4bb7661887436c7e33cd7e5a",
+  "comparisons": {
+    "project_ids": {
+      "unique_development": 30,
+      "unique_evaluation": 30,
+      "unique_shared": 0,
+      "evaluation_services_with_shared_value": 0,
+      "evaluation_services_with_value": 862
+    },
+    "service_ids": {
+      "unique_development": 754,
+      "unique_evaluation": 862,
+      "unique_shared": 0,
+      "evaluation_services_with_shared_value": 0,
+      "evaluation_services_with_value": 862
+    },
+    "document_hashes": {
+      "unique_development": 42,
+      "unique_evaluation": 69,
+      "unique_shared": 0,
+      "evaluation_services_with_shared_value": 0,
+      "evaluation_services_with_value": 862
+    },
+    "normalized_full_texts": {
+      "unique_development": 754,
+      "unique_evaluation": 862,
+      "unique_shared": 0,
+      "evaluation_services_with_shared_value": 0,
+      "evaluation_services_with_value": 862
+    },
+    "normalized_marked_targets": {
+      "unique_development": 728,
+      "unique_evaluation": 802,
+      "unique_shared": 18,
+      "evaluation_services_with_shared_value": 22,
+      "evaluation_services_with_value": 826
+    }
+  },
+  "excluded": [
+    "ind-arapei-cem-mem-S15_2-U06",
+    "ind-belterra-galpao-triagem-mem-B068-U01",
+    "ind-cafelandia-industrial-mem-S2_13_7-U02",
+    "ind-curitiba-ceasa-flores-mem-S4_40-U01",
+    "ind-curitiba-ceasa-flores-mem-S4_40-U06",
+    "ind-leme-paco-mem-S3_11-U08",
+    "ind-leme-paco-mem-S3_6-U02",
+    "ind-leme-paco-mem-S3_6-U07",
+    "ind-lins-escola-mem-S12-U07",
+    "ind-lins-escola-mem-S14_7-U01",
+    "ind-lins-escola-mem-S4-U03",
+    "ind-moju-hospital-mem-S4_1-U05",
+    "ind-moju-hospital-mem-S4_1-U06",
+    "ind-moju-hospital-mem-S4_1-U10",
+    "ind-moncoes-casas-mem-S8_2-P03",
+    "ind-navirai-upmr-mem-S3_4-P01",
+    "ind-navirai-upmr-mem-S5_1-P02",
+    "ind-rio-branco-forum-civel-mem-hid-S2_3_3-P01",
+    "indep-cafelandia-industrial-quant-eletrica01-10",
+    "indep-castanheira-feira-mem-p013-S10-9-U01",
+    "indep-gentio-do-ouro-mercado-quant-p012-01",
+    "indep-jaragua-sede-mem-P325-U02"
+  ]
+}

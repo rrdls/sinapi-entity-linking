@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA",
+  "classes": [
+    "PAVI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_PLACA",
+      "normalized_component_label": "INSTALAÇÃO DE PLACA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/INSTALACAO_DE_PLACA",
+          "component_label": "INSTALAÇÃO DE PLACA",
+          "service_count": 7
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_PLACA_DE_OBRA",
+      "normalized_component_label": "INSTALAÇÃO DE PLACA DE OBRA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/INSTALACAO_DE_PLACA_DE_OBRA",
+          "component_label": "INSTALAÇÃO DE PLACA DE OBRA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_PORTICO",
+      "normalized_component_label": "INSTALAÇÃO DE PÓRTICO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/INSTALACAO_DE_PORTICO",
+          "component_label": "INSTALAÇÃO DE PÓRTICO",
+          "service_count": 17
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_SEMI_PORTICO_DUPLO",
+      "normalized_component_label": "INSTALAÇÃO DE SEMI-PÓRTICO DUPLO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/INSTALACAO_DE_SEMI_PORTICO_DUPLO",
+          "component_label": "INSTALAÇÃO DE SEMI-PÓRTICO DUPLO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACAO_DE_SEMI_PORTICO_SIMPLES",
+      "normalized_component_label": "INSTALAÇÃO DE SEMI-PÓRTICO SIMPLES",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/INSTALACAO_DE_SEMI_PORTICO_SIMPLES",
+          "component_label": "INSTALAÇÃO DE SEMI-PÓRTICO SIMPLES",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INSTALACOES_DE_SUPORTE",
+      "normalized_component_label": "INSTALAÇÕES DE SUPORTE",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/INSTALACOES_DE_SUPORTE",
+          "component_label": "INSTALAÇÕES DE SUPORTE",
+          "service_count": 8
+        }
+      ]
+    }
+  ]
+}

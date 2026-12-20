@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-TUNNEL-LINER",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_TUNNEL_LINER",
+  "classes": [
+    "SEDI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ACOMPANHAMENTO_TOPOGRAFICO",
+      "normalized_component_label": "ACOMPANHAMENTO TOPOGRÁFICO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUNNEL_LINER/ACOMPANHAMENTO_TOPOGRAFICO",
+          "component_label": "ACOMPANHAMENTO TOPOGRÁFICO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CHAPA_PARA_TUNNEL_LINER",
+      "normalized_component_label": "CHAPA PARA TUNNEL LINER",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "A orientação permanece disponível como atributo.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUNNEL_LINER/CHAPA_PARA_TUNNEL_LINER_HORIZONTAL",
+          "component_label": "CHAPA PARA TUNNEL LINER HORIZONTAL",
+          "service_count": 28
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUNNEL_LINER/CHAPA_PARA_TUNNEL_LINER_HORIZONTAL_E_VERTICAL",
+          "component_label": "CHAPA PARA TUNNEL LINER HORIZONTAL E VERTICAL",
+          "service_count": 1
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUNNEL_LINER/CHAPA_PARA_TUNNEL_LINER_VERTICAL",
+          "component_label": "CHAPA PARA TUNNEL LINER VERTICAL",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESCAVACAO",
+      "normalized_component_label": "ESCAVAÇÃO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUNNEL_LINER/ESCAVACAO",
+          "component_label": "ESCAVAÇÃO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_INJECAO_SOLO_CIMENTO",
+      "normalized_component_label": "INJEÇÃO SOLO CIMENTO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUNNEL_LINER/INJECAO_SOLO_CIMENTO",
+          "component_label": "INJEÇÃO SOLO CIMENTO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_VEDACAO",
+      "normalized_component_label": "VEDAÇÃO",
+      "classes": [
+        "SEDI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_TUNNEL_LINER/VEDACAO",
+          "component_label": "VEDAÇÃO",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}

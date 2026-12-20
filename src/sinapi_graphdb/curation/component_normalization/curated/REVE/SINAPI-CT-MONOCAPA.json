@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-MONOCAPA",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_MONOCAPA",
+  "classes": [
+    "REVE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_REVESTIMENTO_DECORATIVO_MONOCAMADA",
+      "normalized_component_label": "REVESTIMENTO DECORATIVO MONOCAMADA",
+      "classes": [
+        "REVE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_MONOCAPA/REVESTIMENTO_DECORATIVO_MONOCAMADA",
+          "component_label": "REVESTIMENTO DECORATIVO MONOCAMADA",
+          "service_count": 12
+        }
+      ]
+    }
+  ]
+}

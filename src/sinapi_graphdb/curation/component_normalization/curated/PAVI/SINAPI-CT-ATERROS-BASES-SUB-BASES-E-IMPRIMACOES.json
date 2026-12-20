@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES",
+  "classes": [
+    "PAVI"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ATERROS_BASES_E_SUB_BASES_IMPRIMACAO",
+      "normalized_component_label": "ATERROS / BASES E SUB-BASES / IMPRIMAÇÃO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/ATERROS_BASES_E_SUB_BASES_IMPRIMACAO",
+          "component_label": "ATERROS / BASES E SUB-BASES / IMPRIMAÇÃO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BRITA_GRADUADA_SIMPLES",
+      "normalized_component_label": "BRITA GRADUADA SIMPLES",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/BRITA_GRADUADA_SIMPLES",
+          "component_label": "BRITA GRADUADA SIMPLES",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BRITA_GRADUADA_SIMPLES_TRATADA_COM_CIMENTO",
+      "normalized_component_label": "BRITA GRADUADA SIMPLES TRATADA COM CIMENTO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/BRITA_GRADUADA_SIMPLES_TRATADA_COM_CIMENTO",
+          "component_label": "BRITA GRADUADA SIMPLES TRATADA COM CIMENTO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETO_COMPACTADO_COM_ROLO",
+      "normalized_component_label": "CONCRETO COMPACTADO COM ROLO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/CONCRETO_COMPACTADO_COM_ROLO",
+          "component_label": "CONCRETO COMPACTADO COM ROLO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_ESPALHAMENTO_DE_MATERIAL_COM_TRATOR_DE_ESTERIA",
+      "normalized_component_label": "ESPALHAMENTO DE MATERIAL COM TRATOR DE ESTERIA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/ESPALHAMENTO_DE_MATERIAL_COM_TRATOR_DE_ESTERIA",
+          "component_label": "ESPALHAMENTO DE MATERIAL COM TRATOR DE ESTERIA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_E_COMPACTACAO_DE_CAMADA_FINAL_DE_ATERRO",
+      "normalized_component_label": "EXECUÇÃO E COMPACTAÇÃO DE CAMADA FINAL DE ATERRO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/EXECUCAO_E_COMPACTACAO_DE_CAMADA_FINAL_DE_ATERRO",
+          "component_label": "EXECUÇÃO E COMPACTAÇÃO DE CAMADA FINAL DE ATERRO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_EXECUCAO_E_COMPACTACAO_DE_CORPO_DE_ATERRO",
+      "normalized_component_label": "EXECUÇÃO E COMPACTAÇÃO DE CORPO DE ATERRO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/EXECUCAO_E_COMPACTACAO_DE_CORPO_DE_ATERRO",
+          "component_label": "EXECUÇÃO E COMPACTAÇÃO DE CORPO DE ATERRO",
+          "service_count": 6
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_IMPRIMACAO",
+      "normalized_component_label": "IMPRIMAÇÃO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/IMPRIMACAO",
+          "component_label": "IMPRIMAÇÃO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_MACADAME_SECO",
+      "normalized_component_label": "MACADAME SECO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/MACADAME_SECO",
+          "component_label": "MACADAME SECO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PEDRA_RACHAO",
+      "normalized_component_label": "PEDRA RACHAO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/PEDRA_RACHAO",
+          "component_label": "PEDRA RACHAO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_PINTURA_DE_LIGACAO",
+      "normalized_component_label": "PINTURA DE LIGAÇÃO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/PINTURA_DE_LIGACAO",
+          "component_label": "PINTURA DE LIGAÇÃO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REGULARIZACAO_DE_SUPERFICIES_COM_MOTONIVELADORA",
+      "normalized_component_label": "REGULARIZAÇÃO DE SUPERFÍCIES COM MOTONIVELADORA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/REGULARIZACAO_DE_SUPERFICIES_COM_MOTONIVELADORA",
+          "component_label": "REGULARIZAÇÃO DE SUPERFÍCIES COM MOTONIVELADORA",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REGULARIZACAO_E_COMPACTACAO_DE_SUBLEITO",
+      "normalized_component_label": "REGULARIZAÇÃO E COMPACTAÇÃO DE SUBLEITO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Variações de grafia da mesma operação.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/REGULARIZACAO_E_COMPACTACAO_DE_SUBLEITO",
+          "component_label": "REGULARIZAÇÃO E COMPACTAÇÃO DE SUBLEITO",
+          "service_count": 2
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/REGULARIZACAO_E_COMPACTACAO_DE_SUB_LEITO",
+          "component_label": "REGULARIZAÇÃO E COMPACTAÇÃO DE SUB-LEITO",
+          "service_count": 1
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/REGULARIZACAO_E_COMPATACAO_DE_SUB_LEITO",
+          "component_label": "REGULARIZAÇÃO E COMPATAÇÃO DE SUB-LEITO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SOLO_PREDOMINANTEMENTE_ARENOSO_BRITA",
+      "normalized_component_label": "SOLO (PREDOMINANTEMENTE ARENOSO) BRITA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_PREDOMINANTEMENTE_ARENOSO_BRITA",
+          "component_label": "SOLO (PREDOMINANTEMENTE ARENOSO) BRITA",
+          "service_count": 24
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SOLO_PREDOMINANTEMENTE_ARGILOSO_BRITA",
+      "normalized_component_label": "SOLO (PREDOMINANTEMENTE ARGILOSO) + BRITA",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_PREDOMINANTEMENTE_ARGILOSO_BRITA",
+          "component_label": "SOLO (PREDOMINANTEMENTE ARGILOSO) + BRITA",
+          "service_count": 24
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SOLO_ARENOSO_COM_BRITA_MELHORADO_COM_CIMENTO",
+      "normalized_component_label": "SOLO ARENOSO COM BRITA MELHORADO COM CIMENTO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Correção ortográfica sem mudança da composição funcional.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_PREDOMINANTEMENTE_ARENOSO_BRITA_MELHORADO_COM_CIMENTO",
+          "component_label": "SOLO (PREDOMINANTEMENTE ARENOSO) BRITA MELHORADO COM CIMENTO",
+          "service_count": 70
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_PREDOMINENTEMENTE_ARENOSO_BRITA_MELHORADO_COM_CIMENTO",
+          "component_label": "SOLO (PREDOMINENTEMENTE ARENOSO) BRITA MELHORADO COM CIMENTO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SOLO_ARENOSO_MELHORADO_COM_CIMENTO",
+      "normalized_component_label": "SOLO ARENOSO MELHORADO COM CIMENTO",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Variações de grafia da mesma mistura de solo melhorado.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_PREDOMINANTEMENTE_ARENOSO_MELHORADO_CIMENTO",
+          "component_label": "SOLO PREDOMINANTEMENTE ARENOSO MELHORADO CIMENTO",
+          "service_count": 10
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_PREDOMINANTEMENTE_ARENOSO_MELHORADO_COM_CIMENTO",
+          "component_label": "SOLO (PREDOMINANTEMENTE ARENOSO) MELHORADO COM CIMENTO",
+          "service_count": 35
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_PREDOMINENTEMENTE_ARENOSO_MELHORADO_COM_CIMENTO",
+          "component_label": "SOLO (PREDOMINENTEMENTE ARENOSO) MELHORADO COM CIMENTO",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SOLO_DE_COMPORTAMENTO_LATERITICO_ARENOSO",
+      "normalized_component_label": "SOLO DE COMPORTAMENTO LATERÍTICO (ARENOSO)",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_DE_COMPORTAMENTO_LATERITICO_ARENOSO",
+          "component_label": "SOLO DE COMPORTAMENTO LATERÍTICO (ARENOSO)",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_SOLO_ESTABILIZADO_GRANULOMETRICAMENTE",
+      "normalized_component_label": "SOLO ESTABILIZADO GRANULOMETRICAMENTE",
+      "classes": [
+        "PAVI"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/SOLO_ESTABILIZADO_GRANULOMETRICAMENTE",
+          "component_label": "SOLO ESTABILIZADO GRANULOMETRICAMENTE",
+          "service_count": 2
+        }
+      ]
+    }
+  ]
+}

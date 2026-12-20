@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-ESTUCAMENTO",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PAREDES_DE_CONCRETO_ESTUCAMENTO",
+  "classes": [
+    "REVE"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ESTUCAMENTO_DO_SISTEMA_DE_PAREDES_DE_CONCRETO",
+      "normalized_component_label": "ESTUCAMENTO DO SISTEMA DE PAREDES DE CONCRETO",
+      "classes": [
+        "REVE"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_DE_CONCRETO_ESTUCAMENTO/ESTUCAMENTO_DO_SISTEMA_DE_PAREDES_DE_CONCRETO",
+          "component_label": "ESTUCAMENTO DO SISTEMA DE PAREDES DE CONCRETO",
+          "service_count": 31
+        }
+      ]
+    }
+  ]
+}

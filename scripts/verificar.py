@@ -1,0 +1,143 @@
+"""Confere as 80 condições arquivadas e o mapeamento sem consultar serviços externos."""
+
+from collections import Counter, defaultdict
+import csv
+import gzip
+from hashlib import sha256
+from itertools import product
+import json
+from math import isclose
+from pathlib import Path
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[1]
+EVAL = ROOT / "avaliacao"
+APURACAO = EVAL / "apuracao"
+MAPPING = ROOT / "mapeamento"
+MODELS = ("gemini", "nano", "qwen", "inkling")
+METHODS = ("chain-kg", "dense", "sparse", "hybrid")
+LIMITS = (5, 10, 15, 20, 25)
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def csv_rows(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def file_sha(path):
+    with path.open("rb") as stream:
+        return sha256(stream.read()).hexdigest()
+
+
+def verify_mapping():
+    entries = read_json(MAPPING / "Manifesto-SHA256.json")
+    for filename, digest in entries.items():
+        assert file_sha(MAPPING / filename) == digest, filename
+    queries = read_json(MAPPING / "14-Indice-das-consultas.json")
+    counts = Counter(item["decision"] for item in csv_rows(MAPPING / "06-Decisoes-de-elegibilidade.csv"))
+    assert len(queries) == 13
+    assert counts == {"include": 23, "exclude": 18, "not_retrieved": 13, "unsure": 3}
+    print("Mapeamento: 13 consultas, 57 decisões, 23 publicações incluídas.")
+
+
+def verify_artifacts():
+    for line in (APURACAO / "entrega.sha256").read_text().splitlines():
+        digest, filename = line.split(maxsplit=1)
+        assert file_sha(APURACAO / filename) == digest, filename
+    config = read_json(EVAL / "configuracao.json")
+    for filename, digest in config["implementation"].items():
+        assert file_sha(ROOT / filename) == digest, filename
+    assert file_sha(EVAL / "REGISTRO-AVALIACAO-INDEPENDENTE.json") == config["input_register"]
+    for filename, expected in (
+        ("grafo.nq.gz", config["graph"]["kg_snapshot_sha256"]),
+        ("snapshot/catalogo.nq.gz", "d3e1176943c2911edec351b47cc596a015d82c801ae1b7461a4c0db59f79af84"),
+    ):
+        with gzip.open(ROOT / "catalogo" / filename, "rb") as stream:
+            lines = sorted(line.rstrip(b"\r\n") for line in stream if line.strip())
+        digest = sha256()
+        for line in lines:
+            digest.update(line)
+            digest.update(b"\n")
+        assert digest.hexdigest() == expected, filename
+    with gzip.open(ROOT / "catalogo/catalogo-indice.jsonld.gz", "rb") as stream:
+        assert sha256(stream.read()).hexdigest() == config["index"]["seed"]["kg_sha256"]
+    with tarfile.open(EVAL / "condicoes.tar.gz") as archive:
+        assert sum(member.name.endswith("/manifest.json") for member in archive) == 80
+
+
+def verify_campaign():
+    services = read_json(EVAL / "servicos.json")
+    assert len(services) == 862
+    assert len({item["project"] for item in services.values()}) == 30
+    outcomes = Counter()
+    rows_by_condition = defaultdict(dict)
+    with gzip.open(APURACAO / "base-individual.csv.gz", "rt", encoding="utf-8-sig") as stream:
+        for row in csv.DictReader(stream):
+            condition = row["modelo"], row["metodo"], int(row["k"])
+            identifier = row["id"]
+            group = rows_by_condition[condition]
+            assert identifier not in group
+            service = services[identifier]
+            acceptable = set(service["codes"])
+            assert set(row["padrao_referencia"].split("|")) == acceptable
+            assert row["obra"] == service["project"] and row["origem"] == service["origin"]
+            candidates = row["candidatos_ordenados"].split("|") if row["candidatos_ordenados"] else []
+            assert len(candidates) == len(set(candidates)) <= condition[2]
+            code = row["selecionado"]
+            if code:
+                assert code in candidates
+            hit = code in acceptable
+            outcome = "correct" if hit else ("incorrect" if code else "empty")
+            assert outcome == row["desfecho"], (condition, identifier)
+            rank = next((i for i, code in enumerate(candidates, 1) if code in acceptable), None)
+            assert row["primeira_posicao_aceitavel"] == (str(rank) if rank is not None else "")
+            group[identifier] = (hit, rank is not None, int(row["total_tokens"]), int(row["chamadas_atribuidas"]))
+            outcomes[outcome] += 1
+    assert set(rows_by_condition) == set(product(MODELS, METHODS, LIMITS))
+    assert all(set(rows) == set(services) for rows in rows_by_condition.values())
+    assert outcomes == {"correct": 51424, "incorrect": 5446, "empty": 12090}
+    matrix = csv_rows(APURACAO / "matriz-80.csv")
+    assert len(matrix) == 80
+    for row in matrix:
+        records = rows_by_condition[row["modelo"], row["metodo"], int(row["k"])]
+        hit, recall, tokens, calls = map(sum, zip(*records.values()))
+        fields = ("acertos", "disponiveis", "total_tokens_total", "chamadas_atribuidas")
+        assert tuple(int(row[field]) for field in fields) == (hit, recall, tokens, calls)
+        assert isclose(float(row["hit_1"]), hit / 862)
+        assert isclose(float(row["candidate_recall"]), recall / 862)
+    wins = Counter()
+    comparisons = csv_rows(APURACAO / "Tabela-52.csv")
+    assert len(comparisons) == 60
+    for row in comparisons:
+        model, method, limit = row["modelo"], row["comparador"], int(row["k"])
+        kg = rows_by_condition[model, "chain-kg", limit]
+        baseline = rows_by_condition[model, method, limit]
+        pairs = Counter((kg[s][0], baseline[s][0]) for s in kg)
+        for pair, field in zip(product((True, False), repeat=2), ("ambos", "so_kg", "so_comparador", "nenhum")):
+            assert pairs[pair] == int(row[field])
+        delta = pairs[True, False] - pairs[False, True]
+        assert isclose(delta * 100 / 862, float(row["delta_pp"]))
+        wins[1 if delta > 0 else -1 if delta < 0 else 0] += 1
+    assert wins == {1: 55, -1: 5}
+    a02 = EVAL / "atributos-a02"
+    revised = read_json(a02 / "manifesto-atributos-a02.json")
+    original = {row["chunk_id"]: row["gold_items"] for row in read_json(EVAL / "gold.json")}
+    revised_rows = {row["chunk_id"]: row["gold_items"] for row in read_json(a02 / "referencias-a02.json")}
+    assert original.keys() == revised_rows.keys() == services.keys()
+    assert revised["pares_revisados"] == 872 and revised["acertos_preservados"] == outcomes["correct"]
+    for item, files in revised["artefatos_sha256"].items():
+        path = a02 / item
+        if path.is_file() and isinstance(files, str):
+            assert file_sha(path) == files, item
+    print("Campanha: 80 condições, 68.960 resultados, 60 contrastes (55 favoráveis e 5 desfavoráveis).")
+    print("Grafo, código congelado, apuração e referência de atributos A02 conferidos.")
+
+
+if __name__ == "__main__":
+    verify_artifacts()
+    verify_campaign()
+    verify_mapping()

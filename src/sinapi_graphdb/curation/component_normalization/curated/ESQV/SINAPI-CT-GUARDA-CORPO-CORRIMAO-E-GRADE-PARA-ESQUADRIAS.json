@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-GUARDA-CORPO-CORRIMAO-E-GRADE-PARA-ESQUADRIAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_GUARDA_CORPO_CORRIMAO_E_GRADE_PARA_ESQUADRIAS",
+  "classes": [
+    "ESQV"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_CORRIMAO",
+      "normalized_component_label": "CORRIMÃO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GUARDA_CORPO_CORRIMAO_E_GRADE_PARA_ESQUADRIAS/CORRIMAO",
+          "component_label": "CORRIMÃO",
+          "service_count": 13
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GRADE",
+      "normalized_component_label": "GRADE",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GUARDA_CORPO_CORRIMAO_E_GRADE_PARA_ESQUADRIAS/GRADE",
+          "component_label": "GRADE",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GUARDA_CORPO",
+      "normalized_component_label": "GUARDA-CORPO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GUARDA_CORPO_CORRIMAO_E_GRADE_PARA_ESQUADRIAS/GUARDA_CORPO",
+          "component_label": "GUARDA-CORPO",
+          "service_count": 14
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_GUARDA_CORPO_CORRIMAO",
+      "normalized_component_label": "GUARDA-CORPO / CORRIMÃO",
+      "classes": [
+        "ESQV"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "Família técnica válida no caderno de guarda-corpos e corrimãos.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_GUARDA_CORPO_CORRIMAO_E_GRADE_PARA_ESQUADRIAS/GUARDA_CORPO_CORRIMAO",
+          "component_label": "GUARDA-CORPO / CORRIMÃO",
+          "service_count": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿modelo,k,comparador,referencia,n,ambos,so_kg,so_comparador,nenhum,saldo,delta_pp
+gemini,15,hybrid,unitaria,351,271,36,28,16,8,2.2792022792022792
+gemini,15,hybrid,multipla,511,352,103,29,27,74,14.481409001956946
+nano,15,hybrid,unitaria,351,239,31,58,23,-27,-7.6923076923076925
+nano,15,hybrid,multipla,511,299,85,71,56,14,2.73972602739726
+qwen,15,hybrid,unitaria,351,270,36,31,14,5,1.4245014245014245
+qwen,15,hybrid,multipla,511,347,102,34,28,68,13.307240704500977
+inkling,15,hybrid,unitaria,351,270,31,30,20,1,0.2849002849002849
+inkling,15,hybrid,multipla,511,335,99,46,31,53,10.371819960861057

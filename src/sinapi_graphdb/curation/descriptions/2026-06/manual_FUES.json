@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "reference_month": "2026-06",
+  "batch_id": "manual_FUES",
+  "status": "reviewed",
+  "api_records_sha256": "3b2bd62f927603fb89ba1789650f356fc1012c221f3931b22f65ea1114f64f85",
+  "decisions": [
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100896",
+      "codigo_sinapi": "100896",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE",
+      "descricao_atual": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 25CM DE DIÂMETRO, CONCRETO LANÇADO POR CAMINHÃO BETONEIRA (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO) AF_01/2020",
+      "descricao_oficial": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 25 CM DE DIÂMETRO, PERFURATRIZ MONTADA SOBRE CAMINHÃO E CONCRETO FCK 25 MPA LANÇADO POR CAMINHÃO BETONEIRA (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_05/2026",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_05/2026"
+      ],
+      "similaridade": 0.764103,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "A estrutura foi atualizada com perfuratriz montada sobre caminhão, concreto FCK 25 MPa, páginas e itens da composição; a descrição AF_05/2026 pode ser aplicada sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100897",
+      "codigo_sinapi": "100897",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE",
+      "descricao_atual": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 40CM DE DIÂMETRO, CONCRETO LANÇADO POR CAMINHÃO BETONEIRA (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO) AF_01/2020",
+      "descricao_oficial": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 40 CM DE DIÂMETRO, PERFURATRIZ MONTADA SOBRE CAMINHÃO E CONCRETO FCK 25 MPA LANÇADO POR CAMINHÃO BETONEIRA (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_05/2026",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_05/2026"
+      ],
+      "similaridade": 0.764103,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "A estrutura foi atualizada com perfuratriz montada sobre caminhão, concreto FCK 25 MPa, páginas e itens da composição; a descrição AF_05/2026 pode ser aplicada sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100898",
+      "codigo_sinapi": "100898",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE",
+      "descricao_atual": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 60CM DE DIÂMETRO, CONCRETO LANÇADO POR CAMINHÃO BETONEIRA (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO) AF_01/2020",
+      "descricao_oficial": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 60 CM DE DIÂMETRO, PERFURATRIZ MONTADA SOBRE CAMINHÃO E CONCRETO FCK 25 MPA LANÇADO POR CAMINHÃO BETONEIRA (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_05/2026",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_05/2026"
+      ],
+      "similaridade": 0.764103,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "A estrutura foi atualizada com perfuratriz montada sobre caminhão, concreto FCK 25 MPa, páginas e itens da composição; a descrição AF_05/2026 pode ser aplicada sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100899",
+      "codigo_sinapi": "100899",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE",
+      "descricao_atual": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 25CM DE DIÂMETRO, CONCRETO LANÇADO MANUALMENTE (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_01/2020",
+      "descricao_oficial": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 25 CM DE DIÂMETRO, PERFURATRIZ MONTADA SOBRE CAMINHÃO E CONCRETO FCK 25 MPA LANÇADO MANUALMENTE (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_05/2026",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_05/2026"
+      ],
+      "similaridade": 0.813008,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "A estrutura foi atualizada com perfuratriz montada sobre caminhão, concreto FCK 25 MPa, páginas e itens da composição; a descrição AF_05/2026 pode ser aplicada sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_ESCAVADAS_SEM_FLUIDO_ESTABILIZANTE/100900",
+      "codigo_sinapi": "100900",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE",
+      "descricao_atual": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 60CM DE DIÂMETRO, CONCRETO LANÇADO POR BOMBA LANÇA (EXCLUSIVE BOMBEAMENTO, MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_01/2020",
+      "descricao_oficial": "ESTACA ESCAVADA MECANICAMENTE, SEM FLUIDO ESTABILIZANTE, COM 60 CM DE DIÂMETRO, PERFURATRIZ MONTADA SOBRE CAMINHÃO E CONCRETO FCK 25 MPA LANÇADO POR BOMBA LANÇA (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_05/2026",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_05/2026"
+      ],
+      "similaridade": 0.74359,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "A estrutura foi atualizada com perfuratriz montada sobre caminhão, concreto FCK 25 MPa, páginas e itens da composição; a descrição AF_05/2026 pode ser aplicada sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-ESTACAS-ESCAVADAS-SEM-FLUIDO-ESTABILIZANTE.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/102920",
+      "codigo_sinapi": "102920",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO DE CINTA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 12,5 MM. AF_09/2021",
+      "descricao_oficial": "ARMAÇÃO DE CINTA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 12,5 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972603,
+      "significativa": false,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/102921",
+      "codigo_sinapi": "102921",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO VERTICAL DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 16,0 MM. AF_09/2021",
+      "descricao_oficial": "ARMAÇÃO VERTICAL DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 16,0 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972603,
+      "significativa": false,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/102922",
+      "codigo_sinapi": "102922",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO DE VERGA E CONTRAVERGA DE ESTRUTURAL; DIÂMETRO DE 16,0 MM. AF_09/2021 ALVENARIA",
+      "descricao_oficial": "ARMAÇÃO DE VERGA E CONTRAVERGA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 16,0 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.862069,
+      "significativa": true,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/102923",
+      "codigo_sinapi": "102923",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO DE CINTA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 16,0 MM. AF_09/2021",
+      "descricao_oficial": "ARMAÇÃO DE CINTA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 16,0 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972603,
+      "significativa": false,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/103088",
+      "codigo_sinapi": "103088",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO DE VERGA E CONTRAVERGA DE ESTRUTURAL; DIÂMETRO DE 12,5 MM. AF_09/2021 ALVENARIA",
+      "descricao_oficial": "ARMAÇÃO DE VERGA E CONTRAVERGA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 12,5 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.862069,
+      "significativa": true,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89993",
+      "codigo_sinapi": "89993",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTEAMENTO AF_09/2021 VERTICAL EM ALVENARIA ESTRUTURAL",
+      "descricao_oficial": "GRAUTEAMENTO VERTICAL EM ALVENARIA ESTRUTURAL, FGK = 20 MPA. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.708661,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "A estrutura foi atualizada com resistência FGK 20 MPa, páginas e itens da composição; as descrições AF_06/2026 podem ser aplicadas sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89994",
+      "codigo_sinapi": "89994",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTEAMENTO DE CINTA INTERMEDIÁRIA OU DE CONTRAVERGA EM ALVENARIA ESTRUTURAL. AF_09/2021",
+      "descricao_oficial": "GRAUTEAMENTO DE CINTA INTERMEDIÁRIA OU DE CONTRAVERGA EM ALVENARIA ESTRUTURAL, FGK = 20 MPA. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.90625,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "A estrutura foi atualizada com resistência FGK 20 MPa, páginas e itens da composição; as descrições AF_06/2026 podem ser aplicadas sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89995",
+      "codigo_sinapi": "89995",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTEAMENTO DE CINTA SUPERIOR OU DE VERGA EM ALVENARIA ESTRUTURAL. AF_09/2021",
+      "descricao_oficial": "GRAUTEAMENTO DE CINTA SUPERIOR OU DE VERGA EM ALVENARIA ESTRUTURAL, FGK = 20 MPA. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.894118,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "A estrutura foi atualizada com resistência FGK 20 MPa, páginas e itens da composição; as descrições AF_06/2026 podem ser aplicadas sem inconsistência.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89996",
+      "codigo_sinapi": "89996",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO VERTICAL DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 10,0 MM. AF_09/2021",
+      "descricao_oficial": "ARMAÇÃO VERTICAL DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 10,0 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972603,
+      "significativa": false,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89997",
+      "codigo_sinapi": "89997",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO VERTICAL DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 12,5 MM. AF_09/2021",
+      "descricao_oficial": "ARMAÇÃO VERTICAL DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 12,5 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972603,
+      "significativa": false,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89998",
+      "codigo_sinapi": "89998",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO DE CINTA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 10,0 MM. AF_09/2021",
+      "descricao_oficial": "ARMAÇÃO DE CINTA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 10,0 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.972603,
+      "significativa": false,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/89999",
+      "codigo_sinapi": "89999",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO DE VERGA E CONTRAVERGA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 8,0 MM. AF_09/2021",
+      "descricao_oficial": "ARMAÇÃO DE VERGA E CONTRAVERGA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 8,0 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.976744,
+      "significativa": false,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90000",
+      "codigo_sinapi": "90000",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "ARMAÇÃO DE VERGA E CONTRAVERGA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 10,0 MM. AF_09/2021",
+      "descricao_oficial": "ARMAÇÃO DE VERGA E CONTRAVERGA DE ALVENARIA ESTRUTURAL; DIÂMETRO DE 10,0 MM. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.977011,
+      "significativa": false,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90278",
+      "codigo_sinapi": "90278",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTE FGK=15 MPA; TRAÇO 1:0,04:2,2:2,5 (EM MASSA SECA DE CIMENTO/CAL/AREIA GROSSA/BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_09/2021",
+      "descricao_oficial": "GRAUTE FGK=15 MPA; TRAÇO 1:0,04:2,2:2,5 (EM MASSA SECA DE CIMENTO/CAL/AREIA GROSSA/BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.985915,
+      "significativa": false,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90279",
+      "codigo_sinapi": "90279",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTE FGK=20 MPA; TRAÇO 1:0,04:1,8:2,1 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_09/2021",
+      "descricao_oficial": "GRAUTE FGK=20 MPA; TRAÇO 1:0,04:1,8:2,1 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.986207,
+      "significativa": false,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90280",
+      "codigo_sinapi": "90280",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTE FGK=25 MPA; TRAÇO 1:0,02:1,3:1,6 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_09/2021",
+      "descricao_oficial": "GRAUTE FGK=25 MPA; TRAÇO 1:0,02:1,3:1,6 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.986207,
+      "significativa": false,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90281",
+      "codigo_sinapi": "90281",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTE FGK=30 MPA; TRAÇO 1:0,02:0,9:1,2 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_09/2021",
+      "descricao_oficial": "GRAUTE FGK=30 MPA; TRAÇO 1:0,02:0,9:1,2 (EM MASSA SECA DE CIMENTO/ CAL/ AREIA GROSSA/ BRITA 0) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.986207,
+      "significativa": false,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90282",
+      "codigo_sinapi": "90282",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTE FGK=15 MPA; TRAÇO 1:2,2:2,5:0,3 (EM MASSA SECA DE CIMENTO/ AREIA GROSSA/ BRITA 0/ ADITIVO) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_09/2021",
+      "descricao_oficial": "GRAUTE FGK=15 MPA; TRAÇO 1:2,2:2,5:0,4 (EM MASSA SECA DE CIMENTO/ AREIA GROSSA/ BRITA 0/ ADITIVO) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.97973,
+      "significativa": false,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90283",
+      "codigo_sinapi": "90283",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTE FGK=20 MPA; TRAÇO 1:1,8:2,1:0,4 (EM MASSA SECA DE CIMENTO/ AREIA GROSSA/ BRITA 0/ ADITIVO) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_09/2021",
+      "descricao_oficial": "GRAUTE FGK=20 MPA; TRAÇO 1:1,8:2,1:0,4 (EM MASSA SECA DE CIMENTO/ AREIA GROSSA/ BRITA 0/ ADITIVO) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.986486,
+      "significativa": false,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90284",
+      "codigo_sinapi": "90284",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTE FGK=25 MPA; TRAÇO 1:1,3:1,6:0,4 (EM MASSA SECA DE CIMENTO/ AREIA GROSSA/ BRITA 0/ ADITIVO) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_09/2021",
+      "descricao_oficial": "GRAUTE FGK=25 MPA; TRAÇO 1:1,3:1,6:0,5 (EM MASSA SECA DE CIMENTO/ AREIA GROSSA/ BRITA 0/ ADITIVO) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.97973,
+      "significativa": false,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GRAUTE_E_ARMACAO/90285",
+      "codigo_sinapi": "90285",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-GRAUTE-E-ARMACAO",
+      "descricao_atual": "GRAUTE FGK=30 MPA; TRAÇO 1:0,9:1,2:0,6 (EM MASSA SECA DE CIMENTO/ AREIA GROSSA/ BRITA 0/ ADITIVO) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_09/2021",
+      "descricao_oficial": "GRAUTE FGK=30 MPA; TRAÇO 1:0,9:1,2:0,7 (EM MASSA SECA DE CIMENTO/ AREIA GROSSA/ BRITA 0/ ADITIVO) - PREPARO MECÂNICO COM BETONEIRA 400 L. AF_06/2026",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_06/2026"
+      ],
+      "similaridade": 0.97973,
+      "significativa": false,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "As descrições foram confirmadas no Caderno Técnico vigente e preservam os diâmetros, orientações, posições e resistências já estruturados no KG.",
+      "evidencias": [
+        "https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-GRAUTE-E-ARMACAO.pdf",
+        "API de descrições SINAPI 2026-06"
+      ]
+    }
+  ]
+}

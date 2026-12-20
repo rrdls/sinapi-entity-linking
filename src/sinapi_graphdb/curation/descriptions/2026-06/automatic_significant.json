@@ -1,0 +1,3297 @@
+{
+  "schema_version": 1,
+  "reference_month": "2026-06",
+  "batch_id": "automatic_significant",
+  "status": "reviewed",
+  "api_records_sha256": "3b2bd62f927603fb89ba1789650f356fc1012c221f3931b22f65ea1114f64f85",
+  "decisions": [
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/100264",
+      "codigo_sinapi": "100264",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS",
+      "descricao_atual": "TRANSPORTE HORIZONTAL MANUAL, M2XKM). AF_04/2026 DE JANELA",
+      "descricao_oficial": "TRANSPORTE HORIZONTAL MANUAL, DE JANELA (UNIDADE: M2XKM). AF_04/2026",
+      "revisao_atual": [
+        "AF_04/2026"
+      ],
+      "revisao_oficial": [
+        "AF_04/2026"
+      ],
+      "similaridade": 0.761905,
+      "significativa": true,
+      "unidade_oficial": "M2XKM",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/100266",
+      "codigo_sinapi": "100266",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS",
+      "descricao_atual": "TRANSPORTE HORIZONTAL UNIDXKM). AF_04/2026 MANUAL, DE PORTA",
+      "descricao_oficial": "TRANSPORTE HORIZONTAL MANUAL, DE PORTA (UNIDADE: UNIDXKM). AF_04/2026",
+      "revisao_atual": [
+        "AF_04/2026"
+      ],
+      "revisao_oficial": [
+        "AF_04/2026"
+      ],
+      "similaridade": 0.65625,
+      "significativa": true,
+      "unidade_oficial": "UNXKM",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/100271",
+      "codigo_sinapi": "100271",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS",
+      "descricao_atual": "TRANSPORTE HORIZONTAL M2XKM). AF_04/2026 MANUAL, DE VIDRO",
+      "descricao_oficial": "TRANSPORTE HORIZONTAL MANUAL, DE VIDRO (UNIDADE: M2XKM). AF_04/2026",
+      "revisao_atual": [
+        "AF_04/2026"
+      ],
+      "revisao_oficial": [
+        "AF_04/2026"
+      ],
+      "similaridade": 0.645161,
+      "significativa": true,
+      "unidade_oficial": "M2XKM",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_TRANSPORTE_DE_MATERIAIS_DENTRO_DO_CANTEIRO_DE_OBRAS/100274",
+      "codigo_sinapi": "100274",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-TRANSPORTE-DE-MATERIAIS-DENTRO-DO-CANTEIRO-DE-OBRAS",
+      "descricao_atual": "TRANSPORTE HORIZONTAL MANUAL, DE MADEIRA (UNIDADE: M2XKM). AF_04/2026 COMPENSADO",
+      "descricao_oficial": "TRANSPORTE HORIZONTAL MANUAL, DE COMPENSADO DE MADEIRA (UNIDADE: M2XKM). AF_04/2026",
+      "revisao_atual": [
+        "AF_04/2026"
+      ],
+      "revisao_oficial": [
+        "AF_04/2026"
+      ],
+      "similaridade": 0.846626,
+      "significativa": true,
+      "unidade_oficial": "M2XKM",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/100574",
+      "codigo_sinapi": "100574",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES",
+      "descricao_atual": "ESPALHAMENTO AF_09/2024 DE MATERIAL COM TRATOR DE",
+      "descricao_oficial": "ESPALHAMENTO DE MATERIAL COM TRATOR DE ESTEIRAS. AF_09/2024",
+      "revisao_atual": [
+        "AF_09/2024"
+      ],
+      "revisao_oficial": [
+        "AF_09/2024"
+      ],
+      "similaridade": 0.703704,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ATERROS_BASES_SUB_BASES_E_IMPRIMACOES/100575",
+      "codigo_sinapi": "100575",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-ATERROS-BASES-SUB-BASES-E-IMPRIMACOES",
+      "descricao_atual": "REGULARIZAÇÃO AF_09/2024 DE SUPERFÍCIES COM MOTONIVELADORA",
+      "descricao_oficial": "REGULARIZAÇÃO DE SUPERFÍCIES COM MOTONIVELADORA. AF_09/2024",
+      "revisao_atual": [
+        "AF_09/2024"
+      ],
+      "revisao_oficial": [
+        "AF_09/2024"
+      ],
+      "similaridade": 0.803419,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_POSTES_DE_CONCRETO_E_METALICOS/100622",
+      "codigo_sinapi": "100622",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS",
+      "descricao_atual": "POSTE DE AÇO CÔNICO CONTÍNUO CURVO ENGASTAMENTO SIMPLES COM 1 M DE SOLO, FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "descricao_oficial": "POSTE DE AÇO CÔNICO CONTÍNUO CURVO SIMPLES, ENGASTAMENTO SIMPLES COM 1 M DE SOLO, H=9M - FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "revisao_atual": [
+        "AF_04/2025"
+      ],
+      "revisao_oficial": [
+        "AF_04/2025"
+      ],
+      "similaridade": 0.932203,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOUCAS_E_METAIS/100849",
+      "codigo_sinapi": "100849",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-LOUCAS-E-METAIS",
+      "descricao_atual": "ASSENTO SANITÁRIO CONVENCIONAL INSTALAÇÃO. AF_02/2026 - FORNECIMENTO",
+      "descricao_oficial": "ASSENTO SANITÁRIO CONVENCIONAL - FORNECIMENTO E INSTALAÇÃO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.768116,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOUCAS_E_METAIS/100853",
+      "codigo_sinapi": "100853",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-LOUCAS-E-METAIS",
+      "descricao_atual": "TORNEIRA CROMADA DE MESA MONOCOMANDO. AF_02/2026 PARA LAVATÓRIO,",
+      "descricao_oficial": "TORNEIRA CROMADA DE MESA PARA LAVATÓRIO, TIPO MONOCOMANDO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.721805,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOUCAS_E_METAIS/100856",
+      "codigo_sinapi": "100856",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-LOUCAS-E-METAIS",
+      "descricao_atual": "MANOPLA E CANOPLA INSTALAÇÃO. AF_02/2026 CROMADA - FORNECIMENTO",
+      "descricao_oficial": "MANOPLA E CANOPLA CROMADA - FORNECIMENTO E INSTALAÇÃO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.625,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOUCAS_E_METAIS/100857",
+      "codigo_sinapi": "100857",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-LOUCAS-E-METAIS",
+      "descricao_atual": "ACABAMENTO MONOCOMANDO PARA FORNECIMENTO E INSTALAÇÃO. AF_02/2026 CHUVEIRO",
+      "descricao_oficial": "ACABAMENTO MONOCOMANDO PARA CHUVEIRO - FORNECIMENTO E INSTALAÇÃO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.866667,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_METALICAS/100889",
+      "codigo_sinapi": "100889",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-METALICAS",
+      "descricao_atual": "ESTACA METÁLICA PARA FUNDAÇÃO, LAMINADO HP250X62 (EXCLUSIVE DESMOBILIZAÇÃO). AF_01/2020 UTILIZANDO PERFIL MOBILIZAÇÃO E",
+      "descricao_oficial": "ESTACA METÁLICA PARA FUNDAÇÃO, UTILIZANDO PERFIL LAMINADO HP250X62 (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_01/2020",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_01/2020"
+      ],
+      "similaridade": 0.731092,
+      "significativa": true,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_METALICAS/100890",
+      "codigo_sinapi": "100890",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-METALICAS",
+      "descricao_atual": "ESTACA METÁLICA PARA FUNDAÇÃO, LAMINADO HP310X79 (EXCLUSIVE DESMOBILIZAÇÃO). AF_01/2020 UTILIZANDO PERFIL MOBILIZAÇÃO E",
+      "descricao_oficial": "ESTACA METÁLICA PARA FUNDAÇÃO, UTILIZANDO PERFIL LAMINADO HP310X79 (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_01/2020",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_01/2020"
+      ],
+      "similaridade": 0.731092,
+      "significativa": true,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_METALICAS/100891",
+      "codigo_sinapi": "100891",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-METALICAS",
+      "descricao_atual": "ESTACA METÁLICA PARA FUNDAÇÃO, LAMINADO HP310X125 (EXCLUSIVE DESMOBILIZAÇÃO). AF_01/2020 UTILIZANDO PERFIL MOBILIZAÇÃO E",
+      "descricao_oficial": "ESTACA METÁLICA PARA FUNDAÇÃO, UTILIZANDO PERFIL LAMINADO HP310X125 (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_01/2020",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_01/2020"
+      ],
+      "similaridade": 0.733333,
+      "significativa": true,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_METALICAS/100892",
+      "codigo_sinapi": "100892",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-METALICAS",
+      "descricao_atual": "ESTACA METÁLICA PARA CONTENÇÃO, LAMINADO W250X32,7 (EXCLUSIVE DESMOBILIZAÇÃO). AF_01/2020 UTILIZANDO PERFIL MOBILIZAÇÃO E",
+      "descricao_oficial": "ESTACA METÁLICA PARA CONTENÇÃO, UTILIZANDO PERFIL LAMINADO W250X32,7 (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_01/2020",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_01/2020"
+      ],
+      "similaridade": 0.735537,
+      "significativa": true,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_METALICAS/100893",
+      "codigo_sinapi": "100893",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-METALICAS",
+      "descricao_atual": "ESTACA METÁLICA PARA CONTENÇÃO, LAMINADO W250X38,5 (EXCLUSIVE DESMOBILIZAÇÃO). AF_01/2020 UTILIZANDO PERFIL MOBILIZAÇÃO E",
+      "descricao_oficial": "ESTACA METÁLICA PARA CONTENÇÃO, UTILIZANDO PERFIL LAMINADO W250X38,5 (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_01/2020",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_01/2020"
+      ],
+      "similaridade": 0.735537,
+      "significativa": true,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESTACAS_METALICAS/100894",
+      "codigo_sinapi": "100894",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ESTACAS-METALICAS",
+      "descricao_atual": "ESTACA METÁLICA PARA CONTENÇÃO, LAMINADO W250X44,8 (EXCLUSIVE DESMOBILIZAÇÃO). AF_01/2020 UTILIZANDO PERFIL MOBILIZAÇÃO E",
+      "descricao_oficial": "ESTACA METÁLICA PARA CONTENÇÃO, UTILIZANDO PERFIL LAMINADO W250X44,8 (EXCLUSIVE MOBILIZAÇÃO E DESMOBILIZAÇÃO). AF_01/2020",
+      "revisao_atual": [
+        "AF_01/2020"
+      ],
+      "revisao_oficial": [
+        "AF_01/2020"
+      ],
+      "similaridade": 0.735537,
+      "significativa": true,
+      "unidade_oficial": "KG",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PAVIMENTACOES_DIVERSAS_PARALELEPIPEDOS_E_PEDRAS_POLIEDRICAS/101170",
+      "codigo_sinapi": "101170",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-PAVIMENTACOES-DIVERSAS-PARALELEPIPEDOS-E-PEDRAS-POLIEDRICAS",
+      "descricao_atual": "EXECUÇÃO DE PAVIMENTO EM PEDRAS REJUNTAMENTO COM PÓ DE PEDRA. AF_05/2020 POLIÉDRICAS,",
+      "descricao_oficial": "EXECUÇÃO DE PAVIMENTO EM PEDRAS POLIÉDRICAS, REJUNTAMENTO COM PÓ DE PEDRA. AF_05/2020",
+      "revisao_atual": [
+        "AF_05/2020"
+      ],
+      "revisao_oficial": [
+        "AF_05/2020"
+      ],
+      "similaridade": 0.847059,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_GAS_E_INCENDIO_EM_ACO_E_FERRO_GALVANIZADO/101913",
+      "codigo_sinapi": "101913",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-GAS-E-INCENDIO-EM-ACO-E-FERRO-GALVANIZADO",
+      "descricao_atual": "CAIXA DE INCÊNDIO 45X75X17CM INSTALAÇÃO. AF_01/2026 - FORNECIMENTO",
+      "descricao_oficial": "CAIXA DE INCÊNDIO 45X75X17CM - FORNECIMENTO E INSTALAÇÃO. AF_01/2026",
+      "revisao_atual": [
+        "AF_01/2026"
+      ],
+      "revisao_oficial": [
+        "AF_01/2026"
+      ],
+      "similaridade": 0.761194,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_DE_GAS_E_INCENDIO_EM_ACO_E_FERRO_GALVANIZADO/101914",
+      "codigo_sinapi": "101914",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-INSTALACOES-DE-GAS-E-INCENDIO-EM-ACO-E-FERRO-GALVANIZADO",
+      "descricao_atual": "CAIXA DE INCÊNDIO 60X90X17CM INSTALAÇÃO. AF_01/2026 - FORNECIMENTO",
+      "descricao_oficial": "CAIXA DE INCÊNDIO 60X90X17CM - FORNECIMENTO E INSTALAÇÃO. AF_01/2026",
+      "revisao_atual": [
+        "AF_01/2026"
+      ],
+      "revisao_oficial": [
+        "AF_01/2026"
+      ],
+      "similaridade": 0.761194,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_BOMBAS_HIDRAULICAS_CENTRIFUGAS_HORIZONTAIS_E_SUBMERSIVEIS/102128",
+      "codigo_sinapi": "102128",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-BOMBAS-HIDRAULICAS-CENTRIFUGAS-HORIZONTAIS-E-SUBMERSIVEIS",
+      "descricao_atual": "MOTO BOMBA SUBMERSÍVEL ATÉ 10 CV, FORNECIMENTO E INSTALAÇÃO. AF_11/2025 HM 21",
+      "descricao_oficial": "MOTO BOMBA SUBMERSÍVEL ATÉ 10 CV, HM 21 M - FORNECIMENTO E INSTALAÇÃO. AF_11/2025",
+      "revisao_atual": [
+        "AF_11/2025"
+      ],
+      "revisao_oficial": [
+        "AF_11/2025"
+      ],
+      "similaridade": 0.898734,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VIDROS_E_ESPELHOS/102192",
+      "codigo_sinapi": "102192",
+      "classe_sinapi": "ESQV",
+      "caderno": "SINAPI-CT-VIDROS-E-ESPELHOS",
+      "descricao_atual": "REMOÇÃO DE AF_11/2025 VIDRO TEMPERADO FIXADO EM",
+      "descricao_oficial": "REMOÇÃO DE VIDRO TEMPERADO FIXADO EM PERFIL U. AF_11/2025",
+      "revisao_atual": [
+        "AF_11/2025"
+      ],
+      "revisao_oficial": [
+        "AF_11/2025"
+      ],
+      "similaridade": 0.692308,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PINTURA_EM_MADEIRA/102196",
+      "codigo_sinapi": "102196",
+      "classe_sinapi": "PINT",
+      "caderno": "SINAPI-CT-PINTURA-EM-MADEIRA",
+      "descricao_atual": "PINTURA FUNDO NIVELADOR MADEIRA. AF_01/2021 POLIURETÂNICO INCOLOR",
+      "descricao_oficial": "PINTURA FUNDO NIVELADOR POLIURETÂNICO INCOLOR EM MADEIRA. AF_01/2021",
+      "revisao_atual": [
+        "AF_01/2021"
+      ],
+      "revisao_oficial": [
+        "AF_01/2021"
+      ],
+      "similaridade": 0.676692,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PINTURA_EM_MADEIRA/102199",
+      "codigo_sinapi": "102199",
+      "classe_sinapi": "PINT",
+      "caderno": "SINAPI-CT-PINTURA-EM-MADEIRA",
+      "descricao_atual": "PINTURA FUNDO NIVELADOR MADEIRA. AF_01/2021 POLIURETÂNICO BRANCO",
+      "descricao_oficial": "PINTURA FUNDO NIVELADOR POLIURETÂNICO BRANCO EM MADEIRA. AF_01/2021",
+      "revisao_atual": [
+        "AF_01/2021"
+      ],
+      "revisao_oficial": [
+        "AF_01/2021"
+      ],
+      "similaridade": 0.671756,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DRENOS/102665",
+      "codigo_sinapi": "102665",
+      "classe_sinapi": "DROP",
+      "caderno": "SINAPI-CT-DRENOS",
+      "descricao_atual": "DRENO SUBSUPERFICIAL (SEÇÃO 0,40 ENCHIMENTO DE BRITA. AF_07/2021 X 0,40 M),",
+      "descricao_oficial": "DRENO SUBSUPERFICIAL (SEÇÃO 0,40 X 0,40 M), CEGO, ENCHIMENTO DE BRITA. AF_07/2021",
+      "revisao_atual": [
+        "AF_07/2021"
+      ],
+      "revisao_oficial": [
+        "AF_07/2021"
+      ],
+      "similaridade": 0.820513,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DRENOS/102709",
+      "codigo_sinapi": "102709",
+      "classe_sinapi": "DROP",
+      "caderno": "SINAPI-CT-DRENOS",
+      "descricao_atual": "LUVA DE PEAD, DN 100 MM, INSTALADA FORNECIMENTO E INSTALAÇÃO. AF_07/2021 EM DRENO",
+      "descricao_oficial": "LUVA DE PEAD, DN 100 MM, INSTALADA EM DRENO - FORNECIMENTO E INSTALAÇÃO. AF_07/2021",
+      "revisao_atual": [
+        "AF_07/2021"
+      ],
+      "revisao_oficial": [
+        "AF_07/2021"
+      ],
+      "similaridade": 0.878049,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DRENOS/102716",
+      "codigo_sinapi": "102716",
+      "classe_sinapi": "DROP",
+      "caderno": "SINAPI-CT-DRENOS",
+      "descricao_atual": "ENCHIMENTO DE AREIA MECANIZADO. AF_07/2021 PARA DRENO, LANÇAMENTO",
+      "descricao_oficial": "ENCHIMENTO DE AREIA PARA DRENO, LANÇAMENTO MECANIZADO. AF_07/2021",
+      "revisao_atual": [
+        "AF_07/2021"
+      ],
+      "revisao_oficial": [
+        "AF_07/2021"
+      ],
+      "similaridade": 0.646154,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DRENOS/102717",
+      "codigo_sinapi": "102717",
+      "classe_sinapi": "DROP",
+      "caderno": "SINAPI-CT-DRENOS",
+      "descricao_atual": "ENCHIMENTO DE BRITA MECANIZADO. AF_07/2021 PARA DRENO, LANÇAMENTO",
+      "descricao_oficial": "ENCHIMENTO DE BRITA PARA DRENO, LANÇAMENTO MECANIZADO. AF_07/2021",
+      "revisao_atual": [
+        "AF_07/2021"
+      ],
+      "revisao_oficial": [
+        "AF_07/2021"
+      ],
+      "similaridade": 0.646154,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VALVULAS_E_REGISTROS_PARA_SISTEMAS_PREDIAIS/103030",
+      "codigo_sinapi": "103030",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+      "descricao_atual": "VÁLVULA ESFERA PARA INSTALAÇÃO. AF_08/2021 GÁS, 1/2\" - FORNECIMENTO",
+      "descricao_oficial": "VÁLVULA ESFERA PARA GÁS, 1/2\" - FORNECIMENTO E INSTALAÇÃO. AF_08/2021",
+      "revisao_atual": [
+        "AF_08/2021"
+      ],
+      "revisao_oficial": [
+        "AF_08/2021"
+      ],
+      "similaridade": 0.647059,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VALVULAS_E_REGISTROS_PARA_SISTEMAS_PREDIAIS/103031",
+      "codigo_sinapi": "103031",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+      "descricao_atual": "VÁLVULA ESFERA PARA INSTALAÇÃO. AF_08/2021 GÁS, 3/4\" - FORNECIMENTO",
+      "descricao_oficial": "VÁLVULA ESFERA PARA GÁS, 3/4\" - FORNECIMENTO E INSTALAÇÃO. AF_08/2021",
+      "revisao_atual": [
+        "AF_08/2021"
+      ],
+      "revisao_oficial": [
+        "AF_08/2021"
+      ],
+      "similaridade": 0.647059,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PARQUINHOS_E_EQUIPAMENTOS_DE_GINASTICA_AO_AR_LIVRE/103200",
+      "codigo_sinapi": "103200",
+      "classe_sinapi": "URBA",
+      "caderno": "SINAPI-CT-PARQUINHOS-E-EQUIPAMENTOS-DE-GINASTICA-AO-AR-LIVRE",
+      "descricao_atual": "INSTALAÇÃO DE ESCORREGADOR DE INSTALADO SOBRE SOLO. AF_10/2021 MADEIRA TRATADA,",
+      "descricao_oficial": "INSTALAÇÃO DE ESCORREGADOR DE MADEIRA TRATADA, INSTALADO SOBRE SOLO. AF_10/2021",
+      "revisao_atual": [
+        "AF_10/2021"
+      ],
+      "revisao_oficial": [
+        "AF_10/2021"
+      ],
+      "similaridade": 0.78481,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/103722",
+      "codigo_sinapi": "103722",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+      "descricao_atual": "FORNECIMENTO E INSTALAÇÃO DE SEMI METÁLICO COM VÃO DE 2,7 M. AF_03/2022 PÓRTICO",
+      "descricao_oficial": "FORNECIMENTO E INSTALAÇÃO DE SEMI PÓRTICO DUPLO METÁLICO COM VÃO DE 2,7 M. AF_03/2022",
+      "revisao_atual": [
+        "AF_03/2022"
+      ],
+      "revisao_oficial": [
+        "AF_03/2022"
+      ],
+      "similaridade": 0.865854,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/103723",
+      "codigo_sinapi": "103723",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+      "descricao_atual": "FORNECIMENTO E INSTALAÇÃO DE SEMI METÁLICO COM VÃO DE 3,8 M. AF_03/2022 PÓRTICO",
+      "descricao_oficial": "FORNECIMENTO E INSTALAÇÃO DE SEMI PÓRTICO DUPLO METÁLICO COM VÃO DE 3,8 M. AF_03/2022",
+      "revisao_atual": [
+        "AF_03/2022"
+      ],
+      "revisao_oficial": [
+        "AF_03/2022"
+      ],
+      "similaridade": 0.865854,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/103724",
+      "codigo_sinapi": "103724",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+      "descricao_atual": "FORNECIMENTO E INSTALAÇÃO DE SEMI METÁLICO COM VÃO DE 4,9 M. AF_03/2022 PÓRTICO",
+      "descricao_oficial": "FORNECIMENTO E INSTALAÇÃO DE SEMI PÓRTICO DUPLO METÁLICO COM VÃO DE 4,9 M. AF_03/2022",
+      "revisao_atual": [
+        "AF_03/2022"
+      ],
+      "revisao_oficial": [
+        "AF_03/2022"
+      ],
+      "similaridade": 0.865854,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/103725",
+      "codigo_sinapi": "103725",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+      "descricao_atual": "FORNECIMENTO E INSTALAÇÃO DE SEMI METÁLICO COM VÃO DE 6 M. AF_03/2022 PÓRTICO",
+      "descricao_oficial": "FORNECIMENTO E INSTALAÇÃO DE SEMI PÓRTICO DUPLO METÁLICO COM VÃO DE 6 M. AF_03/2022",
+      "revisao_atual": [
+        "AF_03/2022"
+      ],
+      "revisao_oficial": [
+        "AF_03/2022"
+      ],
+      "similaridade": 0.8625,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/103726",
+      "codigo_sinapi": "103726",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+      "descricao_atual": "FORNECIMENTO E INSTALAÇÃO DE SEMI METÁLICO COM VÃO DE 7,2 M. AF_03/2022 PÓRTICO",
+      "descricao_oficial": "FORNECIMENTO E INSTALAÇÃO DE SEMI PÓRTICO DUPLO METÁLICO COM VÃO DE 7,2 M. AF_03/2022",
+      "revisao_atual": [
+        "AF_03/2022"
+      ],
+      "revisao_oficial": [
+        "AF_03/2022"
+      ],
+      "similaridade": 0.865854,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SINALIZACAO_VERTICAL_VIARIA/103727",
+      "codigo_sinapi": "103727",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-SINALIZACAO-VERTICAL-VIARIA",
+      "descricao_atual": "FORNECIMENTO E INSTALAÇÃO DE SEMI METÁLICO COM VÃO DE 8,3 M. AF_03/2022 PÓRTICO",
+      "descricao_oficial": "FORNECIMENTO E INSTALAÇÃO DE SEMI PÓRTICO DUPLO METÁLICO COM VÃO DE 8,3 M. AF_03/2022",
+      "revisao_atual": [
+        "AF_03/2022"
+      ],
+      "revisao_oficial": [
+        "AF_03/2022"
+      ],
+      "similaridade": 0.865854,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_QUADRAS_E_SEUS_EQUIPAMENTOS/103764",
+      "codigo_sinapi": "103764",
+      "classe_sinapi": "URBA",
+      "caderno": "SINAPI-CT-QUADRAS-E-SEUS-EQUIPAMENTOS",
+      "descricao_atual": "PAR DE TRAVES E REDES DE FUTSAL INSTALAÇÃO. AF_03/2022 - FORNECIMENTO E",
+      "descricao_oficial": "PAR DE TRAVES E REDES DE FUTSAL - FORNECIMENTO E INSTALAÇÃO. AF_03/2022",
+      "revisao_atual": [
+        "AF_03/2022"
+      ],
+      "revisao_oficial": [
+        "AF_03/2022"
+      ],
+      "similaridade": 0.760563,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_QUADRAS_E_SEUS_EQUIPAMENTOS/103778",
+      "codigo_sinapi": "103778",
+      "classe_sinapi": "URBA",
+      "caderno": "SINAPI-CT-QUADRAS-E-SEUS-EQUIPAMENTOS",
+      "descricao_atual": "PISO DE POLIURETANO PARA QUADRA FORNECIMENTO E INSTALAÇÃO. AF_03/2022 POLIESPORTIVA",
+      "descricao_oficial": "PISO DE POLIURETANO PARA QUADRA POLIESPORTIVA - FORNECIMENTO E INSTALAÇÃO. AF_03/2022",
+      "revisao_atual": [
+        "AF_03/2022"
+      ],
+      "revisao_oficial": [
+        "AF_03/2022"
+      ],
+      "similaridade": 0.821429,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PAISAGISMO_PLANTIO/103946",
+      "codigo_sinapi": "103946",
+      "classe_sinapi": "URBA",
+      "caderno": "SINAPI-CT-PAISAGISMO-PLANTIO",
+      "descricao_atual": "PLANTIO DE GRAMA ESMERALDA CURITIBANA, EM PLACAS. AF_07/2024 OU SÃO CARLOS",
+      "descricao_oficial": "PLANTIO DE GRAMA ESMERALDA OU SÃO CARLOS OU CURITIBANA, EM PLACAS. AF_07/2024",
+      "revisao_atual": [
+        "AF_07/2024"
+      ],
+      "revisao_oficial": [
+        "AF_07/2024"
+      ],
+      "similaridade": 0.794702,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ATERRO_E_REATERRO_DE_VALAS/104737",
+      "codigo_sinapi": "104737",
+      "classe_sinapi": "MOVT",
+      "caderno": "SINAPI-CT-ATERRO-E-REATERRO-DE-VALAS",
+      "descricao_atual": "REATERRO MANUAL AF_08/2023 DE VALAS, COM PLACA VIBRATÓRIA",
+      "descricao_oficial": "REATERRO MANUAL DE VALAS, COM PLACA VIBRATÓRIA. AF_08/2023",
+      "revisao_atual": [
+        "AF_08/2023"
+      ],
+      "revisao_oficial": [
+        "AF_08/2023"
+      ],
+      "similaridade": 0.8,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ATERRO_E_REATERRO_DE_VALAS/104742",
+      "codigo_sinapi": "104742",
+      "classe_sinapi": "MOVT",
+      "caderno": "SINAPI-CT-ATERRO-E-REATERRO-DE-VALAS",
+      "descricao_atual": "COMPACTAÇÃO AF_08/2023 DE VALAS COM ROLO COMPRESSOR",
+      "descricao_oficial": "COMPACTAÇÃO DE VALAS COM ROLO COMPRESSOR. AF_08/2023",
+      "revisao_atual": [
+        "AF_08/2023"
+      ],
+      "revisao_oficial": [
+        "AF_08/2023"
+      ],
+      "similaridade": 0.776699,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/104791",
+      "codigo_sinapi": "104791",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "DEMOLIÇÃO DE ARGAMASSAS, MECANIZADA COM MARTELETE, AF_09/2023 DE FORMA DE FORMA SEM REAPROVEITAMENTO",
+      "descricao_oficial": "DEMOLIÇÃO DE ARGAMASSAS, DE FORMA DE FORMA MECANIZADA COM MARTELETE, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.706468,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/104803",
+      "codigo_sinapi": "104803",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "REMOÇÃO CALHAS E RUFOS, DE REAPROVEITAMENTO. AF_09/2023 FORMA MANUAL,",
+      "descricao_oficial": "REMOÇÃO CALHAS E RUFOS, DE FORMA MANUAL, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.774648,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_EXECUCAO_DE_TIRANTES/104876",
+      "codigo_sinapi": "104876",
+      "classe_sinapi": "DROP",
+      "caderno": "SINAPI-CT-EXECUCAO-DE-TIRANTES",
+      "descricao_atual": "PERFURAÇÃO DE CORTINA ROMPEDOR. AF_11/2023 PRÉ-MOLDADA COM",
+      "descricao_oficial": "PERFURAÇÃO DE CORTINA PRÉ-MOLDADA COM MARTELETE ROMPEDOR. AF_11/2023",
+      "revisao_atual": [
+        "AF_11/2023"
+      ],
+      "revisao_oficial": [
+        "AF_11/2023"
+      ],
+      "similaridade": 0.666667,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOCACAO_DE_OBRAS/105008",
+      "codigo_sinapi": "105008",
+      "classe_sinapi": "SERT",
+      "caderno": "SINAPI-CT-LOCACAO-DE-OBRAS",
+      "descricao_atual": "LOCAÇÃO COM USO EXCLUSIVO TOPOGRÁFICO. AF_03/2024 DE EQUIPAMENTO",
+      "descricao_oficial": "LOCAÇÃO COM USO EXCLUSIVO DE EQUIPAMENTO TOPOGRÁFICO. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.765625,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOCACAO_DE_OBRAS/105011",
+      "codigo_sinapi": "105011",
+      "classe_sinapi": "SERT",
+      "caderno": "SINAPI-CT-LOCACAO-DE-OBRAS",
+      "descricao_atual": "EXECUÇÃO DE LINHAS CAVALETE. AF_03/2024 DE REFERÊNCIA EM GABARITO",
+      "descricao_oficial": "EXECUÇÃO DE LINHAS DE REFERÊNCIA EM GABARITO OU CAVALETE. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.661654,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VERGAS_CONTRAVERGAS_E_FIXACAO_DE_ALVENARIA/105027",
+      "codigo_sinapi": "105027",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA",
+      "descricao_atual": "CONTRAVERGA AF_03/2024 PRÉ-MOLDADA, ESPESSURA DE *15* CM",
+      "descricao_oficial": "CONTRAVERGA PRÉ-MOLDADA, ESPESSURA DE *15* CM. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VERGAS_CONTRAVERGAS_E_FIXACAO_DE_ALVENARIA/105028",
+      "codigo_sinapi": "105028",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA",
+      "descricao_atual": "CONTRAVERGA AF_03/2024 PRÉ-MOLDADA, ESPESSURA DE *10* CM",
+      "descricao_oficial": "CONTRAVERGA PRÉ-MOLDADA, ESPESSURA DE *10* CM. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VERGAS_CONTRAVERGAS_E_FIXACAO_DE_ALVENARIA/105038",
+      "codigo_sinapi": "105038",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA",
+      "descricao_atual": "CONTRAVERGA AF_03/2024 PRÉ-FABRICADA, ESPESSURA DE *20* CM",
+      "descricao_oficial": "CONTRAVERGA PRÉ-FABRICADA, ESPESSURA DE *20* CM. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.803419,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VERGAS_CONTRAVERGAS_E_FIXACAO_DE_ALVENARIA/105039",
+      "codigo_sinapi": "105039",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA",
+      "descricao_atual": "CONTRAVERGA AF_03/2024 PRÉ-FABRICADA, ESPESSURA DE *15* CM",
+      "descricao_oficial": "CONTRAVERGA PRÉ-FABRICADA, ESPESSURA DE *15* CM. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.803419,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VERGAS_CONTRAVERGAS_E_FIXACAO_DE_ALVENARIA/105040",
+      "codigo_sinapi": "105040",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA",
+      "descricao_atual": "CONTRAVERGA AF_03/2024 PRÉ-FABRICADA, ESPESSURA DE *10* CM",
+      "descricao_oficial": "CONTRAVERGA PRÉ-FABRICADA, ESPESSURA DE *10* CM. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.803419,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_MONTAGEM_DE_GRUAS_E_CREMALHEIRAS/105103",
+      "codigo_sinapi": "105103",
+      "classe_sinapi": "EQUI",
+      "caderno": "SINAPI-CT-MONTAGEM-DE-GRUAS-E-CREMALHEIRAS",
+      "descricao_atual": "ASCENSÃO E AF_03/2024 DESCIDA DE ELEVADOR DE CREMALHEIRA",
+      "descricao_oficial": "ASCENSÃO E DESCIDA DE ELEVADOR DE CREMALHEIRA. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_MONTAGEM_DE_GRUAS_E_CREMALHEIRAS/105108",
+      "codigo_sinapi": "105108",
+      "classe_sinapi": "EQUI",
+      "caderno": "SINAPI-CT-MONTAGEM-DE-GRUAS-E-CREMALHEIRAS",
+      "descricao_atual": "MONTAGEM E DESMONTAGEM DE GRUA UTILIZAÇÃO DE GUINDASTE DERRICK. AF_03/2024 ASCENSIONAL,",
+      "descricao_oficial": "MONTAGEM E DESMONTAGEM DE GRUA ASCENSIONAL, UTILIZAÇÃO DE GUINDASTE DERRICK. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.850575,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/105114",
+      "codigo_sinapi": "105114",
+      "classe_sinapi": "CANT",
+      "caderno": "SINAPI-CT-INSTALACOES-PARA-CANTEIROS-DE-OBRAS",
+      "descricao_atual": "EXECUÇÃO DOS APOIOS HABITÁVEL. AF_03/2024 PARA CONTÊINER OU",
+      "descricao_oficial": "EXECUÇÃO DOS APOIOS PARA CONTÊINER OU MÓDULO HABITÁVEL. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.656,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/105130",
+      "codigo_sinapi": "105130",
+      "classe_sinapi": "CANT",
+      "caderno": "SINAPI-CT-INSTALACOES-PARA-CANTEIROS-DE-OBRAS",
+      "descricao_atual": "EXECUÇÃO DE PILARETES TEMPORÁRIAS. AF_03/2024 PARA TAPUMES E CONSTRUÇÕES",
+      "descricao_oficial": "EXECUÇÃO DE PILARETES PARA TAPUMES E CONSTRUÇÕES TEMPORÁRIAS. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.666667,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SISTEMAS_DE_MEDICAO/105135",
+      "codigo_sinapi": "105135",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-SISTEMAS-DE-MEDICAO",
+      "descricao_atual": "HIDRÔMETRO DN 1 1/2\", INSTALAÇÃO. AF_03/2024 20 M³/H - FORNECIMENTO",
+      "descricao_oficial": "HIDRÔMETRO DN 1 1/2\", 20 M³/H - FORNECIMENTO E INSTALAÇÃO. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.647059,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOCACAO_DE_OBRAS/105136",
+      "codigo_sinapi": "105136",
+      "classe_sinapi": "SERT",
+      "caderno": "SINAPI-CT-LOCACAO-DE-OBRAS",
+      "descricao_atual": "LOCAÇÃO DE AF_03/2024 PONTO PARA REFERÊNCIA TOPOGRÁFICA",
+      "descricao_oficial": "LOCAÇÃO DE PONTO PARA REFERÊNCIA TOPOGRÁFICA. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.792793,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_USINAGENS/105526",
+      "codigo_sinapi": "105526",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-USINAGENS",
+      "descricao_atual": "USINAGEM DE SOLO AF_09/2025 JAZIDA MELHORADO COM CIMENTO 8%",
+      "descricao_oficial": "USINAGEM DE SOLO  JAZIDA MELHORADO COM CIMENTO 8%. AF_09/2025",
+      "revisao_atual": [
+        "AF_09/2025"
+      ],
+      "revisao_oficial": [
+        "AF_09/2025"
+      ],
+      "similaridade": 0.806723,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_USINAGENS/105527",
+      "codigo_sinapi": "105527",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-USINAGENS",
+      "descricao_atual": "USINAGEM DE SOLO BRITA COMERCIAL. AF_09/2025 40%-60%, UTILIZANDO",
+      "descricao_oficial": "USINAGEM DE SOLO BRITA 40%-60%, UTILIZANDO BRITA COMERCIAL. AF_09/2025",
+      "revisao_atual": [
+        "AF_09/2025"
+      ],
+      "revisao_oficial": [
+        "AF_09/2025"
+      ],
+      "similaridade": 0.656716,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_USINAGENS/105528",
+      "codigo_sinapi": "105528",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-USINAGENS",
+      "descricao_atual": "USINAGEM DE SOLO BRITA COMERCIAL. AF_09/2025 50%-50%, UTILIZANDO",
+      "descricao_oficial": "USINAGEM DE SOLO BRITA 50%-50%, UTILIZANDO BRITA COMERCIAL. AF_09/2025",
+      "revisao_atual": [
+        "AF_09/2025"
+      ],
+      "revisao_oficial": [
+        "AF_09/2025"
+      ],
+      "similaridade": 0.656716,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ILUMINACAO_PREDIAL_E_MONITORAMENTO/105548",
+      "codigo_sinapi": "105548",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-ILUMINACAO-PREDIAL-E-MONITORAMENTO",
+      "descricao_atual": "PERFIL COM AF_09/2024 FITA LED - FORNECIMENTO E INSTALAÇÃO",
+      "descricao_oficial": "PERFIL COM FITA LED - FORNECIMENTO E INSTALAÇÃO. AF_09/2024",
+      "revisao_atual": [
+        "AF_09/2024"
+      ],
+      "revisao_oficial": [
+        "AF_09/2024"
+      ],
+      "similaridade": 0.803419,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ILUMINACAO_PREDIAL_E_MONITORAMENTO/105552",
+      "codigo_sinapi": "105552",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-ILUMINACAO-PREDIAL-E-MONITORAMENTO",
+      "descricao_atual": "CÂMERA IP DOME RESOLUCAO INSTALAÇÃO. AF_09/2024 1MP - FORNECIMENTO",
+      "descricao_oficial": "CÂMERA IP DOME RESOLUCAO 1MP - FORNECIMENTO E INSTALAÇÃO. AF_09/2024",
+      "revisao_atual": [
+        "AF_09/2024"
+      ],
+      "revisao_oficial": [
+        "AF_09/2024"
+      ],
+      "similaridade": 0.701493,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_POSTES_DE_CONCRETO_E_METALICOS/105961",
+      "codigo_sinapi": "105961",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS",
+      "descricao_atual": "POSTE DE AÇO CÔNICO CONTÍNUO CURVO ENGASTAMENTO SIMPLES COM 1 M DE SOLO, FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "descricao_oficial": "POSTE DE AÇO CÔNICO CONTÍNUO CURVO SIMPLES, ENGASTAMENTO SIMPLES COM 1 M DE SOLO, H=6M - FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "revisao_atual": [
+        "AF_04/2025"
+      ],
+      "revisao_oficial": [
+        "AF_04/2025"
+      ],
+      "similaridade": 0.932203,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_POSTES_DE_CONCRETO_E_METALICOS/105962",
+      "codigo_sinapi": "105962",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS",
+      "descricao_atual": "POSTE DE AÇO CÔNICO CONTÍNUO CURVO ENGASTAMENTO SIMPLES COM 1 M DE SOLO, FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "descricao_oficial": "POSTE DE AÇO CÔNICO CONTÍNUO CURVO SIMPLES, ENGASTAMENTO SIMPLES COM 1 M DE SOLO, H=7M - FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "revisao_atual": [
+        "AF_04/2025"
+      ],
+      "revisao_oficial": [
+        "AF_04/2025"
+      ],
+      "similaridade": 0.932203,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_POSTES_DE_CONCRETO_E_METALICOS/105963",
+      "codigo_sinapi": "105963",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS",
+      "descricao_atual": "POSTE DE AÇO CÔNICO CONTÍNUO CURVO ENGASTAMENTO SIMPLES COM 1 M DE SOLO, FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "descricao_oficial": "POSTE DE AÇO CÔNICO CONTÍNUO CURVO SIMPLES, ENGASTAMENTO SIMPLES COM 1 M DE SOLO, H=8M - FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "revisao_atual": [
+        "AF_04/2025"
+      ],
+      "revisao_oficial": [
+        "AF_04/2025"
+      ],
+      "similaridade": 0.932203,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_POSTES_DE_CONCRETO_E_METALICOS/105975",
+      "codigo_sinapi": "105975",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS",
+      "descricao_atual": "CORDOALHA DE ACO TIPO A E 13% DE IACS AF_04/2025 7,9 (5/16) 7*2,64MM ZINCAGEM FORNECIMENTO E INSTALAÇÃO",
+      "descricao_oficial": "CORDOALHA DE ACO 7,9 (5/16) 7*2,64MM ZINCAGEM TIPO A E 13% DE IACS - FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "revisao_atual": [
+        "AF_04/2025"
+      ],
+      "revisao_oficial": [
+        "AF_04/2025"
+      ],
+      "similaridade": 0.679426,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_POSTES_DE_CONCRETO_E_METALICOS/105977",
+      "codigo_sinapi": "105977",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-POSTES-DE-CONCRETO-E-METALICOS",
+      "descricao_atual": "CORDOALHA DE ACO TIPO A E 13% DE IACS AF_04/2025 9,5 (3/8) 7*3,05MM ZINCAGEM FORNECIMENTO E INSTALAÇÃO",
+      "descricao_oficial": "CORDOALHA DE ACO 9,5 (3/8) 7*3,05MM ZINCAGEM TIPO A E 13% DE IACS - FORNECIMENTO E INSTALAÇÃO. AF_04/2025",
+      "revisao_atual": [
+        "AF_04/2025"
+      ],
+      "revisao_oficial": [
+        "AF_04/2025"
+      ],
+      "similaridade": 0.676329,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/106077",
+      "codigo_sinapi": "106077",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM",
+      "descricao_atual": "TOMADA RJ45 CAT 6E INSTALAÇÃO. AF_08/2025 (COMPLETA) - FORNECIMENTO",
+      "descricao_oficial": "TOMADA RJ45 CAT 6E (COMPLETA) - FORNECIMENTO E INSTALAÇÃO. AF_08/2025",
+      "revisao_atual": [
+        "AF_08/2025"
+      ],
+      "revisao_oficial": [
+        "AF_08/2025"
+      ],
+      "similaridade": 0.647059,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/106078",
+      "codigo_sinapi": "106078",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM",
+      "descricao_atual": "TOMADA RJ45 CAT 6E INSTALAÇÃO. AF_08/2025 (MÓDULO) - FORNECIMENTO",
+      "descricao_oficial": "TOMADA RJ45 CAT 6E (MÓDULO) - FORNECIMENTO E INSTALAÇÃO. AF_08/2025",
+      "revisao_atual": [
+        "AF_08/2025"
+      ],
+      "revisao_oficial": [
+        "AF_08/2025"
+      ],
+      "similaridade": 0.621212,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESQUADRIAS_PORTAS/106139",
+      "codigo_sinapi": "106139",
+      "classe_sinapi": "ESQV",
+      "caderno": "SINAPI-CT-ESQUADRIAS-PORTAS",
+      "descricao_atual": "PORTA CORTA-FOGO 80X210X5CM INSTALAÇÃO. AF_10/2025 - FORNECIMENTO",
+      "descricao_oficial": "PORTA CORTA-FOGO 80X210X5CM - FORNECIMENTO E INSTALAÇÃO. AF_10/2025",
+      "revisao_atual": [
+        "AF_10/2025"
+      ],
+      "revisao_oficial": [
+        "AF_10/2025"
+      ],
+      "similaridade": 0.757576,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_QUADROS_DE_AUTOMACAO_DE_BOMBAS/106302",
+      "codigo_sinapi": "106302",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-QUADROS-DE-AUTOMACAO-DE-BOMBAS",
+      "descricao_atual": "RELÉ ESTRELA TRIANGULO, PARA QUADRO FORNECIMENTO E INSTALAÇÃO. AF_11/2025 DE BOMBA",
+      "descricao_oficial": "RELÉ ESTRELA TRIANGULO, PARA QUADRO DE BOMBA - FORNECIMENTO E INSTALAÇÃO. AF_11/2025",
+      "revisao_atual": [
+        "AF_11/2025"
+      ],
+      "revisao_oficial": [
+        "AF_11/2025"
+      ],
+      "similaridade": 0.879518,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106510",
+      "codigo_sinapi": "106510",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "ESTRUTURA B1 AF_12/2025 DE ACONCORAGEM EM POSTE CIRCULAR",
+      "descricao_oficial": "ESTRUTURA B1 DE ACONCORAGEM EM POSTE CIRCULAR. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106511",
+      "codigo_sinapi": "106511",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "ESTRUTURA B2 AF_12/2025 DE ACONCORAGEM EM POSTE CIRCULAR",
+      "descricao_oficial": "ESTRUTURA B2 DE ACONCORAGEM EM POSTE CIRCULAR. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106512",
+      "codigo_sinapi": "106512",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "ESTRUTURA B3 AF_12/2025 DE ACONCORAGEM EM POSTE CIRCULAR",
+      "descricao_oficial": "ESTRUTURA B3 DE ACONCORAGEM EM POSTE CIRCULAR. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106513",
+      "codigo_sinapi": "106513",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "ESTRUTURA B4 AF_12/2025 DE ACONCORAGEM EM POSTE CIRCULAR",
+      "descricao_oficial": "ESTRUTURA B4 DE ACONCORAGEM EM POSTE CIRCULAR. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106514",
+      "codigo_sinapi": "106514",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "ESTRUTURA B1 AF_12/2025 DE ACONCORAGEM EM POSTE DUPLO",
+      "descricao_oficial": "ESTRUTURA B1 DE ACONCORAGEM EM POSTE DUPLO T. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.770642,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106515",
+      "codigo_sinapi": "106515",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "ESTRUTURA B2 AF_12/2025 DE ACONCORAGEM EM POSTE DUPLO",
+      "descricao_oficial": "ESTRUTURA B2 DE ACONCORAGEM EM POSTE DUPLO T. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.770642,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106516",
+      "codigo_sinapi": "106516",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "ESTRUTURA B3 AF_12/2025 DE ACONCORAGEM EM POSTE DUPLO",
+      "descricao_oficial": "ESTRUTURA B3 DE ACONCORAGEM EM POSTE DUPLO T. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.770642,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106517",
+      "codigo_sinapi": "106517",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "ESTRUTURA B4 AF_12/2025 DE ACONCORAGEM EM POSTE DUPLO",
+      "descricao_oficial": "ESTRUTURA B4 DE ACONCORAGEM EM POSTE DUPLO T. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.770642,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_REDE_DE_DISTRIBUICAO/106524",
+      "codigo_sinapi": "106524",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-REDE-DE-DISTRIBUICAO",
+      "descricao_atual": "CABO MENSAGEIRO AF_12/2025 PARA REDES AÉREAS COMPACTAS",
+      "descricao_oficial": "CABO MENSAGEIRO PARA REDES AÉREAS COMPACTAS. AF_12/2025",
+      "revisao_atual": [
+        "AF_12/2025"
+      ],
+      "revisao_oficial": [
+        "AF_12/2025"
+      ],
+      "similaridade": 0.788991,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_GEODRENOS_VERTICAIS/106550",
+      "codigo_sinapi": "106550",
+      "classe_sinapi": "DROP",
+      "caderno": "SINAPI-CT-GEODRENOS-VERTICAIS",
+      "descricao_atual": "EXECUÇÃO DE AF_01/2026 PRÉ-FURO PARA GEODRENO",
+      "descricao_oficial": "EXECUÇÃO DE PRÉ-FURO PARA GEODRENO VERTICAL. AF_01/2026",
+      "revisao_atual": [
+        "AF_01/2026"
+      ],
+      "revisao_oficial": [
+        "AF_01/2026"
+      ],
+      "similaridade": 0.68,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOUCAS_E_METAIS/106766",
+      "codigo_sinapi": "106766",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-LOUCAS-E-METAIS",
+      "descricao_atual": "DISPENSER DE PLÁSTICO FIXAÇÃO. AF_02/2026 PARA PAPEL HIGIÊNICO,",
+      "descricao_oficial": "DISPENSER DE PLÁSTICO PARA PAPEL HIGIÊNICO, INCLUSO FIXAÇÃO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.641791,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOUCAS_E_METAIS/106776",
+      "codigo_sinapi": "106776",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-LOUCAS-E-METAIS",
+      "descricao_atual": "MICTÓRIO COLETIVO EM AÇO INOXIDÁVEL, FORNECIMENTO E INSTALAÇÃO. AF_02/2026 1,0",
+      "descricao_oficial": "MICTÓRIO COLETIVO EM AÇO INOXIDÁVEL, 1,0 M - FORNECIMENTO E INSTALAÇÃO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.925,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PISOS/106790",
+      "codigo_sinapi": "106790",
+      "classe_sinapi": "PISO",
+      "caderno": "SINAPI-CT-PISOS",
+      "descricao_atual": "PISO VINÍLICO SEMI-FLEXÍVEL EM RÉGUAS, PADRÃO ESPESSURA 3,2 MM, FIXADO COM COLA. AF_02/2026",
+      "descricao_oficial": "PISO VINÍLICO SEMI-FLEXÍVEL EM RÉGUAS, PADRÃO LISO, ESPESSURA 4,0 MM, FIXADO COM COLA. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.946809,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PISOS/106791",
+      "codigo_sinapi": "106791",
+      "classe_sinapi": "PISO",
+      "caderno": "SINAPI-CT-PISOS",
+      "descricao_atual": "REVESTIMENTO AF_02/2026 DE DEGRAUS DE ESCADA EM",
+      "descricao_oficial": "REVESTIMENTO DE DEGRAUS DE ESCADA EM GRANITO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.699029,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PISOS/106792",
+      "codigo_sinapi": "106792",
+      "classe_sinapi": "PISO",
+      "caderno": "SINAPI-CT-PISOS",
+      "descricao_atual": "PREPARO DE AF_02/2026 CONTRAPISO COM MEMBRANA CIMENTÍCIA",
+      "descricao_oficial": "PREPARO DE CONTRAPISO COM MEMBRANA CIMENTÍCIA. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOUCAS_E_METAIS/86884",
+      "codigo_sinapi": "86884",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-LOUCAS-E-METAIS",
+      "descricao_atual": "ENGATE FLEXÍVEL EM PLÁSTICO BRANCO, FORNECIMENTO E INSTALAÇÃO. AF_02/2026 1/2\" X",
+      "descricao_oficial": "ENGATE FLEXÍVEL EM PLÁSTICO BRANCO, 1/2\" X 30CM - FORNECIMENTO E INSTALAÇÃO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.874251,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LOUCAS_E_METAIS/86885",
+      "codigo_sinapi": "86885",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-LOUCAS-E-METAIS",
+      "descricao_atual": "ENGATE FLEXÍVEL EM PLÁSTICO BRANCO, FORNECIMENTO E INSTALAÇÃO. AF_02/2026 1/2\" X",
+      "descricao_oficial": "ENGATE FLEXÍVEL EM PLÁSTICO BRANCO, 1/2\" X 40CM - FORNECIMENTO E INSTALAÇÃO. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.874251,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ARGAMASSAS/87402",
+      "codigo_sinapi": "87402",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-ARGAMASSAS",
+      "descricao_atual": "ARGAMASSA INDUSTRIALIZADA PREPARO MANUAL. AF_08/2019 PARA CHAPISCO",
+      "descricao_oficial": "ARGAMASSA INDUSTRIALIZADA PARA CHAPISCO COLANTE, PREPARO MANUAL. AF_08/2019",
+      "revisao_atual": [
+        "AF_08/2019"
+      ],
+      "revisao_oficial": [
+        "AF_08/2019"
+      ],
+      "similaridade": 0.737589,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_RASGOS_E_FIXACOES/90457",
+      "codigo_sinapi": "90457",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-RASGOS-E-FIXACOES",
+      "descricao_atual": "QUEBRA EM ALVENARIA PARA INSTALAÇÃO DISTRIBUIÇÃO PEQUENO (19X25 CM). AF_09/2023 DE",
+      "descricao_oficial": "QUEBRA EM ALVENARIA PARA INSTALAÇÃO DE QUADRO DISTRIBUIÇÃO PEQUENO (19X25 CM). AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.923977,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_RASGOS_E_FIXACOES/90458",
+      "codigo_sinapi": "90458",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-RASGOS-E-FIXACOES",
+      "descricao_atual": "QUEBRA EM ALVENARIA PARA INSTALAÇÃO DISTRIBUIÇÃO GRANDE (76X40 CM). AF_09/2023 DE",
+      "descricao_oficial": "QUEBRA EM ALVENARIA PARA INSTALAÇÃO DE QUADRO DISTRIBUIÇÃO GRANDE (76X40 CM). AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.923077,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESQUADRIAS_PORTAS/90801",
+      "codigo_sinapi": "90801",
+      "classe_sinapi": "ESQV",
+      "caderno": "SINAPI-CT-ESQUADRIAS-PORTAS",
+      "descricao_atual": "BATENTE PARA PORTA DE MADEIRA, PADRÃO FORNECIMENTO E MONTAGEM. AF_10/2025",
+      "descricao_oficial": "BATENTE PARA PORTA DE MADEIRA, PADRÃO MÉDIO - FORNECIMENTO E MONTAGEM. AF_10/2025",
+      "revisao_atual": [
+        "AF_10/2025"
+      ],
+      "revisao_oficial": [
+        "AF_10/2025"
+      ],
+      "similaridade": 0.948052,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESQUADRIAS_PORTAS/90838",
+      "codigo_sinapi": "90838",
+      "classe_sinapi": "ESQV",
+      "caderno": "SINAPI-CT-ESQUADRIAS-PORTAS",
+      "descricao_atual": "PORTA CORTA-FOGO 90X210X5CM INSTALAÇÃO. AF_10/2025 - FORNECIMENTO",
+      "descricao_oficial": "PORTA CORTA-FOGO 90X210X5CM - FORNECIMENTO E INSTALAÇÃO. AF_10/2025",
+      "revisao_atual": [
+        "AF_10/2025"
+      ],
+      "revisao_oficial": [
+        "AF_10/2025"
+      ],
+      "similaridade": 0.757576,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_RASGOS_E_FIXACOES/91191",
+      "codigo_sinapi": "91191",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-RASGOS-E-FIXACOES",
+      "descricao_atual": "CHUMBAMENTO PONTUAL EM PASSAGEM DE DIÂMETROS ENTRE 40 MM E 75 MM. AF_09/2023 TUBO",
+      "descricao_oficial": "CHUMBAMENTO PONTUAL EM PASSAGEM DE TUBO COM DIÂMETROS ENTRE 40 MM E 75 MM. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.915663,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESQUADRIAS_PORTAS/91287",
+      "codigo_sinapi": "91287",
+      "classe_sinapi": "ESQV",
+      "caderno": "SINAPI-CT-ESQUADRIAS-PORTAS",
+      "descricao_atual": "BATENTE PARA PORTA DE MADEIRA, PADRÃO FORNECIMENTO E MONTAGEM. AF_10/2025 POPULAR",
+      "descricao_oficial": "BATENTE PARA PORTA DE MADEIRA, PADRÃO POPULAR - FORNECIMENTO E MONTAGEM. AF_10/2025",
+      "revisao_atual": [
+        "AF_10/2025"
+      ],
+      "revisao_oficial": [
+        "AF_10/2025"
+      ],
+      "similaridade": 0.890244,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VERGAS_CONTRAVERGAS_E_FIXACAO_DE_ALVENARIA/93194",
+      "codigo_sinapi": "93194",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA",
+      "descricao_atual": "CONTRAVERGA AF_03/2024 PRÉ-MOLDADA, ESPESSURA DE *20* CM",
+      "descricao_oficial": "CONTRAVERGA PRÉ-MOLDADA, ESPESSURA DE *20* CM. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.79646,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VALVULAS_E_REGISTROS_PARA_SISTEMAS_PREDIAIS/94495",
+      "codigo_sinapi": "94495",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+      "descricao_atual": "REGISTRO DE GAVETA BRUTO, LATÃO, FORNECIMENTO E INSTALAÇÃO. AF_08/2021 ROSCÁVEL,",
+      "descricao_oficial": "REGISTRO DE GAVETA BRUTO, LATÃO, ROSCÁVEL, 1\" - FORNECIMENTO E INSTALAÇÃO. AF_08/2021",
+      "revisao_atual": [
+        "AF_08/2021"
+      ],
+      "revisao_oficial": [
+        "AF_08/2021"
+      ],
+      "similaridade": 0.848485,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VALVULAS_E_REGISTROS_PARA_SISTEMAS_PREDIAIS/94498",
+      "codigo_sinapi": "94498",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+      "descricao_atual": "REGISTRO DE GAVETA BRUTO, LATÃO, FORNECIMENTO E INSTALAÇÃO. AF_08/2021 ROSCÁVEL,",
+      "descricao_oficial": "REGISTRO DE GAVETA BRUTO, LATÃO, ROSCÁVEL, 2\" - FORNECIMENTO E INSTALAÇÃO. AF_08/2021",
+      "revisao_atual": [
+        "AF_08/2021"
+      ],
+      "revisao_oficial": [
+        "AF_08/2021"
+      ],
+      "similaridade": 0.848485,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VALVULAS_E_REGISTROS_PARA_SISTEMAS_PREDIAIS/94500",
+      "codigo_sinapi": "94500",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+      "descricao_atual": "REGISTRO DE GAVETA BRUTO, LATÃO, FORNECIMENTO E INSTALAÇÃO. AF_08/2021 ROSCÁVEL,",
+      "descricao_oficial": "REGISTRO DE GAVETA BRUTO, LATÃO, ROSCÁVEL, 3\" - FORNECIMENTO E INSTALAÇÃO. AF_08/2021",
+      "revisao_atual": [
+        "AF_08/2021"
+      ],
+      "revisao_oficial": [
+        "AF_08/2021"
+      ],
+      "similaridade": 0.848485,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VALVULAS_E_REGISTROS_PARA_SISTEMAS_PREDIAIS/94501",
+      "codigo_sinapi": "94501",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+      "descricao_atual": "REGISTRO DE GAVETA BRUTO, LATÃO, FORNECIMENTO E INSTALAÇÃO. AF_08/2021 ROSCÁVEL,",
+      "descricao_oficial": "REGISTRO DE GAVETA BRUTO, LATÃO, ROSCÁVEL, 4\" - FORNECIMENTO E INSTALAÇÃO. AF_08/2021",
+      "revisao_atual": [
+        "AF_08/2021"
+      ],
+      "revisao_oficial": [
+        "AF_08/2021"
+      ],
+      "similaridade": 0.848485,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESQUADRIAS_JANELAS/94587",
+      "codigo_sinapi": "94587",
+      "classe_sinapi": "ESQV",
+      "caderno": "SINAPI-CT-ESQUADRIAS-JANELAS",
+      "descricao_atual": "CONTRAMARCO DE AÇO, FIXAÇÃO COM FORNECIMENTO E INSTALAÇÃO. AF_11/2024 ARGAMASSA",
+      "descricao_oficial": "CONTRAMARCO DE AÇO, FIXAÇÃO COM ARGAMASSA - FORNECIMENTO E INSTALAÇÃO. AF_11/2024",
+      "revisao_atual": [
+        "AF_11/2024"
+      ],
+      "revisao_oficial": [
+        "AF_11/2024"
+      ],
+      "similaridade": 0.8625,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ESQUADRIAS_JANELAS/94588",
+      "codigo_sinapi": "94588",
+      "classe_sinapi": "ESQV",
+      "caderno": "SINAPI-CT-ESQUADRIAS-JANELAS",
+      "descricao_atual": "CONTRAMARCO DE AÇO, FIXAÇÃO COM FORNECIMENTO E INSTALAÇÃO. AF_11/2024 PARAFUSO",
+      "descricao_oficial": "CONTRAMARCO DE AÇO, FIXAÇÃO COM PARAFUSO - FORNECIMENTO E INSTALAÇÃO. AF_11/2024",
+      "revisao_atual": [
+        "AF_11/2024"
+      ],
+      "revisao_oficial": [
+        "AF_11/2024"
+      ],
+      "similaridade": 0.873418,
+      "significativa": true,
+      "unidade_oficial": "M",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VALVULAS_E_REGISTROS_PARA_SISTEMAS_PREDIAIS/95250",
+      "codigo_sinapi": "95250",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+      "descricao_atual": "VÁLVULA DE ESFERA BRUTA, BRONZE, FORNECIMENTO E INSTALAÇÃO. AF_08/2021 ROSCÁVEL,",
+      "descricao_oficial": "VÁLVULA DE ESFERA BRUTA, BRONZE, ROSCÁVEL, 1'' - FORNECIMENTO E INSTALAÇÃO. AF_08/2021",
+      "revisao_atual": [
+        "AF_08/2021"
+      ],
+      "revisao_oficial": [
+        "AF_08/2021"
+      ],
+      "similaridade": 0.843373,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_VALVULAS_E_REGISTROS_PARA_SISTEMAS_PREDIAIS/95253",
+      "codigo_sinapi": "95253",
+      "classe_sinapi": "INHI",
+      "caderno": "SINAPI-CT-VALVULAS-E-REGISTROS-PARA-SISTEMAS-PREDIAIS",
+      "descricao_atual": "VÁLVULA DE ESFERA BRUTA, BRONZE, FORNECIMENTO E INSTALAÇÃO. AF_08/2021 ROSCÁVEL,",
+      "descricao_oficial": "VÁLVULA DE ESFERA BRUTA, BRONZE, ROSCÁVEL, 2'' - FORNECIMENTO E INSTALAÇÃO. AF_08/2021",
+      "revisao_atual": [
+        "AF_08/2021"
+      ],
+      "revisao_oficial": [
+        "AF_08/2021"
+      ],
+      "similaridade": 0.843373,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_ARRASAMENTO_DE_ESTACAS/95607",
+      "codigo_sinapi": "95607",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-ARRASAMENTO-DE-ESTACAS",
+      "descricao_atual": "ARRASAMENTO MECÂNICO DE ESTACA LAMINADO TIPO I FAMÍLIA 250. AF_05/2021 METÁLICA,",
+      "descricao_oficial": "ARRASAMENTO MECÂNICO DE ESTACA METÁLICA, PERFIL LAMINADO TIPO I FAMÍLIA 250. AF_05/2021",
+      "revisao_atual": [
+        "AF_05/2021"
+      ],
+      "revisao_oficial": [
+        "AF_05/2021"
+      ],
+      "similaridade": 0.838323,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_USINAGENS/96394",
+      "codigo_sinapi": "96394",
+      "classe_sinapi": "PAVI",
+      "caderno": "SINAPI-CT-USINAGENS",
+      "descricao_atual": "USINAGEM DE AF_09/2025 BRITA GRADUADA TRATADA COM",
+      "descricao_oficial": "USINAGEM DE BRITA GRADUADA TRATADA COM CIMENTO. AF_09/2025",
+      "revisao_atual": [
+        "AF_09/2025"
+      ],
+      "revisao_oficial": [
+        "AF_09/2025"
+      ],
+      "similaridade": 0.71028,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SISTEMA_DE_PROTECAO_CONTRA_DESCARGAS_ATMOSFERICAS_SPDA/96989",
+      "codigo_sinapi": "96989",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-SISTEMA-DE-PROTECAO-CONTRA-DESCARGAS-ATMOSFERICAS-SPDA",
+      "descricao_atual": "CAPTOR TIPO FRANKLIN INSTALAÇÃO. AF_08/2023 PARA SPDA - FORNECIMENTO",
+      "descricao_oficial": "CAPTOR TIPO FRANKLIN PARA SPDA - FORNECIMENTO E INSTALAÇÃO. AF_08/2023",
+      "revisao_atual": [
+        "AF_08/2023"
+      ],
+      "revisao_oficial": [
+        "AF_08/2023"
+      ],
+      "similaridade": 0.652174,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SISTEMA_DE_PROTECAO_CONTRA_DESCARGAS_ATMOSFERICAS_SPDA/96990",
+      "codigo_sinapi": "96990",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-SISTEMA-DE-PROTECAO-CONTRA-DESCARGAS-ATMOSFERICAS-SPDA",
+      "descricao_atual": "CONJUNTO DE ESTAIAMENTO (COMPRIMENTO DOS ESTAIS = INSTALAÇÃO. AF_08/2023 PARA 2 M) MASTRO DE SPDA - FORNECIMENTO E",
+      "descricao_oficial": "CONJUNTO DE ESTAIAMENTO PARA MASTRO DE SPDA (COMPRIMENTO DOS ESTAIS = 2 M) - FORNECIMENTO E INSTALAÇÃO. AF_08/2023",
+      "revisao_atual": [
+        "AF_08/2023"
+      ],
+      "revisao_oficial": [
+        "AF_08/2023"
+      ],
+      "similaridade": 0.631579,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SISTEMA_DE_PROTECAO_CONTRA_DESCARGAS_ATMOSFERICAS_SPDA/96991",
+      "codigo_sinapi": "96991",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-SISTEMA-DE-PROTECAO-CONTRA-DESCARGAS-ATMOSFERICAS-SPDA",
+      "descricao_atual": "CONJUNTO DE ESTAIAMENTO (COMPRIMENTO DOS ESTAIS = INSTALAÇÃO. AF_08/2023 PARA 4 M) MASTRO DE SPDA - FORNECIMENTO E",
+      "descricao_oficial": "CONJUNTO DE ESTAIAMENTO PARA MASTRO DE SPDA (COMPRIMENTO DOS ESTAIS = 4 M) - FORNECIMENTO E INSTALAÇÃO. AF_08/2023",
+      "revisao_atual": [
+        "AF_08/2023"
+      ],
+      "revisao_oficial": [
+        "AF_08/2023"
+      ],
+      "similaridade": 0.631579,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SISTEMA_DE_PROTECAO_CONTRA_DESCARGAS_ATMOSFERICAS_SPDA/96992",
+      "codigo_sinapi": "96992",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-SISTEMA-DE-PROTECAO-CONTRA-DESCARGAS-ATMOSFERICAS-SPDA",
+      "descricao_atual": "CONJUNTO DE ESTAIAMENTO (COMPRIMENTO DOS ESTAIS = INSTALAÇÃO. AF_08/2023 PARA 8 M) MASTRO DE SPDA - FORNECIMENTO E",
+      "descricao_oficial": "CONJUNTO DE ESTAIAMENTO PARA MASTRO DE SPDA (COMPRIMENTO DOS ESTAIS = 8 M) - FORNECIMENTO E INSTALAÇÃO. AF_08/2023",
+      "revisao_atual": [
+        "AF_08/2023"
+      ],
+      "revisao_oficial": [
+        "AF_08/2023"
+      ],
+      "similaridade": 0.631579,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_SISTEMA_DE_PROTECAO_CONTRA_DESCARGAS_ATMOSFERICAS_SPDA/96993",
+      "codigo_sinapi": "96993",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-SISTEMA-DE-PROTECAO-CONTRA-DESCARGAS-ATMOSFERICAS-SPDA",
+      "descricao_atual": "CONJUNTO DE ESTAIAMENTO (COMPRIMENTO DOS ESTAIS = INSTALAÇÃO. AF_08/2023 PARA MASTRO DE SPDA 12 M) - FORNECIMENTO E",
+      "descricao_oficial": "CONJUNTO DE ESTAIAMENTO PARA MASTRO DE SPDA (COMPRIMENTO DOS ESTAIS = 12 M) - FORNECIMENTO E INSTALAÇÃO. AF_08/2023",
+      "revisao_atual": [
+        "AF_08/2023"
+      ],
+      "revisao_oficial": [
+        "AF_08/2023"
+      ],
+      "similaridade": 0.626087,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_EQUIPAMENTOS_DE_PROTECAO_COLETIVA/97066",
+      "codigo_sinapi": "97066",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-EQUIPAMENTOS-DE-PROTECAO-COLETIVA",
+      "descricao_atual": "PROTEÇÃO DE PEDESTRES, DESMONTAGEM. AF_03/2024_PS INCLUSIVE MONTAGEM",
+      "descricao_oficial": "PROTEÇÃO DE PEDESTRES, INCLUSIVE MONTAGEM E DESMONTAGEM. AF_03/2024_PS",
+      "revisao_atual": [
+        "AF_03/2024_PS"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024_PS"
+      ],
+      "similaridade": 0.710145,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_RADIER_PISO_DE_CONCRETO_E_LAJE_SOBRE_SOLO/97082",
+      "codigo_sinapi": "97082",
+      "classe_sinapi": "FUES",
+      "caderno": "SINAPI-CT-RADIER-PISO-DE-CONCRETO-E-LAJE-SOBRE-SOLO",
+      "descricao_atual": "ESCAVAÇÃO AF_09/2021 MANUAL DE VIGA DE BORDA PARA",
+      "descricao_oficial": "ESCAVAÇÃO MANUAL DE VIGA DE BORDA PARA RADIER. AF_09/2021",
+      "revisao_atual": [
+        "AF_09/2021"
+      ],
+      "revisao_oficial": [
+        "AF_09/2021"
+      ],
+      "similaridade": 0.716981,
+      "significativa": true,
+      "unidade_oficial": "M3",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_QUADROS_CABOS_DISJUNTORES_CONTATORES_E_BARRAMENTOS_BLINDADOS/97414",
+      "codigo_sinapi": "97414",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-QUADROS-CABOS-DISJUNTORES-CONTATORES-E-BARRAMENTOS-BLINDADOS",
+      "descricao_atual": "COTOVELO PARA BARRAMENTO BLINDADO, FORNECIMENTO E INSTALAÇÃO. AF_07/2025 1000A",
+      "descricao_oficial": "COTOVELO PARA BARRAMENTO BLINDADO, 1000A - FORNECIMENTO E INSTALAÇÃO. AF_07/2025",
+      "revisao_atual": [
+        "AF_07/2025"
+      ],
+      "revisao_oficial": [
+        "AF_07/2025"
+      ],
+      "similaridade": 0.911392,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_QUADROS_CABOS_DISJUNTORES_CONTATORES_E_BARRAMENTOS_BLINDADOS/97415",
+      "codigo_sinapi": "97415",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-QUADROS-CABOS-DISJUNTORES-CONTATORES-E-BARRAMENTOS-BLINDADOS",
+      "descricao_atual": "COTOVELO PARA BARRAMENTO BLINDADO, FORNECIMENTO E INSTALAÇÃO. AF_07/2025 1250A",
+      "descricao_oficial": "COTOVELO PARA BARRAMENTO BLINDADO, 1250A - FORNECIMENTO E INSTALAÇÃO. AF_07/2025",
+      "revisao_atual": [
+        "AF_07/2025"
+      ],
+      "revisao_oficial": [
+        "AF_07/2025"
+      ],
+      "similaridade": 0.911392,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_QUADROS_CABOS_DISJUNTORES_CONTATORES_E_BARRAMENTOS_BLINDADOS/97416",
+      "codigo_sinapi": "97416",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-QUADROS-CABOS-DISJUNTORES-CONTATORES-E-BARRAMENTOS-BLINDADOS",
+      "descricao_atual": "COTOVELO PARA BARRAMENTO BLINDADO, FORNECIMENTO E INSTALAÇÃO. AF_07/2025 1600A",
+      "descricao_oficial": "COTOVELO PARA BARRAMENTO BLINDADO, 1600A - FORNECIMENTO E INSTALAÇÃO. AF_07/2025",
+      "revisao_atual": [
+        "AF_07/2025"
+      ],
+      "revisao_oficial": [
+        "AF_07/2025"
+      ],
+      "similaridade": 0.911392,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_QUADROS_CABOS_DISJUNTORES_CONTATORES_E_BARRAMENTOS_BLINDADOS/97417",
+      "codigo_sinapi": "97417",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-QUADROS-CABOS-DISJUNTORES-CONTATORES-E-BARRAMENTOS-BLINDADOS",
+      "descricao_atual": "COTOVELO PARA BARRAMENTO BLINDADO, FORNECIMENTO E INSTALAÇÃO. AF_07/2025 2000A",
+      "descricao_oficial": "COTOVELO PARA BARRAMENTO BLINDADO, 2000A - FORNECIMENTO E INSTALAÇÃO. AF_07/2025",
+      "revisao_atual": [
+        "AF_07/2025"
+      ],
+      "revisao_oficial": [
+        "AF_07/2025"
+      ],
+      "similaridade": 0.911392,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_ELETRICAS_QUADROS_CABOS_DISJUNTORES_CONTATORES_E_BARRAMENTOS_BLINDADOS/97418",
+      "codigo_sinapi": "97418",
+      "classe_sinapi": "INEL",
+      "caderno": "SINAPI-CT-INSTALACOES-ELETRICAS-QUADROS-CABOS-DISJUNTORES-CONTATORES-E-BARRAMENTOS-BLINDADOS",
+      "descricao_atual": "COTOVELO PARA BARRAMENTO BLINDADO, FORNECIMENTO E INSTALAÇÃO. AF_07/2025 2500A",
+      "descricao_oficial": "COTOVELO PARA BARRAMENTO BLINDADO, 2500A - FORNECIMENTO E INSTALAÇÃO. AF_07/2025",
+      "revisao_atual": [
+        "AF_07/2025"
+      ],
+      "revisao_oficial": [
+        "AF_07/2025"
+      ],
+      "similaridade": 0.911392,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "S",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/97631",
+      "codigo_sinapi": "97631",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "DEMOLIÇÃO DE ARGAMASSAS, REAPROVEITAMENTO. AF_09/2023 DE FORMA MANUAL,",
+      "descricao_oficial": "DEMOLIÇÃO DE ARGAMASSAS, DE FORMA MANUAL, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.736111,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/97634",
+      "codigo_sinapi": "97634",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "DEMOLIÇÃO MECANIZADA AF_09/2023 DE REVESTIMENTO COM MARTELETE, CERÂMICO, DE FORMA SEM REAPROVEITAMENTO",
+      "descricao_oficial": "DEMOLIÇÃO DE REVESTIMENTO CERÂMICO, DE FORMA MECANIZADA COM MARTELETE, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.634146,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/97644",
+      "codigo_sinapi": "97644",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "REMOÇÃO DE PORTAS, DE REAPROVEITAMENTO. AF_09/2023 FORMA MANUAL,",
+      "descricao_oficial": "REMOÇÃO DE PORTAS, DE FORMA MANUAL, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.757576,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/97645",
+      "codigo_sinapi": "97645",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "REMOÇÃO DE JANELAS, DE REAPROVEITAMENTO. AF_09/2023 FORMA MANUAL,",
+      "descricao_oficial": "REMOÇÃO DE JANELAS, DE FORMA MANUAL, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.761194,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/97663",
+      "codigo_sinapi": "97663",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "REMOÇÃO DE LOUÇAS, DE REAPROVEITAMENTO. AF_09/2023 FORMA MANUAL,",
+      "descricao_oficial": "REMOÇÃO DE LOUÇAS, DE FORMA MANUAL, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.757576,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/97664",
+      "codigo_sinapi": "97664",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "REMOÇÃO DE ACESSÓRIOS, DE REAPROVEITAMENTO. AF_09/2023 FORMA MANUAL,",
+      "descricao_oficial": "REMOÇÃO DE ACESSÓRIOS, DE FORMA MANUAL, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.771429,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_DEMOLICOES_E_REMOCOES/97665",
+      "codigo_sinapi": "97665",
+      "classe_sinapi": "SERP",
+      "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+      "descricao_atual": "REMOÇÃO DE LUMINÁRIAS, DE REAPROVEITAMENTO. AF_09/2023 FORMA MANUAL,",
+      "descricao_oficial": "REMOÇÃO DE LUMINÁRIAS, DE FORMA MANUAL, SEM REAPROVEITAMENTO. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.771429,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/98305",
+      "codigo_sinapi": "98305",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM",
+      "descricao_atual": "RACK FECHADO 44U PARA INSTALAÇÃO. AF_08/2025 SERVIDOR - FORNECIMENTO",
+      "descricao_oficial": "RACK FECHADO 44U PARA SERVIDOR - FORNECIMENTO E INSTALAÇÃO. AF_08/2025",
+      "revisao_atual": [
+        "AF_08/2025"
+      ],
+      "revisao_oficial": [
+        "AF_08/2025"
+      ],
+      "similaridade": 0.652174,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/98306",
+      "codigo_sinapi": "98306",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM",
+      "descricao_atual": "BLOCO DE ENGATE RÁPIDO PARA BASTIDOR FORNECIMENTO E INSTALAÇÃO. AF_08/2025 TIPO",
+      "descricao_oficial": "BLOCO DE ENGATE RÁPIDO PARA BASTIDOR TIPO M10 - FORNECIMENTO E INSTALAÇÃO. AF_08/2025",
+      "revisao_atual": [
+        "AF_08/2025"
+      ],
+      "revisao_oficial": [
+        "AF_08/2025"
+      ],
+      "similaridade": 0.902439,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_REDES_DE_LOGICA_TELEFONIA_E_IMAGEM/98307",
+      "codigo_sinapi": "98307",
+      "classe_sinapi": "INES",
+      "caderno": "SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM",
+      "descricao_atual": "TOMADA DE AF_08/2025 REDE RJ45 - FORNECIMENTO E INSTALAÇÃO",
+      "descricao_oficial": "TOMADA DE REDE RJ45 - FORNECIMENTO E INSTALAÇÃO. AF_08/2025",
+      "revisao_atual": [
+        "AF_08/2025"
+      ],
+      "revisao_oficial": [
+        "AF_08/2025"
+      ],
+      "similaridade": 0.803419,
+      "significativa": true,
+      "unidade_oficial": "UN",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_INSTALACOES_PARA_CANTEIROS_DE_OBRAS/98460",
+      "codigo_sinapi": "98460",
+      "classe_sinapi": "CANT",
+      "caderno": "SINAPI-CT-INSTALACOES-PARA-CANTEIROS-DE-OBRAS",
+      "descricao_atual": "PISO PARA CONSTRUÇÃO TEMPORÁRIA REAPROVEITAMENTO. AF_03/2024 EM MADEIRA,",
+      "descricao_oficial": "PISO PARA CONSTRUÇÃO TEMPORÁRIA EM MADEIRA, SEM REAPROVEITAMENTO. AF_03/2024",
+      "revisao_atual": [
+        "AF_03/2024"
+      ],
+      "revisao_oficial": [
+        "AF_03/2024"
+      ],
+      "similaridade": 0.810811,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_IMPERMEABILIZACAO_PROTECAO_MECANICA_E_TRATAMENTO_DE_JUNTA/98571",
+      "codigo_sinapi": "98571",
+      "classe_sinapi": "IMPE",
+      "caderno": "SINAPI-CT-IMPERMEABILIZACAO-PROTECAO-MECANICA-E-TRATAMENTO-DE-JUNTA",
+      "descricao_atual": "PROTEÇÃO MECÂNICA DE SUPERFICIE CONCRETO 15 MPA, E=4CM. AF_09/2023 HORIZONTAL",
+      "descricao_oficial": "PROTEÇÃO MECÂNICA DE SUPERFICIE HORIZONTAL COM CONCRETO 15 MPA, E=4CM. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.835443,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_IMPERMEABILIZACAO_PROTECAO_MECANICA_E_TRATAMENTO_DE_JUNTA/98572",
+      "codigo_sinapi": "98572",
+      "classe_sinapi": "IMPE",
+      "caderno": "SINAPI-CT-IMPERMEABILIZACAO-PROTECAO-MECANICA-E-TRATAMENTO-DE-JUNTA",
+      "descricao_atual": "PROTEÇÃO MECÂNICA DE SUPERFICIE CONCRETO 15 MPA, E=5CM. AF_09/2023 HORIZONTAL",
+      "descricao_oficial": "PROTEÇÃO MECÂNICA DE SUPERFICIE HORIZONTAL COM CONCRETO 15 MPA, E=5CM. AF_09/2023",
+      "revisao_atual": [
+        "AF_09/2023"
+      ],
+      "revisao_oficial": [
+        "AF_09/2023"
+      ],
+      "similaridade": 0.835443,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PISOS/98671",
+      "codigo_sinapi": "98671",
+      "classe_sinapi": "PISO",
+      "caderno": "SINAPI-CT-PISOS",
+      "descricao_atual": "PISO EM GRANITO AF_02/2026 APLICADO EM AMBIENTES",
+      "descricao_oficial": "PISO EM GRANITO APLICADO EM AMBIENTES INTERNOS. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.698113,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_PISOS/98672",
+      "codigo_sinapi": "98672",
+      "classe_sinapi": "PISO",
+      "caderno": "SINAPI-CT-PISOS",
+      "descricao_atual": "PISO EM MÁRMORE AF_02/2026 APLICADO EM AMBIENTES",
+      "descricao_oficial": "PISO EM MÁRMORE APLICADO EM AMBIENTES INTERNOS. AF_02/2026",
+      "revisao_atual": [
+        "AF_02/2026"
+      ],
+      "revisao_oficial": [
+        "AF_02/2026"
+      ],
+      "similaridade": 0.698113,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LIMPEZA_DE_OBRA/99805",
+      "codigo_sinapi": "99805",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-LIMPEZA-DE-OBRA",
+      "descricao_atual": "LIMPEZA DE PISO CERÂMICO OU COM PEDRAS UTILIZANDO ÁCIDO MURIÁTICO. AF_10/2025_PS",
+      "descricao_oficial": "LIMPEZA DE PISO CERÂMICO OU COM PEDRAS RÚSTICAS UTILIZANDO ÁCIDO MURIÁTICO. AF_10/2025_PS",
+      "revisao_atual": [
+        "AF_10/2025_PS"
+      ],
+      "revisao_oficial": [
+        "AF_10/2025_PS"
+      ],
+      "similaridade": 0.946746,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LIMPEZA_DE_OBRA/99821",
+      "codigo_sinapi": "99821",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-LIMPEZA-DE-OBRA",
+      "descricao_atual": "LIMPEZA DE JANELA DE VIDRO AÇO/ALUMÍNIO/PVC. AF_10/2025_PS COM CAIXILHO",
+      "descricao_oficial": "LIMPEZA DE JANELA DE VIDRO COM CAIXILHO EM AÇO/ALUMÍNIO/PVC. AF_10/2025_PS",
+      "revisao_atual": [
+        "AF_10/2025_PS"
+      ],
+      "revisao_oficial": [
+        "AF_10/2025_PS"
+      ],
+      "similaridade": 0.8,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    },
+    {
+      "service_uri": "https://example.org/sinapi-kg/resource/servico/SINAPI_CT_LIMPEZA_DE_OBRA/99826",
+      "codigo_sinapi": "99826",
+      "classe_sinapi": "SEDI",
+      "caderno": "SINAPI-CT-LIMPEZA-DE-OBRA",
+      "descricao_atual": "LIMPEZA DE FORRO AF_10/2025_PS REMOVÍVEL COM PANO",
+      "descricao_oficial": "LIMPEZA DE FORRO REMOVÍVEL COM PANO ÚMIDO. AF_10/2025_PS",
+      "revisao_atual": [
+        "AF_10/2025_PS"
+      ],
+      "revisao_oficial": [
+        "AF_10/2025_PS"
+      ],
+      "similaridade": 0.666667,
+      "significativa": true,
+      "unidade_oficial": "M2",
+      "situacao_oficial": "C",
+      "decisao": "update_to_official",
+      "status": "reviewed",
+      "justificativa": "Código e revisão AF coincidem; a descrição oficial corrige extração ou ordenação.",
+      "evidencias": [
+        "API de descrições SINAPI 2026-06"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-DEMOLICOES-E-REMOCOES",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_DEMOLICOES_E_REMOCOES",
+  "classes": [
+    "SERP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_DEMOLICAO_DE_ALVENARIA",
+      "normalized_component_label": "DEMOLIÇÃO DE ALVENARIA",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/DEMOLICAO_DE_ALVENARIA",
+          "component_label": "DEMOLIÇÃO DE ALVENARIA",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DEMOLICAO_DE_ESTRUTURA_DE_CONCRETO_ARMADO",
+      "normalized_component_label": "DEMOLIÇÃO DE ESTRUTURA DE CONCRETO ARMADO",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "curated_merge",
+      "justificativa": "Correção de erro ortográfico.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/DEMOICAO_DE_ESTRUTURA_DE_CONCRETO_ARMADO",
+          "component_label": "DEMOIÇÃO DE ESTRUTURA DE CONCRETO ARMADO",
+          "service_count": 1
+        },
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/DEMOLICAO_DE_ESTRUTURA_DE_CONCRETO_ARMADO",
+          "component_label": "DEMOLIÇÃO DE ESTRUTURA DE CONCRETO ARMADO",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DEMOLICAO_DE_GUIAS_SARJETAS_E_SARJETOES",
+      "normalized_component_label": "DEMOLIÇÃO DE GUIAS, SARJETAS E SARJETÕES",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/DEMOLICAO_DE_GUIAS_SARJETAS_E_SARJETOES",
+          "component_label": "DEMOLIÇÃO DE GUIAS, SARJETAS E SARJETÕES",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DEMOLICAO_DE_PAVIMENTO",
+      "normalized_component_label": "DEMOLIÇÃO DE PAVIMENTO",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/DEMOLICAO_DE_PAVIMENTO",
+          "component_label": "DEMOLIÇÃO DE PAVIMENTO",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DEMOLICAO_DE_PISO_DE_CONCRETO_SIMPLES",
+      "normalized_component_label": "DEMOLIÇÃO DE PISO DE CONCRETO SIMPLES",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/DEMOLICAO_DE_PISO_DE_CONCRETO_SIMPLES",
+          "component_label": "DEMOLIÇÃO DE PISO DE CONCRETO SIMPLES",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_DEMOLICAO_DE_REVESTIMENTO_ADERIDO",
+      "normalized_component_label": "DEMOLIÇÃO DE REVESTIMENTO ADERIDO",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/DEMOLICAO_DE_REVESTIMENTO_ADERIDO",
+          "component_label": "DEMOLIÇÃO DE REVESTIMENTO ADERIDO",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCAO_DE_CABOS_ELETRICOS",
+      "normalized_component_label": "REMOÇÃO DE CABOS ELÉTRICOS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCAO_DE_CABOS_ELETRICOS",
+          "component_label": "REMOÇÃO DE CABOS ELÉTRICOS",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCAO_DE_CALHAS_E_RUFOS",
+      "normalized_component_label": "REMOÇÃO DE CALHAS E RUFOS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCAO_DE_CALHAS_E_RUFOS",
+          "component_label": "REMOÇÃO DE CALHAS E RUFOS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCAO_DE_CERCAS_E_ALAMBRADOS",
+      "normalized_component_label": "REMOÇÃO DE CERCAS E ALAMBRADOS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCAO_DE_CERCAS_E_ALAMBRADOS",
+          "component_label": "REMOÇÃO DE CERCAS E ALAMBRADOS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCAO_DE_INTERRUPTORES_TOMADAS",
+      "normalized_component_label": "REMOÇÃO DE INTERRUPTORES/TOMADAS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCAO_DE_INTERRUPTORES_TOMADAS",
+          "component_label": "REMOÇÃO DE INTERRUPTORES/TOMADAS",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCAO_DE_SINALIZACAO_VIARIA_VERTICAL",
+      "normalized_component_label": "REMOÇÃO DE SINALIZAÇÃO VIÁRIA VERTICAL",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCAO_DE_SINALIZACAO_VIARIA_VERTICAL",
+          "component_label": "REMOÇÃO DE SINALIZAÇÃO VIÁRIA VERTICAL",
+          "service_count": 2
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCAO_DE_TUBULACOES",
+      "normalized_component_label": "REMOÇÃO DE TUBULAÇÕES",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCAO_DE_TUBULACOES",
+          "component_label": "REMOÇÃO DE TUBULAÇÕES",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCOES_DE_ESTRUTURAS_DE_MADEIRA",
+      "normalized_component_label": "REMOÇÕES DE ESTRUTURAS DE MADEIRA",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCOES_DE_ESTRUTURAS_DE_MADEIRA",
+          "component_label": "REMOÇÕES DE ESTRUTURAS DE MADEIRA",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCOES_DE_ESTRUTURAS_METALICAS",
+      "normalized_component_label": "REMOÇÕES DE ESTRUTURAS METÁLICAS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCOES_DE_ESTRUTURAS_METALICAS",
+          "component_label": "REMOÇÕES DE ESTRUTURAS METÁLICAS",
+          "service_count": 5
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCOES_DE_LOUCAS_ACESSORIOS_LUMINARIAS_E_METAIS",
+      "normalized_component_label": "REMOÇÕES DE LOUÇAS, ACESSÓRIOS, LUMINÁRIAS E METAIS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCOES_DE_LOUCAS_ACESSORIOS_LUMINARIAS_E_METAIS",
+          "component_label": "REMOÇÕES DE LOUÇAS, ACESSÓRIOS, LUMINÁRIAS E METAIS",
+          "service_count": 4
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCOES_DE_TELHAS",
+      "normalized_component_label": "REMOÇÕES DE TELHAS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCOES_DE_TELHAS",
+          "component_label": "REMOÇÕES DE TELHAS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCOES_LEVES_DE_DIVISORIAS",
+      "normalized_component_label": "REMOÇÕES LEVES DE DIVISÓRIAS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCOES_LEVES_DE_DIVISORIAS",
+          "component_label": "REMOÇÕES LEVES DE DIVISÓRIAS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCOES_LEVES_DE_ESQUADRIAS",
+      "normalized_component_label": "REMOÇÕES LEVES DE ESQUADRIAS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCOES_LEVES_DE_ESQUADRIAS",
+          "component_label": "REMOÇÕES LEVES DE ESQUADRIAS",
+          "service_count": 3
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_REMOCOES_LEVES_DE_FORROS_E_PISOS",
+      "normalized_component_label": "REMOÇÕES LEVES DE FORROS E PISOS",
+      "classes": [
+        "SERP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_DEMOLICOES_E_REMOCOES/REMOCOES_LEVES_DE_FORROS_E_PISOS",
+          "component_label": "REMOÇÕES LEVES DE FORROS E PISOS",
+          "service_count": 4
+        }
+      ]
+    }
+  ]
+}

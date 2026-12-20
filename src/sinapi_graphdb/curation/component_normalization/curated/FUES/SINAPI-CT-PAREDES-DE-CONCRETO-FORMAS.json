@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-PAREDES-DE-CONCRETO-FORMAS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_PAREDES_DE_CONCRETO_FORMAS",
+  "classes": [
+    "FUES"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_FORMA_PAREDE_DE_CONCRETO_MOLDADA_IN_LOCO",
+      "normalized_component_label": "FÔRMA PAREDE DE CONCRETO MOLDADA IN LOCO",
+      "classes": [
+        "FUES"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_PAREDES_DE_CONCRETO_FORMAS/FORMA_PAREDE_DE_CONCRETO_MOLDADA_IN_LOCO",
+          "component_label": "FÔRMA PAREDE DE CONCRETO MOLDADA IN LOCO",
+          "service_count": 10
+        }
+      ]
+    }
+  ]
+}

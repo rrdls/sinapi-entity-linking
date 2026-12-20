@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "reviewed",
+  "reviewed_at": "2026-07-30",
+  "caderno": "SINAPI-CT-BOCAS-PARA-BUEIROS",
+  "caderno_uri": "https://example.org/sinapi-kg/resource/caderno/SINAPI_CT_BOCAS_PARA_BUEIROS",
+  "classes": [
+    "DROP"
+  ],
+  "normalized_components": [
+    {
+      "normalized_component_id": "COMP_NORM_ARMACAO",
+      "normalized_component_label": "ARMAÇÃO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_BOCAS_PARA_BUEIROS/ARMACAO",
+          "component_label": "ARMAÇÃO",
+          "service_count": 8
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_BOCA_PARA_BUEIRO",
+      "normalized_component_label": "BOCA PARA BUEIRO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_BOCAS_PARA_BUEIROS/BOCA_PARA_BUEIRO",
+          "component_label": "BOCA PARA BUEIRO",
+          "service_count": 66
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_CONCRETAGEM_DE_BOCA_PARA_BUEIRO",
+      "normalized_component_label": "CONCRETAGEM DE BOCA PARA BUEIRO",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_BOCAS_PARA_BUEIROS/CONCRETAGEM_DE_BOCA_PARA_BUEIRO",
+          "component_label": "CONCRETAGEM DE BOCA PARA BUEIRO",
+          "service_count": 1
+        }
+      ]
+    },
+    {
+      "normalized_component_id": "COMP_NORM_FABRICACAO_DE_FORMAS_DE_MADEIRA",
+      "normalized_component_label": "FABRICAÇÃO DE FÔRMAS DE MADEIRA",
+      "classes": [
+        "DROP"
+      ],
+      "review_type": "identity_family",
+      "justificativa": "O rótulo já representa uma família técnica distinta no caderno.",
+      "original_components": [
+        {
+          "component_uri": "https://example.org/sinapi-kg/resource/componente/SINAPI_CT_BOCAS_PARA_BUEIROS/FABRICACAO_DE_FORMAS_DE_MADEIRA",
+          "component_label": "FABRICAÇÃO DE FÔRMAS DE MADEIRA",
+          "service_count": 1
+        }
+      ]
+    }
+  ]
+}
