@@ -27,7 +27,7 @@ python3 scripts/verificar.py
 
 A resposta esperada informa **80 condições, 68.960 resultados, 60 contrastes, 55 favoráveis e cinco desfavoráveis**. São 30 obras e 862 serviços. O melhor Hit@1 é de **88,86%**, com CostLink-KG e Gemini 3.1 Flash-Lite em \(k=10\). As tabelas de consumo distinguem **87.318 requisições externas concluídas** de **156.945 eventos atribuídos** às condições.
 
-Para regenerar os CSVs das tabelas e figuras da análise principal a partir das previsões arquivadas, incluindo os contrastes por obra e a análise de sensibilidade, crie um ambiente e execute:
+Para regenerar os CSVs das tabelas e figuras da análise principal a partir das previsões arquivadas, incluindo os contrastes por obra, crie um ambiente e execute:
 
 ~~~sh
 python3 -m venv .venv
@@ -36,7 +36,7 @@ python -m pip install -r requirements.txt
 python scripts/reapurar.py "$(mktemp -d)/apuracao"
 ~~~
 
-Os CSVs da reapuração A02 ficam em [avaliacao/atributos-a02](avaliacao/atributos-a02/). Use as versões A02 das tabelas de atributos. A numeração dos arquivos da apuração registra a versão do manuscrito usada na geração. O [relatório da apuração](avaliacao/apuracao/Relatorio-da-apuracao-integrada.md) e os títulos das tabelas permitem localizá-las na dissertação atual. Para a tabela dos seis casos e a tabela de transições entre limites, use os [CSVs conferidos para a dissertação](analises/apuracao-integrada-campanha-definitiva/tabelas-dissertacao/).
+Os CSVs da reapuração A02 ficam em [avaliacao/atributos-a02](avaliacao/atributos-a02/). Use as versões A02 das tabelas de atributos. A numeração dos arquivos da apuração registra a versão do manuscrito usada na geração. Os manifestos de origem da revisão A02 registram os arquivos da [entrega original](https://github.com/rrdls/sinapi-entity-linking/tree/dissertacao-2026-12-19/avaliacao/apuracao). O [relatório da apuração](avaliacao/apuracao/Relatorio-da-apuracao-integrada.md) e os títulos das tabelas permitem localizá-las na dissertação atual. Para a tabela dos seis casos e a tabela de transições entre limites, use os [CSVs conferidos para a dissertação](analises/apuracao-integrada-campanha-definitiva/tabelas-dissertacao/).
 
 ## Consulte os resultados e os rastros originais
 

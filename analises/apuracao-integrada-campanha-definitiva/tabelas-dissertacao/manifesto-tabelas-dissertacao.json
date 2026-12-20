@@ -20,8 +20,7 @@
     "63": 20,
     "64": 4,
     "65": 20,
-    "66": 60,
-    "67": 60
+    "66": 60
   },
   "fontes_sha256": {
     "dados-locais/apuracao-integrada-campanha-definitiva/entrega/Tabela-51.csv": "336f5ad5eb75422f98cbfc060c4244363861e1a632bfe8e89daf3dd7467666cd",
@@ -38,12 +37,11 @@
     "dados-locais/apuracao-integrada-campanha-definitiva/entrega/Tabela-62.csv": "443479dbc95607cc37b75497bb79f0ae9c1e6166cb979cd98094f293f4209c8f",
     "dados-locais/apuracao-integrada-campanha-definitiva/entrega/Tabela-65.csv": "57e20f2b2dd0f11735040b9b109d2ce87f4f413ddaea6ea43f279eacd7871075",
     "dados-locais/apuracao-integrada-campanha-definitiva/entrega/Tabela-66.csv": "53f90af475cc4523eb944159eb07f1afc050367523cc376045552803f0b098d1",
-    "dados-locais/apuracao-integrada-campanha-definitiva/entrega/Tabela-67.csv": "c0763d4ea73377730777be9c211330ea9fb0b01e0ffb3b2f52b85709cc1511e4",
     "analises/apuracao-integrada-campanha-definitiva/atributos-a02/Tabela-32.csv": "287243d15d9ec14f667e6c189e2e6f42924e0fd2deb25d7217f23bcd12a74d02",
     "analises/apuracao-integrada-campanha-definitiva/atributos-a02/Tabela-63.csv": "95eeacc438a0bd76dac5d3b1044c1d207d7570d85f8e3943ffa910d31ecac55f",
     "analises/apuracao-integrada-campanha-definitiva/atributos-a02/Tabela-64.csv": "b8f21ba3afecb924a4d93e88100416778790ddd5894790b3a157b7c9d265434c",
     "dados-locais/apuracao-integrada-campanha-definitiva/entrega/base-individual.csv.gz": "95ea50a0bf8b99b6ba6cc8b61c23749e4f3b9c0b7c42df88d536ebe2cd98cbbd",
-    "dados-locais/apuracao-integrada-campanha-definitiva/entrega/verificacao.json": "726117b1429917b1e110aec9de16d2876fa0e55bb8c7a44de08b3dda42033f70",
+    "dados-locais/apuracao-integrada-campanha-definitiva/entrega/verificacao.json": "b77981cba8ebe8351c70c9c12ac3c8f10c6635ca740b50b0289d84e2c9f0f7e2",
     "analises/apuracao-integrada-campanha-definitiva/atributos-a02/manifesto-atributos-a02.json": "aa804fce40f75ae2bd4cdd3e4a676497fe280c765d53253f27a7391a474e75e9",
     "dados-locais/apuracao-integrada-campanha-definitiva/entrega/entrega.sha256": "a02f193ec62b2e182ed4441e7dd274faf2818e3dc74c3a6ef22b240036689629"
   },

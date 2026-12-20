@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCES = HERE.parent / "refinamento-pipeline-30-obras-20261128"
 sys.path[:0] = [str(SOURCES), str(ROOT / "src")]
-from apurar_independente import REGISTER, checked, load_services, read, marked_target, audit_corpus_separation
+from apurar_independente import REGISTER, checked, load_services, read, audit_corpus_separation
 from etapas import inspect_routes
 from evaluation_kg.benchmark_artifacts import current_result, digest_file
 from evaluation_kg.evaluator import evaluate_single
@@ -97,17 +97,13 @@ def main():
         for group in work["origens"].values() for x in map(json.loads, checked(group["entradas"]).read_bytes().splitlines())}
     assert set(entries) == set(services)
     separation = audit_corpus_separation(reg)
-    from consolidar import SOURCE
-    development = {marked_target(row["chunk"]) for row in read(SOURCE)["rows"]} - {None}
-    excluded = sorted(identifier for identifier,x in entries.items() if marked_target(x) in development)
-    assert len(excluded) == 22
     cfg = reg["configuracao"]
     routes, multi_by_branch, catalogue = graph_data(stamp["graph"], set(cfg["classes"]))
     assert len(services) == 862 and set(cfg["modelos"]) == set(MODELS)
     save(WORK/"servicos.json", services)
     save(WORK/"entradas.json", entries)
     save(WORK/"catalogo_descricoes.json", catalogue)
-    save(WORK/"separacao.json", separation | {"excluded": excluded})
+    save(WORK/"separacao.json", separation)
     save(WORK/"rotas_catalogo.json", {key: sorted(vals,key=str) for key,vals in routes.items()})
     gold_routes = {i:set().union(*(routes[c] for c in s["codes"])) for i,s in services.items()}
     for model in MODELS:

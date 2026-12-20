@@ -36,7 +36,7 @@ Inventário para a revisão da dissertação após a apuração definitiva. Os n
 | §7.6, Tabela 34 | Atualizar grupos, respostas, identificação coincidente de provedor e modelo e o vínculo a transições. Distinguir o critério estrito e o complementar. Substituir o reservatório de Cafelândia pelo par de Arapeí se o exemplo de mudança de acerto for mantido. | [Tabela 34](Tabela-34.csv) · [Transições](C3-2-transicoes.csv) |
 | §7.7, Tabela 35 e Figura 35 | Atualizar chamadas, médias, desvio-padrão, participação por operação, aumento por limite, excedentes, saldos e as condições dominadas. A regra de crescimento de tokens por acerto líquido tem duas exceções. Atualizar o texto final para 87.318 requisições concluídas e distinguir os 156.945 eventos atribuídos. | [Tabela 35](Tabela-35.csv) · [Tabela 47](Tabela-47.csv) · [Tabela 48](Tabela-48.csv) · [Tabela 49](Tabela-49.csv) · [Tabela 66](Tabela-66.csv) · [Figura 35](Figura-35.csv) |
 | §7.8 | Atualizar as quatro respostas à luz da nova matriz. A interpretação do nano em QP2 e o diagnóstico na classe em QP3 precisam de revisão substantiva. As quatro conclusões estão recapituladas no relatório. | [Síntese do relatório](Relatorio-da-apuracao-integrada.md) |
-| §7.9 | Atualizar a maior variação da sensibilidade para 0,71 p.p. no nano contra semântica em 5. Manter o alcance observacional das diferenças entre obras e da variabilidade. Rever o trecho sobre empates e a documentação da janela observada do Ollama. | [Tabela 67](Tabela-67.csv) · [Separação dos acervos](separacao-dos-acervos.json) |
+| §7.9 | Manter o alcance observacional das diferenças entre obras e da variabilidade. Rever o trecho sobre empates e a documentação da janela observada do Ollama. | [Separação dos acervos](separacao-dos-acervos.json) |
 
 ## Exemplos que exigem decisão editorial
 
@@ -67,5 +67,5 @@ Os identificadores, a entrada, o padrão de referência, as seleções e as list
 | Apêndice C.3.1, Tabela 51 | Atualizar os casos antigos, as identificações e os limites. A seleção final dos casos editoriais pode ser feita com o inventário acima. |
 | Apêndice C.3.2 | Atualizar grupos, ligação entre recibos e resultados finais e exemplo de mesma requisição. |
 | Apêndice C.3.3 | Atualizar multiplicidade nos ramos para 1.549/4.002, com 415 serviços expostos na união. |
-| Apêndice C.4, Tabelas 52–67 | Substituir todas as tabelas de contraste, recortes, recuperação, diagnóstico, eficiência e sensibilidade pelos CSV respectivos. As populações e as fórmulas centrais foram preservadas. |
+| Apêndice C.4, Tabelas 52–66 | Substituir todas as tabelas de contraste, recortes, recuperação, diagnóstico e eficiência pelos CSV respectivos. As populações e as fórmulas centrais foram preservadas. |
 | Figuras de resultados | A Figura 31 usa a matriz de Hit@1. A Figura 32 usa as oito diferenças contra a híbrida por origem em 15. A Figura 33 usa disponibilidade e acerto por condição em 15. A Figura 34 usa as três categorias agregadas de insucesso em 15. A Figura 35 usa Hit@1 e média de tokens atribuídos para as 80 condições, com eixo de tokens logarítmico. |

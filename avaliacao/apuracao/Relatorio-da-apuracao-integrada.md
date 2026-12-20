@@ -150,7 +150,7 @@ O resumo, o abstract e a conclusão podem preservar a caracterização do proble
 
 ## 7.9 — Ameaças à validade e alcance dos resultados
 
-**Separação dos acervos.** A conferência não encontrou coincidências em identificadores de obra e serviço, hashes de documentos ou textos integrais normalizados. Entre 826 entradas reservadas com trecho-alvo identificável, 22 serviços compartilharam trechos com o desenvolvimento, correspondentes a 18 trechos distintos. A retirada preservou 840 serviços e 30 obras. Após o recálculo das 80 condições sobre as previsões arquivadas, os 60 contrastes mantiveram o sinal. A maior mudança foi de **0,71 p.p.**, no nano contra semântica em \(k=5\), de +9,28 a +8,57 p.p. [Tabela 67](Tabela-67.csv) · [80 condições na sensibilidade](sensibilidade-80-condicoes.csv) · [Separação dos acervos](separacao-dos-acervos.json)
+**Separação dos acervos.** A conferência não encontrou coincidências em identificadores de obra e serviço, hashes de documentos ou textos integrais normalizados. Entre 826 entradas reservadas com trecho-alvo identificável, 22 serviços compartilharam trechos com o desenvolvimento, correspondentes a 18 trechos distintos. [Separação dos acervos](separacao-dos-acervos.json)
 
 **Desenho experimental.** A seleção intencional de obras, a concentração em INHI e INEL, os quatro modelos e o catálogo delimitam a generalização. Recortes pequenos e características associadas limitam interpretações por classe, origem, extensão e cardinalidade. A avaliação não separa os efeitos causais das enumerações, do filtro de conflitos, das operações intermediárias ou do processamento lexical. Os diagnósticos dependem da cobertura dos rastros, especialmente antes da filtragem e dos cortes.
 
