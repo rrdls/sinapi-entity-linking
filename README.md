@@ -91,12 +91,12 @@ python -m src.semantic_baseline.benchmark_runner \
 
 ## Prepare a matriz experimental completa
 
-O [programa da campanha](analises/refinamento-pipeline-30-obras-20261128/executar_independente.py) configura os quatro modelos, os quatro métodos, os cinco limites e a atribuição do consumo. O arquivo [insumos-execucao.tar.gz](avaliacao/insumos-execucao.tar.gz) contém os insumos verificados contra o registro original, com os caminhos esperados pelo programa. Em uma cópia de trabalho dedicada, descompacte os insumos na raiz e disponibilize o registro no caminho usado pelo programa.
+Há uma única campanha definitiva nesta publicação, concluída em 16 de dezembro de 2026. O executor dessa campanha manteve os caminhos de código `analises/refinamento-pipeline-30-obras-20261128`, `analises/campanha-gemini-20261126` e `analises/campanha-modelos-20261126`. A primeira pasta contém o programa que organiza a matriz final. As outras duas contêm módulos reutilizados por esse programa. Os nomes e caminhos foram preservados para manter as importações e a verificação dos arquivos congelados. As 80 condições e seus resultados estão em [avaliacao/apuracao](avaliacao/apuracao/) e nos quatro pacotes por modelo da mesma release.
+
+O [programa da campanha](analises/refinamento-pipeline-30-obras-20261128/executar_independente.py) configura os quatro modelos, os quatro métodos, os cinco limites e a atribuição do consumo. O arquivo [insumos-execucao.tar.gz](avaliacao/insumos-execucao.tar.gz) contém os insumos verificados contra o registro original, com os caminhos esperados pelo programa. Em uma cópia de trabalho dedicada, descompacte os insumos na raiz.
 
 ~~~sh
 tar -xzf avaliacao/insumos-execucao.tar.gz
-cp avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json \
-  analises/refinamento-pipeline-30-obras-20261128/
 python analises/refinamento-pipeline-30-obras-20261128/executar_independente.py \
   --preflight --new-campaign --work-dir dados-locais/reproducao \
   --graphdb-endpoint http://localhost:7200/repositories/sinapi-reproducao \
