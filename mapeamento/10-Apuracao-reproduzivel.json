@@ -13,6 +13,12 @@
           "SM7be7a7c316d808293b02fae6"
         ]
       },
+      "2020": {
+        "n": 1,
+        "ids": [
+          "SM056e8680db451dc87f426132"
+        ]
+      },
       "2021": {
         "n": 2,
         "ids": [
@@ -37,8 +43,9 @@
         ]
       },
       "2025": {
-        "n": 5,
+        "n": 6,
         "ids": [
+          "SM1051bc81d13d839f660ff961",
           "SM37282ef6b8fdea8e29371db3",
           "SM42685947b195310d1c4a021b",
           "SM4d0d0b35dec7fc4d0452b250",
@@ -73,11 +80,13 @@
         ]
       },
       "Artigo de periódico": {
-        "n": 15,
+        "n": 17,
         "ids": [
           "SM006dda1df15672851933a381",
           "SM0111c31ae6acb3c832f29eb2",
+          "SM056e8680db451dc87f426132",
           "SM0f7a18033566348c30649a78",
+          "SM1051bc81d13d839f660ff961",
           "SM198b25ac7a2f1561d960191b",
           "SM1e32914a9b681a7c071c62e5",
           "SM2aa9e5f01c2f4b1804b0aaad",
@@ -137,8 +146,9 @@
         ]
       },
       "Modelos digitais de edificações": {
-        "n": 6,
+        "n": 7,
         "ids": [
+          "SM056e8680db451dc87f426132-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM40a7de360db519390c0dfd21-T01",
           "SM7225429c15c91f5ba02ac134-T01",
@@ -148,9 +158,10 @@
         ]
       },
       "Outras fontes": {
-        "n": 5,
+        "n": 6,
         "ids": [
           "SM0f7a18033566348c30649a78-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM37282ef6b8fdea8e29371db3-T01",
           "SM42685947b195310d1c4a021b-T01",
           "SM57743cdc228d5ac80c216168-T01",
@@ -191,8 +202,10 @@
         ]
       },
       "Insumo": {
-        "n": 5,
+        "n": 7,
         "ids": [
+          "SM056e8680db451dc87f426132-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM2aa9e5f01c2f4b1804b0aaad-T01",
           "SM3a4981902e47f4d2fc372677-T01",
@@ -201,8 +214,10 @@
         ]
       },
       "Outro item individual de custo": {
-        "n": 7,
+        "n": 9,
         "ids": [
+          "SM056e8680db451dc87f426132-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM1e32914a9b681a7c071c62e5-T01",
           "SM37282ef6b8fdea8e29371db3-T01",
@@ -215,10 +230,12 @@
     },
     "papel_associacao": {
       "Etapa de um processo mais amplo": {
-        "n": 18,
+        "n": 20,
         "ids": [
           "SM0111c31ae6acb3c832f29eb2-T01",
+          "SM056e8680db451dc87f426132-T01",
           "SM0f7a18033566348c30649a78-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM1e32914a9b681a7c071c62e5-T01",
           "SM2aa9e5f01c2f4b1804b0aaad-T01",
@@ -314,10 +331,12 @@
         ]
       },
       "Regras e dicionários": {
-        "n": 15,
+        "n": 17,
         "ids": [
           "SM0111c31ae6acb3c832f29eb2-T01",
+          "SM056e8680db451dc87f426132-T01",
           "SM0f7a18033566348c30649a78-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM2aa9e5f01c2f4b1804b0aaad-T01",
           "SM40a7de360db519390c0dfd21-T01",
@@ -336,11 +355,13 @@
     },
     "avaliacao": {
       "Avaliação realizada": {
-        "n": 23,
+        "n": 25,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM0111c31ae6acb3c832f29eb2-T01",
+          "SM056e8680db451dc87f426132-T01",
           "SM0f7a18033566348c30649a78-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM1e32914a9b681a7c071c62e5-T01",
           "SM2aa9e5f01c2f4b1804b0aaad-T01",
@@ -375,9 +396,10 @@
         ]
       },
       "Avaliação por especialistas": {
-        "n": 5,
+        "n": 6,
         "ids": [
           "SM006dda1df15672851933a381-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM3a4981902e47f4d2fc372677-T01",
           "SM42685947b195310d1c4a021b-T01",
           "SM4d0d0b35dec7fc4d0452b250-T01",
@@ -397,10 +419,11 @@
         ]
       },
       "Comparação entre métodos": {
-        "n": 17,
+        "n": 18,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM0111c31ae6acb3c832f29eb2-T01",
+          "SM056e8680db451dc87f426132-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM1e32914a9b681a7c071c62e5-T01",
           "SM37282ef6b8fdea8e29371db3-T01",
@@ -419,11 +442,13 @@
         ]
       },
       "Demonstração por exemplos": {
-        "n": 14,
+        "n": 16,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM0111c31ae6acb3c832f29eb2-T01",
+          "SM056e8680db451dc87f426132-T01",
           "SM0f7a18033566348c30649a78-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM37282ef6b8fdea8e29371db3-T01",
           "SM40a7de360db519390c0dfd21-T01",
           "SM42685947b195310d1c4a021b-T01",
@@ -453,10 +478,12 @@
     },
     "modalidade_llm": {
       "Não": {
-        "n": 13,
+        "n": 15,
         "ids": [
           "SM0111c31ae6acb3c832f29eb2-T01",
+          "SM056e8680db451dc87f426132-T01",
           "SM0f7a18033566348c30649a78-T01",
+          "SM1051bc81d13d839f660ff961-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM2aa9e5f01c2f4b1804b0aaad-T01",
           "SM3a4981902e47f4d2fc372677-T01",
@@ -489,29 +516,29 @@
   },
   "completude": {
     "QA1": {
-      "Completo": 23
+      "Completo": 25
     },
     "QA2": {
-      "Completo": 23
+      "Completo": 25
     },
     "QA3": {
       "Parcial": 4,
-      "Completo": 19
+      "Completo": 21
     },
     "QA4": {
-      "Completo": 18,
+      "Completo": 20,
       "Parcial": 5
     },
     "QA5": {
-      "Parcial": 15,
+      "Parcial": 17,
       "Completo": 8
     },
     "QA6": {
-      "Parcial": 10,
+      "Parcial": 12,
       "Completo": 13
     },
     "QA7": {
-      "Completo": 20,
+      "Completo": 22,
       "Parcial": 3
     }
   },
@@ -6348,11 +6375,57 @@
       "localizacao": "§4.5, p. 44; Apêndice C, tabela 6",
       "escopo": "Resultado do processo de aplicação",
       "familia": ""
+    },
+    {
+      "publicacao": "SM1051bc81d13d839f660ff961",
+      "tarefa": "SM1051bc81d13d839f660ff961-T01",
+      "metodo": "SM1051bc81d13d839f660ff961-T01-M01",
+      "papel_metodo": "Abordagem principal",
+      "avaliacao": "SM1051bc81d13d839f660ff961-T01-M01-A01",
+      "metrica": "Custo unitário de referência (mínimos)",
+      "valor": 1916.5,
+      "unidade": "NTD",
+      "denominador": "1 m³ do serviço de concreto usinado de 210 kgf/cm²",
+      "configuracao": "Estimativa com preços mínimos dos sete tipos de itens e quantidades médias",
+      "localizacao": "§5.1, pp. 141–142, Tab. 3",
+      "escopo": "Resultado do processo de aplicação",
+      "familia": ""
+    },
+    {
+      "publicacao": "SM1051bc81d13d839f660ff961",
+      "tarefa": "SM1051bc81d13d839f660ff961-T01",
+      "metodo": "SM1051bc81d13d839f660ff961-T01-M01",
+      "papel_metodo": "Abordagem principal",
+      "avaliacao": "SM1051bc81d13d839f660ff961-T01-M01-A01",
+      "metrica": "Custo unitário de referência (médios)",
+      "valor": 2125.2,
+      "unidade": "NTD",
+      "denominador": "1 m³ do serviço de concreto usinado de 210 kgf/cm²",
+      "configuracao": "Estimativa com preços médios dos sete tipos de itens e quantidades médias",
+      "localizacao": "§5.1, pp. 141–142, Tab. 4",
+      "escopo": "Resultado do processo de aplicação",
+      "familia": ""
+    },
+    {
+      "publicacao": "SM1051bc81d13d839f660ff961",
+      "tarefa": "SM1051bc81d13d839f660ff961-T01",
+      "metodo": "SM1051bc81d13d839f660ff961-T01-M01",
+      "papel_metodo": "Abordagem principal",
+      "avaliacao": "SM1051bc81d13d839f660ff961-T01-M01-A01",
+      "metrica": "Custo unitário de referência (máximos)",
+      "valor": 2354.9,
+      "unidade": "NTD",
+      "denominador": "1 m³ do serviço de concreto usinado de 210 kgf/cm²",
+      "configuracao": "Estimativa com preços máximos dos sete tipos de itens e quantidades médias",
+      "localizacao": "§5.1, pp. 141–142, Tab. 5",
+      "observacao": "Subtotal publicado, com inconsistência aritmética em uma linha da Tabela 5.",
+      "escopo": "Resultado do processo de aplicação",
+      "familia": ""
     }
   ],
   "contagens_por_escopo": {
     "Associação a itens de custos": 180,
-    "Resultado do processo de aplicação": 100,
+    "Resultado do processo de aplicação": 103,
     "Consumo computacional": 35,
     "Esforço humano ou operacional": 15,
     "Etapa auxiliar": 34,
@@ -7046,6 +7119,46 @@
       "valor": "Conferir base e repetir o piloto, ampliar portes e tipologias e repetir execuções, validar de forma independente, cronometrar, testar serviços próprios e preços regionais, conectar fontes configuráveis e registrar a origem de cada referência.",
       "localizacao": "§4.5, pp. 45–46; Considerações finais, pp. 48–49",
       "evidencia": "São propostas investigações futuras de validação, rastreabilidade, calibração, arquitetura agêntica e integração com BIM."
+    },
+    {
+      "publicacao": "SM056e8680db451dc87f426132",
+      "tarefa": "SM056e8680db451dc87f426132-T01",
+      "campo": "L01",
+      "valor": "A implantação exige banco SQL, preparação de dados tabulares e tem interoperabilidade condicionada à plataforma e às versões do Revit.",
+      "localizacao": "Conclusion, p. 12",
+      "evidencia": "O artigo descreve o condicionamento dos dados e informa ter testado apenas Revit."
+    },
+    {
+      "publicacao": "SM056e8680db451dc87f426132",
+      "tarefa": "SM056e8680db451dc87f426132-T01",
+      "campo": "L03",
+      "valor": "A demonstração está restrita a uma laje estrutural de concreto.",
+      "localizacao": "Testing and analysis, p. 10",
+      "evidencia": "A seção delimita a unidade de aplicação."
+    },
+    {
+      "publicacao": "SM056e8680db451dc87f426132",
+      "tarefa": "SM056e8680db451dc87f426132-T01",
+      "campo": "L04",
+      "valor": "Integrar dados da fase de construção e mineração posterior e ampliar a interoperabilidade.",
+      "localizacao": "Conclusion, p. 12",
+      "evidencia": "O autor apresenta essas direções de trabalho futuro."
+    },
+    {
+      "publicacao": "SM1051bc81d13d839f660ff961",
+      "tarefa": "SM1051bc81d13d839f660ff961-T01",
+      "campo": "L01",
+      "valor": "A preparação das planilhas é manual e o contexto representado se concentra em complexidade e localização.",
+      "localizacao": "§§4.2.2 e 6–7, pp. 140 e 143–144",
+      "evidencia": "Os autores propõem automatizar a transformação e incorporar contexto adicional."
+    },
+    {
+      "publicacao": "SM1051bc81d13d839f660ff961",
+      "tarefa": "SM1051bc81d13d839f660ff961-T01",
+      "campo": "L04",
+      "valor": "Incorporar informações adicionais e automatizar a geração de planilhas de análise de custos.",
+      "localizacao": "§7, p. 144",
+      "evidencia": "As duas direções constam da conclusão."
     }
   ],
   "familias_de_estudo": {

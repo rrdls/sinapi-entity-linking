@@ -637,6 +637,63 @@
           "https://api.crossref.org/works/10.32473/flairs.39.1.141857"
         ]
       }
+    },
+    {
+      "report_id": "SM056e8680db451dc87f426132",
+      "source_sha256": "b9586f5d781033b5661728594e127ded4c4988855494f355c4a24945c97a85fa",
+      "title": "Cost estimate system using structured query language in BIM",
+      "authors": [
+        "Hani Alzraiee"
+      ],
+      "year": 2020,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "International Journal of Construction Management",
+      "doi_or_url": "10.1080/15623599.2020.1823061",
+      "sources": [
+        "Web of Science"
+      ],
+      "evidence": {
+        "first_eligible_publication_date": "2020-09-21",
+        "publication": "Capa editorial: publicação online em 21/09/2020. O ano 2022 é o registrado na busca.",
+        "body_language": "Verificado no corpo da publicação.",
+        "discovery_sources": "Inventário de registros e proveniência da ocorrência."
+      }
+    },
+    {
+      "report_id": "SM1051bc81d13d839f660ff961",
+      "source_sha256": "f233882f2031817720968cb5abc10c806a72d6912f7802dbab358a6afa5358d1",
+      "title": "Supporting construction cost breakdown analysis with an ontological modeling technique",
+      "authors": [
+        "Han-Hsiang Wang",
+        "Seyedehfatemeh Kamali",
+        "Pao-Shan Tseng",
+        "Shao-Wei Weng",
+        "Ming-Jye Luo"
+      ],
+      "year": 2025,
+      "language": "Inglês",
+      "publication_type": "Artigo de periódico",
+      "venue": "Journal of the Chinese Institute of Engineers",
+      "doi_or_url": "10.1080/02533839.2025.2456480",
+      "sources": [
+        "Scopus",
+        "Web of Science"
+      ],
+      "evidence": {
+        "first_eligible_publication_date": "2025-02-09",
+        "publication": "Capa editorial: vol. 48, n. 2, pp. 135–145, publicado online em 09/02/2025.",
+        "body_language": "Verificado no corpo da publicação.",
+        "discovery_sources": "Inventário de registros e proveniência da ocorrência."
+      }
     }
-  ]
+  ],
+  "conferencia_de_2026_12_21": {
+    "escopo": "Dados bibliográficos dos dois textos elegíveis avaliados nesta atualização.",
+    "human_review_performed": true,
+    "human_review": {
+      "responsavel": "Pesquisador responsável pelo mapeamento",
+      "fonte_da_confirmacao": "Revisão do pacote confirmada pelo pesquisador nesta conversa."
+    }
+  }
 }

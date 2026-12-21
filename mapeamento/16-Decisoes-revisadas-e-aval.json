@@ -1,0 +1,67 @@
+{
+  "data": "2026-12-21",
+  "stage": "full_text",
+  "protocolo_sha256": "f3b3412da2e367f67d8b56837522783a4665baf8a97a2cd2ddf260b6015d3f6a",
+  "recuperacao_sha256": "b9f767fee48766d774b605bfcc1f854a2eaad13ee656b78b2d43dac411d40769",
+  "decisions": [
+    {
+      "record_id": "SMb4c0563abf39ad670c525fb6",
+      "doi": "10.1007/978-3-319-62404-4_7",
+      "source_sha256": "c7335b1c85f619ac221fad295db8d194956e2db5bf1f2a8f5c1f73df38e8ed86",
+      "decision": "exclude",
+      "criterion": "IC3",
+      "reason": "Propõe decomposição do projeto e estimativa econômica. Embora o exemplo cite entradas individuais preexistentes com código e descrição, o trabalho não descreve um método computacional que use essas informações textuais para recuperar ou selecionar os registros.",
+      "evidence": "A WBS delimita classes e atividades; o caso associa preços da lista da Campânia aos itens quantificados. A Tabela 5 identifica entradas individuais como E.03.10.30.a, mas não especifica uma operação computacional de associação textual.",
+      "locations": "§3, pp. 95–98; exemplo de aplicação, pp. 99–101 e Tab. 5; ref. 31, p. 104.",
+      "criteria": {
+        "IC1": "Atende quanto à descrição técnica estruturada do projeto e serviços.",
+        "IC2": "Operação computacional textual não demonstrada.",
+        "IC3": "Não atende.",
+        "IC4": "Atende: publicação em anais de conferência.",
+        "EC1": "Não adotado como motivo; cita itens individuais.",
+        "EC2": "Não adotado como motivo; atribui preços de itens identificáveis."
+      }
+    },
+    {
+      "record_id": "SM056e8680db451dc87f426132",
+      "doi": "10.1080/15623599.2020.1823061",
+      "source_sha256": "b9586f5d781033b5661728594e127ded4c4988855494f355c4a24945c97a85fa",
+      "decision": "include",
+      "criterion": "IC1–IC4",
+      "reason": "Uma consulta SQL utiliza a hierarquia textual categoria–família–tipo de um elemento BIM para recuperar serviços individuais preexistentes. O estimador seleciona um item da lista.",
+      "evidence": "A Fig. 5 e a etapa de anexação descrevem a lista de work items pré-mapeados. O add-in lê Type Name e filtra por tipo de objeto. O cadastro SQL distingue a escolha de um item existente da criação de um novo item.",
+      "locations": "Step 3, pp. 5–7, Figs. 5–7; Step 5, pp. 8–9; exemplo e Fig. 12, pp. 10–11.",
+      "criteria": {
+        "IC1": "Atende: Type Name e hierarquia textual do objeto.",
+        "IC2": "Atende: consulta recupera work items individuais preexistentes.",
+        "IC3": "Atende: add-in e consulta SQL, com entrada e saída descritas.",
+        "IC4": "Atende: artigo de periódico.",
+        "EC1": "Não se aplica.",
+        "EC2": "Não se aplica."
+      }
+    },
+    {
+      "record_id": "SM1051bc81d13d839f660ff961",
+      "doi": "10.1080/02533839.2025.2456480",
+      "source_sha256": "f233882f2031817720968cb5abc10c806a72d6912f7802dbab358a6afa5358d1",
+      "decision": "include",
+      "criterion": "IC1–IC4",
+      "reason": "A designação técnica do serviço, formalizada como classe nominada no antecedente de uma regra, orienta a recuperação de instâncias individuais preexistentes da base de análise de custos.",
+      "evidence": "A Regra 1 recebe uma classe técnica específica, como 210 kgf/cm² ready-mix concrete, e infere constituintes. Os registros foram instanciados a partir de planilhas e preços históricos antes da consulta; a Tabela 1 identifica registros recuperados. IC1 é atendido pelo uso de informação textual estruturada da classe, sem processamento de uma descrição livre.",
+      "locations": "§§4.1.2 e 4.2.1, p. 139, Regra 1; §§4.2.2 e 5.1, p. 140; Tab. 1, p. 141.",
+      "criteria": {
+        "IC1": "Atende: designação técnica estruturada como classe nominada usada na consulta.",
+        "IC2": "Atende: recupera instâncias históricas individualizadas, além de calcular estatísticas.",
+        "IC3": "Atende: regras SWRL e consultas SQWRL descritas.",
+        "IC4": "Atende: artigo de periódico.",
+        "EC1": "Não se aplica.",
+        "EC2": "Não se aplica."
+      }
+    }
+  ],
+  "human_review_performed": true,
+  "human_review": {
+    "responsavel": "Pesquisador responsável pelo mapeamento",
+    "fonte_da_confirmacao": "Revisão do pacote confirmada pelo pesquisador nesta conversa."
+  }
+}

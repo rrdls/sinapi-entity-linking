@@ -40,8 +40,8 @@ def verify_mapping():
     queries = read_json(MAPPING / "14-Indice-das-consultas.json")
     counts = Counter(item["decision"] for item in csv_rows(MAPPING / "06-Decisoes-de-elegibilidade.csv"))
     assert len(queries) == 13
-    assert counts == {"include": 23, "exclude": 18, "not_retrieved": 13, "unsure": 3}
-    print("Mapeamento: 13 consultas, 57 decisões, 23 publicações incluídas.")
+    assert counts == {"include": 25, "exclude": 19, "not_retrieved": 10, "unsure": 3}
+    print("Mapeamento: 13 consultas, 57 decisões, 25 publicações incluídas.")
 
 
 def verify_artifacts():

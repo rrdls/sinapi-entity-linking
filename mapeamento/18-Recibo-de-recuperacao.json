@@ -1,0 +1,47 @@
+{
+  "data_do_recebimento": "2026-12-21",
+  "registro_historico": "mapeamento de 2026-12-19",
+  "textos_sem_acesso_no_levantamento": 13,
+  "textos_recebidos_e_conferidos_neste_lote": [
+    {
+      "record_id": "SMb4c0563abf39ad670c525fb6",
+      "titulo": "Construction Costs Estimate for Civil Works. A Model for the Analysis During the Preliminary Stage of the Project",
+      "doi": "10.1007/978-3-319-62404-4_7",
+      "origem": "PDF fornecido pelo pesquisador, sem indicação da rota de acesso",
+      "arquivo_de_origem": "10.1007@978-3-319-62404-47.pdf",
+      "arquivo_local": "SMb4c0563abf39ad670c525fb6.pdf",
+      "sha256": "c7335b1c85f619ac221fad295db8d194956e2db5bf1f2a8f5c1f73df38e8ed86",
+      "paginas_pdf": 17,
+      "validacao": "DOI e título conferidos no próprio PDF. Corpo, conclusão e referências presentes.",
+      "recuperacao": "texto_integral_confirmado",
+      "elegibilidade": "pendente_de_avaliacao"
+    },
+    {
+      "record_id": "SM056e8680db451dc87f426132",
+      "titulo": "Cost estimate system using structured query language in BIM",
+      "doi": "10.1080/15623599.2020.1823061",
+      "origem": "PDF fornecido pelo pesquisador, sem indicação da rota de acesso",
+      "arquivo_de_origem": "alzraiee2020.pdf",
+      "arquivo_local": "SM056e8680db451dc87f426132.pdf",
+      "sha256": "b9586f5d781033b5661728594e127ded4c4988855494f355c4a24945c97a85fa",
+      "paginas_pdf": 14,
+      "validacao": "DOI e título conferidos no próprio PDF. Corpo, conclusão e referências presentes.",
+      "recuperacao": "texto_integral_confirmado",
+      "elegibilidade": "pendente_de_avaliacao"
+    },
+    {
+      "record_id": "SM1051bc81d13d839f660ff961",
+      "titulo": "Supporting construction cost breakdown analysis with an ontological modeling technique",
+      "doi": "10.1080/02533839.2025.2456480",
+      "origem": "PDF fornecido pelo pesquisador, sem indicação da rota de acesso",
+      "arquivo_de_origem": "Supporting-construction-cost-breakdown-analysis-with-an-ontological-modeling-technique.pdf",
+      "arquivo_local": "SM1051bc81d13d839f660ff961.pdf",
+      "sha256": "f233882f2031817720968cb5abc10c806a72d6912f7802dbab358a6afa5358d1",
+      "paginas_pdf": 12,
+      "validacao": "DOI e título conferidos no próprio PDF. Corpo, conclusão e referências presentes.",
+      "recuperacao": "texto_integral_confirmado",
+      "elegibilidade": "pendente_de_avaliacao"
+    }
+  ],
+  "textos_ainda_sem_acesso_neste_acompanhamento": 10
+}

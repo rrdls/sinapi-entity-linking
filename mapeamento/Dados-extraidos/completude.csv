@@ -13,6 +13,13 @@ SM0111c31ae6acb3c832f29eb2,QA4,Completo,"§3, abertura; §4","Caso, contratante,
 SM0111c31ae6acb3c832f29eb2,QA5,Parcial,"§3, análise; §4",Configurações e calibração identificáveis; referência independente e procedimento completo de verificação NR.
 SM0111c31ae6acb3c832f29eb2,QA6,Completo,"HTML §§3.2–3.5 e 4, Tabelas 16–17","Publica o total de linhas, números de atribuições e taxas por configuração e registra o tempo aproximado. Esses resultados permitem interpretar rendimento de busca sob limiar; não há medida de acurácia independente."
 SM0111c31ae6acb3c832f29eb2,QA7,Completo,§4,"Discute cobertura, restrições do caso e necessidade de validação adicional."
+SM056e8680db451dc87f426132,QA1,Completo,Abstract; Step 3,Identifica a tarefa de associação no contexto da estimativa.
+SM056e8680db451dc87f426132,QA2,Completo,"Step 3, pp. 5–6; Figs. 5 e 7",Identifica hierarquia textual BIM e work items individuais cadastrados.
+SM056e8680db451dc87f426132,QA3,Completo,Steps 2–4 e System database; Figs. 5–7,"Especifica seleção do elemento, consulta hierárquica, filtragem e escolha humana."
+SM056e8680db451dc87f426132,QA4,Completo,"Testing and analysis, p. 10; Tab. 1","Caracteriza projeto, elemento, área e exemplos de parâmetros."
+SM056e8680db451dc87f426132,QA5,Parcial,"Abstract; Testing and analysis, pp. 10–11","O caso e o comparador são identificados, mas não há critérios que permitam reproduzir a comparação anunciada."
+SM056e8680db451dc87f426132,QA6,Parcial,Abstract; Figs. 12–13,"Apresenta exemplos e relatório, mas a comparação com estimativa manual permanece qualitativa."
+SM056e8680db451dc87f426132,QA7,Completo,"Conclusion, p. 12",Explicita dependência SQL e limites de interoperabilidade.
 SM0f7a18033566348c30649a78,QA1,Completo,"§§1, 3 e 5",Localiza a associação de produtos a itens codificados no processo de orçamento.
 SM0f7a18033566348c30649a78,QA2,Completo,§3.1; Figs. 12 e 15,"Produtos e características, estrutura de códigos e subitem ilustrado."
 SM0f7a18033566348c30649a78,QA3,Completo,§4; Figs. 11–12,"Explicita formalização, conversão e inferência."
@@ -20,6 +27,13 @@ SM0f7a18033566348c30649a78,QA4,Parcial,§§5.1–5.2,"Identifica a origem e a li
 SM0f7a18033566348c30649a78,QA5,Completo,§§5.1–5.2,"As instâncias de teste, regras executadas e resultados esperados do exemplo estão localizados."
 SM0f7a18033566348c30649a78,QA6,Completo,Figs. 12 e 15,Os exemplos mostram a associação alcançada pelo motor.
 SM0f7a18033566348c30649a78,QA7,Completo,§6,Reconhece a escassez de dados e avaliação ainda limitada.
+SM1051bc81d13d839f660ff961,QA1,Completo,§§1 e 4.2,Define a recuperação de conhecimento de custos e a identificação de itens constituintes.
+SM1051bc81d13d839f660ff961,QA2,Completo,§4.2.1; Tab. 1,Caracteriza a classe técnica de entrada e as instâncias individuais de saída.
+SM1051bc81d13d839f660ff961,QA3,Completo,§§4.1–4.2; Regras 1–5,"Explicita a modelagem, regras e mecanismos de recuperação."
+SM1051bc81d13d839f660ff961,QA4,Completo,"§5.1, pp. 140–141","Informa a origem e as dimensões dos dados, além do caso de aplicação."
+SM1051bc81d13d839f660ff961,QA5,Parcial,§§5–6,"Demonstra a inferência e informa entrevistas, sem critério de acerto ou detalhes suficientes do procedimento de entrevista."
+SM1051bc81d13d839f660ff961,QA6,Parcial,"Tabs. 1–5, especialmente Tab. 5, p. 142","O texto explicita os itens recuperados e a inferência, mas a inconsistência de quantidade, preço e custo em uma linha do cenário máximo limita a interpretação desse resultado econômico."
+SM1051bc81d13d839f660ff961,QA7,Completo,"§7, p. 144",Explicita limites ligados às variáveis e à preparação manual.
 SM198b25ac7a2f1561d960191b,QA1,Completo,"pp. 1 e 13, objetivo e figura 5",A publicação delimita o problema como associar elementos IFC aos códigos de um BoQ de referência.
 SM198b25ac7a2f1561d960191b,QA2,Completo,"pp. 13–16 e 18, §4.2 e tabela 3","Os autores definem dados textuais, geométricos e categóricos, a lista de itens e a saída com códigos e unidades."
 SM198b25ac7a2f1561d960191b,QA3,Completo,"pp. 13–20, §§4.2–4.4, figura 5 e tabelas 2–4","O fluxo, representações de entrada, estimadores, espaços de busca, regra de decisão e agregação são descritos o suficiente para interpretar a associação. O checkpoint do encoder permanece NR no texto principal."

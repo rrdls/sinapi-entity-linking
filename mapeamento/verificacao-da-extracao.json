@@ -1,0 +1,14 @@
+{
+  "insumo_sha256": "8a035470ccd8caf5aaf5afb0c11f4dfc4232b8522c9a34b636b03b521fe58318",
+  "extracoes_sha256": {
+    "extracao-consolidada.json": "44c23aa2ae91eb9a215550ffee38fb1aed335b59ca46f667a7caaf1dd089ee5e"
+  },
+  "contagens": {
+    "publicacoes": 25,
+    "tarefas": 25,
+    "metodos": 26,
+    "registros_de_avaliacao": 32,
+    "resultados_quantitativos": 371,
+    "julgamentos": 175
+  }
+}

@@ -97,6 +97,49 @@ SM0111c31ae6acb3c832f29eb2,SM0111c31ae6acb3c832f29eb2-T01,SM0111c31ae6acb3c832f2
 SM0111c31ae6acb3c832f29eb2,SM0111c31ae6acb3c832f29eb2-T01,SM0111c31ae6acb3c832f29eb2-T01-M01,SM0111c31ae6acb3c832f29eb2-T01-M01-A01,A10,"HTML §3.5, Tabela 17; §4","Interpreta-se 68,26% como rendimento de atribuição de códigos no caso. O artigo não demonstra que todas as atribuições selecionadas sejam corretas. Percentuais de configuração são preservados tal como publicados."
 SM0111c31ae6acb3c832f29eb2,SM0111c31ae6acb3c832f29eb2-T01,SM0111c31ae6acb3c832f29eb2-T01-M01,SM0111c31ae6acb3c832f29eb2-T01-M01-A01,A11,"§3, análise de resultados","Comparação de tempos de escopo diferente, reportada pelos autores."
 SM0111c31ae6acb3c832f29eb2,SM0111c31ae6acb3c832f29eb2-T01,SM0111c31ae6acb3c832f29eb2-T01-M01,SM0111c31ae6acb3c832f29eb2-T01-M01-A01,A12,§4 e ref. 13; Tables 3 e 17,Tab. 3 e 17 oferecem exemplos.
+SM056e8680db451dc87f426132,,,,B01,Inventário da busca,Identificador persistente do registro
+SM056e8680db451dc87f426132,,,,B02,"PDF, capa editorial e primeira página",Capa editorial: publicação online em 21/09/2020. O ano 2022 é o registrado na busca.
+SM056e8680db451dc87f426132,,,,B03,"PDF, capa editorial e primeira página",Capa editorial: publicação online em 21/09/2020. O ano 2022 é o registrado na busca.
+SM056e8680db451dc87f426132,,,,B04,"PDF, capa editorial e primeira página",Capa editorial: publicação online em 21/09/2020. O ano 2022 é o registrado na busca.
+SM056e8680db451dc87f426132,,,,B05,"PDF, capa editorial e primeira página",Capa editorial: publicação online em 21/09/2020. O ano 2022 é o registrado na busca.
+SM056e8680db451dc87f426132,,,,B06,"PDF, capa editorial e primeira página",Capa editorial: publicação online em 21/09/2020. O ano 2022 é o registrado na busca.
+SM056e8680db451dc87f426132,,,,B07,"PDF, capa editorial e primeira página",Capa editorial: publicação online em 21/09/2020. O ano 2022 é o registrado na busca.
+SM056e8680db451dc87f426132,,,,B08,Inventário de registros e proveniência das ocorrências,Origem da ocorrência informada no inventário.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T01,"Step 3, pp. 5–7, Fig. 5",Identificador persistente da tarefa.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T02,"Step 3, pp. 5–7, Fig. 5",O add-in consulta o cadastro após a seleção de um elemento no Navisworks.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T03,"Step 3, p. 6; System database, pp. 8–9",Os parâmetros vêm do modelo Revit/Navisworks.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T04,"Step 3, p. 6; System database, pp. 8–9; Fig. 12",O painel filtra a lista pelo tipo textual do objeto.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T05,"Steps 2–3, pp. 4–6; Tab. 1, p. 11",O identificador relaciona o elemento aos parâmetros registrados; os quantitativos são usados na estimativa.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T06,"Step 3, pp. 5–6, Figs. 5–6","O sistema distingue item já cadastrado, novo mapeamento e criação de item."
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T07,"Step 3, p. 6, Figs. 5–7","O cadastro pode conter itens individuais de mão de obra, materiais e equipamentos, inclusive vinculados a montagens."
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T08,"Steps 3–4, pp. 5–7",A associação alimenta a estimativa paramétrica.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,T09,"Step 3, p. 6; Figs. 5, 7 e 12","O estimador encontra e anexa o item da lista; quando ausente, pode definir um mapeamento ou item."
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,L01,"Conclusion, p. 12",O artigo descreve o condicionamento dos dados e informa ter testado apenas Revit.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,L02,Testing and analysis; Conclusion,Não foi localizada limitação específica dos dados separada do escopo do caso.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,L03,"Testing and analysis, p. 10",A seção delimita a unidade de aplicação.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,,,L04,"Conclusion, p. 12",O autor apresenta essas direções de trabalho futuro.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M01,Abstract; System development; Step 3,Sistema com add-in Navisworks e base SQL.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M02,"Steps 2–4 e System database, pp. 4–9",A etapa de associação antecede o cálculo paramétrico.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M03,"Step 3, pp. 5–6; System database, pp. 8–9",Mapeamento explícito por hierarquia e filtragem determinística via SQL.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M04,"Step 3, pp. 5–6, Figs. 5 e 7",A escolha do elemento dispara a consulta aos serviços cadastrados.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M05,"Step 3, pp. 5–6, Figs. 5 e 7",Não é descrita ordenação baseada em escore.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M06,"Step 3, p. 6; Fig. 12, p. 11",A filtragem é computacional e a decisão final cabe ao estimador.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M07,"Steps 2–3, pp. 4–6; Fig. 6",Os campos estruturados delimitam a consulta e suportam a estimativa.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M08,Figs. 3–7; System database,A hierarquia e as relações estão materializadas em entidades SQL.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M09,Steps 2–4 e System database,O procedimento utiliza mapeamentos e consultas SQL.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,,M10,"Step 3, p. 6; Testing and analysis, p. 10",A escolha de work items e ajustes ficam disponíveis no add-in.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A01,"Abstract; Testing and analysis, pp. 10–11",Demonstração em laje real e comparação descrita no resumo.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A02,"Abstract; Testing and analysis, pp. 10–11",O resumo contrapõe estimativa convencional e BIM; o caso ilustra a associação.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A03,"Testing and analysis, p. 10",O caso usa modelo real e recorte restrito a uma laje.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A04,"Testing and analysis, p. 10",A seção delimita a área e a unidade de aplicação.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A05,"Step 3; Contributions, p. 11","O artigo indica 36 entidades SQL, sem o total de itens de custo candidatos."
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A06,Abstract; Fig. 13,"A comparação refere-se à estimativa, sem gabarito de vinculação."
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A07,"Abstract; Testing and analysis, pp. 10–11",Não foi definido critério de acerto por vínculo nem tolerância numérica para a comparação.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A08,Abstract,"O comparador contextualiza o orçamento, não a recuperação isolada."
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A09,Abstract; Figs. 12–13,O artigo não apresenta medida de desempenho de vinculação ou tempo comparativo.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A10,Abstract; Figs. 12–13,As duas conclusões comparativas do resumo são qualitativas.
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A11,Abstract; Testing and analysis,"Não foi localizada mensuração de tempo, consumo ou custo computacional."
+SM056e8680db451dc87f426132,SM056e8680db451dc87f426132-T01,SM056e8680db451dc87f426132-T01-M01,SM056e8680db451dc87f426132-T01-M01-A01,A12,"End matter; Conclusion, p. 12","O texto descreve a implementação, sem indicação de disponibilização pública do add-in ou do conjunto de dados."
 SM0f7a18033566348c30649a78,,,,B01,Manifesto da extração,Identificador persistente do relatório no inventário elegível.
 SM0f7a18033566348c30649a78,,,,B02,Dados editoriais e verificação bibliográfica,"PDF p. 1, cabeçalho editorial e linha Published: 3 August 2016."
 SM0f7a18033566348c30649a78,,,,B03,Dados editoriais e verificação bibliográfica,"PDF p. 1, cabeçalho editorial e linha Published: 3 August 2016."
@@ -140,6 +183,49 @@ SM0f7a18033566348c30649a78,SM0f7a18033566348c30649a78-T01,SM0f7a18033566348c3064
 SM0f7a18033566348c30649a78,SM0f7a18033566348c30649a78-T01,SM0f7a18033566348c30649a78-T01-M01,SM0f7a18033566348c30649a78-T01-M01-A01,A10,"PDF §§5.1–5.2, pp. 15–18, Figs. 12 e 15",Os casos ilustram relações inferidas. A Fig. 12 documenta a preexistência do primeiro item e a Fig. 16 separa a precificação.
 SM0f7a18033566348c30649a78,SM0f7a18033566348c30649a78-T01,SM0f7a18033566348c30649a78-T01-M01,SM0f7a18033566348c30649a78-T01-M01-A01,A11,§§4–5,Ambiente de software descrito; consumo computacional quantitativo NR.
 SM0f7a18033566348c30649a78,SM0f7a18033566348c30649a78-T01,SM0f7a18033566348c30649a78-T01-M01,SM0f7a18033566348c30649a78-T01-M01-A01,A12,§§4–6,O texto documenta as regras e o ambiente; repositório ou dados completos NR.
+SM1051bc81d13d839f660ff961,,,,B01,Inventário da busca,Identificador persistente do registro
+SM1051bc81d13d839f660ff961,,,,B02,"PDF, capa editorial e primeira página","Capa editorial: vol. 48, n. 2, pp. 135–145, publicado online em 09/02/2025."
+SM1051bc81d13d839f660ff961,,,,B03,"PDF, capa editorial e primeira página","Capa editorial: vol. 48, n. 2, pp. 135–145, publicado online em 09/02/2025."
+SM1051bc81d13d839f660ff961,,,,B04,"PDF, capa editorial e primeira página","Capa editorial: vol. 48, n. 2, pp. 135–145, publicado online em 09/02/2025."
+SM1051bc81d13d839f660ff961,,,,B05,"PDF, capa editorial e primeira página","Capa editorial: vol. 48, n. 2, pp. 135–145, publicado online em 09/02/2025."
+SM1051bc81d13d839f660ff961,,,,B06,"PDF, capa editorial e primeira página","Capa editorial: vol. 48, n. 2, pp. 135–145, publicado online em 09/02/2025."
+SM1051bc81d13d839f660ff961,,,,B07,"PDF, capa editorial e primeira página","Capa editorial: vol. 48, n. 2, pp. 135–145, publicado online em 09/02/2025."
+SM1051bc81d13d839f660ff961,,,,B08,Inventário de registros e proveniência das ocorrências,Origem da ocorrência informada no inventário.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T01,"§§4.2.1–4.2.2, pp. 139–140",Identificador persistente da tarefa.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T02,"§§4.2.1–4.2.2, pp. 139–140",As regras partem de uma classe nominada do serviço e inferem os itens constituintes.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T03,"§§4.1–4.2, pp. 138–140","A entrada operacional é uma classe nominada da análise de custos, estruturada numa regra."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T04,"§4.2.1, p. 139, Regras 1–2","A classe do serviço e as classes equivalentes orientam a inferência de instâncias, sem interpretação de texto livre."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T05,§§4.2.1 e 5.1; Tabs. 1–2,Relações tipadas e regras delimitam a consulta.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T06,"§5.1, pp. 140–141",Instâncias cadastradas a partir de oito projetos e dos preços de mercado consultados.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T07,"Tab. 1, p. 141","Recupera instâncias de mão de obra, equipamentos, materiais e subserviços."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T08,"§4.2.2, p. 140; Fig. 3",Os registros recuperados subsidiam modelos de planilha e cálculo de preços unitários.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,T09,"§5.1; Tab. 1, p. 141",A tabela discrimina ocorrências específicas e os tipos de inferência.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,L01,"§§4.2.2 e 6–7, pp. 140 e 143–144",Os autores propõem automatizar a transformação e incorporar contexto adicional.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,L02,§§5–7,As características adicionais sugeridas dizem respeito à representação do contexto no método.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,L03,§§5–7,Não foi localizada discussão específica de erro de recuperação ou de validade externa de métricas de associação.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,,,L04,"§7, p. 144",As duas direções constam da conclusão.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M01,"§§4.1–4.2, pp. 138–140",Ontologia OWL e regras SWRL/SQWRL em Protégé.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M02,§§4.1–4.2; Tab. 1,"A inferência chega a instâncias, e as consultas posteriores podem agregar ou filtrar."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M03,"§4.2.1, pp. 139–140",Regras SWRL/SQWRL sobre classes formalizadas e relações ontológicas.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M04,§§4.2.1 e 5.1; Tab. 1,A regra de exemplo recupera instâncias de trabalhador para um tipo de concreto.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M05,§4.2.1; Tabs. 1–2,"Os registros são agrupados por tipo, sem escore de ordenação reportado."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M06,"§4.2.2, p. 140; p. 143",A escolha de valores e a preparação da planilha permanecem humanas.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M07,§4.2; Tabs. 1–2,Complexidade e localização ajudam a escolher o preço de uma instância recuperada.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M08,"§4.1, pp. 138–139","A modelagem conserva relacionamentos do serviço com materiais, mão de obra, equipamento e subserviços."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M09,"§4.2, pp. 139–140",A operação usa regras ontológicas.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,,M10,"§4.2.2; §6, pp. 143–144",A transferência para a planilha é manual.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A01,"§§5 e 6, pp. 140–144","Estudo de caso, demonstração de inferência e entrevistas profissionais."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A02,"§5; §6, p. 144",O caso demonstra recuperação e três profissionais seniores avaliam a utilidade do sistema.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A03,"§5.1, pp. 140–141",O estudo contextualiza o corpus e o serviço da demonstração.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A04,"§5.1, pp. 140–141; Tab. 1; §6, p. 144",Projetos e planilhas formam a base. A inferência é demonstrada em um tipo de serviço. A avaliação qualitativa envolve três profissionais.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A05,"§5.1, p. 140",Dados da ontologia no estudo de caso.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A06,§5.1; Tab. 1,"O artigo apresenta instâncias recuperadas, mas não define um gabarito de vínculos para teste."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A07,§§5–6; Tab. 1,Não há critério de acerto quantitativo de pares ou de recuperação.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A08,"§§5–6, p. 143, Fig. 3",A apresentação do processo tradicional contextualiza vantagens sem um comparador formal de métodos de vinculação.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A09,Tabs. 1–5; §6,"O caso apresenta recuperação e cálculo econômico, com entrevistas qualitativas."
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A10,Tabs. 1–5; p. 143,Os valores monetários descrevem o processo de análise de custos. O cenário máximo é transcrito conforme a fonte e acompanhado de ressalva.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A11,"§6, pp. 143–144",A percepção de eficiência não é acompanhada de medição de tempo ou consumo computacional.
+SM1051bc81d13d839f660ff961,SM1051bc81d13d839f660ff961-T01,SM1051bc81d13d839f660ff961-T01-M01,SM1051bc81d13d839f660ff961-T01-M01-A01,A12,§5 e seções finais,Protégé e linguagens de regras são descritos; disponibilização dos dados ou da ontologia específica NR.
 SM198b25ac7a2f1561d960191b,,,,B01,"amostra-3.json, report_id",O identificador está vinculado ao PDF editorial por SHA-256 no insumo da calibração.
 SM198b25ac7a2f1561d960191b,,,,B02,"p. 1, cabeçalho",Título da publicação selecionada.
 SM198b25ac7a2f1561d960191b,,,,B03,"p. 1, autoria",Os dois autores são indicados nessa ordem.

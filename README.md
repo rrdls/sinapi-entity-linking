@@ -1,6 +1,6 @@
 # CostLink-KG e artefatos da dissertação
 
-Este repositório acompanha a dissertação *Vinculação de entidades em catálogos de custos da construção civil com LLMs guiados por um grafo de conhecimento*, de Renato Ramos de Lima Santos (UFSC). A edição corresponde à campanha corrigida concluída em **16 de dezembro de 2026**, à consolidação **A02** dos atributos e ao mapeamento atualizado em **19 de dezembro de 2026**.
+Este repositório acompanha a dissertação *Vinculação de entidades em catálogos de custos da construção civil com LLMs guiados por um grafo de conhecimento*, de Renato Ramos de Lima Santos (UFSC). A edição corresponde à campanha corrigida concluída em **16 de dezembro de 2026**, à consolidação **A02** dos atributos e ao mapeamento consolidado em **21 de dezembro de 2026**, com buscas executadas em 19 de dezembro de 2026.
 
 ## Leia a dissertação e localize os materiais
 
@@ -13,7 +13,7 @@ Este repositório acompanha a dissertação *Vinculação de entidades em catál
 | Capítulo 6 | [Configuração da campanha](avaliacao/configuracao.json), [registro de avaliação](avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json), [entradas](avaliacao/entradas.jsonl), [referência original](avaliacao/gold.json), [proveniência por serviço](avaliacao/proveniencia.json) e [acervo de desenvolvimento](desenvolvimento/) |
 | Capítulos 7 e 8 e Apêndice C | [Apuração definitiva](avaliacao/apuracao/), [matriz de 80 condições](avaliacao/apuracao/matriz-80.csv), [base de 68.960 resultados](avaliacao/apuracao/base-individual.csv.gz), [manifestos e relatórios por condição](avaliacao/condicoes.tar.gz), [casos e evidências](avaliacao/apuracao/Exemplos-experimentais.md) e [referência de atributos A02](avaliacao/atributos-a02/) |
 
-O mapeamento tem 13 consultas em quatro bases e 23 publicações incluídas. O diretório de mapeamento contém os registros derivados para conferência, com [proveniência das ocorrências](mapeamento/13-Proveniencia-das-ocorrencias.csv) e [manifesto dos arquivos disponíveis](mapeamento/Manifesto-SHA256.json). Os [hashes registrados dos arquivos de origem](mapeamento/Originais-referenciados-SHA256.json) permitem conferir uma cópia obtida das bases. Para os textos das publicações, use os DOI e os endereços bibliográficos do inventário. As capturas brutas das bases comerciais e os PDFs dos artigos não são distribuídos aqui.
+O mapeamento tem 13 consultas em quatro bases e 25 publicações incluídas. O diretório de mapeamento contém os registros derivados para conferência, com [proveniência das ocorrências](mapeamento/13-Proveniencia-das-ocorrencias.csv) e [manifesto dos arquivos disponíveis](mapeamento/Manifesto-SHA256.json). Os [hashes registrados dos arquivos de origem](mapeamento/Originais-referenciados-SHA256.json) permitem conferir uma cópia obtida das bases. Para os textos das publicações, use os DOI e os endereços bibliográficos do inventário. As capturas brutas das bases comerciais e os PDFs dos artigos não são distribuídos aqui.
 
 ## Reproduza a apuração sem novas chamadas aos modelos
 

@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-21",
+  "artefato_submetido_sha256": "c44702c043022cb41a30518970ca3d8af95996612a6d67bd2a3961c57961e045",
+  "artefato_ajustado_sha256": "1f6c854cfd92f5c081fbbf9725d0fec3abfa995b481273fddc09203ddf5c38b5",
+  "escopo": "Conferência independente dos campos, datas, 7 critérios QA, classificação e resultados contra os dois PDFs integrais.",
+  "resolucoes": {
+    "SM056e8680db451dc87f426132": [
+      "Incluir insumos nos destinos e distinguir item individual de montagem.",
+      "Corrigir localizadores para Step 3 e System database. Registrar uma laje e comparação qualitativa sem gabarito de vínculos.",
+      "Documentar dependência SQL e Revit como limitações do método. Manter QA5 e QA6 parciais."
+    ],
+    "SM1051bc81d13d839f660ff961": [
+      "Distinguir fontes históricas, demonstração e entrevistas. Registrar ausência de referência independente de acerto.",
+      "Preservar o subtotal máximo publicado e explicitar a discrepância da Tabela 5. Delimitar os custos a 1 m³ e classificá-los como resultados do processo.",
+      "Registrar QA5 e QA6 como parciais."
+    ]
+  },
+  "human_review_performed": true,
+  "human_review": {
+    "responsavel": "Pesquisador responsável pelo mapeamento",
+    "fonte_da_confirmacao": "Revisão do pacote confirmada pelo pesquisador nesta conversa."
+  }
+}
