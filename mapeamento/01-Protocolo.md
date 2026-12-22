@@ -803,12 +803,12 @@ Os registros selecionados e os de elegibilidade incerta serão encaminhados para
 
 ### **Segunda etapa — Leitura dos textos completos**
 
-Os textos completos dos trabalhos encaminhados serão examinados mediante a aplicação dos critérios de inclusão e exclusão. O resultado dessa etapa será registrado como **incluído**, **excluído**, **pendente de acesso** ou **indeterminado**. A inclusão requer que todos os critérios de inclusão sejam atendidos e que nenhum critério de exclusão se aplique. A exclusão requer evidência de que pelo menos um critério de inclusão não foi atendido ou de que um critério de exclusão se aplica.
+Os textos integrais recuperados serão examinados mediante a aplicação dos critérios de inclusão e exclusão. A inclusão requer evidências suficientes do atendimento a todos os critérios de inclusão e a não ocorrência dos critérios de exclusão. O texto integral avaliado será excluído se não houver evidências suficientes do atendimento a pelo menos um critério de inclusão ou se for constatada a ocorrência de um critério de exclusão.
 
 O registro de cada trabalho incluirá os seguintes elementos.
 
 - O resultado da análise de elegibilidade.
-- O critério que fundamentou a decisão ou permaneceu em dúvida, quando identificável.
+- O critério determinante, registrando se houve evidência de não atendimento ou se o atendimento não pôde ser demonstrado.
 - Uma justificativa sucinta.
 - A localização da evidência, quando pertinente.
 
@@ -824,7 +824,7 @@ A elegibilidade será determinada considerando a operação efetivamente realiza
 
 Por exemplo, se um trabalho utilizar o termo *classificação* para descrever a seleção de um código individual de custo, a decisão será fundamentada nas características da operação.
 
-Quando o texto integral não puder ser recuperado, o trabalho será registrado como **pendente de acesso**. Quando o texto integral estiver disponível e as evidências, mesmo após a conferência, forem insuficientes para decidir sobre a elegibilidade, o trabalho será registrado como **indeterminado**. Ambos os resultados terão justificativas registradas e contagens próprias no processo de seleção.
+Os textos integrais não recuperados serão registrados separadamente, com as tentativas de acesso, sem decisão de elegibilidade. Para os textos integrais avaliados, as dúvidas que persistirem após a conferência serão registradas na justificativa de exclusão pelo critério cujo atendimento não pôde ser confirmado. A elegibilidade incerta continua sendo um resultado da triagem inicial.
 
 ## **1.8.5. Procedimento de extração dos dados**
 
@@ -886,6 +886,10 @@ Alterações posteriores à consolidação do protocolo serão documentadas medi
 
 Quando uma alteração afetar decisões ou dados anteriormente registrados, será examinada a necessidade de revisar os registros correspondentes.
 
+
+### Registro da decisão de elegibilidade de 22 de dezembro de 2026
+
+Em 22 de dezembro, o pesquisador responsável validou a aplicação de uma regra conclusiva à avaliação dos textos integrais recuperados. A regra substitui a possibilidade de um resultado inconclusivo nessa avaliação e explicita o nível de evidência necessário à inclusão. Foram registradas três exclusões por atendimento não demonstrado, duas por IC2 e uma por IC1. Os critérios, a triagem inicial e as 24 publicações incluídas foram preservados. As justificativas constam do [registro da validação](20-Decisoes-finais-de-elegibilidade.json) e as decisões anteriores permanecem na [versão histórica indicada nesse registro](19-Delimitacao-do-recorte.md).
 
 ### Registro da revisão de 19 de dezembro de 2026
 

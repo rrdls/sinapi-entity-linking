@@ -1,6 +1,6 @@
 # CostLink-KG e artefatos da dissertação
 
-Este repositório acompanha a dissertação *Vinculação de entidades em catálogos de custos da construção civil com LLMs guiados por um grafo de conhecimento*, de Renato Ramos de Lima Santos (UFSC). A edição corresponde à campanha corrigida concluída em **16 de dezembro de 2026**, à consolidação **A02** dos atributos e ao recorte de contribuições externas do mapeamento. As buscas foram executadas em 19 de dezembro de 2026 e a avaliação dos textos integrais foi concluída em 21 de dezembro de 2026.
+Este repositório acompanha a dissertação *Vinculação de entidades em catálogos de custos da construção civil com LLMs guiados por um grafo de conhecimento*, de Renato Ramos de Lima Santos (UFSC). A edição corresponde à campanha corrigida concluída em **16 de dezembro de 2026**, à consolidação **A02** dos atributos e ao recorte de contribuições externas do mapeamento. As buscas foram executadas em 19 de dezembro de 2026 e as decisões finais de elegibilidade foram validadas em 22 de dezembro de 2026.
 
 ## Leia a dissertação e localize os materiais
 

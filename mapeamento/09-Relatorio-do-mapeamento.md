@@ -1,6 +1,6 @@
 # Mapeamento sistemático das contribuições externas
 
-O levantamento bibliográfico foi desenvolvido ao longo da pesquisa. As 13 consultas nas quatro bases foram executadas em 19 de dezembro de 2026, com limite de disponibilização em 18 de dezembro. A avaliação dos textos integrais disponíveis foi concluída em 21 de dezembro de 2026. O recorte analítico final reúne as contribuições externas à pesquisa desenvolvida na dissertação. As expressões de busca, os critérios de elegibilidade e os 12 trabalhos de controle foram preservados.
+O levantamento bibliográfico foi desenvolvido ao longo da pesquisa. As 13 consultas nas quatro bases foram executadas em 19 de dezembro de 2026, com limite de disponibilização em 18 de dezembro. A avaliação dos textos integrais disponíveis foi consolidada em 21 de dezembro de 2026. As decisões finais de elegibilidade foram estabelecidas em 22 de dezembro de 2026. O recorte analítico final reúne as contribuições externas à pesquisa desenvolvida na dissertação. As expressões de busca, os critérios de elegibilidade e os 12 trabalhos de controle foram preservados.
 
 ## Identificação e seleção
 
@@ -21,13 +21,22 @@ O levantamento bibliográfico foi desenvolvido ao longo da pesquisa. As 13 consu
 | Textos integrais procurados | 56 |
 | Textos integrais não recuperados | 10 |
 | Textos integrais avaliados | 46 |
-| Publicações excluídas após leitura integral | 19 |
-| Publicações de elegibilidade indeterminada | 3 |
+| Publicações excluídas após leitura integral | 22 |
 | Publicações incluídas | 24 |
 | Incluídas recuperadas pelas bases bibliográficas | 17 |
 | Incluídas exclusivamente pelas fontes complementares | 7 |
 
 O fluxo detalhado e os motivos de exclusão por etapa constam do [registro da seleção](04-Fluxo-da-selecao.json).
+
+| Critério determinante | Triagem inicial | Leitura integral |
+| --- | ---: | ---: |
+| IC1 | 72 | 5 |
+| IC2 | 50 | 8 |
+| IC3 | 17 | 3 |
+| IC4 | 11 | 0 |
+| EC1 | 22 | 6 |
+| EC2 | 16 | 0 |
+| **Total** | **188** | **22** |
 
 ## Distribuições
 

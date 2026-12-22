@@ -1,0 +1,36 @@
+{
+  "data_validacao": "2026-12-22",
+  "responsavel_pela_validacao": "Pesquisador responsável",
+  "etapa": "full_text",
+  "versao_anterior": "https://github.com/rrdls/sinapi-entity-linking/tree/mapeamento-contribuicoes-externas/mapeamento",
+  "regra": "A inclusão requer evidências suficientes de atendimento a todos os critérios de inclusão e a não ocorrência dos critérios de exclusão. Na falta de evidências suficientes quanto a um critério de inclusão, o texto integral avaliado é excluído e a justificativa registra essa insuficiência.",
+  "decisoes": [
+    {
+      "record_id": "SM4cb9d9ebd63e1ab1fbea70d3",
+      "doi": "10.1109/icetems66917.2026.11469485",
+      "decision": "exclude",
+      "criterion": "IC2",
+      "evidence_status": "insufficient",
+      "reason": "O atendimento ao IC2 não foi demonstrado. O sistema usa descrições e consulta preços recentes, mas o texto integral não documenta a recuperação, ordenação ou seleção de uma entrada individual preexistente em uma base de custos.",
+      "evidence": "Na p. 3, §§III–IV e Figs. 1–2, a entrada inclui listas de tarefas e materiais e texto extraído por OCR. O integrador consulta preços via Price Scraper/API, mas a descrição e o diagrama não identificam o vínculo entre a entrada e um registro individual retornado pela fonte. Nas pp. 4–5, Figs. 4–6, os exemplos mostram multiplicadores regionais, custos estimados e agrupamentos de materiais, como cimento OPC grau 53. Essas categorias não demonstram a identificação de um registro preexistente."
+    },
+    {
+      "record_id": "SM02f415ebe10e022d82aa386b",
+      "doi": "10.1145/3808707.3808866",
+      "decision": "exclude",
+      "criterion": "IC1",
+      "evidence_status": "insufficient",
+      "reason": "O atendimento ao IC1 não foi demonstrado. O artigo documenta o vínculo entre componentes BIM e itens codificados da lista de quantitativos, mas não estabelece quais informações textuais sobre serviços, materiais ou componentes são utilizadas para decidir essa associação.",
+      "evidence": "Na p. 1048, §2.1, a Eq. 1 compara chaves e atributos normalizados, como GUID, código de lista, pavimento e unidade. Na p. 1049, o ensaio com erros de digitação em campos categóricos não identifica quais propriedades textuais participam do vínculo. A §2.2, a Eq. 3 e a Fig. 2 na p. 1050 mostram itens codificados e sua utilização na estimativa. Os tipos e materiais na §3.2, p. 1050, são entradas da previsão de custos, posterior à associação."
+    },
+    {
+      "record_id": "SM0c5a9bfaa34242fd7b872ec9",
+      "doi": "10.1016/j.compind.2016.08.004",
+      "decision": "exclude",
+      "criterion": "IC2",
+      "evidence_status": "insufficient",
+      "reason": "O atendimento ao IC2 não foi demonstrado. O método usa informações textuais de IFC e prevê a consulta a uma base de preços, mas o texto integral não documenta a recuperação, ordenação ou seleção de entradas individuais preexistentes dessa base.",
+      "evidence": "Na §5.2.3 e na Fig. 8, pp. internas 20–21 (PDF 22–23), o passo N5 consulta a base de preços e prevê soluções candidatas havendo retorno e uma cotação quando não aparecem registros. As §§5.3–5.4 e Figs. 10–11, pp. internas 23–24 (PDF 25–26), exemplificam como propriedades IFC e regras Prolog geram a descrição e a medição. As Tabelas 8–9, a partir da p. interna 25 (PDF 27), mostram descrições e valores unitários, mas não individualizam registros preexistentes que a consulta tenha recuperado. A menção à R.S. Means, §6, p. interna 27 (PDF 29), identifica a base possível, sem demonstrar o vínculo a seus registros individuais."
+    }
+  ]
+}

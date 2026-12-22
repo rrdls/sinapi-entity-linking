@@ -48,12 +48,24 @@ def verify_mapping():
     assert Counter(row["decision"] for row in triage) == {"include": 10, "exclude": 188, "unsure": 46}
     assert len(eligibility) == 56
     assert Counter(row["decision"] for row in eligibility) == {
-        "include": 24, "exclude": 19, "not_retrieved": 10, "unsure": 3,
+        "include": 24, "exclude": 22, "not_retrieved": 10,
     }
+    flow = read_json(MAPPING / "04-Fluxo-da-selecao.json")
+    for stage, rows in (("title_abstract", triage), ("full_text", eligibility)):
+        assert Counter(row["decision"] for row in rows) == Counter(flow["by_stage"][stage]["decisions"])
+        reasons = Counter(row["criterion"] for row in rows if row["decision"] == "exclude")
+        assert reasons == flow["by_stage"][stage]["exclusion_reasons"]
+    assert flow["by_stage"]["full_text"]["exclusion_reasons"] == {"IC1": 5, "IC2": 8, "IC3": 3, "EC1": 6}
+    review = read_json(MAPPING / "20-Decisoes-finais-de-elegibilidade.json")
+    eligibility_by_id = {row["record_id"]: row for row in eligibility}
+    for decision in review["decisoes"]:
+        row = eligibility_by_id[decision["record_id"]]
+        assert decision["evidence_status"] == "insufficient"
+        assert all(row[field] == decision[field] for field in ("decision", "criterion", "reason", "evidence"))
     included = {row["record_id"] for row in eligibility if row["decision"] == "include"}
     assert len(matrix) == len(included) == 24 and {row["Publicação"] for row in matrix} == included
     assert len(results) == 303 and len({row["publicacao"] for row in results}) == 21
-    print("Mapeamento externo: 13 consultas, 56 decisões de leitura integral e 24 publicações incluídas.")
+    print("Mapeamento externo: 13 consultas, 46 textos avaliados, 22 exclusões e 24 inclusões.")
 
 
 def verify_artifacts():

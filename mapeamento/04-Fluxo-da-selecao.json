@@ -12,15 +12,14 @@
   "by_stage": {
     "full_text": {
       "decisions": {
-        "exclude": 19,
+        "exclude": 22,
         "include": 24,
-        "not_retrieved": 10,
-        "unsure": 3
+        "not_retrieved": 10
       },
       "exclusion_reasons": {
         "EC1": 6,
-        "IC1": 4,
-        "IC2": 6,
+        "IC1": 5,
+        "IC2": 8,
         "IC3": 3
       },
       "total": 56,
@@ -64,8 +63,8 @@
   "exclusion_reasons": {
     "EC1": 28,
     "EC2": 16,
-    "IC1": 76,
-    "IC2": 56,
+    "IC1": 77,
+    "IC2": 58,
     "IC3": 20,
     "IC4": 11
   },
@@ -86,8 +85,7 @@
     "textos_procurados": 56,
     "textos_nao_recuperados": 10,
     "textos_avaliados": 46,
-    "excluidos_apos_leitura": 19,
-    "elegibilidade_indeterminada": 3,
+    "excluidos_apos_leitura": 22,
     "incluidos": 24,
     "incluidos_pelas_bases": 17,
     "incluidos_so_complementares": 7
