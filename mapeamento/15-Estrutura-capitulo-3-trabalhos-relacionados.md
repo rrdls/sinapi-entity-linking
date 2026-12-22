@@ -1,5 +1,3 @@
-Renato, considerando o seu protocolo, as diretrizes de mapeamento sistemático em Ciência da Computação e a proposta do CostLink-KG, eu estruturaria o capítulo da seguinte maneira:
-
 # **Capítulo 3 — Trabalhos Relacionados**
 
 ## **3.1. Introdução**
@@ -29,7 +27,6 @@ Renato, considerando o seu protocolo, as diretrizes de mapeamento sistemático e
 
 ### **3.2.5. Procedimento de extração e classificação dos dados**
 
-### **3.2.6. Avaliação da completude do relato dos estudos**
 
 ## **3.3. Resultados do Mapeamento Sistemático**
 
@@ -52,7 +49,6 @@ Renato, considerando o seu protocolo, as diretrizes de mapeamento sistemático e
 
 ### **3.3.6. Limitações dos métodos existentes (QP4)**
 
-### **3.3.7. Completude do relato dos trabalhos**
 
 ## **3.4. Discussão dos Resultados**
 
@@ -73,7 +69,6 @@ Renato, considerando o seu protocolo, as diretrizes de mapeamento sistemático e
 - Expressões completas de busca por base.
 - Procedimentos metodológicos.
 - Formulário de extração.
-- Critérios de avaliação da completude.
 - Registro das alterações do protocolo.
 
 **Eu adotaria essa estrutura porque ela separa cinco funções fundamentais do capítulo:**

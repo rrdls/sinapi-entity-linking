@@ -13,7 +13,7 @@
     "full_text": {
       "decisions": {
         "exclude": 19,
-        "include": 25,
+        "include": 24,
         "not_retrieved": 10,
         "unsure": 3
       },
@@ -23,18 +23,18 @@
         "IC2": 6,
         "IC3": 3
       },
-      "total": 57,
+      "total": 56,
       "units": {
-        "records": 57,
-        "reports": 57,
+        "records": 56,
+        "reports": 56,
         "identified_publication_families": 1
       }
     },
     "title_abstract": {
-      "advanced_to_full_text": 57,
+      "advanced_to_full_text": 56,
       "decisions": {
         "exclude": 188,
-        "include": 11,
+        "include": 10,
         "not_retrieved": 0,
         "unsure": 46
       },
@@ -47,19 +47,19 @@
         "IC4": 11
       },
       "pending_disposition": 0,
-      "total": 245,
+      "total": 244,
       "units": {
-        "records": 245,
+        "records": 244,
         "reports": 0,
         "identified_publication_families": 0
       }
     }
   },
   "distinct_units": {
-    "records": 245,
-    "reports": 57,
-    "included_publications": 25,
-    "identified_publication_families": 1
+    "records": 244,
+    "reports": 56,
+    "identified_publication_families": 1,
+    "included_publications": 24
   },
   "exclusion_reasons": {
     "EC1": 28,
@@ -69,5 +69,27 @@
     "IC3": 20,
     "IC4": 11
   },
-  "total_rows": 302
+  "total_rows": 300,
+  "identificacao_no_recorte": {
+    "ocorrencias_nas_bases": 330,
+    "indicacoes_complementares": 20,
+    "ocorrencias_e_indicacoes": 350,
+    "duplicatas_removidas": 106,
+    "registros_distintos": 244,
+    "exclusivamente_nas_bases": 224,
+    "em_ambas_as_fontes": 12,
+    "exclusivamente_nas_fontes_complementares": 8,
+    "triados": 244,
+    "excluidos_na_triagem": 188,
+    "selecionados_na_triagem": 10,
+    "incertos_na_triagem": 46,
+    "textos_procurados": 56,
+    "textos_nao_recuperados": 10,
+    "textos_avaliados": 46,
+    "excluidos_apos_leitura": 19,
+    "elegibilidade_indeterminada": 3,
+    "incluidos": 24,
+    "incluidos_pelas_bases": 17,
+    "incluidos_so_complementares": 7
+  }
 }

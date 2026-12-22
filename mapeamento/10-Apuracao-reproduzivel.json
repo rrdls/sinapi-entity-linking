@@ -54,7 +54,7 @@
         ]
       },
       "2026": {
-        "n": 8,
+        "n": 7,
         "ids": [
           "SM006dda1df15672851933a381",
           "SM198b25ac7a2f1561d960191b",
@@ -62,20 +62,18 @@
           "SM40a7de360db519390c0dfd21",
           "SM57743cdc228d5ac80c216168",
           "SMc7bea6099a737c87ffbf28e9",
-          "SMe7936c80116694bd3f29eb40",
           "SMfad41893a3c97bc9cb1863c3"
         ]
       }
     },
     "tipo_publicacao": {
       "Artigo de conferência": {
-        "n": 6,
+        "n": 5,
         "ids": [
           "SM3a4981902e47f4d2fc372677",
           "SM4d0d0b35dec7fc4d0452b250",
           "SM7225429c15c91f5ba02ac134",
           "SM7be7a7c316d808293b02fae6",
-          "SMe7936c80116694bd3f29eb40",
           "SMfad41893a3c97bc9cb1863c3"
         ]
       },
@@ -126,7 +124,7 @@
         ]
       },
       "Documentos de quantitativos": {
-        "n": 8,
+        "n": 7,
         "ids": [
           "SM0111c31ae6acb3c832f29eb2-T01",
           "SM0f7a18033566348c30649a78-T01",
@@ -134,8 +132,7 @@
           "SM4d0d0b35dec7fc4d0452b250-T01",
           "SM65cd4fca77e110c3397789d2-T01",
           "SM911f93632d2e6ea964c54cee-T01",
-          "SMdbc883e1d62fee51d6e27e20-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SMdbc883e1d62fee51d6e27e20-T01"
         ]
       },
       "Especificações técnicas": {
@@ -169,21 +166,20 @@
         ]
       },
       "Planilhas orçamentárias": {
-        "n": 7,
+        "n": 6,
         "ids": [
           "SM0111c31ae6acb3c832f29eb2-T01",
           "SM1e32914a9b681a7c071c62e5-T01",
           "SM4d0d0b35dec7fc4d0452b250-T01",
           "SM57743cdc228d5ac80c216168-T01",
           "SM65cd4fca77e110c3397789d2-T01",
-          "SMcccd18bd0d9eb57b48af71a5-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SMcccd18bd0d9eb57b48af71a5-T01"
         ]
       }
     },
     "tipo_item": {
       "Composição de serviço": {
-        "n": 14,
+        "n": 13,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM0111c31ae6acb3c832f29eb2-T01",
@@ -197,8 +193,7 @@
           "SM911f93632d2e6ea964c54cee-T01",
           "SMc7bea6099a737c87ffbf28e9-T01",
           "SMcccd18bd0d9eb57b48af71a5-T01",
-          "SMdbc883e1d62fee51d6e27e20-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SMdbc883e1d62fee51d6e27e20-T01"
         ]
       },
       "Insumo": {
@@ -255,13 +250,12 @@
         ]
       },
       "Tarefa principal": {
-        "n": 5,
+        "n": 4,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM3a4981902e47f4d2fc372677-T01",
           "SM7225429c15c91f5ba02ac134-T01",
-          "SMdbc883e1d62fee51d6e27e20-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SMdbc883e1d62fee51d6e27e20-T01"
         ]
       }
     },
@@ -276,7 +270,7 @@
         ]
       },
       "LLMs": {
-        "n": 10,
+        "n": 9,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM1e32914a9b681a7c071c62e5-T01",
@@ -286,17 +280,15 @@
           "SM4d0d0b35dec7fc4d0452b250-T01",
           "SM57743cdc228d5ac80c216168-T01",
           "SM7225429c15c91f5ba02ac134-T01",
-          "SMc7bea6099a737c87ffbf28e9-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SMc7bea6099a737c87ffbf28e9-T01"
         ]
       },
       "Outras técnicas": {
-        "n": 4,
+        "n": 3,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM0f7a18033566348c30649a78-T01",
-          "SM40a7de360db519390c0dfd21-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SM40a7de360db519390c0dfd21-T01"
         ]
       },
       "Recuperação lexical": {
@@ -331,7 +323,7 @@
         ]
       },
       "Regras e dicionários": {
-        "n": 17,
+        "n": 16,
         "ids": [
           "SM0111c31ae6acb3c832f29eb2-T01",
           "SM056e8680db451dc87f426132-T01",
@@ -348,14 +340,13 @@
           "SMc09568b33def33f4b85b543d-T01",
           "SMc7bea6099a737c87ffbf28e9-T01",
           "SMcffc9422eb7022b2d32873ff-T01",
-          "SMe7936c80116694bd3f29eb40-T01",
           "SMfad41893a3c97bc9cb1863c3-T01"
         ]
       }
     },
     "avaliacao": {
       "Avaliação realizada": {
-        "n": 25,
+        "n": 24,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM0111c31ae6acb3c832f29eb2-T01",
@@ -380,19 +371,17 @@
           "SMcccd18bd0d9eb57b48af71a5-T01",
           "SMcffc9422eb7022b2d32873ff-T01",
           "SMdbc883e1d62fee51d6e27e20-T01",
-          "SMe7936c80116694bd3f29eb40-T01",
           "SMfad41893a3c97bc9cb1863c3-T01"
         ]
       }
     },
     "tipo_avaliacao": {
       "Avaliação de consumo computacional": {
-        "n": 4,
+        "n": 3,
         "ids": [
           "SM2aa9e5f01c2f4b1804b0aaad-T01",
           "SM40a7de360db519390c0dfd21-T01",
-          "SMc7bea6099a737c87ffbf28e9-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SMc7bea6099a737c87ffbf28e9-T01"
         ]
       },
       "Avaliação por especialistas": {
@@ -407,19 +396,18 @@
         ]
       },
       "Comparação com referências anotadas": {
-        "n": 7,
+        "n": 6,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM198b25ac7a2f1561d960191b-T01",
           "SM2aa9e5f01c2f4b1804b0aaad-T01",
           "SM42685947b195310d1c4a021b-T01",
           "SM911f93632d2e6ea964c54cee-T01",
-          "SMdbc883e1d62fee51d6e27e20-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SMdbc883e1d62fee51d6e27e20-T01"
         ]
       },
       "Comparação entre métodos": {
-        "n": 18,
+        "n": 17,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM0111c31ae6acb3c832f29eb2-T01",
@@ -437,7 +425,6 @@
           "SMc7bea6099a737c87ffbf28e9-T01",
           "SMcccd18bd0d9eb57b48af71a5-T01",
           "SMdbc883e1d62fee51d6e27e20-T01",
-          "SMe7936c80116694bd3f29eb40-T01",
           "SMfad41893a3c97bc9cb1863c3-T01"
         ]
       },
@@ -498,7 +485,7 @@
         ]
       },
       "Sim": {
-        "n": 10,
+        "n": 9,
         "ids": [
           "SM006dda1df15672851933a381-T01",
           "SM1e32914a9b681a7c071c62e5-T01",
@@ -508,37 +495,36 @@
           "SM4d0d0b35dec7fc4d0452b250-T01",
           "SM57743cdc228d5ac80c216168-T01",
           "SM7225429c15c91f5ba02ac134-T01",
-          "SMc7bea6099a737c87ffbf28e9-T01",
-          "SMe7936c80116694bd3f29eb40-T01"
+          "SMc7bea6099a737c87ffbf28e9-T01"
         ]
       }
     }
   },
   "completude": {
     "QA1": {
-      "Completo": 25
+      "Completo": 24
     },
     "QA2": {
-      "Completo": 25
+      "Completo": 24
     },
     "QA3": {
       "Parcial": 4,
-      "Completo": 21
+      "Completo": 20
     },
     "QA4": {
-      "Completo": 20,
+      "Completo": 19,
       "Parcial": 5
     },
     "QA5": {
       "Parcial": 17,
-      "Completo": 8
+      "Completo": 7
     },
     "QA6": {
       "Parcial": 12,
-      "Completo": 13
+      "Completo": 12
     },
     "QA7": {
-      "Completo": 22,
+      "Completo": 21,
       "Parcial": 3
     }
   },
@@ -1696,1026 +1682,6 @@
       "configuracao": "resultado operacional",
       "localizacao": "PDF §§4–5, p. 7 [84]",
       "escopo": "Esforço humano ou operacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit@3 final",
-      "valor": 86.72,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Candidate Recall@5",
-      "valor": 87.01,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Ganho Hit@3 sobre baseline",
-      "valor": 24.86,
-      "unidade": "pontos percentuais",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 14.6,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gpt-5.4-nano, k=5, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Razão de tokens LLM+KG/baseline",
-      "valor": 4.99,
-      "unidade": "razão",
-      "denominador": "tokens médios do baseline na condição",
-      "configuracao": "gpt-5.4-nano, k=5, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit@3 final",
-      "valor": 87.85,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Candidate Recall@10",
-      "valor": 88.42,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Ganho Hit@3 sobre baseline",
-      "valor": 16.38,
-      "unidade": "pontos percentuais",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 16.2,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gpt-5.4-nano, k=10, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Razão de tokens LLM+KG/baseline",
-      "valor": 3.25,
-      "unidade": "razão",
-      "denominador": "tokens médios do baseline na condição",
-      "configuracao": "gpt-5.4-nano, k=10, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit@3 final",
-      "valor": 87.85,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Candidate Recall@15",
-      "valor": 88.42,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Ganho Hit@3 sobre baseline",
-      "valor": 10.73,
-      "unidade": "pontos percentuais",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 17.4,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gpt-5.4-nano, k=15, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Razão de tokens LLM+KG/baseline",
-      "valor": 2.49,
-      "unidade": "razão",
-      "denominador": "tokens médios do baseline na condição",
-      "configuracao": "gpt-5.4-nano, k=15, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit@3 final",
-      "valor": 95.2,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Candidate Recall@5",
-      "valor": 96.05,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Ganho Hit@3 sobre baseline",
-      "valor": 32.77,
-      "unidade": "pontos percentuais",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 16.1,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gemini-3.1-flash-lite, k=5, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Razão de tokens LLM+KG/baseline",
-      "valor": 5.66,
-      "unidade": "razão",
-      "denominador": "tokens médios do baseline na condição",
-      "configuracao": "gemini-3.1-flash-lite, k=5, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit@3 final",
-      "valor": 96.33,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Candidate Recall@10",
-      "valor": 96.89,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Ganho Hit@3 sobre baseline",
-      "valor": 23.73,
-      "unidade": "pontos percentuais",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 17.8,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gemini-3.1-flash-lite, k=10, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Razão de tokens LLM+KG/baseline",
-      "valor": 3.5,
-      "unidade": "razão",
-      "denominador": "tokens médios do baseline na condição",
-      "configuracao": "gemini-3.1-flash-lite, k=10, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit@3 final",
-      "valor": 96.61,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Candidate Recall@15",
-      "valor": 97.46,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Ganho Hit@3 sobre baseline",
-      "valor": 14.12,
-      "unidade": "pontos percentuais",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 19.4,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gemini-3.1-flash-lite, k=15, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Razão de tokens LLM+KG/baseline",
-      "valor": 2.64,
-      "unidade": "razão",
-      "denominador": "tokens médios do baseline na condição",
-      "configuracao": "gemini-3.1-flash-lite, k=15, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "F1 classe",
-      "valor": 99.72,
-      "unidade": "%",
-      "denominador": "354 instâncias do estágio; F1 de atributos agrega pares",
-      "configuracao": "gemini-3.1-flash-lite, k=15, métrica intermediária",
-      "localizacao": "PDF p. 9, Tabela 2",
-      "escopo": "Etapa auxiliar",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit grupo funcional",
-      "valor": 98.87,
-      "unidade": "%",
-      "denominador": "354 instâncias do estágio; F1 de atributos agrega pares",
-      "configuracao": "gemini-3.1-flash-lite, k=15, métrica intermediária",
-      "localizacao": "PDF p. 9, Tabela 2",
-      "escopo": "Etapa auxiliar",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit seleção de documentação",
-      "valor": 97.74,
-      "unidade": "%",
-      "denominador": "354 instâncias do estágio; F1 de atributos agrega pares",
-      "configuracao": "gemini-3.1-flash-lite, k=15, métrica intermediária",
-      "localizacao": "PDF p. 9, Tabela 2",
-      "escopo": "Etapa auxiliar",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Hit componente",
-      "valor": 98.31,
-      "unidade": "%",
-      "denominador": "354 instâncias do estágio; F1 de atributos agrega pares",
-      "configuracao": "gemini-3.1-flash-lite, k=15, métrica intermediária",
-      "localizacao": "PDF p. 9, Tabela 2",
-      "escopo": "Etapa auxiliar",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "F1 atributos, ramos aplicáveis",
-      "valor": 91.32,
-      "unidade": "%",
-      "denominador": "348 instâncias do estágio; F1 de atributos agrega pares",
-      "configuracao": "gemini-3.1-flash-lite, k=15, métrica intermediária",
-      "localizacao": "PDF p. 9, Tabela 2",
-      "escopo": "Etapa auxiliar",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "F1 atributos, componente resolvido corretamente",
-      "valor": 93.22,
-      "unidade": "%",
-      "denominador": "325 instâncias do estágio; F1 de atributos agrega pares",
-      "configuracao": "gemini-3.1-flash-lite, k=15, métrica intermediária",
-      "localizacao": "PDF p. 9, Tabela 2",
-      "escopo": "Etapa auxiliar",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Chamadas LLM médias",
-      "valor": 6.31,
-      "unidade": "chamadas",
-      "denominador": "por descrição",
-      "configuracao": "gpt-5.4-nano",
-      "localizacao": "PDF p. 10, §5.3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Chamadas LLM médias",
-      "valor": 6.35,
-      "unidade": "chamadas",
-      "denominador": "por descrição",
-      "configuracao": "gemini-3.1-flash-lite",
-      "localizacao": "PDF p. 10, §5.3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 27,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gpt-5.4-nano, k=5",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 23,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gpt-5.4-nano, k=10",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 24,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gpt-5.4-nano, k=15",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 7,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gemini-3.1-flash-lite, k=5",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 5,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gemini-3.1-flash-lite, k=10",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M01",
-      "papel_metodo": "Abordagem principal",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M01-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 6,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gemini-3.1-flash-lite, k=15",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Hit@3 final",
-      "valor": 61.86,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Candidate Recall@5",
-      "valor": 62.71,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 2.9,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gpt-5.4-nano, k=5, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Hit@3 final",
-      "valor": 71.47,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Candidate Recall@10",
-      "valor": 74.01,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 5.0,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gpt-5.4-nano, k=10, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Hit@3 final",
-      "valor": 77.12,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Candidate Recall@15",
-      "valor": 82.77,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gpt-5.4-nano, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 7.0,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gpt-5.4-nano, k=15, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Hit@3 final",
-      "valor": 62.43,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Candidate Recall@5",
-      "valor": 62.99,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=5, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 2.8,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gemini-3.1-flash-lite, k=5, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Hit@3 final",
-      "valor": 72.6,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Candidate Recall@10",
-      "valor": 73.73,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=10, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 5.1,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gemini-3.1-flash-lite, k=10, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Hit@3 final",
-      "valor": 82.49,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Candidate Recall@15",
-      "valor": 83.05,
-      "unidade": "%",
-      "denominador": "354 descrições com pelo menos um código válido",
-      "configuracao": "gemini-3.1-flash-lite, k=15, K=3",
-      "localizacao": "PDF p. 9, Tabela 1",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Uso médio de tokens",
-      "valor": 7.4,
-      "unidade": "mil tokens",
-      "denominador": "por descrição",
-      "configuracao": "gemini-3.1-flash-lite, k=15, K=3",
-      "localizacao": "PDF p. 10, Tabela 3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Chamadas LLM médias",
-      "valor": 1,
-      "unidade": "chamada",
-      "denominador": "por descrição",
-      "configuracao": "gpt-5.4-nano",
-      "localizacao": "PDF p. 10, §5.3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Chamadas LLM médias",
-      "valor": 1,
-      "unidade": "chamada",
-      "denominador": "por descrição",
-      "configuracao": "gemini-3.1-flash-lite",
-      "localizacao": "PDF p. 10, §5.3",
-      "escopo": "Consumo computacional",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 53,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gpt-5.4-nano, k=5",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 40,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gpt-5.4-nano, k=15",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 67,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gemini-3.1-flash-lite, k=5",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
-      "familia": ""
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "metodo": "SMe7936c80116694bd3f29eb40-T01-M02",
-      "papel_metodo": "Comparador experimental",
-      "avaliacao": "SMe7936c80116694bd3f29eb40-T01-M02-A01",
-      "metrica": "Sem resposta de desambiguação",
-      "valor": 25,
-      "unidade": "instâncias",
-      "denominador": "354 descrições",
-      "configuracao": "gemini-3.1-flash-lite, k=15",
-      "localizacao": "PDF p. 10, §5.4",
-      "escopo": "Associação a itens de custos",
       "familia": ""
     },
     {
@@ -6424,11 +5390,11 @@
     }
   ],
   "contagens_por_escopo": {
-    "Associação a itens de custos": 180,
+    "Associação a itens de custos": 140,
     "Resultado do processo de aplicação": 103,
-    "Consumo computacional": 35,
+    "Consumo computacional": 13,
     "Esforço humano ou operacional": 15,
-    "Etapa auxiliar": 34,
+    "Etapa auxiliar": 28,
     "Caracterização dos dados ou da referência": 4
   },
   "limitacoes_relatadas": [
@@ -6751,38 +5717,6 @@
       "valor": "Expandir reconhecimento multilíngue, melhorar precisão em subdomínios especializados e integrar BIM.",
       "localizacao": "PDF §5, p. 8 [85]",
       "evidencia": "Três direções futuras explicitadas."
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "campo": "L01",
-      "valor": "Dependência de completude do grafo, metadados dos candidatos e respostas estruturadas dos modelos; erros remanescentes incluem atributos e ambiguidades entre serviços próximos.",
-      "localizacao": "PDF §§5.2, 5.4, pp. 9–11",
-      "evidencia": "Atributos como diâmetro, material e condição de instalação podem mudar o código."
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "campo": "L02",
-      "valor": "Escopo hidrossanitário e elétrico representado no grafo. Linhas curtas e por vezes subespecificadas.",
-      "localizacao": "PDF §§5.4, pp. 10–11",
-      "evidencia": "A evidência textual pode ficar distribuída de modo diferente em documentos narrativos."
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "campo": "L03",
-      "valor": "Benchmark restrito às linhas elegíveis com alvo válido, orientado a descrições, e não ao orçamento completo. Hit admite alternativas tecnicamente corretas.",
-      "localizacao": "PDF §§4.1, 5.4, pp. 5–6, 10–11",
-      "evidencia": "As linhas fora do recorte não integram o denominador dos resultados."
-    },
-    {
-      "publicacao": "SMe7936c80116694bd3f29eb40",
-      "tarefa": "SMe7936c80116694bd3f29eb40-T01",
-      "campo": "L04",
-      "valor": "Ampliar classes do SINAPI, aperfeiçoar normalização, avaliar documentos narrativos e investigar pós-validação simbólica.",
-      "localizacao": "PDF §6, p. 11",
-      "evidencia": "Quatro extensões explícitas do trabalho."
     },
     {
       "publicacao": "SM0f7a18033566348c30649a78",

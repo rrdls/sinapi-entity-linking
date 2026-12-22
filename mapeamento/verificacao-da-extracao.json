@@ -1,14 +1,15 @@
 {
-  "insumo_sha256": "8a035470ccd8caf5aaf5afb0c11f4dfc4232b8522c9a34b636b03b521fe58318",
+  "insumo_sha256": "5bb4692d8086bf39cef274368266c695aa34c884de18b9ae22f84e8c63d7c7b5",
   "extracoes_sha256": {
-    "extracao-consolidada.json": "44c23aa2ae91eb9a215550ffee38fb1aed335b59ca46f667a7caaf1dd089ee5e"
+    "extracao-consolidada.json": "623a5a1807beafc785c45874b610f8e31c34d3d1c4391f16fdf9058eee85e3de"
   },
   "contagens": {
-    "publicacoes": 25,
-    "tarefas": 25,
-    "metodos": 26,
-    "registros_de_avaliacao": 32,
-    "resultados_quantitativos": 371,
-    "julgamentos": 175
-  }
+    "publicacoes": 24,
+    "tarefas": 24,
+    "metodos": 24,
+    "registros_de_avaliacao": 30,
+    "resultados_quantitativos": 303,
+    "julgamentos": 168
+  },
+  "classificacao_extracao_sha256": "fa6261d3c22a3f6c41f5cac407641506fcea1a8b66498def2550d1193f5a51f1"
 }

@@ -38,10 +38,22 @@ def verify_mapping():
     for filename, digest in entries.items():
         assert file_sha(MAPPING / filename) == digest, filename
     queries = read_json(MAPPING / "14-Indice-das-consultas.json")
-    counts = Counter(item["decision"] for item in csv_rows(MAPPING / "06-Decisoes-de-elegibilidade.csv"))
-    assert len(queries) == 13
-    assert counts == {"include": 25, "exclude": 19, "not_retrieved": 10, "unsure": 3}
-    print("Mapeamento: 13 consultas, 57 decisões, 25 publicações incluídas.")
+    provenance = csv_rows(MAPPING / "13-Proveniencia-das-ocorrencias.csv")
+    triage = csv_rows(MAPPING / "05-Decisoes-de-triagem.csv")
+    eligibility = csv_rows(MAPPING / "06-Decisoes-de-elegibilidade.csv")
+    matrix = csv_rows(MAPPING / "08-Matriz-comparativa-trabalhos-relacionados.csv")
+    results = csv_rows(MAPPING / "Dados-extraidos/resultados-quantitativos.csv")
+    assert len(queries) == 13 and len(provenance) == 350 and len(triage) == 244
+    assert {row["record_id"] for row in triage} == {row["record_id"] for row in provenance}
+    assert Counter(row["decision"] for row in triage) == {"include": 10, "exclude": 188, "unsure": 46}
+    assert len(eligibility) == 56
+    assert Counter(row["decision"] for row in eligibility) == {
+        "include": 24, "exclude": 19, "not_retrieved": 10, "unsure": 3,
+    }
+    included = {row["record_id"] for row in eligibility if row["decision"] == "include"}
+    assert len(matrix) == len(included) == 24 and {row["Publicação"] for row in matrix} == included
+    assert len(results) == 303 and len({row["publicacao"] for row in results}) == 21
+    print("Mapeamento externo: 13 consultas, 56 decisões de leitura integral e 24 publicações incluídas.")
 
 
 def verify_artifacts():

@@ -582,34 +582,6 @@
       }
     },
     {
-      "report_id": "SMe7936c80116694bd3f29eb40",
-      "source_sha256": "8d3400cb361a586e1eb77d20e2a574daec25f24bade50f978028f92e268095df",
-      "title": "Knowledge Graph-Guided Entity Linking with LLMs for the Identification of Construction Cost Items",
-      "authors": [
-        "Renato Ramos",
-        "Renato Fileto",
-        "Diego Calvetti"
-      ],
-      "year": 2026,
-      "language": "Inglês",
-      "publication_type": "Artigo de conferência",
-      "venue": "Anais do XXIII Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2026)",
-      "doi_or_url": "10.5753/eniac.2026.31314",
-      "sources": [
-        "Matriz exploratória"
-      ],
-      "evidence": {
-        "publication": "PDF p. 1 confirma título e os três autores. A ficha editorial SBC preservada no recibo R-d294c1d7474418ca e o depósito do DOI identificam os Anais do XXIII ENIAC e a publicação on-line de 19 de outubro de 2026.",
-        "first_eligible_publication_date": "2026-10-19",
-        "body_language": "PDF §1 Introduction e prosa subsequente em inglês.",
-        "discovery_sources": "Campo sources do registro correspondente no inventario-elegivel.json, transcrito sem incluir fontes usadas somente na conferência.",
-        "verification_links": [
-          "https://sol.sbc.org.br/index.php/eniac/article/view/46918",
-          "https://api.crossref.org/works/10.5753/eniac.2026.31314"
-        ]
-      }
-    },
-    {
       "report_id": "SMfad41893a3c97bc9cb1863c3",
       "source_sha256": "bc94a13c787957a31e13d503f93bb132fc6d4f9a71dec13b2a8ab8e42c16b426",
       "title": "Semantic Conversational AI for Construction Cost Analytics",
