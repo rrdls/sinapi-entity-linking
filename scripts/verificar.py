@@ -72,10 +72,31 @@ def verify_artifacts():
     for line in (APURACAO / "entrega.sha256").read_text().splitlines():
         digest, filename = line.split(maxsplit=1)
         assert file_sha(APURACAO / filename) == digest, filename
-    config = read_json(EVAL / "configuracao.json")
-    for filename, digest in config["implementation"].items():
+    config_path = EVAL / "configuracao.json"
+    configuration_source = "dados-locais/campanha-costlink-corrigida/configuracao-nova.json"
+    sources_by_path = {r["artefato"]: r for r in csv_rows(APURACAO / "fontes-manifestos-sha256.csv")}
+    assert file_sha(config_path) == sources_by_path[configuration_source]["sha256"]
+
+    config = read_json(config_path)
+    implementation = dict(config["implementation"])
+    implementation["src/disambiguation_prompt_common.py"] = config["current_input_parser_sha256"]
+    for filename, digest in implementation.items():
         assert file_sha(ROOT / filename) == digest, filename
-    assert file_sha(EVAL / "REGISTRO-AVALIACAO-INDEPENDENTE.json") == config.get("current_input_register", config["input_register"])
+    register = EVAL / "REGISTRO-AVALIACAO-INDEPENDENTE.json"
+    expected_register = config["current_input_register"]
+    assert file_sha(register) == expected_register
+    runner_register = ROOT / "analises/refinamento-pipeline-30-obras-20261128" / register.name
+    assert file_sha(runner_register) == expected_register
+
+    record = read_json(register)
+    sources = [*record["base_documental"].values(), record["acervo"]["encerramento"]]
+    for work in record["acervo"]["obras"].values():
+        for group in work["origens"].values():
+            sources.extend(group[k] for k in ("entradas", "integracao", "gold"))
+    with tarfile.open(EVAL / "insumos-execucao.tar.gz") as archive:
+        for source in sources:
+            with archive.extractfile(source["caminho"]) as stream:
+                assert sha256(stream.read()).hexdigest() == source["sha256"], source["caminho"]
     for filename, expected in (
         ("grafo.nq.gz", config["graph"]["kg_snapshot_sha256"]),
         ("snapshot/catalogo.nq.gz", "d3e1176943c2911edec351b47cc596a015d82c801ae1b7461a4c0db59f79af84"),
