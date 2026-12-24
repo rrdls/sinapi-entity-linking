@@ -7,7 +7,7 @@ O índice CSV identifica cada caso. O JSON compactado contém as entradas comple
 Registro `ind-joinville-cubatao-ubs-mem-S4_11_3-P01` (original). Torneira para lavatório (do tipo “bancada”), cromada com sistema temporizador
 
 Referência **106779**. Lista ordenada `106779|100853|86906|86915|86913`. Seleção **106779**. Desfecho `correct`.
-Categoria observável **acerto**. Rastro `de9dc0ad3cdf23c50bf00d23e5bf1465646426b32e1d19123fc46e08d1cde81e`.
+Categoria observável **acerto**. Rastro `8b17b8ad9350807b4d7343ff42940b0635aae647017acdd8475f5d28feea26bf`.
 
 ## eletroduto da CEASA de Curitiba · gemini · chain-kg · k=15
 

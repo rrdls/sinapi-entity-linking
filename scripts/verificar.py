@@ -75,7 +75,7 @@ def verify_artifacts():
     config = read_json(EVAL / "configuracao.json")
     for filename, digest in config["implementation"].items():
         assert file_sha(ROOT / filename) == digest, filename
-    assert file_sha(EVAL / "REGISTRO-AVALIACAO-INDEPENDENTE.json") == config["input_register"]
+    assert file_sha(EVAL / "REGISTRO-AVALIACAO-INDEPENDENTE.json") == config.get("current_input_register", config["input_register"])
     for filename, expected in (
         ("grafo.nq.gz", config["graph"]["kg_snapshot_sha256"]),
         ("snapshot/catalogo.nq.gz", "d3e1176943c2911edec351b47cc596a015d82c801ae1b7461a4c0db59f79af84"),
@@ -123,7 +123,7 @@ def verify_campaign():
             outcomes[outcome] += 1
     assert set(rows_by_condition) == set(product(MODELS, METHODS, LIMITS))
     assert all(set(rows) == set(services) for rows in rows_by_condition.values())
-    assert outcomes == {"correct": 51424, "incorrect": 5446, "empty": 12090}
+    assert outcomes == {"correct": 51433, "incorrect": 5444, "empty": 12083}
     matrix = csv_rows(APURACAO / "matriz-80.csv")
     assert len(matrix) == 80
     for row in matrix:

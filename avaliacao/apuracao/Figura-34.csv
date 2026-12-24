@@ -1,5 +1,5 @@
 ﻿modelo,k,selecoes_iniciais,recuperacao_posterior,decisao_final,sem_rota_inicial,total
-gemini,15,56,13,31,0,100
+gemini,15,55,13,31,0,99
 nano,15,121,17,70,0,208
 qwen,15,66,13,28,0,107
 inkling,15,80,23,24,0,127

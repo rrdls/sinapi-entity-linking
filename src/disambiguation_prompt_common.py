@@ -9,6 +9,8 @@ from typing import Any, Mapping
 
 
 _SERVICE_INPUT = ContextVar("curated_service_input", default=None)
+_SERVICE_TARGET_PREFIX = "Serviço-alvo: "
+_DOCUMENTARY_CONTEXT_HEADER = "\nContexto documental:"
 _SERVICE_FOCUS_RULE = """ESCOPO DA UNIDADE CURADA (aplicável a esta chamada)
 Interprete somente o Serviço-alvo identificado na entrada.
 Use o Contexto documental para recuperar características e condições que se aplicam a esse alvo, sem transferir atributos de outros serviços.
@@ -21,11 +23,10 @@ Não classifique, extraia atributos ou selecione códigos para outros serviços 
 def focused_service_input(text: str):
     """Opt in for one curated unit; never infer a target or read gold."""
     text = text.strip()
-    prefix = "Serviço-alvo: "
-    separator = "\nContexto documental:\n"
-    if not text.startswith(prefix) or separator not in text:
+    separator = _DOCUMENTARY_CONTEXT_HEADER + "\n"
+    if not text.startswith(_SERVICE_TARGET_PREFIX) or separator not in text:
         raise ValueError("Expected explicit service target and documentary context")
-    target, context = text[len(prefix):].split(separator, 1)
+    target, context = text[len(_SERVICE_TARGET_PREFIX):].split(separator, 1)
     if not target.strip() or not context.strip() or target not in context:
         raise ValueError("Target must be a nonempty literal part of context")
     token = _SERVICE_INPUT.set(text)
@@ -36,7 +37,8 @@ def focused_service_input(text: str):
 
 
 def service_input_context(text: str):
-    if text.strip().startswith("Serviço-alvo: "):
+    """Apply context-specific instructions only when documentary context is present."""
+    if text.strip().startswith(_SERVICE_TARGET_PREFIX) and _DOCUMENTARY_CONTEXT_HEADER in text:
         return focused_service_input(text)
     return nullcontext()
 

@@ -270,7 +270,7 @@
             "n": 28,
             "entradas": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/arapei-cem/memorial/entradas.jsonl",
-              "sha256": "edd56dfef275c1efa7755879be66425fe6d481bf594708442807123b0827241a"
+              "sha256": "7a92ff4fc94c96f100f421c647a5a04818fe592508cea7fb3f4a7227515316d0"
             },
             "gold": {
               "caminho": "data/indep-arapei-cem-memorial/gold/dataset_gold.json",
@@ -278,7 +278,7 @@
             },
             "integracao": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/arapei-cem/memorial/integracao.json",
-              "sha256": "82ca5d69afad271ad4eeb97c84a5994f05dad4615c68854b370b3da984961741"
+              "sha256": "4fd80111798a50b0ee6efc8b351e8852a71eca0023faab035dd37acb90341da4"
             },
             "ids": [
               "ind-arapei-cem-mem-S10_1_3B-U01",
@@ -1181,7 +1181,7 @@
             "n": 22,
             "entradas": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/joinville-cubatao-ubs/memorial/entradas.jsonl",
-              "sha256": "87482c99a493e7fe263a684679d5c4cd0976de1efc2d1176857e54c483db9373"
+              "sha256": "732865e896ee946e48e481ebc291e6783995e05b8a2284cd4efd67a90f58dfd3"
             },
             "gold": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/joinville-cubatao-ubs/memorial/gold.json",
@@ -1189,7 +1189,7 @@
             },
             "integracao": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/joinville-cubatao-ubs/memorial/integracao.json",
-              "sha256": "e44cfe91519905cd857f35b3614e3631f679cd76b228ca40c632421bd6f8a5a2"
+              "sha256": "410b869e331c3a551860ce38df5b19ece0373bafc71045e405e6fb691acfd62f"
             },
             "ids": [
               "ind-joinville-cubatao-ubs-mem-R20261129-PISO-TATIL-ALERTA-COLADO",
@@ -1507,11 +1507,11 @@
             "n": 4,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/recomposicao/moju-hospital-quantitativos-integracao.json",
-              "sha256": "ddb1e46ab3351a174b61e626e5d606cafa10d45faddb53e24a85bafa71c300c9"
+              "sha256": "f2c6a052f34f2f7e448544b608236c9f96b086fa72a240280594710f9c9c92cb"
             },
             "entradas": {
               "caminho": "data/indep-moju-hospital-quantitativos/chunks/indep-moju-hospital-quantitativos-all.jsonl",
-              "sha256": "4440fc4297f2d505e27ad264c3d24fb5836b6dd744cafe87fb14939922f6de7e"
+              "sha256": "ae521d99f7e4d35ae4a4539927f93a7b1660dc57ddfeda86c3402ef8473fbdf2"
             },
             "gold": {
               "caminho": "data/indep-moju-hospital-quantitativos/gold/dataset_gold.json",
@@ -1534,7 +1534,7 @@
             "n": 47,
             "entradas": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/moncoes-casas/memorial/entradas.jsonl",
-              "sha256": "bd0e8b749cacd46d0e1dc05d9e5367c4beb8dd8e3efafc1f7689a46f2dd3d8fc"
+              "sha256": "3864a0c025baebd87a4280ec5baf2235a67fe4f6579c0e47a09fec520661751d"
             },
             "gold": {
               "caminho": "data/indep-moncoes-casas-memorial/gold/dataset_gold.json",
@@ -1542,7 +1542,7 @@
             },
             "integracao": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/moncoes-casas/memorial/integracao.json",
-              "sha256": "b4794f0d6ea401b495b27f9d9c7d46b5e3c12b28d485c8c9e7558b4fc0837013"
+              "sha256": "4c4ea352d343aed6963924d201af660859bfd886e9f7d9f888d039598238a567"
             },
             "ids": [
               "ind-moncoes-casas-mem-S2_4-P01",
@@ -2168,7 +2168,7 @@
             "n": 14,
             "entradas": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/tce-go-nova-sede/memorial/entradas.jsonl",
-              "sha256": "52930f36e227e806554dd87999ae831324e503fa800cd00d0a2e3af2a5ef641b"
+              "sha256": "aac4d78ba4380e25371326b86e53343135cf64e84579d47f6e2833435f85045f"
             },
             "gold": {
               "caminho": "data/indep-tce-go-nova-sede-memorial/gold/dataset_gold.json",
@@ -2176,7 +2176,7 @@
             },
             "integracao": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/tce-go-nova-sede/memorial/integracao.json",
-              "sha256": "e4151c75f31267032582a264cde96f0a7d83462959ae62089a6f207dc995a809"
+              "sha256": "e002298ac7e610586ae92f34a703def20c04cdaf06636fca28fc8c475723d698"
             },
             "ids": [
               "ind-tce-go-nova-sede-mem-S21_18-assento",

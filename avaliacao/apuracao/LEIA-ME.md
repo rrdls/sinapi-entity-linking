@@ -1,8 +1,8 @@
 # Arquivos da apuração integrada
 
 - **Relatorio-da-apuracao-integrada.md** apresenta a síntese e as evidências na ordem das Seções 7.1 a 7.9.
-- **Passagens-a-atualizar.md** relaciona os ajustes no resumo, nos capítulos e apêndices e na interpretação dos casos.
-- **Tabela-N.csv**, **Quadro-13.csv** e **Figura-N.csv** identificam os números adotados no manuscrito usado na auditoria. **Figura-29-etapas.csv** fornece as etapas do caso de Cubatão. Algumas tabelas incluem colunas adicionais de auditoria. A Tabela 50 é documental e depende da identificação da versão pública futura.
+- **Passagens-a-atualizar.md** relaciona o resumo, os capítulos e apêndices às suas fontes na apuração.
+- **Tabela-N.csv**, **Quadro-13.csv** e **Figura-N.csv** identificam os números adotados no manuscrito usado na auditoria. **Figura-29-etapas.csv** fornece as etapas do caso de Cubatão. Algumas tabelas incluem colunas adicionais de auditoria. A apresentação no PDF segue a numeração automática indicada no [índice de correspondência](Passagens-a-atualizar.md). Para os valores de atributos das Tabelas 32, 63 e 64 usados no PDF, consulte a [apuração A02](../atributos-a02/).
 - **matriz-80.csv** fornece todas as métricas e o consumo por condição. **base-individual.csv.gz** contém as 68.960 linhas usadas na reconciliação, com obra, referência, lista ordenada, desfecho, contagens de uso e identificador do rastro.
 - **melhores-condicoes.csv** registra máximos e empates, por método, por modelo e por ambos, em acerto e em disponibilidade. **resultados-por-recorte.csv**, **contrastes-por-classe.csv** e **retirada-obra-a-obra.csv** detalham a QP1.
 - **conferencia-pontuacao-kg.csv** verifica a igualdade entre escore e quantidade de predicados correspondentes nas listas locais e globais arquivadas do CostLink-KG.
@@ -16,4 +16,4 @@ Os códigos **chain-kg**, **dense**, **sparse** e **hybrid** correspondem a Cost
 
 ## Reprodução local
 
-O código está em **analises/apuracao-integrada-campanha-definitiva/** no projeto. Com o ambiente Python do projeto, executar **extrair.py**, **agregar.py**, **recibos.py** e **exemplos.py**, nessa ordem, e **validar.py** depois de copiar os documentos de entrega para o diretório de saída. Os scripts leem a campanha em **dados-locais/campanha-costlink-corrigida/**. A cópia local **dados-locais/apuracao-integrada-campanha-definitiva/grafo.nq** deve corresponder ao hash do N-Quads ordenado registrado na configuração da campanha. O diretório **entrega** dentro dessa pasta recebe as tabelas. O processamento usa os registros arquivados sem consultar os modelos.
+Na raiz do repositório, execute `python scripts/verificar.py` para conferir a integridade e os resultados arquivados. Para refazer os CSVs derivados, instale as dependências indicadas no [README](../../README.md) e execute `python scripts/reapurar.py CAMINHO_DE_SAIDA` com um diretório novo fora deste repositório. O processamento usa os registros arquivados e não consulta modelos.

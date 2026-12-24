@@ -25,7 +25,6 @@ chain-kg,5,ind-moncoes-casas-mem-S7_3-P02
 chain-kg,5,ind-moncoes-casas-mem-S9_1-P01
 chain-kg,5,ind-moncoes-casas-mem-S9_2-P02
 chain-kg,5,ind-moncoes-casas-mem-S9_2-U01
-chain-kg,5,ind-moncoes-casas-mem-S9_3-P02
 chain-kg,5,ind-navirai-upmr-mem-S9_6-U01
 chain-kg,5,ind-novo-gama-escola-mem-S1_2-U04
 chain-kg,5,ind-rio-branco-forum-civel-mem-arq-S3_8-P01
@@ -74,7 +73,6 @@ chain-kg,10,ind-magalhaes-feira-memorial-mem-S3_6-U07
 chain-kg,10,ind-moju-hospital-mem-S4_2-U03
 chain-kg,10,ind-moncoes-casas-mem-S9_1-P01
 chain-kg,10,ind-moncoes-casas-mem-S9_2-U01
-chain-kg,10,ind-moncoes-casas-mem-S9_3-P02
 chain-kg,10,ind-navirai-upmr-mem-S9_6-U01
 chain-kg,10,ind-novo-gama-escola-mem-S1_2-U04
 chain-kg,10,ind-rio-branco-forum-civel-mem-arq-S3_8-P01
@@ -111,7 +109,6 @@ chain-kg,15,ind-magalhaes-feira-memorial-mem-S3_6-U07
 chain-kg,15,ind-moju-hospital-mem-S4_2-U03
 chain-kg,15,ind-moncoes-casas-mem-S9_1-P01
 chain-kg,15,ind-moncoes-casas-mem-S9_2-U01
-chain-kg,15,ind-moncoes-casas-mem-S9_3-P02
 chain-kg,15,ind-navirai-upmr-mem-S9_6-U01
 chain-kg,15,ind-novo-gama-escola-mem-S1_2-U04
 chain-kg,15,ind-rio-branco-forum-civel-mem-arq-S3_8-P01
@@ -148,7 +145,6 @@ chain-kg,20,ind-magalhaes-feira-memorial-mem-S3_6-U07
 chain-kg,20,ind-moju-hospital-mem-S4_2-U03
 chain-kg,20,ind-moncoes-casas-mem-S9_1-P01
 chain-kg,20,ind-moncoes-casas-mem-S9_2-U01
-chain-kg,20,ind-moncoes-casas-mem-S9_3-P02
 chain-kg,20,ind-navirai-upmr-mem-S9_6-U01
 chain-kg,20,ind-novo-gama-escola-mem-S1_2-U04
 chain-kg,20,ind-rio-branco-forum-civel-mem-arq-S3_8-P01
@@ -183,7 +179,6 @@ chain-kg,25,ind-magalhaes-feira-memorial-mem-S3_6-U07
 chain-kg,25,ind-moju-hospital-mem-S4_2-U03
 chain-kg,25,ind-moncoes-casas-mem-S9_1-P01
 chain-kg,25,ind-moncoes-casas-mem-S9_2-U01
-chain-kg,25,ind-moncoes-casas-mem-S9_3-P02
 chain-kg,25,ind-navirai-upmr-mem-S9_6-U01
 chain-kg,25,ind-novo-gama-escola-mem-S1_2-U04
 chain-kg,25,ind-rio-branco-forum-civel-mem-arq-S3_8-P01
@@ -2767,7 +2762,6 @@ sparse,10,indep-varginha-mercado-quant-hidro-E45
 sparse,10,indep-varginha-mercado-quant-hidro-E47
 sparse,15,ind-arapei-cem-mem-S10_1_3L-U02
 sparse,15,ind-arapei-cem-mem-S15_2-U03
-sparse,15,ind-arapei-cem-mem-S15_2-U05
 sparse,15,ind-arapei-cem-mem-S16_1_1-U01
 sparse,15,ind-arapei-cem-mem-S16_1_3-U01
 sparse,15,ind-arapei-cem-mem-S16_2_1_7-U01

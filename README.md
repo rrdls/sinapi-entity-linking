@@ -1,6 +1,6 @@
 # CostLink-KG e artefatos da dissertação
 
-Este repositório acompanha a dissertação *Vinculação de entidades em catálogos de custos da construção civil com LLMs guiados por um grafo de conhecimento*, de Renato Ramos de Lima Santos (UFSC). A edição corresponde à campanha corrigida concluída em **16 de dezembro de 2026**, à consolidação **A02** dos atributos e ao recorte de contribuições externas do mapeamento. As buscas foram executadas em 19 de dezembro de 2026 e as decisões finais de elegibilidade foram validadas em 22 de dezembro de 2026.
+Este repositório acompanha a dissertação *Vinculação de entidades em catálogos de custos da construção civil com LLMs guiados por um grafo de conhecimento*, de Renato Ramos de Lima Santos (UFSC). A edição corresponde à campanha definitiva da avaliação experimental, à consolidação **A02** dos atributos e ao recorte de contribuições externas do mapeamento. As buscas foram executadas em 19 de dezembro de 2026 e as decisões finais de elegibilidade foram validadas em 22 de dezembro de 2026.
 
 ## Leia a dissertação e localize os materiais
 
@@ -25,7 +25,7 @@ cd sinapi-entity-linking
 python3 scripts/verificar.py
 ~~~
 
-A resposta esperada informa **80 condições, 68.960 resultados, 60 contrastes, 55 favoráveis e cinco desfavoráveis**. São 30 obras e 862 serviços. O melhor Hit@1 é de **88,86%**, com CostLink-KG e Gemini 3.1 Flash-Lite em \(k=10\). As tabelas de consumo distinguem **87.318 requisições externas concluídas** de **156.945 eventos atribuídos** às condições.
+A resposta esperada informa **80 condições, 68.960 resultados, 60 contrastes, 55 favoráveis e cinco desfavoráveis**. São 30 obras e 862 serviços. O melhor Hit@1 é de **88,98%**, com CostLink-KG e Gemini 3.1 Flash-Lite em \(k=10\). As tabelas de consumo distinguem **87.327 requisições externas concluídas** de **156.975 eventos atribuídos** às condições.
 
 Para regenerar os CSVs das tabelas e figuras da análise principal a partir das previsões arquivadas, incluindo os contrastes por obra, crie um ambiente e execute:
 
@@ -42,14 +42,14 @@ Os CSVs da reapuração A02 ficam em [avaliacao/atributos-a02](avaliacao/atribut
 
 O campo `resultado` em [base-individual.csv.gz](avaliacao/apuracao/base-individual.csv.gz) fornece o caminho do resultado nativo dentro do arquivo do modelo. O campo `rastro_sha256` verifica o respectivo rastro. Procure pelo identificador do serviço, método, modelo e limite de candidatos. Por exemplo, `indep-itapuranga-casas-quant-eletrica-EL13`, com Gemini em \(k=5\), tem os códigos 92032 e 92033 como aceitáveis. CostLink-KG, recuperação semântica e híbrida retornaram 92033, e a lexical retornou 92032.
 
-Os [arquivos da release](https://github.com/rrdls/sinapi-entity-linking/releases/tag/dissertacao-2026-12-19) são downloads públicos separados do clone. Os pacotes por modelo preservam os caminhos históricos abaixo de `dados-locais/campanha-costlink-corrigida/`, com resultados individuais, rastros, manifestos, relatórios e corpos das requisições e respostas registradas. Use `tar -tf` para listar o conteúdo e `tar -xOf` para ler um único arquivo. Nos registros, os caminhos absolutos de rastros identificam a máquina da execução original. Para localizar o arquivo no pacote, use o trecho a partir de `dados-locais/`. Campos opacos do provedor omitidos nas cópias públicas de respostas HTTP são identificados no inventário da release. Os resultados e rastros usados na apuração conservam os bytes originais.
+Os [arquivos da release](https://github.com/rrdls/sinapi-entity-linking/releases/tag/avaliacao-definitiva-2026-12-24) são downloads públicos separados do clone. Os pacotes por modelo preservam os caminhos históricos abaixo de `dados-locais/campanha-costlink-corrigida/`, com resultados individuais, rastros, manifestos, relatórios e corpos das requisições e respostas registradas. Use `tar -tf` para listar o conteúdo e `tar -xOf` para ler um único arquivo. Nos registros, os caminhos absolutos de rastros identificam a máquina da execução original. Para localizar o arquivo no pacote, use o trecho a partir de `dados-locais/`. Campos opacos do provedor omitidos nas cópias públicas de respostas HTTP são identificados no inventário da release. Os resultados e rastros usados na apuração conservam os bytes originais.
 
 | Arquivo da release | Conteúdo |
 | --- | --- |
 | `campanha-gemini.tar.gz`, `campanha-nano.tar.gz`, `campanha-qwen.tar.gz`, `campanha-inkling.tar.gz` | Resultados, rastros e registros das chamadas da campanha definitiva, separados por modelo |
-| `obras-desenvolvimento-originais.zip` | 51 documentos de obras usados no desenvolvimento, com [índice](desenvolvimento/documentos.json) |
-| `obras-avaliacao-independente-originais.zip` | 69 documentos de 30 obras reservadas, com [índice](avaliacao/documentos.json) |
-| `cadernos-sinapi-11-classes.zip` | 96 cadernos técnicos do recorte, com [índice e fontes](catalogo/cadernos-sinapi.json) |
+| [`obras-desenvolvimento-originais.zip`](https://github.com/rrdls/sinapi-entity-linking/releases/download/dissertacao-2026-12-19/obras-desenvolvimento-originais.zip) | 51 documentos de obras usados no desenvolvimento, com [índice](desenvolvimento/documentos.json) |
+| [`obras-avaliacao-independente-originais.zip`](https://github.com/rrdls/sinapi-entity-linking/releases/download/dissertacao-2026-12-19/obras-avaliacao-independente-originais.zip) | 69 documentos de 30 obras reservadas, com [índice](avaliacao/documentos.json) |
+| [`cadernos-sinapi-11-classes.zip`](https://github.com/rrdls/sinapi-entity-linking/releases/download/dissertacao-2026-12-19/cadernos-sinapi-11-classes.zip) | 96 cadernos técnicos do recorte, com [índice e fontes](catalogo/cadernos-sinapi.json) |
 | `SHA256SUMS.txt` | Assinaturas dos arquivos da release. Execute `sha256sum -c SHA256SUMS.txt` na pasta dos downloads |
 
 ## Execute o método em um serviço
@@ -91,9 +91,9 @@ python -m src.semantic_baseline.benchmark_runner \
 
 ## Prepare a matriz experimental completa
 
-Há uma única campanha definitiva nesta publicação, concluída em 16 de dezembro de 2026. O executor dessa campanha manteve os caminhos de código `analises/refinamento-pipeline-30-obras-20261128`, `analises/campanha-gemini-20261126` e `analises/campanha-modelos-20261126`. A primeira pasta contém o programa que organiza a matriz final. As outras duas contêm módulos reutilizados por esse programa. Os nomes e caminhos foram preservados para manter as importações e a verificação dos arquivos congelados. As 80 condições e seus resultados estão em [avaliacao/apuracao](avaliacao/apuracao/) e nos quatro pacotes por modelo da mesma release.
+Há uma única campanha definitiva nesta publicação. O executor dessa campanha manteve os caminhos de código `analises/refinamento-pipeline-30-obras-20261128`, `analises/campanha-gemini-20261126` e `analises/campanha-modelos-20261126`. A primeira pasta contém o programa que organiza a matriz final. As outras duas contêm módulos reutilizados por esse programa. Os nomes e caminhos foram preservados para manter as importações e a verificação dos arquivos congelados. As 80 condições e seus resultados estão em [avaliacao/apuracao](avaliacao/apuracao/) e nos quatro pacotes por modelo da mesma release.
 
-O [programa da campanha](analises/refinamento-pipeline-30-obras-20261128/executar_independente.py) configura os quatro modelos, os quatro métodos, os cinco limites e a atribuição do consumo. O arquivo [insumos-execucao.tar.gz](avaliacao/insumos-execucao.tar.gz) contém os insumos verificados contra o registro original, com os caminhos esperados pelo programa. Em uma cópia de trabalho dedicada, descompacte os insumos na raiz.
+O [programa da campanha](analises/refinamento-pipeline-30-obras-20261128/executar_independente.py) configura os quatro modelos, os quatro métodos, os cinco limites e a atribuição do consumo. O arquivo [insumos-execucao.tar.gz](avaliacao/insumos-execucao.tar.gz) contém os insumos verificados contra o registro de entradas publicado nesta versão, com os caminhos esperados pelo programa. Em uma cópia de trabalho dedicada, descompacte os insumos na raiz.
 
 ~~~sh
 tar -xzf avaliacao/insumos-execucao.tar.gz
@@ -105,4 +105,4 @@ python analises/refinamento-pipeline-30-obras-20261128/executar_independente.py 
 
 A pré-checagem deve identificar 862 serviços e 80 condições. Ela verifica os insumos, a identidade do grafo, a integridade da coleção e a configuração observada do Ollama. Remova `--preflight` somente para fazer a nova campanha completa, depois de conferir o orçamento e a disponibilidade dos quatro modelos e provedores. A comparação com os resultados históricos deve considerar possíveis alterações no serviço externo, conforme a Seção C.3 da dissertação.
 
-Ao citar os materiais, indique a tag `dissertacao-2026-12-19` e o caminho do artefato consultado. Os documentos originais conservam a atribuição indicada nas fontes.
+Ao citar os materiais, indique a tag `avaliacao-definitiva-2026-12-24` e o caminho do artefato consultado. Os documentos originais conservam a atribuição indicada nas fontes.

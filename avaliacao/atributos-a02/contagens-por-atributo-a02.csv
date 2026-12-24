@@ -80,7 +80,7 @@ gemini,5,principal,sistema_de_fixacao,0,0,1
 gemini,5,principal,substrato,13,10,1
 gemini,5,principal,superficie_de_aplicacao,1,1,0
 gemini,5,principal,tensao_nominal,7,4,1
-gemini,5,principal,tipo,49,13,8
+gemini,5,principal,tipo,50,13,7
 gemini,5,principal,tipo_acabamento,3,0,0
 gemini,5,principal,tipo_caixa,1,0,0
 gemini,5,principal,tipo_de_abertura,11,3,0
@@ -186,7 +186,7 @@ gemini,5,condicionado,secao_nominal,1,0,1
 gemini,5,condicionado,substrato,12,9,1
 gemini,5,condicionado,superficie_de_aplicacao,1,1,0
 gemini,5,condicionado,tensao_nominal,7,4,1
-gemini,5,condicionado,tipo,49,10,1
+gemini,5,condicionado,tipo,50,10,1
 gemini,5,condicionado,tipo_acabamento,3,0,0
 gemini,5,condicionado,tipo_caixa,1,0,0
 gemini,5,condicionado,tipo_de_abertura,11,3,0
@@ -294,7 +294,7 @@ gemini,10,principal,sistema_de_fixacao,0,0,1
 gemini,10,principal,substrato,13,10,1
 gemini,10,principal,superficie_de_aplicacao,1,1,0
 gemini,10,principal,tensao_nominal,7,4,1
-gemini,10,principal,tipo,49,11,8
+gemini,10,principal,tipo,50,11,7
 gemini,10,principal,tipo_acabamento,3,0,0
 gemini,10,principal,tipo_caixa,1,0,0
 gemini,10,principal,tipo_de_abertura,11,3,0
@@ -400,7 +400,7 @@ gemini,10,condicionado,secao_nominal,1,0,1
 gemini,10,condicionado,substrato,12,9,1
 gemini,10,condicionado,superficie_de_aplicacao,1,1,0
 gemini,10,condicionado,tensao_nominal,7,4,1
-gemini,10,condicionado,tipo,49,10,1
+gemini,10,condicionado,tipo,50,10,1
 gemini,10,condicionado,tipo_acabamento,3,0,0
 gemini,10,condicionado,tipo_caixa,1,0,0
 gemini,10,condicionado,tipo_de_abertura,11,3,0
@@ -508,7 +508,7 @@ gemini,15,principal,sistema_de_fixacao,0,0,1
 gemini,15,principal,substrato,13,10,1
 gemini,15,principal,superficie_de_aplicacao,1,1,0
 gemini,15,principal,tensao_nominal,7,4,1
-gemini,15,principal,tipo,50,11,7
+gemini,15,principal,tipo,51,11,6
 gemini,15,principal,tipo_acabamento,3,0,0
 gemini,15,principal,tipo_caixa,1,0,0
 gemini,15,principal,tipo_de_abertura,11,3,0
@@ -614,7 +614,7 @@ gemini,15,condicionado,secao_nominal,1,0,1
 gemini,15,condicionado,substrato,12,9,1
 gemini,15,condicionado,superficie_de_aplicacao,1,1,0
 gemini,15,condicionado,tensao_nominal,7,4,1
-gemini,15,condicionado,tipo,49,10,1
+gemini,15,condicionado,tipo,50,10,1
 gemini,15,condicionado,tipo_acabamento,3,0,0
 gemini,15,condicionado,tipo_caixa,1,0,0
 gemini,15,condicionado,tipo_de_abertura,11,3,0
@@ -722,7 +722,7 @@ gemini,20,principal,sistema_de_fixacao,0,0,1
 gemini,20,principal,substrato,13,10,1
 gemini,20,principal,superficie_de_aplicacao,1,1,0
 gemini,20,principal,tensao_nominal,7,4,1
-gemini,20,principal,tipo,49,11,8
+gemini,20,principal,tipo,50,11,7
 gemini,20,principal,tipo_acabamento,3,0,0
 gemini,20,principal,tipo_caixa,1,0,0
 gemini,20,principal,tipo_de_abertura,11,3,0
@@ -828,7 +828,7 @@ gemini,20,condicionado,secao_nominal,1,0,1
 gemini,20,condicionado,substrato,12,9,1
 gemini,20,condicionado,superficie_de_aplicacao,1,1,0
 gemini,20,condicionado,tensao_nominal,7,4,1
-gemini,20,condicionado,tipo,49,10,1
+gemini,20,condicionado,tipo,50,10,1
 gemini,20,condicionado,tipo_acabamento,3,0,0
 gemini,20,condicionado,tipo_caixa,1,0,0
 gemini,20,condicionado,tipo_de_abertura,11,3,0
@@ -936,7 +936,7 @@ gemini,25,principal,sistema_de_fixacao,0,0,1
 gemini,25,principal,substrato,13,10,1
 gemini,25,principal,superficie_de_aplicacao,1,1,0
 gemini,25,principal,tensao_nominal,7,4,1
-gemini,25,principal,tipo,49,11,8
+gemini,25,principal,tipo,50,11,7
 gemini,25,principal,tipo_acabamento,3,0,0
 gemini,25,principal,tipo_caixa,1,0,0
 gemini,25,principal,tipo_de_abertura,11,3,0
@@ -1042,7 +1042,7 @@ gemini,25,condicionado,secao_nominal,1,0,1
 gemini,25,condicionado,substrato,12,9,1
 gemini,25,condicionado,superficie_de_aplicacao,1,1,0
 gemini,25,condicionado,tensao_nominal,7,4,1
-gemini,25,condicionado,tipo,49,10,1
+gemini,25,condicionado,tipo,50,10,1
 gemini,25,condicionado,tipo_acabamento,3,0,0
 gemini,25,condicionado,tipo_caixa,1,0,0
 gemini,25,condicionado,tipo_de_abertura,11,3,0
@@ -2059,7 +2059,7 @@ qwen,5,principal,configuracao_dimensional,3,0,0
 qwen,5,principal,configuracao_estrutural,3,1,2
 qwen,5,principal,configuracao_polos,26,0,2
 qwen,5,principal,corrente_nominal,24,2,1
-qwen,5,principal,diametro,23,3,18
+qwen,5,principal,diametro,22,3,19
 qwen,5,principal,diametro_nominal,14,0,4
 qwen,5,principal,dimensao,19,3,5
 qwen,5,principal,dimensao_bloco,1,0,0
@@ -2167,7 +2167,7 @@ qwen,5,condicionado,configuracao_dimensional,3,0,0
 qwen,5,condicionado,configuracao_estrutural,3,1,2
 qwen,5,condicionado,configuracao_polos,25,0,1
 qwen,5,condicionado,corrente_nominal,24,2,0
-qwen,5,condicionado,diametro,22,5,14
+qwen,5,condicionado,diametro,21,5,15
 qwen,5,condicionado,diametro_nominal,12,0,5
 qwen,5,condicionado,dimensao,19,3,4
 qwen,5,condicionado,dimensao_bloco,1,0,0
@@ -2273,7 +2273,7 @@ qwen,10,principal,configuracao_dimensional,3,0,0
 qwen,10,principal,configuracao_estrutural,3,1,2
 qwen,10,principal,configuracao_polos,26,0,2
 qwen,10,principal,corrente_nominal,24,2,1
-qwen,10,principal,diametro,23,3,18
+qwen,10,principal,diametro,22,3,19
 qwen,10,principal,diametro_nominal,14,0,4
 qwen,10,principal,dimensao,19,3,5
 qwen,10,principal,dimensao_bloco,1,0,0
@@ -2381,7 +2381,7 @@ qwen,10,condicionado,configuracao_dimensional,3,0,0
 qwen,10,condicionado,configuracao_estrutural,3,1,2
 qwen,10,condicionado,configuracao_polos,25,0,1
 qwen,10,condicionado,corrente_nominal,24,2,0
-qwen,10,condicionado,diametro,22,5,14
+qwen,10,condicionado,diametro,21,5,15
 qwen,10,condicionado,diametro_nominal,12,0,5
 qwen,10,condicionado,dimensao,19,3,4
 qwen,10,condicionado,dimensao_bloco,1,0,0
@@ -2487,7 +2487,7 @@ qwen,15,principal,configuracao_dimensional,3,0,0
 qwen,15,principal,configuracao_estrutural,3,1,2
 qwen,15,principal,configuracao_polos,26,0,2
 qwen,15,principal,corrente_nominal,24,2,1
-qwen,15,principal,diametro,23,3,18
+qwen,15,principal,diametro,22,3,19
 qwen,15,principal,diametro_nominal,14,0,4
 qwen,15,principal,dimensao,19,3,5
 qwen,15,principal,dimensao_bloco,1,0,0
@@ -2595,7 +2595,7 @@ qwen,15,condicionado,configuracao_dimensional,3,0,0
 qwen,15,condicionado,configuracao_estrutural,3,1,2
 qwen,15,condicionado,configuracao_polos,25,0,1
 qwen,15,condicionado,corrente_nominal,24,2,0
-qwen,15,condicionado,diametro,22,5,14
+qwen,15,condicionado,diametro,21,5,15
 qwen,15,condicionado,diametro_nominal,12,0,5
 qwen,15,condicionado,dimensao,19,3,4
 qwen,15,condicionado,dimensao_bloco,1,0,0
@@ -2701,7 +2701,7 @@ qwen,20,principal,configuracao_dimensional,3,0,0
 qwen,20,principal,configuracao_estrutural,3,1,2
 qwen,20,principal,configuracao_polos,26,0,2
 qwen,20,principal,corrente_nominal,24,2,1
-qwen,20,principal,diametro,23,2,18
+qwen,20,principal,diametro,22,2,19
 qwen,20,principal,diametro_nominal,15,0,3
 qwen,20,principal,dimensao,19,3,5
 qwen,20,principal,dimensao_bloco,1,0,0
@@ -2809,7 +2809,7 @@ qwen,20,condicionado,configuracao_dimensional,3,0,0
 qwen,20,condicionado,configuracao_estrutural,3,1,2
 qwen,20,condicionado,configuracao_polos,25,0,1
 qwen,20,condicionado,corrente_nominal,24,2,0
-qwen,20,condicionado,diametro,22,5,14
+qwen,20,condicionado,diametro,21,5,15
 qwen,20,condicionado,diametro_nominal,12,0,5
 qwen,20,condicionado,dimensao,19,3,4
 qwen,20,condicionado,dimensao_bloco,1,0,0
@@ -2915,7 +2915,7 @@ qwen,25,principal,configuracao_dimensional,3,0,0
 qwen,25,principal,configuracao_estrutural,3,1,2
 qwen,25,principal,configuracao_polos,26,0,2
 qwen,25,principal,corrente_nominal,24,2,1
-qwen,25,principal,diametro,23,2,18
+qwen,25,principal,diametro,22,2,19
 qwen,25,principal,diametro_nominal,15,0,3
 qwen,25,principal,dimensao,19,3,5
 qwen,25,principal,dimensao_bloco,1,0,0
@@ -3023,7 +3023,7 @@ qwen,25,condicionado,configuracao_dimensional,3,0,0
 qwen,25,condicionado,configuracao_estrutural,3,1,2
 qwen,25,condicionado,configuracao_polos,25,0,1
 qwen,25,condicionado,corrente_nominal,24,2,0
-qwen,25,condicionado,diametro,22,5,14
+qwen,25,condicionado,diametro,21,5,15
 qwen,25,condicionado,diametro_nominal,12,0,5
 qwen,25,condicionado,dimensao,19,3,4
 qwen,25,condicionado,dimensao_bloco,1,0,0

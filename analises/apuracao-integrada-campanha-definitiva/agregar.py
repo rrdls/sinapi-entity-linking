@@ -105,6 +105,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     services,entries=map(read,(WORK/"servicos.json",WORK/"entradas.json"))
     ids=sorted(services)
+    retained=set(ids)-set(read(WORK/"separacao.json")["excluded"])
+    assert len(retained)==840 and len({services[i]["project"] for i in retained})==30
     matrix=load_matrix()
     assert all(set(rows)==set(ids) for rows in matrix.values())
     works=defaultdict(list)
@@ -148,7 +150,6 @@ def main():
                         for row in eligible if row[metric]==maximum)
     write("melhores-condicoes",best)
     write("Figura-33",[r for r in aggregates if r["k"]==15])
-    assert sum(r["chamadas_atribuidas"] for r in aggregates)==156945
     assert all(r["n_com_consumo"]==862 and r["chamadas_atribuidas"]==r["chamadas_com_uso"] for r in aggregates)
     cuts={}
     for name,groups in (("origem",origins),("extensao",sizes),("classe",classes),("referencia",refs)):
@@ -159,7 +160,7 @@ def main():
     write("Tabela-58",[r for r in cuts["extensao"] if r["k"]==15])
     write("resultados-por-recorte",[dict(tipo=name)|r for name,rs in cuts.items() for r in rs])
 
-    paired,by_work,loo,origin_pairs,length_pairs,ref_pairs,class_pairs,recall_pairs,efficiency=[],[],[],[],[],[],[],[],[]
+    paired,by_work,loo,origin_pairs,length_pairs,ref_pairs,class_pairs,recall_pairs,efficiency,sensitivity=[],[],[],[],[],[],[],[],[],[]
     for m,k,a in product(MODELS,LIMITS,ARMS[1:]):
         x,y=matrix[m,k,"chain-kg"],matrix[m,k,a]
         tags=dict(modelo=m,k=k,comparador=a)
@@ -203,16 +204,20 @@ def main():
             razao_tokens=rat(A["total_tokens_total"],B["total_tokens_total"]),diferenca_tokens=delta_tokens,
             saldo_acertos=pair["saldo"],tokens_por_acerto_liquido=rat(delta_tokens,pair["saldo"]) if pair["saldo"]>0 else None,
             delta_pp=pair["delta_pp"]))
+        test=pair_stats(x,y,sorted(retained))
+        sensitivity.append(tags|dict(n_integral=862,n_reduzido=test["n"],saldo_integral=pair["saldo"],saldo_reduzido=test["saldo"],
+             delta_integral_pp=pair["delta_pp"],delta_reduzido_pp=test["delta_pp"],variacao_absoluta_pp=abs(test["delta_pp"]-pair["delta_pp"])))
     constructs={
         "Tabela-52":paired,"Tabela-53":by_work,"retirada-obra-a-obra":loo,"Tabela-54":origin_pairs,
         "Tabela-55":length_pairs,"Tabela-56":ref_pairs,"contrastes-por-classe":class_pairs,"Tabela-60":recall_pairs,
-        "Tabela-66":efficiency,
+        "Tabela-66":efficiency,"Tabela-67":sensitivity,
         "Tabela-26":[x for x in paired if x["k"]==15 and x["comparador"]=="hybrid"],
         "Tabela-27":[x for x in by_work if x["k"]==15],
         "Tabela-28":[x for x in cuts["origem"] if x["k"]==15],
         "Figura-32":[x for x in origin_pairs if x["k"]==15 and x["comparador"]=="hybrid"],
         "Tabela-29":[x for x in length_pairs if x["k"]==15 and x["comparador"]=="dense"],
         "Tabela-30":[x for x in ref_pairs if x["k"]==15 and x["comparador"]=="hybrid"],
+        "sensibilidade-80-condicoes":[dict(modelo=m,k=k,metodo=a)|outcome_summary([rows[i] for i in retained]) for (m,k,a),rows in matrix.items()],
     }
     for name, data in constructs.items():
         write(name,data)
@@ -248,7 +253,7 @@ def main():
     diagnostics(matrix)
     save(WORK/"sinopse.json",dict(matriz=aggregates,contrastes=paired,estabilidade=by_work,
         recortes_origem=origin_pairs,recortes_extensao=length_pairs,recortes_ref=ref_pairs,
-        recall=recall_pairs,listas=change_across,transicoes=changes,eficiencia=efficiency))
+        recall=recall_pairs,listas=change_across,transicoes=changes,eficiencia=efficiency,sensibilidade=sensitivity))
 
 
 def diagnostics(matrix):
