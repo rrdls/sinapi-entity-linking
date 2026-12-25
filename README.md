@@ -6,7 +6,7 @@ Este repositório acompanha a dissertação *Vinculação de entidades em catál
 
 | Referência na dissertação | Artefatos |
 | --- | --- |
-| Texto integral | [Dissertação em PDF](dissertacao/Dissertacao_Renato_Ramos.pdf) |
+| Texto integral | [PDF vigente da dissertação](https://github.com/rrdls/sinapi-entity-linking/releases/download/avaliacao-definitiva-2026-12-25/Dissertacao_Renato_Ramos.pdf) |
 | Capítulo 3 e Apêndice A | [Protocolo](mapeamento/01-Protocolo.md), [consultas executadas](mapeamento/14-Indice-das-consultas.json), [controles](mapeamento/03-Trabalhos-de-controle.json), [fluxo](mapeamento/04-Fluxo-da-selecao.json), [relatório](mapeamento/09-Relatorio-do-mapeamento.md), [planilha e dados](mapeamento/) |
 | Capítulo 4 | [Grafo consultado na avaliação](catalogo/grafo.nq.gz), [JSON-LD de carga](catalogo/catalogo-graphdb.jsonld.gz), [fonte do índice](catalogo/catalogo-indice.jsonld.gz) e [índice de cadernos técnicos](catalogo/cadernos-sinapi.json) |
 | Capítulo 5 e Apêndice B | [CostLink-KG](src/chain_kg/pipeline.py), [comparadores](src/semantic_baseline/pipeline.py), [instruções transcritas](avaliacao/prompts/) e [exemplos dos sete esquemas enviados](avaliacao/esquemas/) |
@@ -27,7 +27,7 @@ python3 scripts/verificar.py
 
 A resposta esperada informa **80 condições, 68.960 resultados, 60 contrastes, 55 favoráveis e cinco desfavoráveis**. São 30 obras e 862 serviços. O melhor Hit@1 é de **88,98%**, com CostLink-KG e Gemini 3.1 Flash-Lite em \(k=10\). As tabelas de consumo distinguem **87.349 requisições externas concluídas** de **157.090 eventos atribuídos** às condições.
 
-Para regenerar os CSVs das tabelas e figuras da análise principal a partir das previsões arquivadas, incluindo os contrastes por obra, crie um ambiente e execute:
+O comando a seguir recalcula 50 CSVs a partir das previsões arquivadas, incluindo o acerto, a disponibilidade, os contrastes por obra, os recortes e o consumo atribuído às condições. Ele também copia três tabelas da apuração A02 já realizada.
 
 ~~~sh
 python3 -m venv .venv
@@ -36,7 +36,7 @@ python -m pip install -r requirements.txt
 python scripts/reapurar.py "$(mktemp -d)/apuracao"
 ~~~
 
-Os CSVs da reapuração A02 ficam em [avaliacao/atributos-a02](avaliacao/atributos-a02/). Use as versões A02 das tabelas de atributos. A numeração dos arquivos da apuração registra a versão do manuscrito usada na geração. O [manifesto da A02](avaliacao/atributos-a02/manifesto-atributos-a02.json) registra as assinaturas da apuração local usada como entrada. A [lista original de assinaturas](avaliacao/atributos-a02/origem-apuracao/entrega.sha256) permite conferir os arquivos de dados correspondentes na pasta pública de apuração. A nota informativa registrada nessa lista está preservada [na mesma pasta da lista](avaliacao/atributos-a02/origem-apuracao/LEIA-ME.md). O [relatório da apuração](avaliacao/apuracao/Relatorio-da-apuracao-integrada.md) e os títulos das tabelas permitem localizá-las na dissertação atual. Para a tabela dos seis casos e a tabela de transições entre limites, use os [CSVs conferidos para a dissertação](analises/apuracao-integrada-campanha-definitiva/tabelas-dissertacao/).
+Os CSVs da reapuração A02 ficam em [avaliacao/atributos-a02](avaliacao/atributos-a02/). Use as versões A02 das tabelas de atributos. Os [registros das chamadas repetidas](avaliacao/apuracao/C3-2-grupos.csv) e as [contagens de requisições externas](avaliacao/apuracao/Tabela-48.csv) também integram a apuração arquivada. A conferência desses registros usa os recibos, as respostas e os rastros dos pacotes por modelo. A numeração dos arquivos da apuração registra a versão do manuscrito usada na geração. O [manifesto da A02](avaliacao/atributos-a02/manifesto-atributos-a02.json) registra as assinaturas da apuração local usada como entrada. A [lista original de assinaturas](avaliacao/atributos-a02/origem-apuracao/entrega.sha256) permite conferir os arquivos de dados correspondentes na pasta pública de apuração. A nota informativa registrada nessa lista está preservada [na mesma pasta da lista](avaliacao/atributos-a02/origem-apuracao/LEIA-ME.md). O [relatório da apuração](avaliacao/apuracao/Relatorio-da-apuracao-integrada.md) e os títulos das tabelas permitem localizá-las na dissertação atual. Para a tabela dos seis casos e a tabela de transições entre limites, use os [CSVs conferidos para a dissertação](analises/apuracao-integrada-campanha-definitiva/tabelas-dissertacao/).
 
 ## Consulte os resultados e os rastros originais
 
@@ -50,7 +50,7 @@ Os [arquivos da release](https://github.com/rrdls/sinapi-entity-linking/releases
 | [`obras-desenvolvimento-originais.zip`](https://github.com/rrdls/sinapi-entity-linking/releases/download/dissertacao-2026-12-19/obras-desenvolvimento-originais.zip) | 51 documentos de obras usados no desenvolvimento, com [índice](desenvolvimento/documentos.json) |
 | [`obras-avaliacao-independente-originais.zip`](https://github.com/rrdls/sinapi-entity-linking/releases/download/dissertacao-2026-12-19/obras-avaliacao-independente-originais.zip) | 69 documentos de 30 obras reservadas, com [índice](avaliacao/documentos.json) |
 | [`cadernos-sinapi-11-classes.zip`](https://github.com/rrdls/sinapi-entity-linking/releases/download/dissertacao-2026-12-19/cadernos-sinapi-11-classes.zip) | 96 cadernos técnicos do recorte, com [índice e fontes](catalogo/cadernos-sinapi.json) |
-| `SHA256SUMS.txt` | Assinaturas dos arquivos da release. Execute `sha256sum -c SHA256SUMS.txt` na pasta dos downloads |
+| `SHA256SUMS.txt` | Assinaturas dos pacotes de dados e dos inventários. Execute `sha256sum -c SHA256SUMS.txt` na pasta dos downloads |
 
 ## Execute o método em um serviço
 
@@ -105,4 +105,4 @@ python analises/refinamento-pipeline-30-obras-20261128/executar_independente.py 
 
 A pré-checagem deve identificar 862 serviços e 80 condições. Ela verifica os insumos, a identidade do grafo, a integridade da coleção e a configuração observada do Ollama. Remova `--preflight` somente para fazer a nova campanha completa, depois de conferir o orçamento e a disponibilidade dos quatro modelos e provedores. A comparação com os resultados históricos deve considerar possíveis alterações no serviço externo, conforme a Seção C.3 da dissertação.
 
-Ao citar os materiais, indique a tag `avaliacao-definitiva-2026-12-25` e o caminho do artefato consultado. Os documentos originais conservam a atribuição indicada nas fontes.
+Ao citar os dados da avaliação, indique a tag `avaliacao-definitiva-2026-12-25` e o caminho do artefato consultado. Para consultar e citar a dissertação, use o [PDF vigente](https://github.com/rrdls/sinapi-entity-linking/releases/download/avaliacao-definitiva-2026-12-25/Dissertacao_Renato_Ramos.pdf). A árvore da tag preserva o PDF arquivado junto aos dados. Os documentos originais conservam a atribuição indicada nas fontes.

@@ -16,4 +16,4 @@ Os códigos **chain-kg**, **dense**, **sparse** e **hybrid** correspondem a Cost
 
 ## Reprodução local
 
-Na raiz do repositório, execute `python scripts/verificar.py` para conferir a integridade e os resultados arquivados. Para refazer os CSVs derivados, instale as dependências indicadas no [README](../../README.md) e execute `python scripts/reapurar.py CAMINHO_DE_SAIDA` com um diretório novo fora deste repositório. O processamento usa os registros arquivados e não consulta modelos.
+Na raiz do repositório, execute `python scripts/verificar.py` para conferir a integridade e os resultados arquivados. Para recalcular os 50 CSVs baseados nas previsões arquivadas, instale as dependências indicadas no [README](../../README.md) e execute `python scripts/reapurar.py CAMINHO_DE_SAIDA` com um diretório novo fora deste repositório. O comando também copia três CSVs A02 já apurados. A conferência das chamadas repetidas e das requisições externas utiliza os recibos, as respostas e os rastros publicados.
