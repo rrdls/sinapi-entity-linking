@@ -1,9 +1,9 @@
 ﻿modelo,k,comparador,origem,n,ambos,so_kg,so_comparador,nenhum,saldo,delta_pp
-gemini,15,hybrid,quantitativos,261,215,23,13,10,10,3.8314176245210727
-gemini,15,hybrid,memorial,601,409,116,43,33,73,12.146422628951747
-nano,15,hybrid,quantitativos,261,187,21,37,16,-16,-6.130268199233716
-nano,15,hybrid,memorial,601,351,95,92,63,3,0.49916805324459235
-qwen,15,hybrid,quantitativos,261,206,22,24,9,-2,-0.7662835249042145
-qwen,15,hybrid,memorial,601,411,116,41,33,75,12.479201331114808
-inkling,15,hybrid,quantitativos,261,202,21,24,14,-3,-1.1494252873563218
-inkling,15,hybrid,memorial,601,404,108,52,37,56,9.317803660565724
+gemini,15,hybrid,quantitativos,261,216,22,12,11,10,3.8314176245210727
+gemini,15,hybrid,memorial,601,408,117,43,33,74,12.312811980033278
+nano,15,hybrid,quantitativos,261,188,21,36,16,-15,-5.747126436781609
+nano,15,hybrid,memorial,601,353,95,90,63,5,0.8319467554076538
+qwen,15,hybrid,quantitativos,261,206,23,24,8,-1,-0.38314176245210724
+qwen,15,hybrid,memorial,601,413,115,40,33,75,12.479201331114808
+inkling,15,hybrid,quantitativos,261,201,21,26,13,-5,-1.9157088122605364
+inkling,15,hybrid,memorial,601,403,108,53,37,55,9.151414309484194

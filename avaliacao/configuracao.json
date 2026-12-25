@@ -115,6 +115,6 @@
     "src/sinapi/embeddings_factory.py": "c6e951b2afcf937e8f5087085814156b84b3e74bb4945c9219fbbf8a0830a50c",
     "src/sinapi/qdrant_simple.py": "341b31fa7cdb8861dce2d4e6f45babf5ea5ba72dc9ffc5fa31a7b912e944e950"
   },
-  "current_input_register": "9404f4cfe61ddfdff7bd9b3353378cf2b51a27d0d421949c72dd9ac7f6846e6a",
+  "current_input_register": "f66c59c5697574e39d1716fb051aaad384d217ca36437bae8be5e37292756c43",
   "current_input_parser_sha256": "3cec580084e5d33287db40c8726090f897af51f43ce45a043feba5541d54b10f"
 }

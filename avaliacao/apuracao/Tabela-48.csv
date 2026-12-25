@@ -1,9 +1,9 @@
 ﻿modelo,familia,reservas_sem_recibo,recibos,concluidas,nao_concluidas
-gemini,baseline,10,12946,12946,0
-gemini,chain-kg,12,8843,8843,0
-nano,baseline,23,13873,12979,894
-nano,chain-kg,11,8969,8557,412
-qwen,baseline,21,12985,12973,12
-qwen,chain-kg,13,8657,8657,0
-inkling,baseline,13,13154,12952,202
-inkling,chain-kg,11,9537,9420,117
+gemini,baseline,8,12943,12943,0
+gemini,chain-kg,12,8844,8844,0
+nano,baseline,23,13833,12979,854
+nano,chain-kg,10,8943,8555,388
+qwen,baseline,20,12984,12973,11
+qwen,chain-kg,13,8669,8669,0
+inkling,baseline,13,13150,12952,198
+inkling,chain-kg,11,9552,9434,118

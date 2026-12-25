@@ -393,11 +393,11 @@
             "n": 10,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/recomposicao/avanhandava-galpao-quantitativos-integracao.json",
-              "sha256": "ffeb57c4a14dc2e8ca4ecfd9eb621c5147b1f53d75c322a9429b8b51ab494692"
+              "sha256": "eece39b8ebf34ac61b452bc439c444c50255cbb7900711422aa3f6eac3d6b44d"
             },
             "entradas": {
               "caminho": "data/indep-avanhandava-galpao-quantitativos/chunks/indep-avanhandava-galpao-quantitativos-all.jsonl",
-              "sha256": "45f82891f4bd13a7409f69738b001da161b3de7d54c35fa1a1c59ffd381a46e5"
+              "sha256": "04690d3450a502d710cfd12f7f0ce7f88d027fee51cbf4d8cb5a1fc6dcf60798"
             },
             "gold": {
               "caminho": "data/indep-avanhandava-galpao-quantitativos/gold/dataset_gold.json",
@@ -456,11 +456,11 @@
             "n": 3,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/recomposicao/baianopolis-forum-quantitativos-integracao.json",
-              "sha256": "f179baf910330d1d72c73d32f826a5861b2d3b06855c55a19f186d4f984f09f7"
+              "sha256": "25e8656de4fca79f1edec4b247ac759f2bcad647f71aab181a44dd01813f0366"
             },
             "entradas": {
               "caminho": "data/indep-baianopolis-forum-quantitativos/chunks/indep-baianopolis-forum-quantitativos-all.jsonl",
-              "sha256": "2e40ba9dbb8533e311702859c6a1653fafe8c3f877f09041a1936f383f293a4c"
+              "sha256": "26c2dc599d0b96ec0896b69c0a7ed4826ff9d527de7527568f92f11fb4a49793"
             },
             "gold": {
               "caminho": "data/indep-baianopolis-forum-quantitativos/gold/dataset_gold.json",
@@ -520,11 +520,11 @@
             "n": 3,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/belterra-galpao-triagem-quantitativos-integracao.json",
-              "sha256": "29bbc111fae5c1fbde0c65aab8a210d992fc9f032f2bf26ce6ac6c1cdb284a73"
+              "sha256": "d43c0d054b4b973aa6cdb5066c27c5d750fef4a178c1f25609471b071d19d8c2"
             },
             "entradas": {
               "caminho": "data/indep-belterra-galpao-triagem-quantitativos/chunks/indep-belterra-galpao-triagem-quantitativos-all.jsonl",
-              "sha256": "42e747373e966349bd21c55af96de2cb4c724e7db3b50c577817fce6e4d7ea87"
+              "sha256": "f1c4e4e615b5059f54252e42415ca8418deea3aa4acc289f4fc7fd1299358d4c"
             },
             "gold": {
               "caminho": "data/indep-belterra-galpao-triagem-quantitativos/gold/dataset_gold.json",
@@ -697,11 +697,11 @@
             "n": 1,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/recomposicao/campo-grande-usf-lar-quantitativos-integracao.json",
-              "sha256": "eb7722ad85f7bfc824b16f772b37c3a0c1a2dc7498520a589741f9b51d12e8d6"
+              "sha256": "74ddce973bb47d531c4082db274eb34dd97cbf813d9d70ea0ff255702be8a845"
             },
             "entradas": {
               "caminho": "data/indep-campo-grande-usf-lar-quantitativos/chunks/indep-campo-grande-usf-lar-quantitativos-all.jsonl",
-              "sha256": "cf585ad6674102c16dd789b159fa0c0ac52844460dca156b54c60b8315c439b8"
+              "sha256": "16d46453c3edccbe1750a0e1b7af8bb37caa5856b59b336a898ceca1843958b4"
             },
             "gold": {
               "caminho": "data/indep-campo-grande-usf-lar-quantitativos/gold/dataset_gold.json",
@@ -780,11 +780,11 @@
             "n": 4,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/castanheira-feira-memorial-integracao.json",
-              "sha256": "7a04850a4ae7439521566d1d24374d34d8e5718fe4b15834fa58bf412ca876d5"
+              "sha256": "815ec73a2619bbf46d1daa60e964829553131009466537e2d34bb6e3486a29b1"
             },
             "entradas": {
               "caminho": "data/indep-castanheira-feira-memorial/chunks/indep-castanheira-feira-memorial-all.jsonl",
-              "sha256": "37ceb7b862330683040d70b5dbb85f6777e9f1fe435f257acec88fc45b4c4a40"
+              "sha256": "a80c8026d6a61ea46e02d3dbd784f8c06a8bc453f00aa9e29181ef9beb48fa6e"
             },
             "gold": {
               "caminho": "data/indep-castanheira-feira-memorial/gold/dataset_gold.json",
@@ -825,7 +825,7 @@
             "n": 39,
             "entradas": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/criciuma-escola/memorial/entradas.jsonl",
-              "sha256": "b4c1800fdd44087a6de0d1a6da5ab0b6940b8ea7dc3cb6434526974d674063e4"
+              "sha256": "5ae4366f9f3ae0e94cc580067500287bbf9d921a8088f2d0cfe66d016366bffb"
             },
             "gold": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/criciuma-escola/memorial/gold.json",
@@ -833,7 +833,7 @@
             },
             "integracao": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/criciuma-escola/memorial/integracao.json",
-              "sha256": "3d2e7befba70792175eff6e8fa652566864afe9783fff8294a2418d5457d14da"
+              "sha256": "c6088bc7d92158937d8c8d093b099ff0f4244b83652cb8d887ea90b32edf2fc7"
             },
             "ids": [
               "ind-criciuma-escola-mem-R20261129-DISPENSER-SABONETE",
@@ -987,11 +987,11 @@
             "n": 12,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/gentio-do-ouro-mercado-memorial-integracao.json",
-              "sha256": "a97a8323f35f653d43acd341513a27ebd32fe38146c776ac809a7898b293fb5c"
+              "sha256": "643c4d28df9510c87b63babf34c67d925c1e2f1c9cca991f51944407b71bfa05"
             },
             "entradas": {
               "caminho": "data/indep-gentio-do-ouro-mercado-memorial/chunks/indep-gentio-do-ouro-mercado-memorial-all.jsonl",
-              "sha256": "0c6cc807d22e8a8a282df7f3eb9ac23b53d11ce82d7f391dbaa4045c3c7ee6fc"
+              "sha256": "a16581ea1a7e8a15673d457815561b9c42ae3bcf75cc46623ecc6b3f9c55536c"
             },
             "gold": {
               "caminho": "data/indep-gentio-do-ouro-mercado-memorial/gold/dataset_gold.json",
@@ -1157,11 +1157,11 @@
             "n": 1,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/recomposicao/jaragua-sede-quantitativos-integracao.json",
-              "sha256": "448a3adedee9c5b908ff990537b1e999d93672563b9f8c18a4b77681ce1f227d"
+              "sha256": "eeb06c31c9e8998169ba581147283efaae6d726ba91ccfb014c6ef0a1a96e5f4"
             },
             "entradas": {
               "caminho": "data/indep-jaragua-sede-quantitativos/chunks/indep-jaragua-sede-quantitativos-all.jsonl",
-              "sha256": "2bd2b521eac60a15b2bd17631194362565f07fc8608c84e5e3e4f5854678bfb7"
+              "sha256": "eac2ab0ef7383e18e859b38eeaa08a8fd66f34e5da0528bde1e229946b9ac38a"
             },
             "gold": {
               "caminho": "data/indep-jaragua-sede-quantitativos/gold/dataset_gold.json",
@@ -1220,11 +1220,11 @@
             "n": 3,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/recomposicao/joinville-cubatao-ubs-quantitativos-integracao.json",
-              "sha256": "c4dff3c2b9555f55ff7619834a70f99341905bea420509a46f5249d247d00a49"
+              "sha256": "6805930cc90a216bb635c4618b43e956f7ea614d7f6fcfadfbb5d7b6a6e946e9"
             },
             "entradas": {
               "caminho": "data/indep-joinville-cubatao-ubs-quantitativos/chunks/indep-joinville-cubatao-ubs-quantitativos-all.jsonl",
-              "sha256": "f4210b9037347e840bd35b6cc78e2f7703184b02b972006a3cc37d87d30ca462"
+              "sha256": "d4a07b628fde4f6d744ec68ec7d2b902aa4cbf64a0b8e7245f391efda4fefbc5"
             },
             "gold": {
               "caminho": "data/indep-joinville-cubatao-ubs-quantitativos/gold/dataset_gold.json",
@@ -1625,7 +1625,7 @@
             "n": 20,
             "entradas": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/navirai-upmr/memorial/entradas.jsonl",
-              "sha256": "5b931000a655825c7350d6e751df180a625f5e429ef43f779db07673f0cc4c44"
+              "sha256": "91fc3e53674cd4babc0e70d371e21d49030f1d62a88a992c4c879b3164043787"
             },
             "gold": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/navirai-upmr/memorial/gold.json",
@@ -1633,7 +1633,7 @@
             },
             "integracao": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/navirai-upmr/memorial/integracao.json",
-              "sha256": "6206d3ab1216439905e36b8a2c886775a53ae268e2e962823e39b1fb1a05ce68"
+              "sha256": "37f1e4efc4fb87e7856a9c698e3c6d9b88868a36a8cd0860fb6a40b7174a8cef"
             },
             "ids": [
               "ind-navirai-upmr-mem-S10_5-P01",
@@ -1732,11 +1732,11 @@
             "n": 2,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/recomposicao/nova-santa-rita-casas-quantitativos-integracao.json",
-              "sha256": "103e4e0123cd6491484923bc9ed7634385b2b5227c997513b2df4ccb0f04c399"
+              "sha256": "6788256bea136a2925bb617e4c3f2441428c61525ee7f0d65a64eb15396463b4"
             },
             "entradas": {
               "caminho": "data/indep-nova-santa-rita-casas-quantitativos/chunks/indep-nova-santa-rita-casas-quantitativos-all.jsonl",
-              "sha256": "d8ff62883120f6cc251bef62ffcbe77583be6cdfdff3b0dc17ab92febaa9c9d0"
+              "sha256": "b32fdb8ad53e09470d7a60a4e5ef22c5866cbb089517227991caeba51786d769"
             },
             "gold": {
               "caminho": "data/indep-nova-santa-rita-casas-quantitativos/gold/dataset_gold.json",
@@ -1810,7 +1810,7 @@
             "n": 13,
             "entradas": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/novo-gama-escola/memorial/entradas.jsonl",
-              "sha256": "fc8c36111a18424f573988379fe7396461bcb888e8ee4745b7ccdd097fd4ee6a"
+              "sha256": "2f5b06b768e52f3cab5928394e9037be4e4e24ced1f8f7d64d0fb74a549d44c0"
             },
             "gold": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/novo-gama-escola/memorial/gold.json",
@@ -1818,7 +1818,7 @@
             },
             "integracao": {
               "caminho": "analises/refinamento-pipeline-30-obras-20261128/revisao-recortes-20261129/novo-gama-escola/memorial/integracao.json",
-              "sha256": "1a2a4df7edf2c3a933fbe13f4f4d1cbf2007326464d3b31b5701eba983d06d3f"
+              "sha256": "d5b9bc0448bbc7aeed2fee36a630aa67d64b10152e442ff801c45decd0e35d68"
             },
             "ids": [
               "ind-novo-gama-escola-mem-R20261129-EXTINTOR-PQS-6KG-BC",
@@ -1938,11 +1938,11 @@
             "n": 10,
             "integracao": {
               "caminho": "analises/gold-acervo-independente-20261127/redencao-centro-memorial-integracao.json",
-              "sha256": "42cdaa5cf9dbb4d7548a25d3001ba149a78990a34495674308c664aa8c53f2b5"
+              "sha256": "0e26d81cff7d47765c8c5962b89523cf52489711a781d33d16d3cfa3e3fef634"
             },
             "entradas": {
               "caminho": "data/indep-redencao-centro-memorial/chunks/indep-redencao-centro-memorial-all.jsonl",
-              "sha256": "4292c01a840ccd09932cdbe13da787487861ad88abf34ea63571b67b4a3f9aa1"
+              "sha256": "fcb7c655bb7fd9a60f6cd9ac099eb73ccbdc6607f9329e03c25e6c1bb3b73c59"
             },
             "gold": {
               "caminho": "data/indep-redencao-centro-memorial/gold/dataset_gold.json",

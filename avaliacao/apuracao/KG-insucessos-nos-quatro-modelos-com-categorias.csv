@@ -61,6 +61,7 @@
 10,ind-avanhandava-galpao-mem-S7_2-U04,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
 10,ind-avanhandava-galpao-mem-S15_3-U03,1,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global,recuperação anterior ao pool global
 10,ind-baianopolis-forum-mem-S12_3_1,2,conflito de atributos observado,conflito de atributos observado,recuperação anterior ao pool global,conflito de atributos observado
+10,ind-belterra-galpao-triagem-quant-p34-janelas-01,3,decisão final,grupo,decisão final,classe
 10,ind-cafelandia-industrial-mem-S2_13_6-U02,2,componente,componente,componente,grupo
 10,indep-criciuma-escola-mem-P470-U04,1,caderno,caderno,caderno,caderno
 10,indep-criciuma-escola-mem-P515-U01,2,caderno,caderno,decisão final,caderno
@@ -135,6 +136,7 @@
 20,ind-avanhandava-galpao-mem-S6-U03,1,decisão final,decisão final,decisão final,decisão final
 20,ind-avanhandava-galpao-mem-S11-U01,2,decisão final,componente,componente,componente
 20,ind-avanhandava-galpao-mem-S18_4-U02,3,grupo,decisão final,classe,classe
+20,ind-belterra-galpao-triagem-quant-p34-janelas-01,3,decisão final,grupo,decisão final,classe
 20,ind-cafelandia-industrial-mem-S2_13_6-U02,2,componente,componente,componente,grupo
 20,indep-criciuma-escola-mem-P470-U04,1,caderno,caderno,caderno,caderno
 20,indep-criciuma-escola-mem-P522-U01,2,componente,caderno,componente,caderno

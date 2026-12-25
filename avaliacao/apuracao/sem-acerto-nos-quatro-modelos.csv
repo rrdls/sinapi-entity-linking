@@ -61,6 +61,7 @@ chain-kg,10,ind-avanhandava-galpao-mem-S15_3-U03
 chain-kg,10,ind-avanhandava-galpao-mem-S6-U03
 chain-kg,10,ind-avanhandava-galpao-mem-S7_2-U04
 chain-kg,10,ind-baianopolis-forum-mem-S12_3_1
+chain-kg,10,ind-belterra-galpao-triagem-quant-p34-janelas-01
 chain-kg,10,ind-cafelandia-industrial-mem-S2_13_6-U02
 chain-kg,10,ind-curitiba-ceasa-flores-mem-S4_39-U01
 chain-kg,10,ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01
@@ -135,6 +136,7 @@ chain-kg,20,ind-arapei-cem-quant-p001-t01-l007
 chain-kg,20,ind-avanhandava-galpao-mem-S11-U01
 chain-kg,20,ind-avanhandava-galpao-mem-S18_4-U02
 chain-kg,20,ind-avanhandava-galpao-mem-S6-U03
+chain-kg,20,ind-belterra-galpao-triagem-quant-p34-janelas-01
 chain-kg,20,ind-cafelandia-industrial-mem-S2_13_6-U02
 chain-kg,20,ind-joinville-cubatao-ubs-mem-S4_7_3_2-N01
 chain-kg,20,ind-leme-paco-mem-S3_11-U16
@@ -360,6 +362,7 @@ hybrid,5,ind-tce-go-nova-sede-mem-S21_7-enchimento
 hybrid,5,ind-tce-go-nova-sede-mem-S23_9-fita-sinalizacao
 hybrid,5,indep-avanhandava-galpao-quantitativos-PLANILHA-L124
 hybrid,5,indep-avanhandava-galpao-quantitativos-PLANILHA-L208
+hybrid,5,indep-avanhandava-galpao-quantitativos-PLANILHA-L209
 hybrid,5,indep-cafelandia-industrial-quant-eletrica01-14
 hybrid,5,indep-cafelandia-industrial-quant-eletrica01-15
 hybrid,5,indep-cafelandia-industrial-quant-eletrica01-17
@@ -580,6 +583,7 @@ hybrid,10,ind-senador-porfirio-escola-mem-S3_8-U01
 hybrid,10,ind-tce-go-nova-sede-mem-S21_18-assento
 hybrid,10,ind-tce-go-nova-sede-mem-S21_7-enchimento
 hybrid,10,ind-tce-go-nova-sede-mem-S23_9-fita-sinalizacao
+hybrid,10,indep-avanhandava-galpao-quantitativos-PLANILHA-L208
 hybrid,10,indep-cafelandia-industrial-quant-eletrica01-15
 hybrid,10,indep-cafelandia-industrial-quant-eletrica01-19
 hybrid,10,indep-cafelandia-industrial-quant-eletrica01-22
@@ -637,7 +641,6 @@ hybrid,10,indep-parnaiba-joaz-rabelo-mem-M101
 hybrid,10,indep-parnaiba-joaz-rabelo-mem-M124
 hybrid,10,indep-parnaiba-joaz-rabelo-quant-hidro-af-16
 hybrid,10,indep-parnaiba-joaz-rabelo-quant-hidro-af-32
-hybrid,10,indep-redencao-centro-mem-S5-4-U01
 hybrid,10,indep-redencao-centro-mem-S8-2-U03
 hybrid,10,indep-senador-porfirio-escola-quant-hidraulico-ter-03
 hybrid,10,indep-tce-go-nova-sede-quant-p158-quadro-bomba
@@ -1248,6 +1251,7 @@ dense,5,ind-tce-go-nova-sede-mem-S23_12-caixa
 dense,5,ind-tce-go-nova-sede-mem-S23_9-fita-sinalizacao
 dense,5,indep-avanhandava-galpao-quantitativos-PLANILHA-L123
 dense,5,indep-avanhandava-galpao-quantitativos-PLANILHA-L124
+dense,5,indep-avanhandava-galpao-quantitativos-PLANILHA-L208
 dense,5,indep-cafelandia-industrial-quant-eletrica01-15
 dense,5,indep-cafelandia-industrial-quant-eletrica01-19
 dense,5,indep-cafelandia-industrial-quant-eletrica01-22
@@ -2388,7 +2392,6 @@ sparse,5,indep-navirai-upmr-quant-59-ES1-02
 sparse,5,indep-navirai-upmr-quant-59-ES1-16
 sparse,5,indep-nova-santa-rita-memorial-p013-massa-pva
 sparse,5,indep-nova-santa-rita-quantitativos-p001-din-32a-curva-b
-sparse,5,indep-nova-santa-rita-quantitativos-p001-din-50a-curva-c
 sparse,5,indep-novaitarana-galpao-quant-p044-11.4.1
 sparse,5,indep-parnaiba-joaz-rabelo-mem-M030
 sparse,5,indep-parnaiba-joaz-rabelo-mem-M031

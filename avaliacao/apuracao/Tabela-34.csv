@@ -1,5 +1,5 @@
-﻿modelo,grupos,respostas,servicos,mudou_codigo,mudou_acerto_bruto,codigo_mudou_acerto_constante,codigo_mudou_todas_corretas,rota_coincidente,rota_coincidente_mudou_acerto,grupos_com_2_respostas,grupos_com_3_respostas,grupos_com_4_respostas,grupos_com_5_respostas,grupos_com_7_respostas,grupos_com_6_respostas,grupos_com_8_respostas,grupos_com_9_respostas,grupos_com_10_respostas,grupos_com_12_respostas,grupos_com_13_respostas,grupos_com_18_respostas
-gemini,761,3377,760,13,4,9,9,568,0,40,72,166,482,1,,,,,,,
-nano,750,3295,745,185,80,105,77,750,80,42,93,155,456,,1,1,2,,,,
-qwen,778,3495,771,183,48,135,119,778,48,37,65,160,513,1,1,1,,,,,
-inkling,822,3670,782,95,24,71,55,64,5,68,79,142,516,3,5,4,,1,1,2,1
+﻿modelo,grupos,respostas,servicos,mudou_codigo,mudou_acerto_bruto,codigo_mudou_acerto_constante,codigo_mudou_todas_corretas,rota_coincidente,rota_coincidente_mudou_acerto,grupos_com_2_respostas,grupos_com_3_respostas,grupos_com_4_respostas,grupos_com_5_respostas,grupos_com_7_respostas,grupos_com_6_respostas,grupos_com_9_respostas,grupos_com_8_respostas,grupos_com_10_respostas,grupos_com_12_respostas,grupos_com_13_respostas,grupos_com_18_respostas
+gemini,761,3376,760,12,4,8,8,577,0,40,72,167,481,1,,,,,,,
+nano,752,3302,748,183,79,104,76,752,79,42,92,153,463,,1,1,,,,,
+qwen,780,3508,773,185,50,135,119,780,50,36,66,158,517,1,1,,1,,,,
+inkling,820,3655,780,97,26,71,55,93,8,68,81,143,511,3,5,,4,1,1,2,1

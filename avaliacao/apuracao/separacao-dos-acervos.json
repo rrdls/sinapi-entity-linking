@@ -31,10 +31,10 @@
     },
     "normalized_marked_targets": {
       "unique_development": 728,
-      "unique_evaluation": 802,
+      "unique_evaluation": 838,
       "unique_shared": 18,
       "evaluation_services_with_shared_value": 22,
-      "evaluation_services_with_value": 826
+      "evaluation_services_with_value": 862
     }
   },
   "excluded": [

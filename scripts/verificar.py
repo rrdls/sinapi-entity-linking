@@ -118,6 +118,22 @@ def verify_campaign():
     services = read_json(EVAL / "servicos.json")
     assert len(services) == 862
     assert len({item["project"] for item in services.values()}) == 30
+    entries = [json.loads(line) for line in (EVAL / "entradas.jsonl").read_bytes().splitlines()]
+    assert len(entries) == len(services) and {row["chunk_id"] for row in entries} == services.keys()
+    prefix = "Serviço-alvo: "
+    context_header = "\nContexto documental:\n"
+    with_context = 0
+    for row in entries:
+        text = row["text"]
+        assert text.startswith(prefix), row["chunk_id"]
+        target, separator, context = text.removeprefix(prefix).partition(context_header)
+        assert target.strip(), row["chunk_id"]
+        if separator:
+            assert target in context, row["chunk_id"]
+            with_context += 1
+        else:
+            assert "Contexto documental:" not in target, row["chunk_id"]
+    assert with_context == 820
     outcomes = Counter()
     rows_by_condition = defaultdict(dict)
     with gzip.open(APURACAO / "base-individual.csv.gz", "rt", encoding="utf-8-sig") as stream:
@@ -144,7 +160,7 @@ def verify_campaign():
             outcomes[outcome] += 1
     assert set(rows_by_condition) == set(product(MODELS, METHODS, LIMITS))
     assert all(set(rows) == set(services) for rows in rows_by_condition.values())
-    assert outcomes == {"correct": 51433, "incorrect": 5444, "empty": 12083}
+    assert outcomes == {"correct": 51440, "incorrect": 5452, "empty": 12068}
     matrix = csv_rows(APURACAO / "matriz-80.csv")
     assert len(matrix) == 80
     for row in matrix:

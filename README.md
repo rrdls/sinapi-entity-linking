@@ -25,7 +25,7 @@ cd sinapi-entity-linking
 python3 scripts/verificar.py
 ~~~
 
-A resposta esperada informa **80 condições, 68.960 resultados, 60 contrastes, 55 favoráveis e cinco desfavoráveis**. São 30 obras e 862 serviços. O melhor Hit@1 é de **88,98%**, com CostLink-KG e Gemini 3.1 Flash-Lite em \(k=10\). As tabelas de consumo distinguem **87.327 requisições externas concluídas** de **156.975 eventos atribuídos** às condições.
+A resposta esperada informa **80 condições, 68.960 resultados, 60 contrastes, 55 favoráveis e cinco desfavoráveis**. São 30 obras e 862 serviços. O melhor Hit@1 é de **88,98%**, com CostLink-KG e Gemini 3.1 Flash-Lite em \(k=10\). As tabelas de consumo distinguem **87.349 requisições externas concluídas** de **157.090 eventos atribuídos** às condições.
 
 Para regenerar os CSVs das tabelas e figuras da análise principal a partir das previsões arquivadas, incluindo os contrastes por obra, crie um ambiente e execute:
 
@@ -42,7 +42,7 @@ Os CSVs da reapuração A02 ficam em [avaliacao/atributos-a02](avaliacao/atribut
 
 O campo `resultado` em [base-individual.csv.gz](avaliacao/apuracao/base-individual.csv.gz) fornece o caminho do resultado nativo dentro do arquivo do modelo. O campo `rastro_sha256` verifica o respectivo rastro. Procure pelo identificador do serviço, método, modelo e limite de candidatos. Por exemplo, `indep-itapuranga-casas-quant-eletrica-EL13`, com Gemini em \(k=5\), tem os códigos 92032 e 92033 como aceitáveis. CostLink-KG, recuperação semântica e híbrida retornaram 92033, e a lexical retornou 92032.
 
-Os [arquivos da release](https://github.com/rrdls/sinapi-entity-linking/releases/tag/avaliacao-definitiva-2026-12-24) são downloads públicos separados do clone. Os pacotes por modelo preservam os caminhos históricos abaixo de `dados-locais/campanha-costlink-corrigida/`, com resultados individuais, rastros, manifestos, relatórios e corpos das requisições e respostas registradas. Use `tar -tf` para listar o conteúdo e `tar -xOf` para ler um único arquivo. Nos registros, os caminhos absolutos de rastros identificam a máquina da execução original. Para localizar o arquivo no pacote, use o trecho a partir de `dados-locais/`. Campos opacos do provedor omitidos nas cópias públicas de respostas HTTP são identificados no inventário da release. Os resultados e rastros usados na apuração conservam os bytes originais.
+Os [arquivos da release](https://github.com/rrdls/sinapi-entity-linking/releases/tag/avaliacao-definitiva-2026-12-25) são downloads públicos separados do clone. Os pacotes por modelo preservam os caminhos históricos abaixo de `dados-locais/campanha-costlink-corrigida/`, com resultados individuais, rastros, manifestos, relatórios e corpos das requisições e respostas registradas. Use `tar -tf` para listar o conteúdo e `tar -xOf` para ler um único arquivo. Nos registros, os caminhos absolutos de rastros identificam a máquina da execução original. Para localizar o arquivo no pacote, use o trecho a partir de `dados-locais/`. Campos opacos do provedor omitidos nas cópias públicas de respostas HTTP são identificados no inventário da release. Os resultados e rastros usados na apuração conservam os bytes originais.
 
 | Arquivo da release | Conteúdo |
 | --- | --- |
@@ -105,4 +105,4 @@ python analises/refinamento-pipeline-30-obras-20261128/executar_independente.py 
 
 A pré-checagem deve identificar 862 serviços e 80 condições. Ela verifica os insumos, a identidade do grafo, a integridade da coleção e a configuração observada do Ollama. Remova `--preflight` somente para fazer a nova campanha completa, depois de conferir o orçamento e a disponibilidade dos quatro modelos e provedores. A comparação com os resultados históricos deve considerar possíveis alterações no serviço externo, conforme a Seção C.3 da dissertação.
 
-Ao citar os materiais, indique a tag `avaliacao-definitiva-2026-12-24` e o caminho do artefato consultado. Os documentos originais conservam a atribuição indicada nas fontes.
+Ao citar os materiais, indique a tag `avaliacao-definitiva-2026-12-25` e o caminho do artefato consultado. Os documentos originais conservam a atribuição indicada nas fontes.
