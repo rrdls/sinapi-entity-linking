@@ -110,8 +110,20 @@ def verify_artifacts():
         assert digest.hexdigest() == expected, filename
     with gzip.open(ROOT / "catalogo/catalogo-indice.jsonld.gz", "rb") as stream:
         assert sha256(stream.read()).hexdigest() == config["index"]["seed"]["kg_sha256"]
+    prefix = "dados-locais/campanha-costlink-corrigida/"
+    conditions = {
+        "condicoes/" + name.removeprefix(prefix): row
+        for name, row in sources_by_path.items()
+        if name.startswith(prefix) and name.endswith(("/manifest.json", "/report.json"))
+    }
+    assert len(conditions) == 160
     with tarfile.open(EVAL / "condicoes.tar.gz") as archive:
-        assert sum(member.name.endswith("/manifest.json") for member in archive) == 80
+        assert sorted(archive.getnames()) == sorted(conditions)
+        for member in archive:
+            expected = conditions[member.name]
+            with archive.extractfile(member) as stream:
+                assert member.size == int(expected["bytes"]), member.name
+                assert sha256(stream.read()).hexdigest() == expected["sha256"], member.name
 
 
 def verify_campaign():
@@ -186,6 +198,14 @@ def verify_campaign():
     assert wins == {1: 55, -1: 5}
     a02 = EVAL / "atributos-a02"
     revised = read_json(a02 / "manifesto-atributos-a02.json")
+    original = a02 / "origem-apuracao"
+    source = "dados-locais/apuracao-integrada-campanha-definitiva/entrega/"
+    for name in ("LEIA-ME.md", "entrega.sha256"):
+        assert file_sha(original / name) == revised["fontes_sha256"][source + name], name
+    for line in (original / "entrega.sha256").read_text().splitlines():
+        digest, filename = line.split(maxsplit=1)
+        folder = original if filename == "LEIA-ME.md" else APURACAO
+        assert file_sha(folder / filename) == digest, filename
     original = {row["chunk_id"]: row["gold_items"] for row in read_json(EVAL / "gold.json")}
     revised_rows = {row["chunk_id"]: row["gold_items"] for row in read_json(a02 / "referencias-a02.json")}
     assert original.keys() == revised_rows.keys() == services.keys()
