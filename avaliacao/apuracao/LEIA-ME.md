@@ -14,6 +14,8 @@ Os CSV usam UTF-8 com BOM, vírgula como separador e ponto para decimais. Campos
 
 Os códigos **chain-kg**, **dense**, **sparse** e **hybrid** correspondem a CostLink-KG, semântica, lexical e híbrida. **gemini**, **nano**, **qwen** e **inkling** correspondem aos IDs solicitados à OpenRouter **google/gemini-3.1-flash-lite**, **openai/gpt-5.4-nano**, **qwen/qwen3.8-flash** e **thinkingmachines/inkling-2-mini**.
 
+Em [separacao-dos-acervos.json](separacao-dos-acervos.json), o campo `document_hashes` registra a conferência inicial de 606 serviços de desenvolvimento, associados a 42 hashes distintos. Os índices completos de proveniência abrangem os [754 serviços de desenvolvimento](../../desenvolvimento/proveniencia.json), com 51 hashes distintos, e os [862 serviços da avaliação](../proveniencia.json), com 69 hashes distintos. Os dois conjuntos de hashes têm interseção vazia. A Seção 6.2 da dissertação descreve a conferência complementar.
+
 ## Reprodução local
 
 Na raiz do repositório, execute `python scripts/verificar.py` para conferir a integridade e os resultados arquivados. Para recalcular os 50 CSVs baseados nas previsões arquivadas, instale as dependências indicadas no [README](../../README.md) e execute `python scripts/reapurar.py CAMINHO_DE_SAIDA` com um diretório novo fora deste repositório. O comando também copia três CSVs A02 já apurados. A conferência das chamadas repetidas e das requisições externas utiliza os recibos, as respostas e os rastros publicados.
