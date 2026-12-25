@@ -10,3 +10,4 @@ langchain-qdrant==1.1.0
 qdrant-client==1.18.0
 fastembed==0.8.0
 numpy==2.4.6
+pandas==3.0.3
