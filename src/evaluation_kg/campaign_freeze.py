@@ -3,6 +3,7 @@
 import gzip
 import json
 import platform
+import subprocess
 from collections import Counter, defaultdict
 from hashlib import file_digest, sha256
 from importlib.metadata import PackageNotFoundError, version
@@ -38,6 +39,12 @@ INPUTS = tuple(DEFINITIVE_INPUTS)
 CODE_DIRS = ("src", "scripts", "analises/campanha-gemini-20261126", "analises/campanha-modelos-20261126",
              "analises/refinamento-pipeline-30-obras-20261128", "analises/selecao-classe-sinapi-20261124",
              "analises/apuracao-integrada-campanha-definitiva")
+PILOT_VALIDATOR_BASE = "ff14f87830ab009b065b9aae6b0f03dcf31abc7a"
+PILOT_VALIDATOR_RECORD = "revisao-validador-piloto.json"
+PILOT_VALIDATOR_FILES = {
+    "src/evaluation_kg/campaign_freeze.py",
+    "src/evaluation_kg/campaign_integrity.py",
+}
 
 
 def read_json(path):
@@ -159,13 +166,82 @@ def validate_infrastructure(graph, index, manifest, collection):
         raise ValueError("Coleção, semeamento, vetores ou codificador divergem da configuração definitiva")
 
 
+def pilot_validator_transition(work, frozen, observed, revision):
+    freeze_path = work / "configuracao-nova.json"
+    scope_path = work / "escopo-atual.json"
+    scope = read_json(scope_path)
+    frozen_hash = digest_file(freeze_path)
+    campaign = frozen["campaign_id"]
+    if (scope.get("controlled_batch") is not True or scope.get("campaign_id") != campaign
+            or set(scope.get("service_ids", [])) != PILOT_SERVICES or scope.get("planned_results") != 160
+            or scope.get("conditions") != 80 or scope.get("frozen_sha256") != frozen_hash):
+        raise ValueError("A revisão do validador exige o escopo original do piloto")
+    before = frozen["implementation"]
+    after = observed["implementation"]
+    changed = {name for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
+    if (changed != PILOT_VALIDATOR_FILES or before.keys() != after.keys()
+            or frozen != observed | {"implementation": before, "campaign_id": campaign}):
+        raise ValueError("A revisão do validador alteraria a configuração ou o código funcional congelado")
+
+    root = Path(__file__).resolve().parents[2]
+    if not isinstance(revision, str) or len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+        raise ValueError("Informe a revisão aprovada do validador como SHA Git completo")
+    if subprocess.run(["git", "merge-base", "--is-ancestor", PILOT_VALIDATOR_BASE, revision],
+                      cwd=root, capture_output=True).returncode:
+        raise ValueError("A revisão do validador deve descender da revisão executada no piloto")
+    for commit, expected in ((PILOT_VALIDATOR_BASE, before), (revision, after)):
+        for name in sorted(changed):
+            blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=root)
+            if sha256(blob).hexdigest() != expected[name]:
+                raise ValueError(f"SHA-256 divergente da revisão {commit}: {name}")
+    return {
+        "format": "costlink-pilot-validator-revision-v1",
+        "campaign_id": campaign,
+        "frozen_sha256": frozen_hash,
+        "scope_sha256": digest_file(scope_path),
+        "original_commit": PILOT_VALIDATOR_BASE,
+        "validator_commit": revision,
+        "implementation_changes": {name: {"original": before[name], "validator": after[name]}
+                                   for name in sorted(changed)},
+    }
+
+
+def record_pilot_validator_revision(work, backup, fixture, revision):
+    """Bind the reviewed validation-only commit without changing the original freeze."""
+    import fcntl
+
+    if work.resolve() == backup.resolve():
+        raise ValueError("O congelamento deve ser conferido com uma restauração separada")
+    with (work / "campaign.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for name in ("configuracao-nova.json", "escopo-atual.json"):
+            if digest_file(work / name) != digest_file(backup / name):
+                raise ValueError(f"Documento original divergente do backup: {name}")
+        frozen = read_json(work / "configuracao-nova.json")
+        root = Path(__file__).resolve().parents[2]
+        observed = frozen_manifest(root, fixture) | {"observed_graph": frozen["observed_graph"]}
+        receipt = pilot_validator_transition(work, frozen, observed, revision)
+        path = work / PILOT_VALIDATOR_RECORD
+        if path.exists():
+            if read_json(path) != receipt:
+                raise ValueError("Já existe outro registro de revisão do validador")
+        else:
+            atomic_json(path, receipt)
+        return receipt
+
+
 def freeze_execution(work, manifest, graph, index, collection):
     validate_infrastructure(graph, index, manifest, collection)
     stamp_path = work / "configuracao-nova.json"
     observed = manifest | {"observed_graph": graph}
     if stamp_path.exists():
         old = read_json(stamp_path)
-        if not old.get("campaign_id") or old != observed | {"campaign_id": old["campaign_id"]}:
+        transition_path = work / PILOT_VALIDATOR_RECORD
+        if old.get("campaign_id") and transition_path.exists():
+            recorded = read_json(transition_path)
+            if recorded != pilot_validator_transition(work, old, observed, recorded["validator_commit"]):
+                raise ValueError("Registro de revisão do validador divergente")
+        elif not old.get("campaign_id") or old != observed | {"campaign_id": old["campaign_id"]}:
             raise ValueError("A campanha existente tem outra configuração ou identidade")
         return old
     if {path.name for path in work.iterdir()} - {"campaign.lock", "retrieval-audit"}:
@@ -173,3 +249,15 @@ def freeze_execution(work, manifest, graph, index, collection):
     observed["campaign_id"] = uuid4().hex
     atomic_json(stamp_path, observed)
     return observed
+
+
+if __name__ == "__main__":
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description="Registra uma revisão exclusivamente do validador do piloto.")
+    parser.add_argument("work", type=Path)
+    parser.add_argument("backup", type=Path)
+    parser.add_argument("fixture", type=Path)
+    parser.add_argument("revision")
+    args = parser.parse_args()
+    print(json.dumps(record_pilot_validator_revision(args.work, args.backup, args.fixture, args.revision)))

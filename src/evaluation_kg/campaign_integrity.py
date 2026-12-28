@@ -329,6 +329,12 @@ def validate_selection(step, decision):
     source_values = source.get(key)
     functional = decision["functional_result"]
     accepted_values = functional.get(key) if isinstance(functional, dict) else functional
+    if step["step"] == "functional_group_classification":
+        # The selector visits the list first and then the singular field, even
+        # when both fields contain the same indication.
+        source_values = list(source_values or [])
+        if source.get("group") is not None:
+            source_values.append(source["group"])
     for rows, identities in ((source_values, indicated), (accepted_values, accepted)):
         if rows is not None and [list(identity(row, fields)) for row in rows] != identities:
             raise ValueError("Identificadores decisórios divergentes da resposta interpretada ou validada")
@@ -343,7 +349,7 @@ def object_json(root, descriptor):
         return json.load(stream)
 
 
-def baseline_retrieval(root, lineage, precomputed, expected, condition):
+def baseline_retrieval(root, lineage, precomputed, expected, condition, *, requires_http=False):
     conversions = lineage["baseline_candidate_conversion"]
     if (len(conversions) != 1 or conversions[0].get("input_is_precomputed") is not True
             or object_json(root, conversions[0]["candidates"]) != expected):
@@ -353,21 +359,76 @@ def baseline_retrieval(root, lineage, precomputed, expected, condition):
     if len(queries) != 1 or len(final) != 1 or queries[0]["exception"] is not None:
         raise ValueError("Recuperação Qdrant sem consulta concluída ou lista final")
     query = queries[0]
+    request = object_json(root, query["request"])
+    points = object_json(root, query["points"])
     if (query["scope"].get("k") != condition["k"] or final[0]["scope"].get("mode") != condition["method"]
-            or object_json(root, query["request"]) is None
-            or len(object_json(root, query["points"])) != query["point_count"]):
+            or final[0]["scope"] != {key: value for key, value in query["scope"].items()
+                                     if key != "qdrant_query_id"}
+            or not request or request["kwargs"].get("collection_name") != query["scope"]["collection"]
+            or len(points) != query["point_count"]):
         raise ValueError("Parâmetros ou pontos do Qdrant divergentes")
-    for event in precomputed["qdrant_http"]:
-        if (event["scope"].get("qdrant_query_id") != query["query_id"]
-                or event["http_status"] == 200 and not event.get("response")):
-            raise ValueError("Resposta HTTP Qdrant sem ligação com a consulta")
+    if requires_http and not precomputed["qdrant_http"]:
+        raise ValueError("Recuperação Qdrant remota sem registro HTTP")
+    validate_qdrant_http(root, precomputed["qdrant_http"], query, request, points)
     from langchain_core.documents import Document
     from semantic_baseline.pipeline import _candidate_from_document
+    from sinapi.qdrant_simple import deduplicate_documents
 
     documents = object_json(root, final[0]["documents"])
+    retrieved = [entry["point"] for entry in points]
+    if condition["method"] == "hybrid":
+        retrieved.sort(key=lambda point: (-point["score"], str(point["id"])))
+    from_points = [
+        Document(page_content=(point["payload"] or {}).get("page_content", ""),
+                 metadata={**((point["payload"] or {}).get("metadata") or {}),
+                           "_id": point["id"], "_collection_name": query["scope"]["collection"]})
+        for point in retrieved
+    ]
+    from_points, _ = deduplicate_documents(from_points, limit=condition["k"])
+    if [doc.model_dump(mode="json") for doc in from_points] != documents:
+        raise ValueError("Documentos recuperados divergem dos pontos retornados")
     if [_candidate_from_document(Document.model_validate(doc), rank=rank)
             for rank, doc in enumerate(documents, 1)] != expected:
         raise ValueError("Documentos recuperados divergem dos candidatos da baseline")
+
+
+def validate_qdrant_http(root, events, query, request, points):
+    if not events:
+        # The embedded Qdrant client yields SDK points without an HTTP exchange.
+        return
+    from qdrant_client.models import ScoredPoint
+
+    collection_path = f"/collections/{query['scope']['collection']}"
+    completed = 0
+    for event in events:
+        method, path = event["method"], event["path"]
+        response = event.get("response")
+        payload = object_json(root, response) if event["http_status"] == 200 and response else None
+        if method == "GET" and path == collection_path:
+            if (event["scope"].get("qdrant_query_id") is not None or event.get("request")
+                    or event["exception"] is not None or not isinstance(payload, dict)
+                    or not isinstance(payload.get("result"), dict)
+                    or not {"config", "points_count"} <= payload["result"].keys()):
+                raise ValueError("Metadados HTTP da coleção Qdrant divergentes")
+            continue
+        if (method != "POST" or path != f"{collection_path}/points/query"
+                or event["scope"] != query["scope"] or not event.get("request")):
+            raise ValueError("Resposta HTTP Qdrant sem ligação com a consulta")
+        if event["http_status"] != 200:
+            if response is None and not event["exception"]:
+                raise ValueError("Tentativa HTTP Qdrant sem resposta ou falha registrada")
+            continue
+        sent = object_json(root, event["request"])
+        kwargs = request["kwargs"]
+        if (not isinstance(payload, dict) or payload.get("status") != "ok"
+                or event["exception"] is not None
+                or any(sent.get(key) != kwargs.get(key) for key in ("limit", "using", "with_payload"))
+                or [ScoredPoint.model_validate(point).model_dump(mode="json")
+                    for point in payload["result"]["points"]] != [entry["point"] for entry in points]):
+            raise ValueError("Resposta HTTP Qdrant divergente dos pontos retornados")
+        completed += 1
+    if completed != 1:
+        raise ValueError("Recuperação Qdrant sem resposta HTTP concluída e inequívoca")
 
 
 def kg_final_candidates(root, lineage, k, item, linked_calls):
@@ -546,7 +607,10 @@ def validate_evidence(result, result_path, condition):
                 raise ValueError("Diário obrigatório da recuperação pré-computada ausente")
             _, precomputed_lineage = check_journal(journal_root, precomputed, result, condition)
             retrieved = step["output"]["candidates"]
-            baseline_retrieval(journal_root, lineage, precomputed_lineage, retrieved, condition)
+            baseline_retrieval(
+                journal_root, lineage, precomputed_lineage, retrieved, condition,
+                requires_http=(campaign / "index-archive" / "index-archive.json").is_file(),
+            )
         decision = step.get("decision_audit")
         if step["step"] == final_stage:
             finals.append(decision)
