@@ -1,5 +1,6 @@
 import unicodedata
 from math import isfinite, sqrt
+from time import perf_counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple, Union
 from uuid import uuid4
@@ -9,6 +10,9 @@ from langchain_qdrant import FastEmbedSparse, QdrantVectorStore, RetrievalMode
 from qdrant_client import QdrantClient
 from qdrant_client import models
 from qdrant_client.http.models import Distance, SparseVectorParams, VectorParams
+
+from src.baseline_audit import embedding_with_audit, instrument_ollama_wire, instrument_qdrant, serializable
+from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, audit_scope, json_bytes
 
 if __package__:
     from .composition_documents import build_composition_documents
@@ -73,22 +77,32 @@ def deduplicate_documents(
     working_seen = seen_codes if seen_codes is not None else set()
     unique: List[Document] = []
     duplicates = 0
-
-    for document in documents:
+    audit = RETRIEVAL_AUDIT.get()
+    operations = []
+    for pos, document in enumerate(documents):
         metadata: Dict[str, Any] = document.metadata or {}
         codigo = _extract_code(metadata)
 
         if codigo and codigo in working_seen:
             duplicates += 1
+            if audit is not None:
+                operations.append({"position": pos, "status": "duplicate_code", "code": codigo})
             continue
 
         unique.append(document)
         if codigo:
             working_seen.add(codigo)
 
+        if audit is not None:
+            operations.append({"position": pos, "status": "retained", "code": codigo,
+                               "output_position": len(unique) - 1})
         if len(unique) >= limit:
+            if audit is not None:
+                operations.extend({"position": i, "status": "beyond_cut_not_deduplicated"}
+                                  for i in range(pos + 1, len(documents)))
             break
-
+    if audit is not None:
+        audit.emit("baseline_deduplication", limit=limit, operations=operations)
     return unique, duplicates
 
 
@@ -120,6 +134,7 @@ class QdrantSinapi:
         self.bm25_avg_len = bm25_avg_len
         self._custom_dense_embeddings = dense_embeddings is not None
         self._seed_config_loaded = False
+        self._observed_seed = None
 
         # embeddings denso e esparso
         if dense_embeddings is not None:
@@ -144,6 +159,19 @@ class QdrantSinapi:
             prefer_grpc=False,
             limits=Limits(max_connections=8, max_keepalive_connections=4),
         )
+        instrument_qdrant(self.client)
+        self.instrument_embeddings()
+
+    def instrument_embeddings(self, *, cache_size=None):
+        for kind, embedding in (("dense", self.dense_embeddings), ("sparse", self.sparse_embeddings)):
+            method = getattr(embedding, "embed_query", None)
+            if not callable(method):
+                continue
+            if kind == "dense":
+                instrument_ollama_wire(embedding)
+            original = getattr(method, "_uncached_embedding", method)
+            object.__setattr__(embedding, "embed_query",
+                               embedding_with_audit(original, kind, maxsize=cache_size))
 
     def _build_sparse_embeddings(self):
         return FastEmbedSparse(
@@ -169,6 +197,8 @@ class QdrantSinapi:
             self.bm25_language = language
             self.bm25_avg_len = avg_len
             self.sparse_embeddings = self._build_sparse_embeddings()
+            method = self.sparse_embeddings.embed_query
+            object.__setattr__(self.sparse_embeddings, "embed_query", embedding_with_audit(method, "sparse"))
         window = seed.get("ollama_context")
         if window:
             if (
@@ -186,8 +216,12 @@ class QdrantSinapi:
                     ollama_num_ctx=num_ctx,
                 )
                 self.ollama_num_ctx = num_ctx
+                instrument_ollama_wire(self.dense_embeddings)
+                method = self.dense_embeddings.embed_query
+                object.__setattr__(self.dense_embeddings, "embed_query", embedding_with_audit(method, "dense"))
         elif self.ollama_num_ctx is not None:
             raise ValueError("A coleção não registra a janela usada na indexação.")
+        self._observed_seed = seed
         self._seed_config_loaded = True
 
     def _load_composition_documents(
@@ -433,6 +467,12 @@ class QdrantSinapi:
             limit=2 * prefetch_limit,
             with_payload=True,
         ).points
+        ordered = sorted(points, key=lambda point: (-point.score, str(point.id)))
+        audit = RETRIEVAL_AUDIT.get()
+        if audit is not None:
+            audit.emit("hybrid_program_order", rule=["rrf_score_desc", "string_point_id_asc", "stable"],
+                       before=[{"point_id": point.id, "score": point.score} for point in points],
+                       after=[{"point_id": point.id, "score": point.score} for point in ordered])
         return [
             Document(
                 page_content=(point.payload or {}).get("page_content", ""),
@@ -442,7 +482,7 @@ class QdrantSinapi:
                     "_collection_name": self.collection_name,
                 },
             )
-            for point in sorted(points, key=lambda point: (-point.score, str(point.id)))
+            for point in ordered
         ]
 
     def similarity_search(
@@ -485,19 +525,37 @@ class QdrantSinapi:
         fetch_k = k * 2 if deduplicate else k
         # ASCII folding na query para match accent-insensitive no BM25
         folded_query = ascii_fold(query)
-        if mode_enum == RetrievalMode.HYBRID:
-            results = self._hybrid_documents(folded_query, fetch_k, filter_object)
-        else:
-            results = self._build_vector_store(mode_enum).similarity_search(
-                query=folded_query, k=fetch_k, filter=filter_object,
-            )
+        audit = RETRIEVAL_AUDIT.get()
+        search_id = audit.identify() if audit is not None else None
+        started = perf_counter() if audit is not None else None
+        with audit_scope(baseline_search_id=search_id, collection=self.collection_name, mode=mode, k=k):
+            if audit is not None:
+                audit.emit("baseline_search", text=query, folded_text=folded_query, server_fetch_k=fetch_k,
+                           mode=mode, filters=serializable(filter_object), seed=getattr(self, "_observed_seed", None),
+                           cutoff=k, deduplicate=deduplicate,
+                           non_hybrid_order="server_order", hybrid_order="score_desc_point_id_asc")
+            if mode_enum == RetrievalMode.HYBRID:
+                results = self._hybrid_documents(folded_query, fetch_k, filter_object)
+            else:
+                results = self._build_vector_store(mode_enum).similarity_search(
+                    query=folded_query, k=fetch_k, filter=filter_object,
+                )
 
-        if deduplicate:
-            results, _ = deduplicate_documents(
-                results, limit=k, seen_codes=seen_codes
-            )
+            if audit is not None:
+                audit.emit("baseline_documents_before_cut",
+                           documents=audit.content(json_bytes([serializable(document) for document in results]),
+                                                   "baseline-documents"))
+            if deduplicate:
+                results, _ = deduplicate_documents(
+                    results, limit=k, seen_codes=seen_codes
+                )
 
-        return results[:k]
+            final = results[:k]
+            if audit is not None:
+                audit.emit("baseline_final_documents", duration_seconds=perf_counter() - started,
+                           documents=audit.content(json_bytes([serializable(document) for document in final]),
+                                                   "baseline-documents"))
+            return final
 
     def list_distinct_metadata(
         self, field: str, *, limit: Optional[int] = None, page_size: int = 128

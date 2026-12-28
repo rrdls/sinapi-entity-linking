@@ -40,6 +40,7 @@ from semantic_baseline.pipeline import (  # noqa: E402
 BASE_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = BASE_DIR / "results"
 TRACES_DIR = BASE_DIR / "traces"
+RETRIEVAL_AUDIT_DIR: Path | None = None
 
 
 def _slugify_folder_part(value: str | None) -> str | None:
@@ -179,6 +180,7 @@ def run_benchmark_chunk_item(
     langfuse_enabled: bool,
     local_trace_enabled: bool,
     precomputed_candidates: list[dict[str, Any]] | None = None,
+    precomputed_retrieval: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     chunk_id = chunk["chunk_id"]
     chunk_text = chunk["text"]
@@ -193,6 +195,7 @@ def run_benchmark_chunk_item(
         trace_recorder = LocalTraceRecorder(
             trace_id=f"{get_experiment_folder(model_key, experiment_id, project_name)}:{chunk_id}",
             trace_path=trace_path,
+            retrieval_root=RETRIEVAL_AUDIT_DIR or TRACES_DIR.parent / "retrieval-audit",
             metadata={
                 "chunk_id": chunk_id,
                 "project_name": project_name,
@@ -235,6 +238,7 @@ def run_benchmark_chunk_item(
                 langfuse_enabled=langfuse_enabled,
                 trace_recorder=trace_recorder,
                 precomputed_candidates=precomputed_candidates,
+                precomputed_retrieval=precomputed_retrieval,
             )
         pipeline_result = pipeline_output["pipeline_result"]
         token_usage = pipeline_output["token_usage"]

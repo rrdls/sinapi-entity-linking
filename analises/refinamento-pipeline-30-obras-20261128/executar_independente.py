@@ -12,6 +12,7 @@ import sys
 from time import monotonic, sleep
 from types import SimpleNamespace
 from unittest.mock import patch
+from uuid import uuid4
 
 import httpx
 from jsonschema import Draft202012Validator
@@ -23,9 +24,9 @@ import executar as reference
 from executar_modelo import retrieve_with_retry
 from orcamento import available_credit
 from disambiguation_prompt_common import service_input_context
-from decision_audit import record_http_attempt
-from src.retrieval_audit import audit_run
-from evaluation_kg.benchmark_artifacts import code_fingerprint, current_result, digest_file
+from decision_audit import ACTIVE_CALL, mark_returned_http_attempt, record_http_attempt
+from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, audit_run
+from evaluation_kg.benchmark_artifacts import atomic_bytes, code_fingerprint, current_result, digest_file
 from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout as RequestsTimeout
 
 ROOT = reference.ROOT
@@ -332,9 +333,17 @@ class Transport(reference.Capture):
         receipt_path = prefix.with_name(prefix.name + "-receipt.json")
         charged = bound
         started = monotonic()
+        call = ACTIVE_CALL.get()
+        attempt_id = uuid4().hex
+        reservation = {
+            "bound": bound, "hash": digest, "stage": stage, "attempt_id": attempt_id,
+            "wire_body_sha256": sha256(request.content).hexdigest(), "wire_body_bytes": len(request.content),
+        }
+        if call is not None:
+            reservation["call_id"] = call["call_id"]
         try:
-            write(prefix.with_name(prefix.name + "-request.json"), body)
-            write(prefix.with_name(prefix.name + "-reservation.json"), dict(bound=bound, hash=digest, stage=stage))
+            atomic_bytes(prefix.with_name(prefix.name + "-request.json"), request.content)
+            write(prefix.with_name(prefix.name + "-reservation.json"), reservation)
             try:
                 if self.model["model_key"] == "gemini-3.1-flash-lite":
                     response = reference.CachedTransport.handle_request(self, request)
@@ -344,16 +353,24 @@ class Transport(reference.Capture):
             except httpx.TransportError as error:
                 if isinstance(error, (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)):
                     charged = 0
-                correlation = record_http_attempt(str(receipt_path), status=None)
+                correlation = {"attempt_id": attempt_id} | record_http_attempt(str(receipt_path), status=None, attempt_id=attempt_id)
                 write(receipt_path,
                       dict(hash=digest, stage=stage, charged_usd=charged, usage={}, http=None,
                            finish=[], transport_error=type(error).__name__, elapsed_seconds=monotonic() - started,
+                           reservation_usd=bound, reported_cost_usd=None, physical_send_outcome="uncertain",
                            **correlation))
                 raise
+            raw_response = response.content
+            use_exact_json = False
             try:
                 payload = response.json()
             except ValueError:
                 payload = {"non_json": response.text}
+            else:
+                try:
+                    use_exact_json = isinstance(payload, dict) and json.loads(raw_response.decode("utf-8")) == payload
+                except ValueError:
+                    use_exact_json = False
             if not isinstance(payload, dict):
                 payload = {"unexpected_payload": payload}
             usage = payload.get("usage") or {}
@@ -362,8 +379,8 @@ class Transport(reference.Capture):
                 charged = cost
             choices = payload.get("choices") or []
             finish = [item.get("finish_reason") for item in choices if isinstance(item, dict)] if isinstance(choices, list) else []
-            status = response.status_code
-            status, failure = completion_status(status, payload)
+            original_http = response.status_code
+            status, failure = completion_status(original_http, payload)
             if failure:
                 response = httpx.Response(
                     status, json={"error": {"message": failure}},
@@ -374,13 +391,25 @@ class Transport(reference.Capture):
             ):
                 charged = 0
             response_path = prefix.with_name(prefix.name + "-response.json")
-            write(response_path, payload)
-            correlation = record_http_attempt(str(receipt_path), status=status, response_id=payload.get("id"))
+            if use_exact_json:
+                atomic_bytes(response_path, raw_response)
+            else:
+                write(response_path, payload)
+                atomic_bytes(prefix.with_name(prefix.name + "-response.bin"), raw_response)
+            correlation = {"attempt_id": attempt_id} | record_http_attempt(
+                str(receipt_path), status=status, response_id=payload.get("id"), attempt_id=attempt_id
+            )
             write(receipt_path,
-                  dict(hash=digest, stage=stage, charged_usd=charged, usage=usage, http=status, finish=finish,
+                  dict(hash=digest, stage=stage, charged_usd=charged, usage=usage, http=status,
+                       original_http=original_http, reported_cost_usd=cost, reservation_usd=bound,
+                       wire_body_sha256=reservation["wire_body_sha256"], wire_body_bytes=reservation["wire_body_bytes"],
+                       received_body_sha256=sha256(raw_response).hexdigest(), exact_response_json=use_exact_json,
+                       finish=finish,
                        failure=failure,
                        provider=payload.get("provider"), response_model=payload.get("model"),
                        response_id=payload.get("id"), elapsed_seconds=monotonic() - started, **correlation))
+            if correlation:
+                response.extensions["costlink_attempt_id"] = correlation["attempt_id"]
             if self.reuse_identical and status == 200 and reusable_response(payload, body):
                 self.replay.setdefault(digest, []).append(response_path)
             if status in (401, 402, 403, 404):
@@ -404,13 +433,21 @@ class Transport(reference.Capture):
             correlation = record_http_attempt(str(receipt_path), status=200, response_id=payload.get("id"), reused=True)
             with (self.folder / "reuses.jsonl").open("a") as log:
                 log.write(json.dumps(dict(hash=digest, response=path.name, **correlation)) + "\n")
-            return httpx.Response(200, json=payload)
+            replayed = httpx.Response(200, json=payload)
+            if correlation:
+                replayed.extensions["costlink_attempt_id"] = correlation["attempt_id"]
+            mark_returned_http_attempt(replayed)
+            return replayed
         headers = {name: value for name, value in request.headers.items() if name != "content-length"}
         wire = httpx.Request(request.method, request.url, headers=headers, json=body, extensions=request.extensions)
         wait_hint = 0
         for attempt, delay in enumerate((0, 15, 30, 60)):
             if delay:
+                started = monotonic()
                 sleep(max(delay, wait_hint))
+                evidence = RETRIEVAL_AUDIT.get()
+                if evidence is not None:
+                    evidence.emit("llm_retry_wait", attempt=attempt + 1, duration_seconds=monotonic() - started)
             if reference.STOP.is_set():
                 raise RuntimeError("Campanha interrompida")
             try:
@@ -420,9 +457,11 @@ class Transport(reference.Capture):
                     raise
                 continue
             if response.status_code not in RETRY_STATUS:
+                mark_returned_http_attempt(response)
                 return response
             header = response.headers.get("retry-after", "")
             wait_hint = min(120, int(header)) if header.isdecimal() else 0
+        mark_returned_http_attempt(response)
         return response
 
 
@@ -437,7 +476,9 @@ def configure(slug, model, settings):
     reference.PROJECT = PROJECT
     reference.CLASSES = settings["classes"]
     reference.K = settings["k"]
-    reference.chain.RETRIEVAL_AUDIT_DIR = WORK / "retrieval-audit"
+    reference.RETRIEVAL_AUDIT_DIR = WORK / "retrieval-audit"
+    reference.chain.RETRIEVAL_AUDIT_DIR = reference.RETRIEVAL_AUDIT_DIR
+    reference.baseline.RETRIEVAL_AUDIT_DIR = reference.RETRIEVAL_AUDIT_DIR
     reference.EXPERIMENTS = {arm: {k: f"independente-{arm}-k{k}" for k in reference.K}
                              for arm in settings["metodos"]}
     for method, native in (("chain-kg", reference.chain), ("baseline", reference.baseline)):

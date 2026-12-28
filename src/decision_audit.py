@@ -57,18 +57,25 @@ ACTIVE_CALL: ContextVar[dict[str, Any] | None] = ContextVar("decision_audit_call
 
 
 def record_http_attempt(
-    path: str, *, status: int | None, response_id: str | None = None, reused: bool = False
+    path: str, *, status: int | None, response_id: str | None = None, reused: bool = False,
+    attempt_id: str | None = None,
 ) -> dict[str, str]:
     call = ACTIVE_CALL.get()
     if call is None:
         return {}
-    attempt_id = uuid4().hex
+    attempt_id = attempt_id or uuid4().hex
     call["http_attempts"].append({
         "attempt_id": attempt_id, "receipt": path, "status": status,
         "response_id": response_id, "reused": reused,
     })
     return {"call_id": call["call_id"], "attempt_id": attempt_id}
 
+
+
+def mark_returned_http_attempt(response: Any) -> None:
+    call = ACTIVE_CALL.get()
+    if call is not None and response.extensions.get("costlink_attempt_id") is not None:
+        call["returned_http_attempt_id"] = response.extensions["costlink_attempt_id"]
 
 def diagnostic_schema(functional_schema: type[BaseModel], *, attributes: bool = False) -> type[BaseModel]:
     """Advertise a precise wire schema without letting diagnosis invalidate functional parsing."""
@@ -174,6 +181,8 @@ def summarize_selection(
 def capture_parsed(audit: dict[str, Any], result: Any, raw: Any, *, attributes: bool) -> None:
     data = result.model_dump(mode="json", exclude_unset=True) if isinstance(result, BaseModel) else None
     audit["structured_response"] = data
+    if data is not None and audit.get("returned_http_attempt_id"):
+        audit["interpreted_http_attempt_id"] = audit["returned_http_attempt_id"]
     if raw is not None:
         audit["sdk_response"] = export_model(raw)
     declared = data.get("diagnostico") if data else None

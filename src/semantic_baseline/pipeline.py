@@ -24,6 +24,8 @@ from decision_audit import (  # noqa: E402
     skipped,
     structured_with_diagnostics,
 )
+from time import perf_counter
+from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, audit_scope, retrieval_run, json_bytes  # noqa: E402
 from selection_schema import closed_selection_schema  # noqa: E402
 from disambiguation_prompt_common import (  # noqa: E402
     format_disambiguation_candidates,
@@ -364,6 +366,7 @@ def _build_result_item(
     }
 
 
+@retrieval_run
 def run_pipeline(
     text: str,
     *,
@@ -387,6 +390,7 @@ def run_pipeline(
     trace_recorder: LocalTraceRecorder | None = None,
     pipeline_metadata: dict[str, Any] | None = None,
     precomputed_candidates: list[dict[str, Any]] | None = None,
+    precomputed_retrieval: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     source_text = text.strip()
     if not source_text:
@@ -397,6 +401,7 @@ def run_pipeline(
     if disambiguation_top_k < 1:
         raise ValueError("disambiguation_top_k must be >= 1")
 
+    start_retrieval = perf_counter()
     if precomputed_candidates is None:
         candidates = retrieve_candidates(
             source_text,
@@ -413,6 +418,18 @@ def run_pipeline(
         )
     else:
         candidates = [dict(candidate) for candidate in precomputed_candidates[:top_k]]
+    retrieval_duration = (
+        precomputed_retrieval["duration_seconds"] if precomputed_retrieval is not None
+        else perf_counter() - start_retrieval
+    )
+    retrieval = RETRIEVAL_AUDIT.get()
+    if retrieval is not None:
+        retrieval.emit(
+            "baseline_candidate_conversion", input_is_precomputed=precomputed_candidates is not None,
+            precomputed_retrieval=precomputed_retrieval,
+            candidates=retrieval.content(json_bytes(candidates), "baseline-candidates"),
+            duration_seconds=retrieval_duration,
+        )
     if pipeline_metadata is not None:
         pipeline_metadata.update(
             {
@@ -444,8 +461,8 @@ def run_pipeline(
                 "disambiguation_mode": disambiguation_mode,
                 "disambiguation_top_k": disambiguation_top_k,
             },
-            output={"candidates": candidates},
-            elapsed_seconds=0,
+            output={"candidates": candidates, "precomputed_retrieval": precomputed_retrieval},
+            elapsed_seconds=retrieval_duration,
             token_usage_calls=[],
         )
 
@@ -492,40 +509,44 @@ def run_pipeline(
             _baseline_rerank_result_model(disambiguation_top_k), BaselineCandidateChoice,
             code=_candidate_index(candidates),
         ))
+        rendered_candidates = _format_candidates_for_prompt(candidates)
         prompt = format_rerank_prompt(
             chunk_text=source_text,
-            candidates=_format_candidates_for_prompt(candidates),
+            candidates=rendered_candidates,
             disambiguation_top_k=disambiguation_top_k,
         )
-        raw_rerank_result = _invoke_structured(
-            structured_llm,
-            prompt,
-            config={
-                "callbacks": [
-                    token_usage_collector.callback_for_step(
-                        step="llm_rerank",
-                        model_key=model_key,
-                        metadata={
-                            "retrieval_mode": retrieval_mode,
-                            "top_k": top_k,
-                            "retrieved_count": len(candidates),
-                            "disambiguation_top_k": disambiguation_top_k,
-                        },
-                    )
-                ]
-            }
-            if token_usage_collector is not None
-            else None,
-            step="llm_rerank",
-            metadata={
-                "retrieval_mode": retrieval_mode,
-                "top_k": top_k,
-                "retrieved_count": len(candidates),
-                "disambiguation_top_k": disambiguation_top_k,
-            },
-            token_usage_collector=token_usage_collector,
-            trace_recorder=trace_recorder,
-        )
+        with audit_scope(stage="llm_rerank", k=top_k):
+            if retrieval is not None:
+                retrieval.emit("final_baseline_candidates", rendered_candidates=rendered_candidates)
+            raw_rerank_result = _invoke_structured(
+                structured_llm,
+                prompt,
+                config={
+                    "callbacks": [
+                        token_usage_collector.callback_for_step(
+                            step="llm_rerank",
+                            model_key=model_key,
+                            metadata={
+                                "retrieval_mode": retrieval_mode,
+                                "top_k": top_k,
+                                "retrieved_count": len(candidates),
+                                "disambiguation_top_k": disambiguation_top_k,
+                            },
+                        )
+                    ]
+                }
+                if token_usage_collector is not None
+                else None,
+                step="llm_rerank",
+                metadata={
+                    "retrieval_mode": retrieval_mode,
+                    "top_k": top_k,
+                    "retrieved_count": len(candidates),
+                    "disambiguation_top_k": disambiguation_top_k,
+                },
+                token_usage_collector=token_usage_collector,
+                trace_recorder=trace_recorder,
+            )
     rerank_result = _coerce_rerank_result(
         raw_rerank_result,
         disambiguation_top_k=disambiguation_top_k,
@@ -566,6 +587,7 @@ def run_pipeline_with_usage(
     langfuse_enabled: bool = False,
     trace_recorder: LocalTraceRecorder | None = None,
     precomputed_candidates: list[dict[str, Any]] | None = None,
+    precomputed_retrieval: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     token_usage_collector = TokenUsageCollector()
     pipeline_metadata: dict[str, Any] = {}
@@ -592,6 +614,7 @@ def run_pipeline_with_usage(
             trace_recorder=trace_recorder,
             pipeline_metadata=pipeline_metadata,
             precomputed_candidates=precomputed_candidates,
+            precomputed_retrieval=precomputed_retrieval,
         )
     except Exception as exc:
         setattr(exc, "token_usage", token_usage_collector.to_dict())

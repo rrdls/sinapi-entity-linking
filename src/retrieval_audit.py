@@ -179,7 +179,12 @@ def retrieval_run(function):
         recorder = kwargs.get("trace_recorder")
         if recorder is not None:
             recorders.append(recorder)
-        if not recorders or ACTIVE.get() is not None:
+        existing = ACTIVE.get()
+        if existing is not None:
+            for item in recorders:
+                item.retrieval_evidence = existing.reference
+            return function(*args, **kwargs)
+        if not recorders:
             return function(*args, **kwargs)
         first = recorders[0]
         with audit_run(
@@ -188,7 +193,8 @@ def retrieval_run(function):
             service_id=first.metadata.get("chunk_id"),
             model=kwargs.get("model_key", "gpt-5-mini"),
             graph_snapshot=first.metadata.get("kg_snapshot_sha256"),
-            limits=kwargs.get("limit_candidates_values") or [kwargs.get("limit_candidates", 20)],
+            limits=kwargs.get("limit_candidates_values") or [kwargs.get("top_k", kwargs.get("limit_candidates", 20))],
+            method=kwargs.get("retrieval_mode", "chain-kg"),
             configuration={key: kwargs[key] for key in (
                 "functional_group_top_k", "caderno_top_k", "component_top_k", "allowed_sinapi_classes",
                 "temperature", "reasoning_effort", "disambiguation_mode", "disambiguation_top_k",

@@ -27,6 +27,21 @@ def atomic_json(path, value, *, with_digest=False):
             temporary.unlink(missing_ok=True)
 
 
+
+def atomic_bytes(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(data)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def read_result(path):
     try:
         result = json.loads(path.read_text(encoding="utf-8"))
@@ -73,6 +88,7 @@ def code_fingerprint(source, method):
             "kg_store.py", "graphdb_store.py", "iri.py", "group_context.py", "catalog_dimensions.py",
         ))
     else:
+        files.extend([root / "retrieval_audit.py", root / "baseline_audit.py"])
         files.extend(root / name for name in (
             "semantic_baseline/pipeline.py", "semantic_baseline/prompts.py", "sinapi/qdrant_simple.py",
             "sinapi/embeddings_factory.py",

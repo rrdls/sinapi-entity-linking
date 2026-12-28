@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import sys
 from threading import Event, Lock, Semaphore, local
-from time import sleep
+from time import perf_counter, sleep
 from unittest.mock import patch
 
 import httpx
@@ -28,7 +28,9 @@ from requests.exceptions import ConnectionError, Timeout
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = ROOT / "dados-locais/campanha-gemini-20261126"
+RETRIEVAL_AUDIT_DIR = None
 sys.path.insert(0, str(ROOT / "analises/selecao-classe-sinapi-20261124"))
+from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, audit_run, audit_scope, json_bytes
 from rodar_gemini_eniac import CachedTransport, cache_catalog_prefix
 
 MODEL = "gemini-3.1-flash-lite"
@@ -153,7 +155,7 @@ select = GraphDBKGStore._select
 def fetch(store, query):
     for attempt in range(4):
         try:
-            with slots:
+            with slots, audit_scope(sparql_attempt=attempt + 1):
                 return select(store, query)
         except (ConnectionError, Timeout):
             if attempt == 3:
@@ -163,18 +165,47 @@ def fetch(store, query):
 
 @lru_cache(maxsize=128)
 def cached_select(endpoint, query):
-    return fetch(GraphDBKGStore(endpoint), query)
+    audit = RETRIEVAL_AUDIT.get()
+    before = len(audit.queries) if audit is not None else 0
+    result = fetch(GraphDBKGStore(endpoint), query)
+    origin = {"run_id": audit.run_id, "query_id": audit.queries[-1]} if (
+        audit is not None and len(audit.queries) > before
+    ) else None
+    return result, origin
 
 
 def guarded_select(store, query):
+    audit = RETRIEVAL_AUDIT.get()
+    start = perf_counter() if audit is not None else None
+    before = len(audit.queries) if audit is not None else 0
+    origin = None
+    error = None
     captured = store._captured_queries.get()
-    if captured is not None:
-        # Retain the executed SPARQL sequence for every retrieval branch.
-        return fetch(store, query)
-    key = (store.config.query_endpoint, query)
-    with locks[hash(key) % len(locks)]:
-        return deepcopy(cached_select(*key))
-
+    try:
+        if captured is not None:
+            # Retain the executed SPARQL sequence for every retrieval branch.
+            result = fetch(store, query)
+            if audit is not None and len(audit.queries) > before:
+                origin = {"run_id": audit.run_id, "query_id": audit.queries[-1]}
+            return result
+        key = (store.config.query_endpoint, query)
+        with locks[hash(key) % len(locks)]:
+            result, origin = cached_select(*key)
+            return deepcopy(result)
+    except Exception as exc:
+        error = type(exc).__name__
+        raise
+    finally:
+        if audit is not None:
+            physical = audit.queries[before:]
+            audit.queries.append(audit.emit(
+                "sparql_logical", sparql=query, physical_attempts=physical, origin=origin,
+                cache_policy="bypassed_for_branch" if captured is not None else "lru_128",
+                cache_hit=captured is None and not physical and error is None,
+                exception=error, duration_seconds=perf_counter() - start,
+                projected_rows=audit.content(json_bytes(result), "sparql-projected-rows")
+                if origin is None and error is None else None,
+            ))
 
 
 def load_plan():
@@ -235,8 +266,7 @@ def candidate_store():
             qdrant_url=baseline.DEFAULT_QDRANT_URL,
         )
         q._build_vector_store = lru_cache(maxsize=3)(q._build_vector_store)
-        for embedding in (q.dense_embeddings, q.sparse_embeddings):
-            object.__setattr__(embedding, "embed_query", lru_cache(maxsize=4)(embedding.embed_query))
+        q.instrument_embeddings(cache_size=4)
         STATE.search = q
     return STATE.search
 
@@ -287,12 +317,22 @@ def main(args):
                     for k in pending:
                         if STOP.is_set():
                             break
+                        precomputed_retrieval = None
+                        if RETRIEVAL_AUDIT_DIR is not None:
+                            started = perf_counter()
+                            with audit_run(RETRIEVAL_AUDIT_DIR, service_id=ident, model=MODEL, method=arm, limits=[k],
+                                           experiment=variants[k]) as evidence:
+                                candidates = retrieve(chunk["text"], arm, k)
+                            precomputed_retrieval = evidence.reference | {"duration_seconds": perf_counter() - started}
+                        else:
+                            candidates = retrieve(chunk["text"], arm, k)
                         outputs[k] = baseline.run_benchmark_chunk_item(
                             chunk, gold, **options, experiment_id=variants[k], collection_name=baseline.DEFAULT_COLLECTION,
                             qdrant_url=baseline.DEFAULT_QDRANT_URL, dense_provider=baseline.DEFAULT_DENSE_PROVIDER,
                             dense_model=baseline.DEFAULT_DENSE_MODEL, dense_vector_size=baseline.DEFAULT_DENSE_VECTOR_SIZE,
                             dense_base_url=None, dense_api_key=None, retrieval_mode=arm, top_k=k,
-                            sinapi_classes=CLASSES, precomputed_candidates=retrieve(chunk["text"], arm, k),
+                            sinapi_classes=CLASSES, precomputed_candidates=candidates,
+                            **({"precomputed_retrieval": precomputed_retrieval} if precomputed_retrieval is not None else {}),
                         )
             for k, result in outputs.items():
                 result.update(experiment_fingerprint=plans[arm][k][ident]["fingerprint"],
