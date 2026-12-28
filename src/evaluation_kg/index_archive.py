@@ -37,6 +37,32 @@ def eligible_graph_codes(snapshot: Path, classes: set[str]) -> set[str]:
     return eligible
 
 
+def scan_points(client, collection):
+    offset = None
+    while True:
+        points, offset = client.scroll(collection_name=collection, limit=128, offset=offset,
+                                       with_payload=True, with_vectors=True)
+        yield from points
+        if offset is None:
+            return
+
+
+def point_bytes(point):
+    record = point.model_dump(mode="json")
+    return json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+
+
+def scan_identity(url, collection):
+    digest = sha256()
+    client = QdrantClient(url=url, prefer_grpc=False)
+    try:
+        for point in scan_points(client, collection):
+            digest.update(point_bytes(point))
+    finally:
+        client.close()
+    return digest.hexdigest()
+
+
 def archive_collection(
     url: str, collection: str, folder: Path, *, client=None, http=None,
     classes=(), graph_snapshot: Path | None = None, embedding_identity=None,
@@ -64,29 +90,22 @@ def archive_collection(
     index_codes, eligible = set(), set()
     fingerprint = sha256()
     count = 0
-    offset = None
     with gzip.open(partial, "wb", compresslevel=3) as output:
-        while True:
-            points, offset = client.scroll(collection_name=collection, limit=128, offset=offset,
-                                           with_payload=True, with_vectors=True)
-            for point in points:
-                record = point.model_dump(mode="json")
-                data = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode() + b"\n"
-                fingerprint.update(data)
-                output.write(data)
-                count += 1
-                fields = (point.payload or {}).get("metadata") or {}
-                code = fields.get("codigo") or fields.get("codigo_sinapi")
-                if code is None:
-                    continue
-                code = str(code).strip()
-                index_codes.add(code)
-                values = fields.get("classe_sinapi") or []
-                values = [values] if isinstance(values, str) else values
-                if metadata.intersection(str(c).strip().upper() for c in values):
-                    eligible.add(code)
-            if offset is None:
-                break
+        for point in scan_points(client, collection):
+            data = point_bytes(point)
+            fingerprint.update(data)
+            output.write(data)
+            count += 1
+            fields = (point.payload or {}).get("metadata") or {}
+            code = fields.get("codigo") or fields.get("codigo_sinapi")
+            if code is None:
+                continue
+            code = str(code).strip()
+            index_codes.add(code)
+            values = fields.get("classe_sinapi") or []
+            values = [values] if isinstance(values, str) else values
+            if metadata.intersection(str(c).strip().upper() for c in values):
+                eligible.add(code)
     partial.replace(point_archive)
     after = client.get_collection(collection).model_dump(mode="json")
     if count != before["points_count"] or before["points_count"] != after["points_count"] or before["config"] != after["config"]:

@@ -58,7 +58,7 @@ ACTIVE_CALL: ContextVar[dict[str, Any] | None] = ContextVar("decision_audit_call
 
 def record_http_attempt(
     path: str, *, status: int | None, response_id: str | None = None, reused: bool = False,
-    attempt_id: str | None = None,
+    attempt_id: str | None = None, source_call_id: str | None = None,
 ) -> dict[str, str]:
     call = ACTIVE_CALL.get()
     if call is None:
@@ -67,6 +67,7 @@ def record_http_attempt(
     call["http_attempts"].append({
         "attempt_id": attempt_id, "receipt": path, "status": status,
         "response_id": response_id, "reused": reused,
+        **({"source_call_id": source_call_id} if source_call_id else {}),
     })
     return {"call_id": call["call_id"], "attempt_id": attempt_id}
 

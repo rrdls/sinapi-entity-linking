@@ -515,7 +515,7 @@ def run_pipeline(
             candidates=rendered_candidates,
             disambiguation_top_k=disambiguation_top_k,
         )
-        with audit_scope(stage="llm_rerank", k=top_k):
+        with audit_scope(stage="llm_rerank", k=top_k, method=retrieval_mode):
             if retrieval is not None:
                 retrieval.emit("final_baseline_candidates", rendered_candidates=rendered_candidates)
             raw_rerank_result = _invoke_structured(

@@ -89,7 +89,8 @@ class Capture(CachedTransport):
         folder.mkdir(parents=True, exist_ok=True)
         self.budget = budget
         self.reuse_identical = reuse_identical
-        self.tail = len(list(folder.glob("*-reservation.json")))
+        self.tail = max((int(path.name.split("-", 1)[0]) for path in folder.glob("*-*.json")
+                         if path.name.split("-", 1)[0].isdigit()), default=0)
         self.replay = {}
         for path in sorted(folder.glob("*-receipt.json")):
             item = read(path)
@@ -302,6 +303,19 @@ def main(args):
             options = dict(model_key=MODEL, project_name=PROJECT, temperature=0,
                            reasoning_effort=None, disambiguation_mode="llm", disambiguation_top_k=1,
                            langfuse_enabled=False, local_trace_enabled=True)
+            def persist(k, result):
+                plan = plans[arm][k][ident]
+                result.update(experiment_fingerprint=plan["fingerprint"],
+                              input_origin=chunk["input_origin"], source_project=row["project"], region=row["region"])
+                if condition := plan.get("condition"):
+                    result["condition"] = condition
+                    if result["trace"].get("path"):
+                        result["trace"]["campaign_relative_path"] = (
+                            Path(result["trace"]["path"]).relative_to(WORK.parent).as_posix()
+                        )
+                runner.save_result(MODEL, ident, result, variants[k], PROJECT)
+                counts[result["status"]] += 1
+
             lane = "chain-kg" if arm == "chain-kg" else "baseline"
             with httpx.Client(transport=Capture(WORK / "http" / f"{lane}-{ident}", budget, lane == "baseline"),
                               trust_env=False) as client:
@@ -326,7 +340,7 @@ def main(args):
                             precomputed_retrieval = evidence.reference | {"duration_seconds": perf_counter() - started}
                         else:
                             candidates = retrieve(chunk["text"], arm, k)
-                        outputs[k] = baseline.run_benchmark_chunk_item(
+                        outcome = baseline.run_benchmark_chunk_item(
                             chunk, gold, **options, experiment_id=variants[k], collection_name=baseline.DEFAULT_COLLECTION,
                             qdrant_url=baseline.DEFAULT_QDRANT_URL, dense_provider=baseline.DEFAULT_DENSE_PROVIDER,
                             dense_model=baseline.DEFAULT_DENSE_MODEL, dense_vector_size=baseline.DEFAULT_DENSE_VECTOR_SIZE,
@@ -334,11 +348,9 @@ def main(args):
                             sinapi_classes=CLASSES, precomputed_candidates=candidates,
                             **({"precomputed_retrieval": precomputed_retrieval} if precomputed_retrieval is not None else {}),
                         )
+                        persist(k, outcome)
             for k, result in outputs.items():
-                result.update(experiment_fingerprint=plans[arm][k][ident]["fingerprint"],
-                              input_origin=chunk["input_origin"], source_project=row["project"], region=row["region"])
-                runner.save_result(MODEL, ident, result, variants[k], PROJECT)
-                counts[result["status"]] += 1
+                persist(k, result)
             print("CASE", arm, ident, dict(counts), f"USD {budget.spent:.5f}", flush=True)
 
     if args.pilot:

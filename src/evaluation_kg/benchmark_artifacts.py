@@ -55,7 +55,17 @@ def digest_file(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def trace_reference_valid(result, *, require_legacy_path=False):
+def trace_reference_valid(result, *, require_legacy_path=False, result_path=None, condition=None, evidence_out=None):
+    if condition is not None:
+        from evaluation_kg.campaign_integrity import validate_evidence
+
+        try:
+            evidence = validate_evidence(result, result_path, condition)
+            if evidence_out is not None:
+                evidence_out.update(evidence)
+        except (OSError, ValueError, EOFError, IndexError, TypeError, KeyError, AttributeError):
+            return False
+        return True
     trace = result.get("trace")
     if trace is None:
         return True
@@ -109,6 +119,14 @@ def plan_inputs(chunks, gold_map, settings):
             "input_origin": chunk.get("input_origin"),
             "gold_items": (gold or {}).get("gold_items"),
         }
+        if settings.get("campaign_id"):
+            inputs[key]["condition"] = {
+                "campaign_id": settings["campaign_id"],
+                "model_slug": settings["model_slug"],
+                "model_key": settings["modelo"]["model_key"],
+                "method": settings["arm"],
+                "k": settings["candidate_k"],
+            }
     return inputs
 
 
@@ -124,14 +142,16 @@ def save_plan(folder, chunks, gold_map, settings, final_top_k, resume):
     return inputs
 
 
-def current_result(path, identifier, plan):
+def current_result(path, identifier, plan, *, evidence_out=None):
     result = read_result(path)
     if (result and result.get("chunk_id") == identifier
             and result.get("experiment_fingerprint") == plan["fingerprint"]
             and result.get("gold_items") == plan["gold_items"]
             and isinstance(result.get("pipeline_result"), list)
             and result.get("status") in ("success", "error")
-            and trace_reference_valid(result, require_legacy_path=True)):
+            and (plan.get("condition") is None or result.get("condition") == plan["condition"])
+            and trace_reference_valid(result, require_legacy_path=True, result_path=path,
+                                      condition=plan.get("condition"), evidence_out=evidence_out)):
         return result
     return None
 
