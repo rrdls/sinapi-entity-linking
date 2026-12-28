@@ -18,7 +18,7 @@ import httpx
 import pytest
 
 from evaluation_kg.benchmark_artifacts import current_result
-from evaluation_kg.campaign_consumption import attributed_usage, consumption, reported_tokens, usage_detail
+from evaluation_kg.campaign_consumption import consumption, reported_tokens, usage_detail
 from evaluation_kg.campaign_integrity import validate_evidence
 from evaluation_kg.campaign_freeze import DEFINITIVE_INPUTS, DEFINITIVE_SOURCE, read_fixture
 from test_operacao_observada import experiment  # noqa: F401
@@ -102,20 +102,27 @@ def test_treze_artefatos_identificados_diretamente_nos_blobs_git():
     assert len(jobs) == 862 and len({job["project"] for job in jobs}) == 30
 
 
-def test_reproduz_gate_e_piloto_aceitando_diagnostico_divergente_da_resposta(sample):
+@pytest.mark.parametrize("field", ["justificativa", "referencias", "diagnostic_status"])
+def test_gate_e_piloto_rejeitam_diagnostico_divergente_da_resposta(sample, field):
     root, path, record, plan = sample
 
     def change(trace):
         decision = trace["steps"][-1]["decision_audit"]
         assert decision["diagnostic"] == decision["structured_response"]["diagnostico"]
-        decision["diagnostic"] = {"justificativa": "Valor sintético diferente do corpo original"}
+        if field == "justificativa":
+            decision["diagnostic"]["justificativa"] = "Valor sintético diferente do corpo original"
+        elif field == "referencias":
+            decision["diagnostic"]["avaliacoes"][0]["referencias"] = [["100"]]
+        else:
+            decision["diagnostic_status"] = "incomplete_or_inconsistent"
 
     update_trace(root, path, record, change)
-    assert current_result(path, PILOT_ID, plan) is not None
-    assert validate_lot(root, path)["piloto_completo"]
+    assert current_result(path, PILOT_ID, plan) is None
+    with pytest.raises(ValueError, match="evidência incompleta"):
+        validate_lot(root, path)
 
 
-def test_reproduz_tokens_do_recibo_divergentes_da_resposta_bruta(sample):
+def test_tokens_do_recibo_devem_coincidir_com_a_resposta_bruta(sample):
     root, path, record, plan = sample
     refs = validate_evidence(record, path, plan["condition"])
     receipt_path = root / next(iter(refs["attempts"].values()))
@@ -124,11 +131,9 @@ def test_reproduz_tokens_do_recibo_divergentes_da_resposta_bruta(sample):
     assert receipt["usage"]["total_tokens"] == raw["usage"]["total_tokens"] == 35
     receipt["usage"]["total_tokens"] = 56
     write(receipt_path, receipt)
-    assert current_result(path, PILOT_ID, plan) is not None
-    assert attributed_usage(root, refs) == [("llm_rerank", {"input_tokens": 23, "output_tokens": 12, "total_tokens": 56})]
-    pilot = validate_lot(root, path)
-    cell = next(c for c in pilot["attributed_usage"] if (c["model"], c["method"], c["k"]) == ("nano", "dense", 15))
-    assert pilot["piloto_completo"] and cell["total_tokens_media"] == 45.5
+    assert current_result(path, PILOT_ID, plan) is None
+    with pytest.raises(ValueError, match="evidência incompleta"):
+        validate_lot(root, path)
 
 
 @pytest.mark.parametrize("fault", ["sem_rastro", "desfecho_indeterminado", "configuracao_do_modelo", "outra_campanha"])
@@ -163,25 +168,31 @@ def test_piloto_rejeita_resposta_concluida_sem_associacao(sample):
     receipt = root / next(iter(refs["attempts"].values()))
     scope = receipt.name.removesuffix("-receipt.json")
     for source in receipt.parent.glob(scope + "-*"):
-        data = read(source)
-        if "attempt_id" in data:
+        target = source.with_name("9999" + source.name[len(scope):])
+        if source.name.endswith(("-reservation.json", "-send.json", "-received.json", "-receipt.json")):
+            data = read(source)
             data["attempt_id"] = "tentativa-sintetica-sem-rastro"
-        write(source.with_name("9999" + source.name[len(scope):]), data)
+            if "invocation" in data:
+                data["invocation"][-1] += 1
+            write(target, data)
+        else:
+            target.write_bytes(source.read_bytes())
     with pytest.raises(ValueError, match="Resposta concluída sem associação"):
         validate_lot(root, path)
 
 
-def test_reproduz_reenvio_apos_perda_da_reserva_com_recibo_preservado(experiment):
+@pytest.mark.parametrize("missing", ("request", "reservation", "send", "received", "response", "receipt"))
+def test_perda_de_evidencia_com_envio_anterior_bloqueia_reenvio(experiment, missing):
     assert experiment.invoke().status_code == 200
     folder = experiment.tmp / "primary"
-    (folder / "0001-reservation.json").unlink()
-    assert (folder / "0001-receipt.json").is_file()
-    assert (folder / "0001-send.json").is_file()
-    assert experiment.invoke().status_code == 200
-    assert len(experiment.sends) == 2
+    (folder / f"0001-{missing}.json").unlink()
+    with pytest.raises(experiment.executor.UnsafeResume, match="Reserva ausente|Integridade|desfecho incerto"):
+        experiment.invoke()
+    assert len(experiment.sends) == 1
+    assert experiment.executor.reference.STOP.is_set()
 
 
-def test_reproduz_retentativa_com_corpo_da_falha_anterior_corrompido(experiment, monkeypatch):
+def test_corpo_corrompido_da_falha_anterior_bloqueia_retentativa(experiment, monkeypatch):
     def temporary_failure(_transport, request):
         experiment.sends.append("503")
         return httpx.Response(503, request=request, json={"error": "indisponível"})
@@ -197,11 +208,12 @@ def test_reproduz_retentativa_com_corpo_da_falha_anterior_corrompido(experiment,
     folder = experiment.tmp / "primary"
     response = folder / "0001-response.json"
     response.write_bytes(response.read_bytes() + b" ")
-    assert experiment.invoke().status_code == 200
-    assert experiment.sends[0] == "503" and len(experiment.sends) == 2
+    with pytest.raises(experiment.executor.UnsafeResume, match="Corpo da resposta divergente"):
+        experiment.invoke()
+    assert experiment.sends == ["503"]
 
 
-def test_reproduz_json_200_valido_mas_funcionalmente_incompativel_sem_retry(experiment, monkeypatch):
+def test_json_funcionalmente_incompativel_e_retentado_respeitando_teto(experiment, monkeypatch):
     def invalid_completion(_transport, request):
         experiment.sends.append("resposta 200 simulada")
         payload = experiment.provider_payload()
@@ -211,12 +223,13 @@ def test_reproduz_json_200_valido_mas_funcionalmente_incompativel_sem_retry(expe
 
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", invalid_completion)
     response = experiment.invoke()
-    assert response.status_code == 200
-    assert not experiment.executor.reusable_response(response.json(), experiment.raw)
-    with pytest.raises(experiment.executor.UnsafeResume, match="sem conteúdo estruturado"):
+    assert response.status_code == 502
+    with pytest.raises(experiment.executor.UnsafeResume, match="Limite"):
         experiment.invoke()
-    assert len(experiment.sends) == 1
-    assert read(experiment.tmp / "primary/0001-receipt.json")["reported_cost_usd"] == .001
+    assert len(experiment.sends) == 4
+    receipts = [read(p) for p in (experiment.tmp / "primary").glob("*-receipt.json")]
+    assert {r["failure"] for r in receipts} == {"invalid_functional_schema"}
+    assert {r["reported_cost_usd"] for r in receipts} == {.001}
 
 
 def test_limite_quatro_em_tres_retomadas_com_respostas_tecnicas_incompletas(experiment, monkeypatch):
@@ -244,7 +257,7 @@ def test_limite_quatro_em_tres_retomadas_com_respostas_tecnicas_incompletas(expe
     assert len(list((experiment.tmp / "primary").glob("*-receipt.json"))) == 4
 
 
-def test_a01_media_de_casos_completos_substitui_media_da_secao_6_5_4(monkeypatch):
+def test_a01_preserva_metodologia_e_medidas_complementares():
     from test_diagnosticos_e_metricas import load_aggregation
     module = load_aggregation()
     from agregar import consumption as historical
@@ -266,10 +279,13 @@ def test_a01_media_de_casos_completos_substitui_media_da_secao_6_5_4(monkeypatch
     assert historical(planned)["total_tokens_media"] == expected_total == 11
     assert historical(planned)["chamadas_media"] == 1.5
     actual = consumption(planned)
-    assert actual["chamadas_media"] == 1.0
-    assert actual["total_tokens_media"] == 0  # o único caso completo para este campo é o zero estrutural
+    assert actual["chamadas_media"] == 1.5
+    assert actual["chamadas_media_por_servico_planejado"] == 1.0
+    assert actual["total_tokens_media"] == 11
+    assert actual["total_tokens_total"] == 22
+    assert actual["total_tokens_media_casos_completos"] == 0
     assert actual["total_tokens_soma_observada"] == 15
-    assert actual["total_tokens_total"] is None
+    assert actual["total_tokens_total_cobertura_integral"] is None
     assert actual["total_tokens_cobertura"] == 1 / 4
 
 
@@ -287,7 +303,7 @@ def test_preflight_bloqueia_segundo_executor_no_mesmo_diretorio(experiment):
     assert sorted(p.name for p in work.iterdir()) == ["campaign.lock"]
 
 
-def test_reproduz_expansao_do_escopo_ao_omitir_opcao_piloto(experiment, monkeypatch):
+def test_omissao_ou_alteracao_do_modo_preserva_escopo_do_piloto(experiment, monkeypatch):
     module = experiment.executor
     root = experiment.tmp / "campaign"
     registered = read(module.REGISTER)
@@ -296,20 +312,40 @@ def test_reproduz_expansao_do_escopo_ao_omitir_opcao_piloto(experiment, monkeypa
     jobs = [{"chunk": {"chunk_id": item}} for item in identifiers]
     frozen = {"campaign_id": "fixture", "inputs": {"avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json": "fixture"},
               "controlled_batch_proposal": [{"service_id": item} for item in identifiers[:2]]}
-    monkeypatch.setattr(module, "freeze_new_campaign", lambda *args: (registered, jobs, {}, frozen))
+    def freeze(*_):
+        if not (root / "configuracao-nova.json").exists():
+            write(root / "configuracao-nova.json", frozen)
+        return registered, jobs, {}, frozen
+    monkeypatch.setattr(module, "freeze_new_campaign", freeze)
     monkeypatch.setattr(module, "validate_service_inputs", lambda *args: None)
     monkeypatch.setattr(module, "create_plans", lambda *args: (jobs, {}, {}))
     monkeypatch.setattr(module, "guard_persistence", lambda: None)
     monkeypatch.setattr(module, "finalize", lambda *args: None)
     monkeypatch.setattr(module, "disk_usage", lambda _: SimpleNamespace(free=100 * 1024**3))
     observed = []
-    monkeypatch.setattr(module, "run_campaign", lambda rows, *args: observed.append(len(rows)))
+    monkeypatch.setattr(module, "run_parallel", lambda rows, *args: observed.append(len(rows)))
     arguments = ["executor", "--new-campaign", "--work-dir", str(root), "--definitive-fixture", str(root),
-                 "--budget-usd", "1", "--min-free-gib", "1"]
+                 "--budget-usd", "1", "--min-free-gib", "1", "--parallel-models"]
     monkeypatch.setattr(sys, "argv", arguments + ["--controlled-batch"])
     module.main()
     assert read(root / "escopo-atual.json")["planned_results"] == 160
-    monkeypatch.setattr(sys, "argv", arguments)
+    stamp = (root / "escopo-atual.json").read_bytes()
+    for new_launch in (arguments, arguments + ["--full-campaign"]):
+        monkeypatch.setattr(sys, "argv", new_launch)
+        with pytest.raises(ValueError, match="Escopo"):
+            module.main()
+    monkeypatch.setattr(sys, "argv", arguments + ["--controlled-batch"])
     module.main()
-    assert observed == [2, 3]
-    assert read(root / "escopo-atual.json")["planned_results"] == 240
+    assert observed == [2, 2]
+    assert stamp == (root / "escopo-atual.json").read_bytes()
+
+
+def test_piso_financeiro_impede_criar_processos_quando_o_saldo_e_insuficiente(experiment, monkeypatch):
+    module = experiment.executor
+    monkeypatch.setattr(module, "MIN_CREDIT_USD", 1.10)
+    monkeypatch.setattr(module, "available_credit", lambda: 1.09)
+    monkeypatch.setattr(module, "configure", lambda *args: pytest.fail("uma fila foi admitida sem saldo"))
+    assert module.run_parallel([], {}, {}, 1) is None
+    assert module.reference.STOP.is_set()
+    launch, = read(experiment.tmp / "lancamentos.json")
+    assert launch["saldo_usd"] == 1.09 and launch["reserva_usd"] == 1.10

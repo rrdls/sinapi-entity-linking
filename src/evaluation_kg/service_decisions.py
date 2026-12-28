@@ -17,8 +17,8 @@ def inadmissible_codes(item):
             or not isinstance(pool, list) or not pool or not isinstance(codes, list) or len(codes) != 1):
         return []
     offered = {_code(c.get("code", c.get("codigo_sinapi"))) for c in pool}
-    code = _code(codes[0])
-    return [code] if code is not None and code not in offered else []
+    code = codes[0]
+    return [code] if isinstance(code, str) and code == code.strip() and code not in offered else []
 
 
 def _decision(result):

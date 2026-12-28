@@ -12,10 +12,9 @@ from apurar_nova_campanha import individual, iter_condition
 from apurar_consumo_fisico import measure
 from evaluation_kg.benchmark_artifacts import atomic_json, current_result, digest_file
 from evaluation_kg.campaign_consumption import attributed_usage, consumption
-from evaluation_kg.campaign_freeze import DEFINITIVE_INPUTS, DEFINITIVE_SOURCE, LIMITS, METHODS, codes, read_fixture, read_json
+from evaluation_kg.campaign_freeze import DEFINITIVE_INPUTS, DEFINITIVE_SOURCE, LIMITS, METHODS, PILOT_SERVICES, codes, read_fixture, read_json
 from evaluation_kg.campaign_integrity import receipt_inventory
 
-PILOT_SERVICES = frozenset({"ind-lins-escola-mem-S18-U01", "indep-parnaiba-joaz-rabelo-quant-hidro-af-16"})
 MODELS = frozenset({"gemini", "nano", "qwen", "inkling"})
 
 
@@ -190,6 +189,13 @@ def main():
     gold = {job["gold"]["chunk_id"]: job["gold"] for job in records}
     if sorted(chunks) != frozen["corpus"]["service_ids"]:
         raise ValueError("O manifesto não contém o acervo definitivo")
+    scope = read_json(campaign / "escopo-atual.json")
+    fingerprint = digest_file(freeze_path)
+    if (scope.get("campaign_id") != frozen["campaign_id"] or scope.get("controlled_batch") is not True
+            or scope.get("planned_results") != 160 or set(scope.get("service_ids", [])) != PILOT_SERVICES
+            or scope.get("frozen_sha256") != fingerprint or scope.get("conditions") != 80
+            or not 0 < scope["budget_usd"] <= 2 or scope["minimum_credit_usd"] < 1.10):
+        raise ValueError("Escopo autorizado do piloto ausente ou divergente")
     report = validate_pilot(campaign, frozen, chunks, gold) | {"freeze_sha256": digest_file(freeze_path)}
     if args.output:
         atomic_json(args.output, report)

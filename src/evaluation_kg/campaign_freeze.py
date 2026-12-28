@@ -14,6 +14,7 @@ from evaluation_kg.benchmark_artifacts import atomic_json, digest_file
 
 METHODS = ("chain-kg", "hybrid", "dense", "sparse")
 LIMITS = (5, 10, 15, 20, 25)
+PILOT_SERVICES = frozenset({"ind-lins-escola-mem-S18-U01", "indep-parnaiba-joaz-rabelo-quant-hidro-af-16"})
 REGISTER_NAME = "REGISTRO-AVALIACAO-INDEPENDENTE.json"
 DEFINITIVE_SOURCE = "41815437a0c5aca5e027fc0b1f939a0f16c6907b"
 

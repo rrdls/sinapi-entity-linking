@@ -19,7 +19,7 @@ import extrair
 from agregar import available, hit, outcome_summary, pair_stats, transitions
 from etapas import ROUTES, classify_stage, inspect_routes
 from evaluation_kg.benchmark_artifacts import atomic_json, current_result, digest_file, plan_inputs
-from evaluation_kg.campaign_consumption import attributed_usage, consumption, usage_detail
+from evaluation_kg.campaign_consumption import attributed_usage, consumption, methodological_tokens, usage_detail
 from evaluation_kg.campaign_freeze import INPUTS, LIMITS, METHODS, indexed, read_fixture, read_json
 from evaluation_kg.campaign_integrity import content_links, receipt_inventory, reference_path
 from evaluation_kg.evaluator import evaluate_single
@@ -110,10 +110,11 @@ def individual(record, condition, item, acceptable, measurements=None):
                          if call["has_usage"] else {}) for call in calls]
     if Counter(step for step, _ in measurements) != Counter(call["step"] for call in calls):
         raise ValueError("Atribuição das chamadas diverge dos recibos interpretados")
-    return usage_detail(measurements) | {
+    detail = usage_detail(measurements)
+    return detail | {
         "outcome": outcome, "inadmissible_codes": rejected, "selected": [selected] if selected else [], "candidates": candidate_codes,
-        "first_acceptable_rank": first, "calls": len(calls), "calls_with_usage": len(usable), "token_fields": totals,
-        "calls_by_step": [[step, fields["total_tokens"]] for step, fields in measurements if "total_tokens" in fields],
+        "first_acceptable_rank": first, "calls": len(calls), "calls_with_usage": detail["calls_with_any_tokens"], "token_fields": detail["methodological_token_sums"],
+        "calls_by_step": [[step, methodological_tokens(fields)["total_tokens"]] for step, fields in measurements if fields],
         "reason_empty": ("sem_candidatos" if not candidate_codes else "selecao_vazia") if outcome == "empty" else None,
     }
 
@@ -399,6 +400,7 @@ def reapure(campaign, fixture, output, export_ids=()):
             "inadmissible_codes": "códigos indicados pelo modelo e rejeitados pelo programa",
             "token_field_coverage": "chamadas com valor conhecido em cada campo",
             "reported_token_sums": "somas observadas por campo, sem imputação dos valores ausentes",
+            "methodological_token_sums": "somas com dados disponíveis, segundo a Seção 6.5.4",
             "reason_empty": ["sem_candidatos", "selecao_vazia", None],
             "first_acceptable_rank": "posição iniciada em 1 ou ausência (null)",
             "result_path": "caminho relativo à raiz da campanha", "trace_path": "respectivo rastro relativo",

@@ -15,7 +15,9 @@ def reported_tokens(usage):
     fields = {
         "input_tokens": usage.get("prompt_tokens"),
         "output_tokens": usage.get("completion_tokens"),
-        "reasoning_tokens": details.get("reasoning_tokens") if isinstance(details, dict) else None,
+        "reasoning_tokens": usage.get("reasoning_tokens", (
+            details.get("reasoning_tokens") if isinstance(details, dict) else None
+        )),
         "total_tokens": usage.get("total_tokens"),
     }
     values = {key: value for key, value in fields.items() if type(value) is int and value >= 0}
@@ -36,12 +38,24 @@ def attributed_usage(campaign, evidence):
     return calls
 
 
+def methodological_tokens(values):
+    if not values:
+        return None
+    tokens = {field: values.get(field, 0) for field in TOKEN_FIELDS}
+    if "total_tokens" not in values:
+        tokens["total_tokens"] = tokens["input_tokens"] + tokens["output_tokens"]
+    return tokens
+
+
 def usage_detail(measurements):
     counts = Counter(field for _, values in measurements for field in values)
     totals = {field: sum(values[field] for _, values in measurements if field in values)
               for field in counts}
     values = [fields for _, fields in measurements]
+    eligible = [methodological_tokens(fields) for fields in values if fields]
     return {
+        "methodological_token_sums": {field: sum(record[field] for record in eligible) for field in TOKEN_FIELDS}
+        if eligible else None,
         "calls_with_any_tokens": sum(bool(fields) for fields in values),
         "calls_with_partial_tokens": sum(0 < len(fields) < len(TOKEN_FIELDS) for fields in values),
         "calls_without_tokens": sum(not fields for fields in values),
@@ -53,8 +67,11 @@ def consumption(rows):
     queries = len(rows)
     calls = [row["calls"] for row in rows]
     calls_total = sum(calls)
+    eligible = [(row["calls"], row["methodological_token_sums"]) for row in rows
+                if row["methodological_token_sums"] is not None]
+    comparable_calls = [count for count, _ in eligible]
     result = {
-        "n_com_consumo": sum(row["calls_with_any_tokens"] > 0 for row in rows),
+        "n_com_consumo": len(eligible),
         "n_sem_chamada": calls.count(0),
         "n_sem_telemetria_com_chamada": sum(row["calls"] > 0 and row["calls_with_any_tokens"] == 0 for row in rows),
         "chamadas_atribuidas": calls_total,
@@ -62,21 +79,27 @@ def consumption(rows):
         "chamadas_com_uso_parcial": sum(row["calls_with_partial_tokens"] for row in rows),
         "chamadas_sem_uso": sum(row["calls_without_tokens"] for row in rows),
         "chamadas_total": calls_total,
-        "chamadas_media": calls_total / queries if queries else None,
-        "chamadas_dp_amostral": stdev(calls) if queries > 1 else None,
+        "chamadas_media": mean(comparable_calls) if comparable_calls else None,
+        "chamadas_dp_amostral": stdev(comparable_calls) if len(comparable_calls) > 1 else None,
+        "chamadas_media_por_servico_planejado": calls_total / queries if queries else None,
+        "chamadas_dp_amostral_por_servico_planejado": stdev(calls) if queries > 1 else None,
     }
     for field in TOKEN_FIELDS:
         observed = sum(row["token_field_coverage"].get(field, 0) for row in rows)
         complete = [row["reported_token_sums"].get(field, 0) for row in rows
                     if row["token_field_coverage"].get(field, 0) == row["calls"]]
+        reported = [tokens[field] for _, tokens in eligible]
         result.update({
             f"{field}_chamadas_informadas": observed,
             f"{field}_cobertura": observed / calls_total if calls_total else None,
             f"{field}_servicos_completos": len(complete),
             f"{field}_soma_observada": sum(row["reported_token_sums"].get(field, 0) for row in rows)
             if observed or not calls_total else None,
-            f"{field}_total": sum(complete) if len(complete) == queries else None,
-            f"{field}_media": mean(complete) if complete else None,
-            f"{field}_dp_amostral": stdev(complete) if len(complete) > 1 else None,
+            f"{field}_total": sum(reported) if reported else None,
+            f"{field}_media": mean(reported) if reported else None,
+            f"{field}_dp_amostral": stdev(reported) if len(reported) > 1 else None,
+            f"{field}_total_cobertura_integral": sum(complete) if queries and len(complete) == queries else None,
+            f"{field}_media_casos_completos": mean(complete) if complete else None,
+            f"{field}_dp_amostral_casos_completos": stdev(complete) if len(complete) > 1 else None,
         })
     return result

@@ -147,8 +147,9 @@ def test_native_result_http_journals_resume_portability_and_gold_isolation(tmp_p
         assert current_result(relocated, "case", plan) is None
         # A missing receipt preserves uncertainty and blocks another physical send.
         next(receipts.glob("*-receipt.json")).unlink()
-        interrupted = execute(gold)
-        assert interrupted["status"] == "error"
+        with pytest.raises(executor.UnsafeResume, match="desfecho incerto"):
+            execute(gold)
+        assert executor.reference.STOP.is_set()
         assert len(calls) == 1
     else:
         next(copied.glob("**/objects/*/*.gz")).unlink()

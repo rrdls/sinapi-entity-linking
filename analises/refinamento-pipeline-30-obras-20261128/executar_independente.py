@@ -18,8 +18,6 @@ from unittest.mock import patch
 from uuid import uuid4
 
 import httpx
-from copy import deepcopy
-from jsonschema import Draft202012Validator
 from qdrant_client.http.exceptions import ResponseHandlingException
 
 HERE = Path(__file__).resolve().parent
@@ -32,9 +30,10 @@ from evidence_persistence import on_persistence_failure, required_write, sync_fi
 from decision_audit import ACTIVE_CALL, mark_returned_http_attempt, record_http_attempt
 from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, CONTEXT as AUDIT_SCOPE, audit_run
 from evaluation_kg.benchmark_artifacts import atomic_bytes, code_fingerprint, current_result, digest_file, read_result
-from evaluation_kg.campaign_freeze import freeze_execution, frozen_manifest, read_fixture
+from evaluation_kg.campaign_freeze import PILOT_SERVICES, freeze_execution, frozen_manifest, read_fixture
 from evaluation_kg.campaign_integrity import receipt_inventory
-from evaluation_kg.campaign_resume import UnsafeResume, read_attempt, recover_response, recovery_scope
+from evaluation_kg.campaign_resume import UnsafeResume, reconcile_attempts, recover_response, recovery_scope
+from evaluation_kg.campaign_response import completion_status, completion_usage, recorded_cost
 from evaluation_kg.index_archive import archive_collection, scan_identity
 from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout as RequestsTimeout
 
@@ -53,6 +52,7 @@ NEW_CAMPAIGN = False
 CAMPAIGN_ID = None
 AUTHORIZED_USD = None
 MIN_FREE_BYTES = 0
+MIN_CREDIT_USD = RESERVE
 STOP_REASONS = (None, "saldo", "http_401", "http_403", "http_404", "armazenamento", "integridade")
 read = reference.read
 write = reference.atomic_json
@@ -194,67 +194,7 @@ def request_body(request, model):
 
 
 def reusable_response(payload, body):
-    choices = payload.get("choices") or []
-    if len(choices) != 1 or choices[0].get("finish_reason") != "stop":
-        return False
-    message = choices[0].get("message") or {}
-    if message.get("refusal"):
-        return False
-    try:
-        value = json.loads(message.get("content"))
-    except (ValueError, TypeError):
-        return False
-    schema = body["response_format"]["json_schema"]["schema"]
-    properties = schema.get("properties", {})
-    if isinstance(value, dict) and "diagnostico" in properties:
-        # Diagnostic quality does not invalidate a reusable functional response.
-        schema = {**schema, "properties": {key: spec for key, spec in properties.items() if key != "diagnostico"}}
-        if "required" in schema:
-            schema["required"] = [key for key in schema["required"] if key != "diagnostico"]
-        value = {key: item for key, item in value.items() if key != "diagnostico"}
-    # A seleção externa à lista é um desfecho funcional rejeitado pelo programa.
-    schema_name = body["response_format"]["json_schema"].get("name", schema.get("title"))
-    if schema_name in {"DisambiguationResultTop1", "BaselineRerankResultTop1"}:
-        schema = deepcopy(schema)
-        item = schema.get("properties", {}).get("candidates", {}).get("items", {})
-        if "$ref" in item:
-            item = schema.get("$defs", {}).get(item["$ref"].rsplit("/", 1)[-1], {})
-        code_spec = item.get("properties", {}).get("code", {})
-        for variant in code_spec.get("anyOf", [code_spec]):
-            variant.pop("enum", None)
-    return Draft202012Validator(schema).is_valid(value)
-
-
-def completion_status(status, payload):
-    """Classify unusable completions before the SDK tries to parse them."""
-    if status != 200:
-        return status, None
-    error = payload.get("error")
-    choices = payload.get("choices") or []
-    if not isinstance(choices, list) or not all(isinstance(item, dict) for item in choices):
-        return 502, "invalid_completion"
-    if not error:
-        for item in choices:
-            if item.get("finish_reason") == "error":
-                error = item.get("error") or {"message": "Erro na geração."}
-                break
-    if error:
-        code = error.get("code") if isinstance(error, dict) else None
-        return (code if isinstance(code, int) and 400 <= code < 600 else 502), "provider_error"
-    if any(item.get("finish_reason") == "length" for item in choices):
-        return 422, "generation_limit"
-    if len(choices) != 1:
-        return 502, "missing_completion"
-    message = choices[0].get("message") or {}
-    if not isinstance(message, dict):
-        return 502, "invalid_completion"
-    if message.get("refusal") or choices[0].get("finish_reason") == "content_filter":
-        return 422, "provider_refusal"
-    try:
-        value = json.loads(message.get("content"))
-    except (TypeError, ValueError):
-        return 502, "invalid_completion"
-    return (200, None) if isinstance(value, dict) else (502, "invalid_completion")
+    return completion_status(200, payload, body["response_format"]["json_schema"]) == (200, None)
 
 
 def stop(reason):
@@ -276,18 +216,15 @@ class Budget(reference.Budget):
         self.cap = cap
         self.spent = 0.
         self.inflight = 0.
-        for path in WORK.glob("*/http/*/*-reservation.json"):
-            receipt = path.with_name(path.name.replace("-reservation", "-receipt"))
-            reservation = read(path)
-            if CAMPAIGN_ID:
-                try:
-                    _, recorded = read_attempt(path, reservation)
-                except UnsafeResume:
-                    self.spent += reservation["bound"]
-                else:
-                    self.spent += recorded["charged_usd"]
-            else:
-                self.spent += read(receipt)["charged_usd"] if receipt.exists() else reservation["bound"]
+        if CAMPAIGN_ID:
+            for lane in sorted(WORK.glob("*/http/*")):
+                if lane.is_dir():
+                    self.spent += sum(record["charged_usd"] for _, record, _, _ in
+                                      reconcile_attempts(lane, CAMPAIGN_ID))
+        else:
+            for path in WORK.glob("*/http/*/*-reservation.json"):
+                receipt = path.with_name(path.name.replace("-reservation", "-receipt"))
+                self.spent += read(receipt)["charged_usd"] if receipt.exists() else read(path)["bound"]
 
     def reserve(self, bound):
         with LOCAL_ADMISSION, reference.LOCK:
@@ -346,6 +283,15 @@ class SharedBudget:
 class Transport(reference.Capture):
     """Persist reservations and receipts in the same layout used by previous campaigns."""
 
+    def __init__(self, folder, budget, reuse_identical=False):
+        if CAMPAIGN_ID:
+            try:
+                reconcile_attempts(folder, CAMPAIGN_ID)
+            except UnsafeResume:
+                stop("integridade")
+                raise
+        super().__init__(folder, budget, reuse_identical)
+
     def cache_usage(self, response):
         if CAMPAIGN_ID:
             try:
@@ -357,13 +303,20 @@ class Transport(reference.Capture):
         return super().cache_usage(response)
 
     def send_recorded(self, request, body, digest, invocation=None):
+        if MIN_CREDIT_USD > RESERVE and (body.get("tools") or body.get("plugins") or body.get("web_search_options")):
+            stop("integridade")
+            raise UnsafeResume("Requisição do piloto inclui serviços fora da reserva autorizada")
         if CAMPAIGN_ID and disk_usage(WORK).free < MIN_FREE_BYTES:
             stop("armazenamento")
             raise RuntimeError("Espaço livre inferior à margem autorizada")
         rates = self.model["provider"]["max_price"]
-        cache_write = .20 if self.model["model_key"] == "qwen3.8-flash" else 0
-        bound = ((len(request.content) + 4096) * (rates["prompt"] + cache_write)
-                 + body["max_tokens"] * rates["completion"]) / 1e6
+        model_key = self.model["model_key"]
+        cache_write = {"qwen3.8-flash": .20, "gemini-3.1-flash-lite": .042}.get(model_key, 0)
+        # Reserve the separate Gemini reasoning rate as well as completion,
+        # without assuming cached reads, discounts or a short generation.
+        reasoning_rate = rates["completion"] if model_key == "gemini-3.1-flash-lite" else 0
+        bound = math.nextafter(((len(request.content) + 4096) * (rates["prompt"] + cache_write)
+                                + body["max_tokens"] * (rates["completion"] + reasoning_rate)) / 1e6, math.inf)
         while not self.budget.reserve(bound):
             sleep(.25)
         self.tail += 1
@@ -383,7 +336,8 @@ class Transport(reference.Capture):
         campaign_fields = {"campaign_id": CAMPAIGN_ID, "invocation": invocation} if CAMPAIGN_ID else {}
         reservation.update(campaign_fields)
         if CAMPAIGN_ID:
-            campaign_fields["lifecycle"] = reservation["lifecycle"] = 2
+            campaign_fields["lifecycle"] = reservation["lifecycle"] = 3
+            reservation["conservative_cost"] = MIN_CREDIT_USD > RESERVE
         try:
             with required_write():
                 atomic_bytes(prefix.with_name(prefix.name + "-request.json"), request.content)
@@ -411,6 +365,7 @@ class Transport(reference.Capture):
                            **campaign_fields, **correlation))
                 raise
             raw_response = response.content
+            response_encoding = response.encoding
             use_exact_json = False
             try:
                 payload = response.json()
@@ -423,32 +378,26 @@ class Transport(reference.Capture):
                     use_exact_json = False
             if not isinstance(payload, dict):
                 payload = {"unexpected_payload": payload}
-            usage = payload.get("usage")
-            if not isinstance(usage, dict):
-                usage = {}
-            cost = usage.get("cost")
-            if type(cost) in (int, float) and math.isfinite(cost) and cost >= 0:
-                charged = cost
+            usage = completion_usage(payload)
             choices = payload.get("choices") or []
             finish = [item.get("finish_reason") for item in choices if isinstance(item, dict)] if isinstance(choices, list) else []
             original_http = response.status_code
-            status, failure = completion_status(original_http, payload)
+            status, failure = completion_status(
+                original_http, payload, body["response_format"]["json_schema"], functional=bool(CAMPAIGN_ID),
+            )
+            cost, cost_status, charged = recorded_cost(
+                status, failure, usage, bound, conservative=reservation.get("conservative_cost", False),
+            )
             if failure:
                 response = httpx.Response(
                     status, json={"error": {"message": failure}},
                     headers={"retry-after": response.headers.get("retry-after", "")}, request=request,
                 )
-            if status in (400, 401, 402, 403, 404, 422, 429) and not usage and failure not in (
-                "generation_limit", "provider_refusal",
-            ):
-                charged = 0
-            cost_status = ("reported" if type(cost) in (int, float) and math.isfinite(cost) and cost >= 0
-                           else "unknown" if charged else "not_charged")
             if CAMPAIGN_ID:
                 write(prefix.with_name(prefix.name + "-received.json"), {
                     "attempt_id": attempt_id, "state": "response_received", "http": original_http,
                     "received_body_sha256": sha256(raw_response).hexdigest(),
-                    "reported_cost_usd": cost if cost_status == "reported" else None,
+                    "reported_cost_usd": cost,
                     "cost_status": cost_status,
                 })
             response_path = prefix.with_name(prefix.name + "-response.json")
@@ -462,14 +411,17 @@ class Transport(reference.Capture):
             )
             write(receipt_path,
                   dict(hash=digest, stage=stage, charged_usd=charged, usage=usage, http=status,
-                       original_http=original_http, reported_cost_usd=cost if cost_status == "reported" else None,
+                       original_http=original_http, reported_cost_usd=cost,
                        reservation_usd=bound, cost_status=cost_status, physical_send_outcome="response_persisted",
                        wire_body_sha256=reservation["wire_body_sha256"], wire_body_bytes=reservation["wire_body_bytes"],
                        received_body_sha256=sha256(raw_response).hexdigest(), exact_response_json=use_exact_json,
+                       response_encoding=response_encoding,
                        finish=finish,
                        failure=failure,
                        provider=payload.get("provider"), response_model=payload.get("model"),
                        response_id=payload.get("id"), elapsed_seconds=monotonic() - started, **campaign_fields, **correlation))
+            if charged > bound and CAMPAIGN_ID:
+                stop("saldo")
             if correlation:
                 response.extensions["costlink_attempt_id"] = correlation["attempt_id"]
             if self.reuse_identical and status == 200 and reusable_response(payload, body):
@@ -478,7 +430,7 @@ class Transport(reference.Capture):
                 stop("saldo" if status == 402 else f"http_{status}")
             return response
         except (OSError, ValueError, TypeError, OverflowError) as error:
-            if CAMPAIGN_ID and not isinstance(error, httpx.TransportError):
+            if CAMPAIGN_ID and not isinstance(error, (httpx.TransportError, UnsafeResume)):
                 stop("armazenamento")
             raise
         finally:
@@ -534,7 +486,8 @@ class Transport(reference.Capture):
                 with required_write(), (self.folder / "reuses.jsonl").open("a", encoding="utf-8") as log:
                     log.write(json.dumps({"response": path.name, "attempt_id": receipt["attempt_id"],
                                           "source_call_id": receipt["call_id"], "call_id": active["call_id"],
-                                          "campaign_id": CAMPAIGN_ID, "reason": "retomada_da_mesma_chamada"}) + "\n")
+                                          "campaign_id": CAMPAIGN_ID, "invocation": invocation,
+                                          "reason": "retomada_da_mesma_chamada"}) + "\n")
                     sync_file(log)
                 replayed.extensions["costlink_attempt_id"] = receipt["attempt_id"]
                 mark_returned_http_attempt(replayed)
@@ -553,6 +506,12 @@ class Transport(reference.Capture):
                     evidence.emit("llm_retry_wait", attempt=attempt + 1, duration_seconds=monotonic() - started)
             if reference.STOP.is_set():
                 raise RuntimeError("Campanha interrompida")
+            if CAMPAIGN_ID and attempt > prior_attempts:
+                try:
+                    reconcile_attempts(self.folder, CAMPAIGN_ID)
+                except UnsafeResume:
+                    stop("integridade")
+                    raise
             try:
                 response = (self.send_recorded(wire, body, digest, invocation)
                             if CAMPAIGN_ID else self.send_recorded(wire, body, digest))
@@ -717,21 +676,23 @@ def record_launch(started_spend, credit, workers, parallel_models):
     launch = WORK / "lancamentos.json"
     launches = read(launch) if launch.exists() else []
     launches.append(dict(registro_sha256=digest_file(REGISTER), executor_sha256=digest_file(Path(__file__)),
-                         saldo_usd=credit, reserva_usd=RESERVE, registrado_antes_usd=started_spend,
+                         saldo_usd=credit, reserva_usd=MIN_CREDIT_USD, registrado_antes_usd=started_spend,
                          workers=workers, modelos_em_paralelo=parallel_models, fila_por_modelo=parallel_models))
     write(launch, launches)
-    print(f"Saldo OpenRouter US$ {credit:.6f}, reserva US$ {RESERVE:.2f}", flush=True)
+    print(f"Saldo OpenRouter US$ {credit:.6f}, reserva US$ {MIN_CREDIT_USD:.2f}", flush=True)
 
 
 def run_campaign(rows, graph, settings, plans_by_model, workers):
     budget = Budget()
     started_spend = budget.spent
     credit = try_with_local_retry(available_credit)
+    if not math.isfinite(credit):
+        raise ValueError("Crédito disponível não pôde ser confirmado")
     record_launch(started_spend, credit, workers, False)
-    if credit <= RESERVE:
+    if credit <= MIN_CREDIT_USD:
         stop("saldo")
         return
-    authorized_cap = started_spend + credit - RESERVE
+    authorized_cap = started_spend + credit - MIN_CREDIT_USD
     if AUTHORIZED_USD is not None:
         authorized_cap = min(authorized_cap, AUTHORIZED_USD)
     starts = range(0, len(rows), 16)
@@ -746,7 +707,7 @@ def run_campaign(rows, graph, settings, plans_by_model, workers):
             if observe(batch, plans_by_model[slug][2])["success"] == len(batch) * 20:
                 continue
             recent_credit = try_with_local_retry(available_credit)
-            budget.cap = max(budget.spent, min(authorized_cap, budget.spent + recent_credit - RESERVE))
+            budget.cap = max(budget.spent, min(authorized_cap, budget.spent + recent_credit - MIN_CREDIT_USD))
             if budget.cap <= budget.spent:
                 stop("saldo")
                 return
@@ -760,10 +721,12 @@ def run_campaign(rows, graph, settings, plans_by_model, workers):
 
 def parallel_worker_start(work, budget, settings, plans, new_campaign, endpoint, collection,
                           campaign_id, min_free_bytes):
-    global WORK, PARALLEL_BUDGET, PARALLEL_SETTINGS, PARALLEL_PLANS, NEW_CAMPAIGN, CAMPAIGN_ID, MIN_FREE_BYTES
+    global WORK, PARALLEL_BUDGET, PARALLEL_SETTINGS, PARALLEL_PLANS, NEW_CAMPAIGN, CAMPAIGN_ID, MIN_FREE_BYTES, MIN_CREDIT_USD
     CAMPAIGN_ID = campaign_id
     MIN_FREE_BYTES = min_free_bytes
     WORK = work
+    scope = read_result(WORK / "escopo-atual.json")
+    MIN_CREDIT_USD = scope["minimum_credit_usd"] if scope else RESERVE
     PARALLEL_BUDGET = budget
     PARALLEL_SETTINGS = settings
     PARALLEL_PLANS = plans
@@ -792,8 +755,10 @@ def parallel_model(slug, pending, workers):
 def run_parallel(rows, settings, plans_by_model, workers):
     started_spend = Budget().spent
     credit = try_with_local_retry(available_credit)
+    if not math.isfinite(credit):
+        raise ValueError("Crédito disponível não pôde ser confirmado")
     record_launch(started_spend, credit, workers, True)
-    if credit <= RESERVE:
+    if credit <= MIN_CREDIT_USD:
         stop("saldo")
         return
 
@@ -812,7 +777,7 @@ def run_parallel(rows, settings, plans_by_model, workers):
         return
 
     context = multiprocessing.get_context("spawn")
-    cap = started_spend + credit - RESERVE
+    cap = started_spend + credit - MIN_CREDIT_USD
     if AUTHORIZED_USD is not None:
         cap = min(cap, AUTHORIZED_USD)
     budget = SharedBudget(context, started_spend, cap)
@@ -829,11 +794,12 @@ def run_parallel(rows, settings, plans_by_model, workers):
                 for future in done:
                     future.result()
                 if running and not budget.event.is_set():
+                    observed_spend = budget.spent
                     recent_credit = try_with_local_retry(available_credit)
-                    if recent_credit <= RESERVE:
+                    if not math.isfinite(recent_credit) or recent_credit <= MIN_CREDIT_USD:
                         budget.record_stop("saldo")
                     else:
-                        budget.tighten(budget.spent + recent_credit - RESERVE)
+                        budget.tighten(observed_spend + recent_credit - MIN_CREDIT_USD)
         except BaseException:
             budget.event.set()
             raise
@@ -874,15 +840,50 @@ def finalize(rows, settings, plans_by_model):
         except (ValueError, OSError, KeyError) as error:
             integrity_error = str(error)
             complete = False
-    state = dict(completa=complete, parada=STOP_REASON, resultados=results, custo_contabilizado_usd=Budget().spent)
+    try:
+        spent = Budget().spent
+    except UnsafeResume as error:
+        spent = None
+        complete = False
+        integrity_error = str(error)
+    state = dict(completa=complete, parada=STOP_REASON, resultados=results, custo_contabilizado_usd=spent)
     if CAMPAIGN_ID:
         state.update(campaign_id=CAMPAIGN_ID, erro_integridade=integrity_error)
     write(WORK / "estado.json", state)
     print(json.dumps(state, ensure_ascii=False), flush=True)
 
 
+def bind_scope(args, frozen, rows):
+    """Persist a launch scope once, within the exclusive campaign lock."""
+    identifiers = {row["chunk"]["chunk_id"] for row in rows}
+    selected = {entry["service_id"] for entry in frozen["controlled_batch_proposal"]} if args.controlled_batch else identifiers
+    if args.controlled_batch and (selected != PILOT_SERVICES or not selected <= identifiers):
+        raise ValueError("Serviços do piloto divergem do delineamento autorizado")
+    if not args.controlled_batch and not args.full_campaign:
+        raise ValueError("Escolha explicitamente o escopo da execução")
+    selected_rows = [row for row in rows if row["chunk"]["chunk_id"] in selected]
+    path = WORK / "escopo-atual.json"
+    stamp = {
+        "campaign_id": frozen["campaign_id"],
+        "frozen_sha256": digest_file(WORK / "configuracao-nova.json"),
+        "controlled_batch": args.controlled_batch, "service_ids": sorted(selected),
+        "conditions": 80, "planned_results": len(selected_rows) * 80,
+        "budget_usd": AUTHORIZED_USD, "minimum_free_bytes": MIN_FREE_BYTES,
+        "minimum_credit_usd": MIN_CREDIT_USD, "parallel_models": args.parallel_models,
+        "workers_per_model": args.workers,
+    }
+    if path.exists():
+        if read_result(path) != stamp:
+            raise ValueError("Escopo autorizado ou limites operacionais divergentes")
+    else:
+        if any(WORK.glob("*/http/*")) or any(WORK.glob("*/lotes/*")):
+            raise ValueError("Escopo autorizado ausente em diretório com execução anterior")
+        write(path, stamp)
+    return selected_rows
+
+
 def main():
-    global WORK, NEW_CAMPAIGN, CAMPAIGN_ID, AUTHORIZED_USD, MIN_FREE_BYTES
+    global WORK, NEW_CAMPAIGN, CAMPAIGN_ID, AUTHORIZED_USD, MIN_FREE_BYTES, MIN_CREDIT_USD
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--workers", type=int, default=10, help="Trabalhadores por modelo")
@@ -895,7 +896,9 @@ def main():
     parser.add_argument("--definitive-fixture", type=Path)
     parser.add_argument("--budget-usd", type=float)
     parser.add_argument("--min-free-gib", type=float)
-    parser.add_argument("--controlled-batch", action="store_true")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--controlled-batch", action="store_true")
+    scope.add_argument("--full-campaign", action="store_true")
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers deve ser positivo")
@@ -904,20 +907,32 @@ def main():
     if NEW_CAMPAIGN:
         if not args.work_dir or not args.definitive_fixture:
             parser.error("--new-campaign requer --work-dir e --definitive-fixture")
-        if not args.preflight:
+        if args.controlled_batch:
+            if not args.parallel_models:
+                parser.error("O piloto requer o controle compartilhado de --parallel-models")
+            MIN_CREDIT_USD = 1.10
+        if not args.preflight or args.controlled_batch or args.full_campaign:
             for name, value in (("--budget-usd", args.budget_usd), ("--min-free-gib", args.min_free_gib)):
                 if value is None or not math.isfinite(value) or value <= 0:
                     parser.error(f"Execução requer {name} positivo e aprovado.")
+            if args.controlled_batch and args.budget_usd > 2:
+                parser.error("O teto acumulado autorizado para o piloto é de US$ 2,00")
             AUTHORIZED_USD = args.budget_usd
             MIN_FREE_BYTES = int(args.min_free_gib * 1024**3)
     elif any((args.graphdb_endpoint, args.collection, args.kg_path, args.definitive_fixture,
-              args.budget_usd is not None, args.min_free_gib is not None, args.controlled_batch)):
+              args.budget_usd is not None, args.min_free_gib is not None, args.controlled_batch, args.full_campaign)):
         parser.error("A seleção de artefatos ou limites requer --new-campaign")
     WORK = (args.work_dir or (WORK / "revisada" if revised else WORK)).resolve()
     WORK.mkdir(parents=True, exist_ok=True)
     with (WORK / "campaign.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         frozen = None
+        scope_path = WORK / "escopo-atual.json"
+        if scope_path.exists() and (not NEW_CAMPAIGN or not (args.controlled_batch or args.full_campaign)
+                                     or bool((read_result(scope_path) or {}).get("controlled_batch")) != args.controlled_batch):
+            raise ValueError("Escopo existente exige retomada explícita com o mesmo modo")
+        if NEW_CAMPAIGN and not args.preflight and not (args.controlled_batch or args.full_campaign):
+            raise ValueError("Escolha explicitamente o escopo da execução")
         if NEW_CAMPAIGN:
             receipt, rows, graph, frozen = try_with_local_retry(lambda: freeze_new_campaign(
                 args.definitive_fixture.resolve(), args.kg_path, args.graphdb_endpoint, args.collection,
@@ -927,6 +942,7 @@ def main():
         else:
             receipt, rows, graph = try_with_local_retry(load_registered)
         validate_service_inputs(rows, frozen["inputs"]["avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json"] if frozen else None)
+        selected_rows = bind_scope(args, frozen, rows) if frozen and (args.controlled_batch or args.full_campaign) else rows
         settings = receipt["configuracao"]
         assert settings["desambiguacao"] == {"modo": "llm", "max_codigos": 1}
         assert all(value is None for value in settings["tetos_intermediarios"].values())
@@ -939,19 +955,11 @@ def main():
             transfer = read(WORK / "reaproveitamento.json")
             assert transfer["registro_atual_sha256"] == digest_file(REGISTER)
             assert transfer["resultados_reaproveitados"] == 220
-        selected_rows = rows
         if NEW_CAMPAIGN:
             if disk_usage(WORK).free < MIN_FREE_BYTES:
                 raise RuntimeError("Espaço livre inferior à margem aprovada")
-            if args.controlled_batch:
-                selected_ids = {entry["service_id"] for entry in frozen["controlled_batch_proposal"]}
-                selected_rows = [row for row in rows if row["chunk"]["chunk_id"] in selected_ids]
-                plans = {slug: (selected_rows, prefix_graph, plan)
-                         for slug, (_, prefix_graph, plan) in plans.items()}
-            write(WORK / "escopo-atual.json", {"campaign_id": CAMPAIGN_ID, "budget_usd": AUTHORIZED_USD,
-                                             "minimum_free_bytes": MIN_FREE_BYTES,
-                                             "controlled_batch": args.controlled_batch,
-                                             "planned_results": len(selected_rows) * 80})
+            plans = {slug: (selected_rows, prefix_graph, plan)
+                     for slug, (_, prefix_graph, plan) in plans.items()}
         try:
             if args.parallel_models:
                 run_parallel(selected_rows, settings, plans, args.workers)

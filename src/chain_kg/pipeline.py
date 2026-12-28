@@ -29,6 +29,7 @@ from decision_audit import (
     capture_parsed,
     diagnostic_prompt,
     structured_with_diagnostics,
+    attribute_diagnostic_issues,
     result_audit,
     skipped,
 )
@@ -2221,19 +2222,9 @@ def _validated_attributes(result: AttributeResolutionResult | None,
         "indicated": [attribute.model_dump(exclude_unset=True) for attribute in result.attributes],
         "accepted": unique,
     }
-    evidence = audit.record.get("diagnostic")
-    if isinstance(evidence, dict) and isinstance(evidence.get("indicacoes"), list):
-        references = {
-            (item.get("atributo"), item.get("valor")) for item in evidence["indicacoes"]
-            if isinstance(item, dict) and isinstance(item.get("atributo"), str)
-            and isinstance(item.get("valor"), (str, type(None)))
-        }
-        attributes = {(item.name, item.value) for item in result.attributes}
-        for pair in sorted(attributes ^ references, key=str):
-            audit.record.setdefault("diagnostic_issues", []).append({
-                "reason": "indicacao_sem_evidencia_diagnostica" if pair in attributes else "evidencia_sem_indicacao",
-                "reference": pair,
-            })
+    audit.record.setdefault("diagnostic_issues", []).extend(attribute_diagnostic_issues(
+        audit.record.get("diagnostic"), {(item.name, item.value) for item in result.attributes},
+    ))
     return audit.finish(AttributeResolutionResult(attributes=accepted, rationale=result.rationale))
 
 

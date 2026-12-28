@@ -29,6 +29,9 @@ def measure(folder: Path) -> dict:
             receipts["send_uncertain"] += 1
         regular = payload.get("http") == 200 and payload.get("finish") == ["stop"] and not payload.get("failure")
         receipts["regular" if regular else "failed_or_unfinished"] += 1
+        if (payload.get("original_http", payload.get("http")) == 200 and payload.get("finish") == ["stop"]
+                and payload.get("failure") in (None, "invalid_functional_schema")):
+            receipts["regular_json_responses"] += 1
         usage = payload.get("usage") or {}
         details = usage.get("completion_tokens_details") or {}
         input_details = usage.get("prompt_tokens_details") or {}

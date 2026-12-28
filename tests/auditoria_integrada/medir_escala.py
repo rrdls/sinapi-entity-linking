@@ -57,11 +57,12 @@ def aggregate_scale(folder):
         summaries = list(csv.DictReader(stream))
     for cell in summaries:
         assert int(cell["chamadas_atribuidas"]) == 647
-        assert float(cell["chamadas_media"]) == 647/862
+        assert float(cell["chamadas_media_por_servico_planejado"]) == 647/862
         assert int(cell["n_sem_chamada"]) == 215
         assert int(cell["chamadas_com_uso_parcial"]) == 215
         assert int(cell["total_tokens_chamadas_informadas"]) == 432
-        assert cell["total_tokens_total"] == "" and int(cell["total_tokens_soma_observada"]) == 15_120
+        assert int(cell["total_tokens_total"]) == 21_570 and int(cell["total_tokens_soma_observada"]) == 15_120
+        assert cell["total_tokens_total_cobertura_integral"] == ""
     return counts | {
         "fixture_and_import_seconds": initialized - started,
         "aggregation_seconds": perf_counter() - initialized,

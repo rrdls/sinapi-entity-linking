@@ -8,7 +8,9 @@ from hashlib import sha256
 from pathlib import Path
 
 from config.models import MODELS
-from decision_audit import KG_STAGES, identity
+from decision_audit import KG_STAGES, attribute_diagnostic_issues, capture_parsed, diagnostic_references, identity
+from evaluation_kg.campaign_consumption import reported_tokens
+from evaluation_kg.campaign_response import completion_status, completion_usage, recorded_cost, response_model
 from disambiguation_prompt_common import format_disambiguation_candidates
 from evaluation_kg.benchmark_artifacts import digest_file, read_result
 from evaluation_kg.service_decisions import _decision, inadmissible_codes
@@ -175,13 +177,26 @@ def verify_attempt(path, attempt, call_id, campaign_id):
             raise ValueError(f"Vínculo HTTP divergente: {key}")
     if receipt.get("http") != attempt["status"] or receipt.get("response_id") != attempt.get("response_id"):
         raise ValueError("Rastro e recibo HTTP divergentes")
-    if receipt.get("stage") != reservation.get("stage") or receipt.get("invocation") != reservation.get("invocation"):
+    if (receipt.get("stage") != reservation.get("stage") or receipt.get("invocation") != reservation.get("invocation")
+            or receipt.get("hash") != reservation.get("hash")
+            or receipt.get("lifecycle") != reservation.get("lifecycle")):
         raise ValueError("Etapa HTTP divergente da reserva")
+    request = path.with_name(prefix + "-request.json")
+    if (request.stat().st_size != reservation["wire_body_bytes"]
+            or read_wire(request, file_stamp(request)) != reservation["wire_body_sha256"]):
+        raise ValueError("Corpo da requisição divergente")
+    wire = read_result(request)
+    schema = wire["response_format"]["json_schema"]
+    if (schema["name"] != reservation["stage"] or (reservation.get("invocation") or [None])[0] != schema["name"]
+            or sha256(json.dumps(wire, sort_keys=True, ensure_ascii=False).encode()).hexdigest() != reservation["hash"]):
+        raise ValueError("Esquema da requisição diverge da etapa registrada")
     if receipt.get("physical_send_outcome") == "not_started":
-        if receipt["http"] is not None or receipt["charged_usd"] != 0:
-            raise ValueError("Reserva sem envio apresenta resposta ou cobrança")
-        return reservation, None, None
-    if reservation.get("lifecycle") == 2:
+        if (receipt["http"] is not None or receipt["charged_usd"] != 0
+                or any(path.with_name(prefix + suffix).exists() for suffix in
+                       ("-send.json", "-received.json", "-response.json", "-response.bin"))):
+            raise ValueError("Reserva sem envio apresenta evidência de envio ou cobrança")
+        return reservation, wire, None
+    if reservation.get("lifecycle") in (2, 3):
         send = read_result(path.with_name(prefix + "-send.json"))
         received = read_result(path.with_name(prefix + "-received.json"))
         if send != {"attempt_id": attempt["attempt_id"], "state": "send_started"}:
@@ -193,24 +208,46 @@ def verify_attempt(path, attempt, call_id, campaign_id):
                 or received["reported_cost_usd"] != receipt["reported_cost_usd"]
                 or received["cost_status"] != receipt["cost_status"]):
             raise ValueError("Marco de recebimento ausente ou divergente")
-    request = path.with_name(prefix + "-request.json")
-    if read_wire(request, file_stamp(request)) != reservation["wire_body_sha256"]:
-        raise ValueError("Corpo da requisição divergente")
-    wire = read_result(request)
-    if wire["response_format"]["json_schema"]["name"] != reservation["stage"]:
-        raise ValueError("Esquema da requisição diverge da etapa registrada")
     payload = None
     if receipt.get("http") is not None:
         body = path.with_name(prefix + ("-response.json" if receipt["exact_response_json"] else "-response.bin"))
         if read_wire(body, file_stamp(body)) != receipt["received_body_sha256"]:
             raise ValueError("Corpo da resposta divergente")
         payload = read_result(path.with_name(prefix + "-response.json"))
+        if not receipt["exact_response_json"]:
+            raw = body.read_bytes()
+            try:
+                decoded = json.loads(raw)
+            except (UnicodeError, ValueError):
+                decoded = {"non_json": raw.decode(receipt.get("response_encoding") or "utf-8", errors="replace")}
+            else:
+                if not isinstance(decoded, dict):
+                    decoded = {"unexpected_payload": decoded}
+            if payload != decoded:
+                raise ValueError("Representação da resposta diverge do corpo bruto")
         if (payload is None or receipt.get("response_id") != payload.get("id")
                 or receipt.get("response_model") != payload.get("model")
                 or receipt.get("provider") != payload.get("provider")):
             raise ValueError("Resposta original diverge dos identificadores do recibo")
-    elif not receipt.get("transport_error"):
-        raise ValueError("Tentativa sem resposta e sem erro de transporte")
+        usage = completion_usage(payload)
+        choices = payload.get("choices") or []
+        finish = [item.get("finish_reason") for item in choices if isinstance(item, dict)] if isinstance(choices, list) else []
+        if (json.dumps(usage, sort_keys=True) != json.dumps(receipt.get("usage"), sort_keys=True)
+                or finish != receipt.get("finish")):
+            raise ValueError("Telemetria ou encerramento do recibo diverge da resposta original")
+        status, failure = completion_status(receipt["original_http"], payload, schema,
+                                            functional=reservation.get("lifecycle") == 3)
+        cost, cost_status, charged = recorded_cost(status, failure, usage, reservation["bound"],
+                                                   conservative=reservation.get("conservative_cost", False))
+        if (status != receipt["http"] or failure != receipt.get("failure")
+                or cost != receipt.get("reported_cost_usd") or charged != receipt["charged_usd"]
+                or ("cost_status" in receipt and cost_status != receipt["cost_status"])):
+            raise ValueError("Cobrança ou estado técnico diverge da resposta original")
+    elif (receipt.get("physical_send_outcome") != "connection_failed"
+          or receipt.get("transport_error") not in ("ConnectError", "ConnectTimeout", "PoolTimeout")
+          or receipt["charged_usd"] != 0 or receipt["usage"] or receipt.get("finish")
+          or any(path.with_name(prefix + suffix).exists() for suffix in ("-received.json", "-response.json", "-response.bin"))):
+        raise ValueError("Tentativa sem resposta e sem falha de conexão comprovada")
     return reservation, wire, payload
 
 
@@ -246,11 +283,30 @@ def validate_wire_step(step, decision, link, reservation, wire, raw, interpreted
     if interpreted:
         if raw is None:
             raise ValueError("Resposta interpretada sem corpo")
-        decoded = json.loads(raw["choices"][0]["message"]["content"])
-        structured = decision["structured_response"]
-        key = SELECTION_KEYS[name] or "attributes"
-        if decoded.get(key, []) != structured.get(key, []):
-            raise ValueError("Seleção funcional divergente da resposta original")
+        parsed = response_model(SCHEMAS[name]).model_validate_json(raw["choices"][0]["message"]["content"])
+        expected = {}
+        attribute_stage = name == "attribute_resolution"
+        capture_parsed(expected, parsed, None, attributes=attribute_stage)
+        if (expected["structured_response"] != decision["structured_response"]
+                or expected["diagnostic"] != decision.get("diagnostic")
+                or expected["functional_parse"] != decision.get("functional_parse")):
+            raise ValueError("Seleção ou diagnóstico diverge da resposta original")
+        issues = expected["diagnostic_issues"]
+        if attribute_stage:
+            issues.extend(attribute_diagnostic_issues(expected["diagnostic"], {(a.name, a.value) for a in parsed.attributes}))
+        elif decision.get("selection"):
+            selection = decision["selection"]
+            judged, reference_issues = diagnostic_references(expected["diagnostic"], set(map(tuple, selection["offered"])))
+            issues.extend(reference_issues)
+            if selection["without_individual_assessment"] != [row for row in selection["offered"] if tuple(row) not in judged]:
+                raise ValueError("Cobertura diagnóstica diverge da resposta original")
+        known_tokens = reported_tokens(completion_usage(raw))
+        for call in step.get("token_usage_calls", []):
+            if call.get("has_usage") and any(call.get(field) != value for field, value in known_tokens.items()):
+                raise ValueError("Uso atribuído no rastro diverge dos tokens informados na resposta")
+        status = "incomplete_or_inconsistent" if issues else "complete" if expected["diagnostic"] is not None else "unavailable"
+        if json.loads(json.dumps(issues)) != decision.get("diagnostic_issues") or status != decision.get("diagnostic_status"):
+            raise ValueError("Validade diagnóstica diverge da resposta original")
 
 
 def validate_selection(step, decision):
@@ -413,13 +469,32 @@ def validate_final(result, condition, final, decisions, rendering, retrieved):
         raise ValueError("Decisão validada diverge da decisão persistida")
     rejected = inadmissible_codes(item)
     if rejected or _decision(result)[0] == "invalid_output":
-        if not rejected or selection["indicated"] != [[code] for code in rejected] or validated:
+        originals = [code for code, in selection["indicated"]]
+        if not rejected or [code.strip() for code in originals] != rejected or validated:
             raise ValueError("Indicação inadmissível sem rejeição coerente")
         rejected_checks = [operation["original"].get("code")
                            for check in decision["program_checks"] for operation in check["operations"]
-                           if operation["status"] == "rejected" and isinstance(operation["original"], dict)]
-        if not set(rejected) <= set(rejected_checks):
+                           if operation["status"] == "rejected" and operation["reason"] == "codigo_nao_oferecido"
+                           and operation.get("result") is None and isinstance(operation["original"], dict)]
+        if rejected_checks != originals:
             raise ValueError("Indicação inadmissível sem rejeição programática registrada")
+
+
+@lru_cache(maxsize=4096)
+def reuse_records(path, stamp):
+    with path.open(encoding="utf-8") as stream:
+        return {entry["call_id"]: entry for entry in map(json.loads, stream)}
+
+
+def verify_reuse(path, attempt, decision, reservation):
+    log = path.parent / "reuses.jsonl"
+    reuse = reuse_records(log, file_stamp(log)).get(decision["call_id"])
+    if (not reuse or reuse["response"] != path.name or reuse["attempt_id"] != attempt["attempt_id"]
+            or reuse["source_call_id"] != attempt["source_call_id"]
+            or reuse["campaign_id"] != reservation["campaign_id"]
+            or (reservation.get("lifecycle") == 3 and reuse.get("invocation") != reservation["invocation"])):
+        raise ValueError("Reutilização sem evidência correspondente")
+
 
 
 def validate_evidence(result, result_path, condition):
@@ -509,6 +584,8 @@ def validate_evidence(result, result_path, condition):
                 raise ValueError("Tentativa HTTP de outra origem")
             original_call = attempt["source_call_id"] if attempt.get("reused") else decision["call_id"]
             reservation, wire, raw = verify_attempt(path, attempt, original_call, condition["campaign_id"])
+            if attempt.get("reused"):
+                verify_reuse(path, attempt, decision, reservation)
             validate_wire_step(step, decision, link, reservation, wire, raw,
                                attempt["attempt_id"] == decision.get("interpreted_http_attempt_id"),
                                MODELS[condition["model_key"]]["model"])
@@ -519,6 +596,9 @@ def validate_evidence(result, result_path, condition):
         if (returned and returned not in local_ids) or (interpreted and interpreted != returned):
             raise ValueError("Resposta interpretada diverge das tentativas da etapa")
     if result["status"] == "success":
+        usage = result.get("token_usage")
+        if usage is not None and usage["calls"] != [call for step in trace["steps"] for call in step.get("token_usage_calls", [])]:
+            raise ValueError("Chamadas atribuídas no resultado divergem do rastro")
         if len(finals) != 1 or finals[0] is None:
             raise ValueError("Etapa final sem registro de execução ou dispensa")
         if method == "chain-kg":
@@ -535,31 +615,20 @@ def validate_evidence(result, result_path, condition):
 
 def receipt_inventory(campaign, campaign_id, linked):
     """Separate physical failures with known outcomes from unresolved or foreign attempts."""
+    from evaluation_kg.campaign_resume import reconcile_attempts
+
     seen = set()
-    receipts = set()
-    for path in sorted(campaign.glob("*/http/*/*-reservation.json")):
-        reservation = read_result(path)
-        if not reservation:
-            raise ValueError(f"Reserva inválida: {path.relative_to(campaign)}")
-        receipt_path = path.with_name(path.name.replace("-reservation", "-receipt"))
-        receipts.add(receipt_path)
-        receipt = read_result(receipt_path)
-        if not receipt or receipt.get("physical_send_outcome") == "uncertain":
-            raise ValueError(f"Resultado físico indeterminado: {path.relative_to(campaign)}")
-        attempt = receipt["attempt_id"]
-        relative = receipt_path.relative_to(campaign).as_posix()
-        if (attempt in seen or receipt.get("campaign_id") != campaign_id or reservation.get("campaign_id") != campaign_id
-                or reservation.get("attempt_id") != attempt
-                or (attempt in linked and linked[attempt] != relative)):
-            raise ValueError("Tentativa física duplicada, de outra campanha ou divergente")
-        if receipt.get("http") == 200 and not receipt.get("failure") and attempt not in linked:
-            raise ValueError("Resposta concluída sem associação a um resultado da campanha")
-        verify_attempt(receipt_path, {"attempt_id": attempt, "status": receipt["http"],
-                                     "response_id": receipt.get("response_id")},
-                       receipt["call_id"], campaign_id)
-        seen.add(attempt)
-        yield relative, receipt, attempt in linked
-    if receipts != set(campaign.glob("*/http/*/*-receipt.json")):
-        raise ValueError("Recibo sem reserva associada")
+    for folder in sorted(campaign.glob("*/http/*")):
+        if not folder.is_dir():
+            continue
+        for receipt_path, receipt, _, _ in reconcile_attempts(folder, campaign_id, recover_not_started=False):
+            attempt = receipt["attempt_id"]
+            relative = receipt_path.relative_to(campaign).as_posix()
+            if attempt in seen or (attempt in linked and linked[attempt] != relative):
+                raise ValueError("Tentativa física duplicada ou divergente")
+            if receipt.get("http") == 200 and not receipt.get("failure") and attempt not in linked:
+                raise ValueError("Resposta concluída sem associação a um resultado da campanha")
+            seen.add(attempt)
+            yield relative, receipt, attempt in linked
     if set(linked) - seen:
         raise ValueError("Há tentativas associadas sem reserva e recibo")

@@ -142,18 +142,10 @@ def identity(value: Any, fields: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(str(value.get(field) or "") for field in fields)
 
 
-def summarize_selection(
-    audit: dict[str, Any], offered: Iterable[Any], indicated: Iterable[Any],
-    accepted: Iterable[Any], fields: tuple[str, ...],
-) -> None:
-    available = [identity(item, fields) for item in offered]
-    proposed = [identity(item, fields) for item in indicated]
-    kept = [identity(item, fields) for item in accepted]
-    indicated_options = set(proposed)
-    options = set(available)
+def diagnostic_references(declared, options):
     judged = set()
-    issues = audit.setdefault("diagnostic_issues", [])
-    declared = audit.get("diagnostic") or {}
+    issues = []
+    declared = declared or {}
     assessments = declared.get("avaliacoes") if isinstance(declared, dict) else None
     for assessment in assessments if isinstance(assessments, list) else []:
         if not isinstance(assessment, dict) or not isinstance(assessment.get("referencias"), list):
@@ -166,6 +158,32 @@ def summarize_selection(
                 issues.append({"reason": "referencia_diagnostica_nao_oferecida", "reference": reference})
             elif assessment.get("categoria") != "nao_individualizada":
                 judged.add(key)
+    return judged, issues
+
+
+def attribute_diagnostic_issues(evidence, attributes):
+    if not isinstance(evidence, dict) or not isinstance(evidence.get("indicacoes"), list):
+        return []
+    references = {
+        (item.get("atributo"), item.get("valor")) for item in evidence["indicacoes"]
+        if isinstance(item, dict) and isinstance(item.get("atributo"), str)
+        and isinstance(item.get("valor"), (str, type(None)))
+    }
+    return [{"reason": "indicacao_sem_evidencia_diagnostica" if pair in attributes else "evidencia_sem_indicacao",
+             "reference": pair} for pair in sorted(attributes ^ references, key=str)]
+
+
+def summarize_selection(
+    audit: dict[str, Any], offered: Iterable[Any], indicated: Iterable[Any],
+    accepted: Iterable[Any], fields: tuple[str, ...],
+) -> None:
+    available = [identity(item, fields) for item in offered]
+    proposed = [identity(item, fields) for item in indicated]
+    kept = [identity(item, fields) for item in accepted]
+    indicated_options = set(proposed)
+    options = set(available)
+    judged, issues = diagnostic_references(audit.get("diagnostic"), options)
+    audit.setdefault("diagnostic_issues", []).extend(issues)
     audit["selection"] = {
         "identity_fields": fields,
         "offered": available,

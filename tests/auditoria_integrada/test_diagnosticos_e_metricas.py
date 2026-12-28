@@ -114,10 +114,12 @@ def test_consumo_medio_inclui_zero_estrutural_e_falta_de_telemetria():
     measured = module.consumption(rows)
     assert measured["n_com_consumo"] == 1
     assert measured["chamadas_atribuidas"] == 2 and measured["chamadas_com_uso"] == 1
-    assert measured["chamadas_media"] == 2 / 3
+    assert measured["chamadas_media"] == 1
+    assert measured["chamadas_media_por_servico_planejado"] == 2 / 3
     assert measured["n_sem_chamada"] == measured["n_sem_telemetria_com_chamada"] == 1
-    assert measured["total_tokens_media"] == 35 / 2
-    assert measured["total_tokens_total"] is None
+    assert measured["total_tokens_media"] == 35
+    assert measured["total_tokens_total"] == 35
+    assert measured["total_tokens_total_cobertura_integral"] is None
     assert measured["total_tokens_soma_observada"] == 35
     assert measured["total_tokens_cobertura"] == 1 / 2
 
@@ -143,7 +145,8 @@ def test_telemetria_parcial_nao_imputa_zero_para_raciocinio():
     measured = module.consumption([row])
     assert measured["chamadas_com_uso_parcial"] == 1
     assert measured["total_tokens_total"] == 35
-    assert measured["reasoning_tokens_total"] is None and measured["reasoning_tokens_cobertura"] == 0
+    assert measured["reasoning_tokens_total"] == 0 and measured["reasoning_tokens_cobertura"] == 0
+    assert measured["reasoning_tokens_total_cobertura_integral"] is None
 
 
 def test_piloto_contabiliza_diagnostico_invalido_sem_desconsiderar_decisao(monkeypatch):

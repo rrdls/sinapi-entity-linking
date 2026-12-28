@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from threading import Event
 from types import SimpleNamespace
+from uuid import uuid4
 
 import httpx
 import pytest
@@ -60,7 +61,7 @@ def experiment(tmp_path, monkeypatch):
     budget = SimpleNamespace(reserve=lambda _: True, settle=lambda *a: settlements.append(a))
 
     def invoke(lane="primary", payload=None):
-        token = ACTIVE_CALL.set({"call_id": f"call-{lane}", "http_attempts": []})
+        token = ACTIVE_CALL.set({"call_id": uuid4().hex, "http_attempts": []})
         try:
             with transport(tmp_path / lane, budget) as tx:
                 request = httpx.Request("POST", "http://fixture.invalid/api/v1", json=payload or raw)

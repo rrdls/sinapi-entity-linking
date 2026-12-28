@@ -32,7 +32,7 @@ def simulate(work):
     def configured_response(transport, request):
         response = mocked(transport, request)
         body = json.loads(request.content)
-        if body["response_format"]["json_schema"]["name"] != "DisambiguationResultTop1":
+        if body["response_format"]["json_schema"]["name"] not in ("DisambiguationResultTop1", "BaselineRerankResultTop1"):
             return response
         k = executor.AUDIT_SCOPE.get()["k"]
         payload = response.json()
@@ -95,20 +95,18 @@ def test_costlink_inadmissibilidade_abstencao_e_diagnostico_no_executor(tmp_path
                                             digest_file(request_path),
                                             lambda stored: executor_module().reusable_response(stored, body), {503})
         assert count == 1 and recovered[2].json() == response
-        if k == 10:
-            # A normalização funcional foi bem-sucedida. Somente o gate diverge.
-            try:
-                validate_evidence(record, result_path, record["condition"])
-            except ValueError as error:
-                assert "Indicação inadmissível" in str(error)
-            else:
-                raise AssertionError("O contraexemplo de normalização não se reproduziu")
-        else:
-            assert validate_evidence(record, result_path, record["condition"])
+        assert validate_evidence(record, result_path, record["condition"])
     assert len(observed_attempts) == 5
     assert [rows[k]["outcome"] for k in rows] == ["invalid_output", "invalid_output", "correct", "correct", "empty"]
     assert rows[5]["inadmissible_codes"] == rows[10]["inadmissible_codes"] == ["987654"]
     assert outcome_summary(list(rows.values()))["hit_1"] == 2 / 5
+    for method in ("dense", "sparse", "hybrid"):
+        for k in (5, 10):
+            path, = work.glob(f"qwen/baseline/results/*-{method}-k{k}/{SERVICE}.json")
+            record = json.loads(path.read_bytes())
+            assert validate_evidence(record, path, record["condition"])
+            row = individual(record, record["condition"], record["pipeline_result"][0], {"123"})
+            assert row["outcome"] == "invalid_output" and row["inadmissible_codes"] == ["987654"]
     physical = (work / "envios-simulados/qwen.jsonl").read_text().splitlines()
     assert len(physical) == len({json.loads(line)["response_id"] for line in physical}) == 25
 
