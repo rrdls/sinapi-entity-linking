@@ -11,6 +11,7 @@ import time
 from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path
 from typing import Any, Optional, Protocol
+from uuid import uuid4
 
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.outputs import LLMResult
@@ -18,6 +19,18 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config.models import get_llm, list_models  # noqa: E402
+from decision_audit import (
+    ACTIVE_CALL,
+    KG_STAGES,
+    AuditableResult,
+    ValidationAudit,
+    audit_of,
+    capture_parsed,
+    diagnostic_prompt,
+    structured_with_diagnostics,
+    result_audit,
+    skipped,
+)
 from selection_schema import closed_selection_schema  # noqa: E402
 from chain_kg.graphdb_store import (  # noqa: E402
     DEFAULT_CHAIN_KG_QUERY_ENDPOINT, DEFAULT_GRAPHDB_QUERY_ENDPOINT,
@@ -309,6 +322,7 @@ class LocalTraceRecorder:
         error: str | None = None,
         elapsed_seconds: float,
         token_usage_calls: list[dict[str, Any]] | None = None,
+        decision_audit: dict[str, Any] | None = None,
     ) -> None:
         self.steps.append(
             {
@@ -320,8 +334,21 @@ class LocalTraceRecorder:
                 "error": error,
                 "elapsed_seconds": round(elapsed_seconds, 3),
                 "token_usage_calls": _jsonable(token_usage_calls or []),
+                **({"decision_audit": decision_audit} if decision_audit is not None else {}),
             }
         )
+
+    def not_executed(self, step: str, reason: str) -> None:
+        self.record_step(
+            step=step, prompt="", metadata={}, elapsed_seconds=0,
+            decision_audit=skipped(reason),
+        )
+
+    def mark_remaining(self, steps: tuple[str, ...], reason: str) -> None:
+        seen = {entry["step"] for entry in self.steps}
+        for step in steps:
+            if step not in seen:
+                self.not_executed(step, reason)
 
     def write(self, *, status: str, error: str | None = None) -> None:
         self._sha256 = None
@@ -363,16 +390,46 @@ def _invoke_structured(
     metadata: dict[str, Any] | None = None,
     token_usage_collector: TokenUsageCollector | None = None,
     trace_recorder: LocalTraceRecorder | None = None,
+    diagnostics_enabled: bool = True,
 ) -> Any:
     prompt = apply_service_focus(prompt)
+    fields = {
+        "classification_sinapi_class": ("codigo",),
+        "functional_group_classification": ("classe", "grupo_funcional_id"),
+        "classification_caderno": ("caderno",),
+        "caderno_classification_by_functional_group": ("caderno", "grupo_funcional_id"),
+        "component_resolution": ("componente",),
+        "component_resolution_by_caderno": ("caderno", "componente", "grupo_funcional_id"),
+        "global_disambiguation": ("code",),
+        "disambiguation": ("code",),
+        "llm_rerank": ("code",),
+    }.get(step)
+    attributes = step == "attribute_resolution"
+    instrumented = diagnostics_enabled and (fields is not None or attributes)
+    if instrumented:
+        prompt = diagnostic_prompt(prompt, fields or (), attributes=attributes)
+    audit = {"call_id": uuid4().hex, "stage": step, "http_attempts": []} if instrumented else None
     start_call_index = (
         len(token_usage_collector.calls) if token_usage_collector is not None else 0
     )
     start_time = time.time()
     print(f"    ↳ etapa {step}: iniciando", flush=True)
+    token = ACTIVE_CALL.set(audit)
     try:
         result = structured_llm.invoke(prompt, config=config)
+        if audit is not None:
+            if isinstance(result, dict) and "parsed" in result and "raw" in result:
+                raw, error, result = result["raw"], result.get("parsing_error"), result["parsed"]
+            else:
+                raw, error = None, None
+            capture_parsed(audit, result, raw, attributes=attributes)
+            audit["execution_status"] = "completed"
+            if error is not None:
+                raise error
     except Exception as exc:
+        if audit is not None:
+            audit["execution_status"] = "failed"
+            audit.setdefault("functional_parse", "unavailable")
         print(
             f"    ↳ etapa {step}: erro após {time.time() - start_time:.1f}s",
             flush=True,
@@ -390,8 +447,11 @@ def _invoke_structured(
                 error=str(exc),
                 elapsed_seconds=time.time() - start_time,
                 token_usage_calls=usage_calls,
+                decision_audit=audit,
             )
         raise
+    finally:
+        ACTIVE_CALL.reset(token)
 
     print(
         f"    ↳ etapa {step}: concluída em {time.time() - start_time:.1f}s",
@@ -407,9 +467,13 @@ def _invoke_structured(
             step=step,
             prompt=prompt,
             metadata=metadata or {},
-            output=result,
+            output=(
+                result.model_dump(exclude={"diagnostico"})
+                if isinstance(result, BaseModel) and hasattr(result, "diagnostico") else result
+            ),
             elapsed_seconds=time.time() - start_time,
             token_usage_calls=usage_calls,
+            decision_audit=audit,
         )
     return result
 
@@ -420,7 +484,7 @@ class DisambiguationCandidate(BaseModel):
     justification: str = Field(description="Justificativa curta da escolha")
 
 
-class DisambiguationResult(BaseModel):
+class DisambiguationResult(AuditableResult):
     candidates: list[DisambiguationCandidate] = Field(
         description="ServiçosSinapi mais compatíveis",
     )
@@ -429,7 +493,7 @@ class DisambiguationResult(BaseModel):
 def _disambiguation_result_model(disambiguation_top_k: int) -> type[BaseModel]:
     top_k = max(1, int(disambiguation_top_k))
 
-    class DynamicDisambiguationResult(BaseModel):
+    class DynamicDisambiguationResult(AuditableResult):
         candidates: list[DisambiguationCandidate] = Field(
             max_length=top_k,
             description=f"Até {top_k} Serviço(s) SINAPI mais compatível(is)",
@@ -445,8 +509,11 @@ def _coerce_disambiguation_result(
     disambiguation_top_k: int,
 ) -> DisambiguationResult:
     top_k = max(1, int(disambiguation_top_k))
-    candidates = list(getattr(result, "candidates", []) or [])[:top_k]
-    return DisambiguationResult(candidates=candidates)
+    raw = list(getattr(result, "candidates", []) or [])
+    candidates = raw[:top_k]
+    audit = ValidationAudit("_coerce_disambiguation_result", result)
+    audit.limit(raw, top_k - 1)
+    return audit.finish(DisambiguationResult(candidates=candidates))
 
 
 class Classification(BaseModel):
@@ -485,7 +552,7 @@ class CadernoClassification(BaseModel):
     rationale: Optional[str] = Field(default=None, description="Justificativa curta")
 
 
-class CadernoClassificationResult(BaseModel):
+class CadernoClassificationResult(AuditableResult):
     items: list[CadernoClassification] = Field(description="Itens classificados por caderno")
 
 
@@ -496,7 +563,7 @@ class SinapiClassCandidate(BaseModel):
     rationale: Optional[str] = Field(default=None, description="Justificativa curta")
 
 
-class SinapiClassClassificationResult(BaseModel):
+class SinapiClassClassificationResult(AuditableResult):
     classes: list[SinapiClassCandidate] = Field(
         description="Classes SINAPI necessárias para cobrir o texto"
     )
@@ -513,7 +580,7 @@ class FunctionalGroupCandidate(BaseModel):
     rationale: Optional[str] = Field(default=None, description="Justificativa curta")
 
 
-class FunctionalGroupClassificationResult(BaseModel):
+class FunctionalGroupClassificationResult(AuditableResult):
     groups: list[FunctionalGroupCandidate] = Field(
         default_factory=list,
         description="Grupos funcionais candidatos para cobrir o texto do chunk",
@@ -538,7 +605,7 @@ class ComponentResolutionCandidate(BaseModel):
     rationale: Optional[str] = Field(default=None, description="Justificativa curta")
 
 
-class ComponentResolutionResult(BaseModel):
+class ComponentResolutionResult(AuditableResult):
     component_candidates: list[ComponentResolutionCandidate] = Field(
         description="Componentes candidatos para o texto do chunk"
     )
@@ -565,13 +632,13 @@ class ClassComponentResolutionCandidate(BaseModel):
     rationale: Optional[str] = Field(default=None, description="Justificativa curta")
 
 
-class ClassComponentResolutionResult(BaseModel):
+class ClassComponentResolutionResult(AuditableResult):
     component_candidates: list[ClassComponentResolutionCandidate] = Field(
         description="Pares caderno/componente candidatos para o texto do chunk"
     )
 
 
-class AttributeResolutionResult(BaseModel):
+class AttributeResolutionResult(AuditableResult):
     attributes: list["ResolvedAttribute"] = Field(default_factory=list)
     rationale: Optional[str] = Field(default=None, description="Justificativa curta")
 
@@ -1123,9 +1190,13 @@ def _filter_sinapi_class_result(
 ) -> SinapiClassClassificationResult:
     merged: list[SinapiClassCandidate] = []
     seen: set[str] = set()
-    for candidate in (result.classes if result else []):
+    audit = ValidationAudit("_filter_sinapi_class_result", result)
+    raw = result.classes if result else []
+    for position, candidate in enumerate(raw):
         code = candidate.codigo.strip().upper()
         if code not in allowed_codes or code in seen:
+            audit.item(candidate, position, "deduplicated" if code in seen else "rejected",
+                       "classe_duplicada" if code in seen else "classe_nao_oferecida")
             continue
         seen.add(code)
         merged.append(
@@ -1136,7 +1207,12 @@ def _filter_sinapi_class_result(
                 rationale=candidate.rationale,
             )
         )
-    return SinapiClassClassificationResult(classes=merged)
+        audit.accept(candidate, position, merged[-1], len(merged) - 1)
+    return audit.finish(
+        SinapiClassClassificationResult(classes=merged),
+        offered=[{"codigo": code} for code in sorted(allowed_codes)],
+        indicated=raw, accepted=merged, fields=("codigo",),
+    )
 
 
 def _component_catalog_context(
@@ -1300,16 +1376,19 @@ def _merge_functional_group_results(
 
     selected: list[FunctionalGroupCandidate] = []
     seen: set[tuple[str, str]] = set()
-    for candidate in raw_candidates:
+    audit = ValidationAudit("_merge_functional_group_results", result)
+    for position, candidate in enumerate(raw_candidates):
         group_id = candidate.grupo_funcional_id.strip()
         classe = candidate.classe.strip().upper()
         group = allowed_by_signature.get((classe, group_id))
         if group is None and group_id not in duplicate_ids:
             group = allowed_by_id.get(group_id)
         if group is None:
+            audit.item(candidate, position, "rejected", "classe_e_grupo_sem_associacao_admissivel")
             continue
         signature = (str(group["classe"]).strip().upper(), group_id)
         if signature in seen:
+            audit.item(candidate, position, "deduplicated", "classe_e_grupo_ja_aceitos")
             continue
         seen.add(signature)
         selected.append(
@@ -1321,11 +1400,17 @@ def _merge_functional_group_results(
                 rationale=candidate.rationale,
             )
         )
+        audit.accept(candidate, position, selected[-1], len(selected) - 1)
         if top_k is not None and len(selected) >= top_k:
+            audit.limit(raw_candidates, position)
             break
 
     first = selected[0] if selected else None
-    return FunctionalGroupClassificationResult(groups=selected, group=first)
+    return audit.finish(
+        FunctionalGroupClassificationResult(groups=selected, group=first),
+        offered=allowed_groups, indicated=raw_candidates, accepted=selected,
+        fields=("classe", "grupo_funcional_id"),
+    )
 
 
 def _functional_group_result_as_list(
@@ -1573,16 +1658,20 @@ def _filter_caderno_result_by_entries(
 
     selected: list[CadernoClassification] = []
     seen: set[tuple[str, str]] = set()
-    for item in (result.items if result else []):
+    audit = ValidationAudit("_filter_caderno_result_by_entries", result)
+    raw = result.items if result else []
+    for position, item in enumerate(raw):
         caderno = item.caderno.strip()
         group_id = (item.grupo_funcional_id or "").strip()
         entry = allowed_by_signature.get((caderno, group_id))
         if entry is None and caderno not in duplicate_cadernos:
             entry = allowed_by_caderno.get(caderno)
         if entry is None:
+            audit.item(item, position, "rejected", "caderno_e_grupo_sem_associacao_admissivel")
             continue
         signature = (entry["caderno"], entry.get("grupo_funcional_id") or "")
         if signature in seen:
+            audit.item(item, position, "deduplicated", "caderno_e_grupo_ja_aceitos")
             continue
         seen.add(signature)
         selected.append(
@@ -1599,9 +1688,15 @@ def _filter_caderno_result_by_entries(
                 rationale=item.rationale,
             )
         )
+        audit.accept(item, position, selected[-1], len(selected) - 1)
         if top_k is not None and len(selected) >= top_k:
+            audit.limit(raw, position)
             break
-    return CadernoClassificationResult(items=selected)
+    return audit.finish(
+        CadernoClassificationResult(items=selected),
+        offered=allowed_entries, indicated=raw, accepted=selected,
+        fields=("caderno", "grupo_funcional_id"),
+    )
 
 
 def _format_class_component_entries(entries: list[dict[str, Any]]) -> str:
@@ -1720,7 +1815,7 @@ def classify_cadernos(
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(closed_selection_schema(
+    structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
         CadernoClassificationResult, CadernoClassification, caderno=available_cadernos,
     ))
     metadata = {"sinapi_class_codes": ",".join(sinapi_class_codes or [])}
@@ -1740,7 +1835,10 @@ def classify_cadernos(
         token_usage_collector=token_usage_collector,
         trace_recorder=trace_recorder,
     )
-    return result or CadernoClassificationResult(items=[])
+    functional = CadernoClassificationResult(items=result.items if result else [])
+    audit = ValidationAudit("classify_cadernos", result)
+    return audit.finish(functional, offered=[{"caderno": value} for value in available_cadernos],
+                        indicated=functional.items, accepted=functional.items, fields=("caderno",))
 
 
 def classify_sinapi_classes(
@@ -1773,7 +1871,7 @@ def classify_sinapi_classes(
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(closed_selection_schema(
+    structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
         SinapiClassClassificationResult, SinapiClassCandidate, codigo=class_context,
     ))
     metadata = {
@@ -1818,7 +1916,11 @@ def classify_functional_groups(
 ) -> FunctionalGroupClassificationResult:
     available_groups = _functional_groups_for_classes(kg_store, sinapi_class_codes)
     if not available_groups:
-        return FunctionalGroupClassificationResult(groups=[], group=None)
+        if trace_recorder is not None:
+            trace_recorder.not_executed("functional_group_classification", "sem_grupos_disponiveis")
+        result = FunctionalGroupClassificationResult(groups=[], group=None)
+        result._decision_audit = skipped("sem_grupos_disponiveis")
+        return result
 
     prompt = FUNCTIONAL_GROUP_CLASSIFICATION_PROMPT.format(
         context=_format_functional_group_context(available_groups),
@@ -1829,7 +1931,7 @@ def classify_functional_groups(
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(closed_selection_schema(
+    structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
         FunctionalGroupClassificationResult,
         FunctionalGroupCandidate,
         classe=(entry["classe"] for entry in available_groups),
@@ -1879,7 +1981,11 @@ def classify_cadernos_by_functional_group(
     caderno_top_k: int | None = DEFAULT_CADERNO_TOP_K,
 ) -> CadernoClassificationResult:
     if not caderno_entries:
-        return CadernoClassificationResult(items=[])
+        if trace_recorder is not None:
+            trace_recorder.not_executed("caderno_classification_by_functional_group", "sem_cadernos_disponiveis")
+        result = CadernoClassificationResult(items=[])
+        result._decision_audit = skipped("sem_cadernos_disponiveis")
+        return result
 
     prompt = CADERNO_CLASSIFICATION_PROMPT.format(
         context=_format_caderno_entries_with_scopes(kg_store, caderno_entries),
@@ -1890,7 +1996,7 @@ def classify_cadernos_by_functional_group(
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(closed_selection_schema(
+    structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
         CadernoClassificationResult,
         CadernoClassification,
         caderno=(entry["caderno"] for entry in caderno_entries),
@@ -1966,7 +2072,7 @@ def resolve_product_component(
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(closed_selection_schema(
+    structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
         ComponentResolutionResult, ComponentResolutionCandidate, componente=components,
     ))
     metadata = {"caderno": caderno, "product_text": product.product_text}
@@ -1986,7 +2092,11 @@ def resolve_product_component(
         token_usage_collector=token_usage_collector,
         trace_recorder=trace_recorder,
     )
-    return result or ComponentResolutionResult(component_candidates=[])
+    functional = ComponentResolutionResult(component_candidates=result.component_candidates if result else [])
+    audit = ValidationAudit("resolve_product_component", result)
+    return audit.finish(functional, offered=[{"componente": value} for value in components],
+                        indicated=functional.component_candidates, accepted=functional.component_candidates,
+                        fields=("componente",))
 
 
 def resolve_product_components_by_caderno(
@@ -2012,7 +2122,7 @@ def resolve_product_components_by_caderno(
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(closed_selection_schema(
+    structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
         ClassComponentResolutionResult,
         ClassComponentResolutionCandidate,
         caderno=(entry["caderno"] for entry in component_entries),
@@ -2048,18 +2158,61 @@ def _validated_attributes(result: AttributeResolutionResult | None,
     if result is None:
         return AttributeResolutionResult()
 
+    audit = ValidationAudit("_validated_attributes", result)
     proposed: dict[str, set[str]] = {}
-    for attribute in result.attributes:
+    origins: dict[tuple[str, str], tuple[int, ResolvedAttribute]] = {}
+    for position, attribute in enumerate(result.attributes):
         name, value = attribute.name, attribute.value
         if value is not None and any(row.get(name) == value for row in combinations):
             proposed.setdefault(name, set()).add(value)
+            if (name, value) in origins:
+                audit.item(attribute, position, "deduplicated", "par_atributo_valor_duplicado")
+            else:
+                origins[name, value] = position, attribute
+        elif value is None:
+            explicit_null = "value" in attribute.model_fields_set
+            audit.item(attribute, position, "null" if explicit_null else "omitted",
+                       "valor_nulo_explicito" if explicit_null else "campo_valor_omitido")
+        else:
+            audit.item(attribute, position, "rejected", "par_atributo_valor_inadmissivel")
     unique = {name: next(iter(values)) for name, values in proposed.items() if len(values) == 1}
     if not any(all(row.get(name) == value for name, value in unique.items()) for row in combinations):
         unique.clear()
-    return AttributeResolutionResult(
-        attributes=[ResolvedAttribute(name=name, value=value) for name, value in unique.items()],
-        rationale=result.rationale,
+    accepted = [ResolvedAttribute(name=name, value=value) for name, value in unique.items()]
+    result_positions = {attribute.name: i for i, attribute in enumerate(accepted)}
+    for (name, value), (position, original) in origins.items():
+        if name in unique:
+            result_position = result_positions[name]
+            audit.accept(original, position, accepted[result_position], result_position)
+        else:
+            reason = "valores_divergentes_para_o_atributo" if len(proposed[name]) > 1 else "combinacao_incompativel"
+            audit.item(original, position, "rejected", reason)
+    audit.operations.sort(key=lambda item: item["original_position"])
+    names = dict.fromkeys(name for row in combinations for name in row)
+    indicated_names = {attribute.name for attribute in result.attributes}
+    audit.record["functional_status"] = (
+        "accepted" if accepted else "no_attribute_admitted" if result.attributes else "empty_selection"
     )
+    audit.record["attributes"] = {
+        "omitted": [name for name in names if name not in indicated_names],
+        "offered": {name: list(dict.fromkeys(row[name] for row in combinations if name in row)) for name in names},
+        "indicated": [attribute.model_dump(exclude_unset=True) for attribute in result.attributes],
+        "accepted": unique,
+    }
+    evidence = audit.record.get("diagnostic")
+    if isinstance(evidence, dict) and isinstance(evidence.get("indicacoes"), list):
+        references = {
+            (item.get("atributo"), item.get("valor")) for item in evidence["indicacoes"]
+            if isinstance(item, dict) and isinstance(item.get("atributo"), str)
+            and isinstance(item.get("valor"), (str, type(None)))
+        }
+        attributes = {(item.name, item.value) for item in result.attributes}
+        for pair in sorted(attributes ^ references, key=str):
+            audit.record.setdefault("diagnostic_issues", []).append({
+                "reason": "indicacao_sem_evidencia_diagnostica" if pair in attributes else "evidencia_sem_indicacao",
+                "reference": pair,
+            })
+    return audit.finish(AttributeResolutionResult(attributes=accepted, rationale=result.rationale))
 
 
 def resolve_product_attributes(
@@ -2110,7 +2263,11 @@ def resolve_product_attributes(
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(AttributeResolutionResult)
+    # The frozen standalone attribute experiments use the unvalidated resolver.
+    structured_llm = (
+        structured_with_diagnostics(llm, AttributeResolutionResult, attributes=True)
+        if validate_catalog else llm.with_structured_output(AttributeResolutionResult)
+    )
     metadata = {
         "caderno": caderno,
         "componente": componente,
@@ -2133,6 +2290,7 @@ def resolve_product_attributes(
         metadata=metadata,
         token_usage_collector=token_usage_collector,
         trace_recorder=trace_recorder,
+        diagnostics_enabled=validate_catalog,
     )
     if not validate_catalog:
         return result or AttributeResolutionResult()
@@ -2284,7 +2442,7 @@ REGRAS
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(closed_selection_schema(
+    structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
         _disambiguation_result_model(disambiguation_top_k), DisambiguationCandidate,
         code=(candidate.codigo_sinapi for candidate in candidates),
     ))
@@ -2373,7 +2531,7 @@ Contexto específico do Chain KG:
         temperature=temperature,
         reasoning_effort=reasoning_effort,
     )
-    structured_llm = llm.with_structured_output(closed_selection_schema(
+    structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
         _disambiguation_result_model(disambiguation_top_k), DisambiguationCandidate,
         code=(candidate.codigo_sinapi for candidate in candidates),
     ))
@@ -2756,12 +2914,51 @@ def _candidate_attribute_conflicts(
     return conflicts
 
 
+def _candidate_ordering(
+    original: list[ServiceCandidate],
+    deduplicated: list[ServiceCandidate],
+    limited: list[ServiceCandidate],
+    *,
+    compatible: list[ServiceCandidate] | None = None,
+) -> dict[str, Any]:
+    """Record rank-changing retrieval checks by code and occurrence, without copying descriptions."""
+    def describe(candidates: list[ServiceCandidate]) -> list[dict[str, Any]]:
+        return [
+            {"code": candidate.codigo_sinapi, "score": candidate.score, "caderno": candidate.caderno,
+             "component": candidate.componente, "position": position}
+            for position, candidate in enumerate(candidates)
+        ]
+
+    winners = {id(candidate) for candidate in deduplicated}
+    duplicate_positions = []
+    for position, candidate in enumerate(original):
+        if id(candidate) not in winners:
+            duplicate_positions.append(position)
+        else:
+            winners.remove(id(candidate))
+    eligible = deduplicated if compatible is None else compatible
+    limited_ids = {id(candidate) for candidate in limited}
+    limited_out = [
+        snapshot for candidate, snapshot in zip(eligible, describe(eligible))
+        if id(candidate) not in limited_ids
+    ]
+    return {
+        "rule": "_dedupe_service_candidates_and_candidate_limit",
+        "retrieved": describe(original),
+        "deduplicated_and_sorted": describe(deduplicated),
+        "duplicates_removed_positions": duplicate_positions,
+        "limited_out": limited_out,
+        "accepted": describe(limited),
+    }
+
+
 def _retrieve_class_component_branches(
     *,
     kg_store: KGStoreProtocol,
     retrieval_inputs: list[dict[str, Any]],
     limit_candidates: int,
     product_text: str = "",
+    trace_recorder: LocalTraceRecorder | None = None,
 ) -> tuple[
     list[dict[str, Any]],
     list[ServiceCandidate],
@@ -2773,6 +2970,7 @@ def _retrieve_class_component_branches(
     candidate_branch_score_by_code: dict[str, int] = {}
     candidate_branch_order_by_code: dict[str, int] = {}
 
+    retrieval_checks = []
     target_inches = explicit_target_inches(product_text)
     for branch_order, item in enumerate(retrieval_inputs):
         component_item: ClassComponentResolutionCandidate = item["component_item"]
@@ -2807,7 +3005,9 @@ def _retrieve_class_component_branches(
             if corrected_diameter is not None:
                 attrs = {**attrs, "DIAMETRO": corrected_diameter}
                 candidates = search(attrs)
-        candidates = _dedupe_service_candidates(candidates)
+        retrieved = candidates
+        deduplicated = _dedupe_service_candidates(retrieved)
+        candidates = deduplicated
         excluded = []
         compatible = []
         for candidate in candidates:
@@ -2834,16 +3034,34 @@ def _retrieve_class_component_branches(
             "extracted_attributes": item["attributes"],
             "rationale": component_item.rationale,
             "attribute_rationale": item.get("attribute_rationale"),
+            "attribute_audit": {
+                **item.get("attribute_audit", {}),
+                "retrieval_attributes_before": item["attributes"],
+                "retrieval_attributes_after": attrs,
+            },
             "excluded_attribute_conflicts": excluded,
             "sparql_query": sparql_query,
             "sparql_queries": sparql_queries,
             "candidates": [candidate.model_dump() for candidate in candidates],
         }
+        if trace_recorder is not None:
+            retrieval_checks.append({
+                "branch": [component_item.caderno, component_item.componente, component_item.grupo_funcional_id],
+                "attribute_call_id": branch["attribute_audit"].get("call_id"),
+                "attribute_audit": branch["attribute_audit"],
+                "ordering": _candidate_ordering(retrieved, deduplicated, candidates, compatible=compatible),
+                "conflicts": excluded,
+            })
         if corrected_diameter is not None:
             branch["catalogue_diameter_correction"] = {
                 "extracted": diameter,
                 "used": corrected_diameter,
                 "target_inches": str(target_inches),
+            }
+            branch["attribute_audit"]["retrieval_correction"] = {
+                "rule": "catalogue_diameter", "name": "DIAMETRO",
+                "original": diameter, "result": corrected_diameter,
+                "reason": "equivalencia_dimensional_com_evidencia_no_servico_alvo",
             }
         component_branches.append(branch)
         for candidate in candidates:
@@ -2864,11 +3082,20 @@ def _retrieve_class_component_branches(
             if previous_order is None or branch_order < previous_order:
                 candidate_branch_order_by_code[candidate.codigo_sinapi] = branch_order
 
-    global_candidates = _dedupe_service_candidates(
+    merged = _dedupe_service_candidates(
         global_candidates,
         branch_order_by_code=candidate_branch_order_by_code,
-    )[:limit_candidates]
-    return component_branches, global_candidates, candidate_branch_by_code
+    )
+    limited = merged[:limit_candidates]
+    if trace_recorder is not None:
+        trace_recorder.record_step(
+            step="candidate_retrieval_checks", prompt="", metadata={"limit_candidates": limit_candidates},
+            elapsed_seconds=0, output={
+                "branches": retrieval_checks,
+                "consolidation": _candidate_ordering(global_candidates, merged, limited),
+            },
+        )
+    return component_branches, limited, candidate_branch_by_code
 
 
 def _disambiguate_class_component_candidates(
@@ -2887,9 +3114,13 @@ def _disambiguate_class_component_candidates(
     trace_recorder: LocalTraceRecorder | None,
 ) -> DisambiguationResult | None:
     if not global_candidates:
+        if trace_recorder is not None:
+            trace_recorder.not_executed("global_disambiguation", "sem_candidatos")
         return None
     disambiguation_top_k = max(1, int(disambiguation_top_k))
     if disambiguation_mode == "rank":
+        if trace_recorder is not None:
+            trace_recorder.not_executed("global_disambiguation", "selecao_por_posicao")
         return disambiguate_by_candidate_rank(
             global_candidates,
             limit=disambiguation_top_k,
@@ -2914,6 +3145,77 @@ def _disambiguate_class_component_candidates(
     )
 
 
+def _filter_component_result(
+    component_result: ClassComponentResolutionResult,
+    all_component_entries: list[dict[str, Any]],
+    component_top_k: int | None,
+) -> list[ClassComponentResolutionCandidate]:
+    valid_pairs = {
+        (
+            entry["caderno"],
+            entry["componente"],
+            entry.get("grupo_funcional_id") or "",
+        )
+        for entry in all_component_entries
+    }
+    group_by_triple: dict[tuple[str, str, str], dict[str, str]] = {}
+    group_ids_by_pair: dict[tuple[str, str], set[str]] = {}
+    for entry in all_component_entries:
+        group_id = entry.get("grupo_funcional_id") or ""
+        if not group_id:
+            continue
+        group_by_triple[
+            (entry["caderno"], entry["componente"], group_id)
+        ] = {
+            "grupo_funcional_id": group_id,
+            "grupo_funcional_label": entry.get("grupo_funcional_label") or "",
+        }
+        group_ids_by_pair.setdefault(
+            (entry["caderno"], entry["componente"]),
+            set(),
+        ).add(group_id)
+    selected_component_items: list[ClassComponentResolutionCandidate] = []
+    seen_pairs: set[tuple[str, str, str]] = set()
+    audit = ValidationAudit("_filter_component_result", component_result)
+    raw = component_result.component_candidates
+    for position, item in enumerate(raw):
+        original = item
+        group_id = (item.grupo_funcional_id or "").strip()
+        if not group_id:
+            possible_group_ids = group_ids_by_pair.get((item.caderno, item.componente), set())
+            if len(possible_group_ids) == 1:
+                group_id = next(iter(possible_group_ids))
+        pair = (item.caderno, item.componente, group_id)
+        if pair not in valid_pairs:
+            audit.item(original, position, "rejected", "par_caderno_componente_sem_associacao_admissivel")
+            continue
+        if pair in seen_pairs:
+            audit.item(original, position, "deduplicated", "par_caderno_componente_ja_aceito")
+            continue
+        seen_pairs.add(pair)
+        group_label = (item.grupo_funcional_label or "").strip()
+        if not group_label:
+            group_label = group_by_triple.get(pair, {}).get("grupo_funcional_label", "")
+        item = ClassComponentResolutionCandidate(
+            caderno=item.caderno,
+            componente=item.componente,
+            grupo_funcional_id=group_id or None,
+            grupo_funcional_label=group_label or None,
+            rationale=item.rationale,
+        )
+        selected_component_items.append(item)
+        audit.accept(original, position, item, len(selected_component_items) - 1)
+        if component_top_k is not None and len(selected_component_items) >= component_top_k:
+            audit.limit(raw, position)
+            break
+    audit.finish(
+        [item.model_dump() for item in selected_component_items],
+        offered=all_component_entries, indicated=raw, accepted=selected_component_items,
+        fields=("caderno", "componente", "grupo_funcional_id"),
+    )
+    return selected_component_items
+
+
 def _build_class_component_result_item(
     *,
     product: TextualProduct,
@@ -2929,15 +3231,33 @@ def _build_class_component_result_item(
 ) -> dict[str, Any]:
     by_code = {candidate.codigo_sinapi: candidate for candidate in global_candidates}
     accepted, rejected = {}, []
-    for choice in disambiguation_result.candidates if disambiguation_result else []:
+    audit = ValidationAudit("conferencia_final_costlink", disambiguation_result)
+    choices = disambiguation_result.candidates if disambiguation_result else []
+    for position, choice in enumerate(choices):
         code = choice.code.strip()
         candidate = by_code.get(code)
         if candidate is None:
             rejected.append(code)
+            audit.item(choice, position, "rejected", "codigo_nao_oferecido")
         elif code not in accepted:
             accepted[code] = DisambiguationCandidate(
                 code=code, description=candidate.descricao, justification=choice.justification
             )
+            audit.accept(choice, position, accepted[code], len(accepted) - 1)
+        else:
+            audit.item(choice, position, "deduplicated", "codigo_ja_aceito")
+    final_result = (
+        DisambiguationResult(candidates=list(accepted.values()))
+        if disambiguation_result is not None else None
+    )
+    if final_result is not None and audit.record.get("call_id"):
+        audit.finish(final_result, offered=[{"code": code} for code in by_code],
+                     indicated=(audit.record.get("structured_response") or {}).get("candidates", choices),
+                     accepted=final_result.candidates, fields=("code",))
+    final_audit = (
+        result_audit(final_result) if final_result is not None and audit.record.get("call_id")
+        else skipped("selecao_por_posicao" if global_candidates else "sem_candidatos")
+    )
     selected_candidates = [by_code[code] for code in accepted]
     if not selected_candidates and global_candidates:
         selected_candidates = [global_candidates[0]]
@@ -2982,11 +3302,15 @@ def _build_class_component_result_item(
         "selected_component_branches": selected_component_branches,
         "caderno_branches": [],
         "candidates": [candidate.model_dump() for candidate in global_candidates],
-        "disambiguation": (
-            DisambiguationResult(candidates=list(accepted.values())).model_dump()
-            if disambiguation_result is not None
-            else None
-        ),
+        "disambiguation": final_result.model_dump() if final_result is not None else None,
+        "decision_audit": {
+            KG_STAGES[0]: result_audit(sinapi_class_result),
+            KG_STAGES[1]: result_audit(functional_group_result),
+            KG_STAGES[2]: result_audit(caderno_result),
+            KG_STAGES[3]: component_resolution.get("decision_audit", {}),
+            KG_STAGES[4]: [branch.get("attribute_audit", {}) for branch in component_branches],
+            KG_STAGES[5]: final_audit,
+        },
         **({"invalid_disambiguation_codes": rejected} if rejected else {}),
         "correction": {
             "enabled": False,
@@ -3005,7 +3329,17 @@ def _build_partial_class_component_result_item(
     caderno_result: CadernoClassificationResult | None = None,
     component_resolution: dict[str, Any] | None = None,
     failure_stage: str,
+    trace_recorder: LocalTraceRecorder | None = None,
 ) -> dict[str, Any]:
+    stage_results = {
+        KG_STAGES[0]: result_audit(sinapi_class_result),
+        KG_STAGES[1]: result_audit(functional_group_result),
+        KG_STAGES[2]: result_audit(caderno_result),
+        KG_STAGES[3]: (component_resolution or {}).get("decision_audit", {}),
+    }
+    reason = f"fluxo_interrompido_em_{failure_stage}"
+    if trace_recorder is not None:
+        trace_recorder.mark_remaining(KG_STAGES, reason)
     classification = {
         "caderno": None,
         "componente": None,
@@ -3037,6 +3371,7 @@ def _build_partial_class_component_result_item(
         "disambiguation": None,
         "partial": True,
         "failure_stage": failure_stage,
+        "decision_audit": {stage: stage_results.get(stage) or skipped(reason) for stage in KG_STAGES},
         "correction": {
             "enabled": False,
             "max_retries": 0,
@@ -3094,6 +3429,7 @@ def _run_pipeline_class_component(
                     product_counter=product_counter,
                     sinapi_class_result=sinapi_class_result,
                     failure_stage="sinapi_class",
+                    trace_recorder=trace_recorder,
                 )
             )
             product_counter += 1
@@ -3125,6 +3461,7 @@ def _run_pipeline_class_component(
                     sinapi_class_result=sinapi_class_result,
                     functional_group_result=functional_group_result,
                     failure_stage="functional_group",
+                    trace_recorder=trace_recorder,
                 )
             )
             product_counter += 1
@@ -3155,6 +3492,7 @@ def _run_pipeline_class_component(
                     functional_group_result=functional_group_result,
                     caderno_result=caderno_result,
                     failure_stage="caderno",
+                    trace_recorder=trace_recorder,
                 )
             )
             product_counter += 1
@@ -3182,40 +3520,15 @@ def _run_pipeline_class_component(
                     functional_group_result=functional_group_result,
                     caderno_result=caderno_result,
                     failure_stage="component_entries",
+                    trace_recorder=trace_recorder,
                 )
             )
             product_counter += 1
             continue
-        valid_pairs = {
-            (
-                entry["caderno"],
-                entry["componente"],
-                entry.get("grupo_funcional_id") or "",
-            )
-            for entry in all_component_entries
-        }
-        group_by_triple: dict[tuple[str, str, str], dict[str, str]] = {}
-        group_ids_by_pair: dict[tuple[str, str], set[str]] = {}
-        for entry in all_component_entries:
-            group_id = entry.get("grupo_funcional_id") or ""
-            if not group_id:
-                continue
-            group_by_triple[
-                (entry["caderno"], entry["componente"], group_id)
-            ] = {
-                "grupo_funcional_id": group_id,
-                "grupo_funcional_label": entry.get("grupo_funcional_label") or "",
-            }
-            group_ids_by_pair.setdefault(
-                (entry["caderno"], entry["componente"]),
-                set(),
-            ).add(group_id)
         component_resolution: dict[str, Any] = {
             "input_count": len(all_component_entries),
             "selected": [],
         }
-        selected_component_items: list[ClassComponentResolutionCandidate] = []
-        seen_pairs: set[tuple[str, str, str]] = set()
 
         classe_label = ",".join(sinapi_class_codes)
         component_result = resolve_product_components_by_caderno(
@@ -3230,34 +3543,12 @@ def _run_pipeline_class_component(
             token_usage_collector=token_usage_collector,
             trace_recorder=trace_recorder,
         )
-        accepted_items: list[dict[str, Any]] = []
-        for item in component_result.component_candidates:
-            group_id = (item.grupo_funcional_id or "").strip()
-            if not group_id:
-                possible_group_ids = group_ids_by_pair.get((item.caderno, item.componente), set())
-                if len(possible_group_ids) == 1:
-                    group_id = next(iter(possible_group_ids))
-            pair = (item.caderno, item.componente, group_id)
-            if pair not in valid_pairs:
-                continue
-            if pair in seen_pairs:
-                continue
-            seen_pairs.add(pair)
-            group_label = (item.grupo_funcional_label or "").strip()
-            if not group_label:
-                group_label = group_by_triple.get(pair, {}).get("grupo_funcional_label", "")
-            item = ClassComponentResolutionCandidate(
-                caderno=item.caderno,
-                componente=item.componente,
-                grupo_funcional_id=group_id or None,
-                grupo_funcional_label=group_label or None,
-                rationale=item.rationale,
-            )
-            selected_component_items.append(item)
-            accepted_items.append(item.model_dump())
-            if component_top_k is not None and len(selected_component_items) >= component_top_k:
-                break
-        component_resolution["selected"] = accepted_items
+        selected_component_items = _filter_component_result(
+            component_result, all_component_entries, component_top_k
+        )
+        component_resolution["selected"] = [item.model_dump() for item in selected_component_items]
+        component_resolution["decision_audit"] = result_audit(component_result)
+
 
         if not selected_component_items:
             results.append(
@@ -3269,6 +3560,7 @@ def _run_pipeline_class_component(
                     caderno_result=caderno_result,
                     component_resolution=component_resolution,
                     failure_stage="component_resolution",
+                    trace_recorder=trace_recorder,
                 )
             )
             product_counter += 1
@@ -3303,6 +3595,7 @@ def _run_pipeline_class_component(
                     "component_item": component_item,
                     "attributes": attrs,
                     "attribute_rationale": attribute_result.rationale,
+                    "attribute_audit": result_audit(attribute_result),
                 }
             )
 
@@ -3312,6 +3605,7 @@ def _run_pipeline_class_component(
                 retrieval_inputs=retrieval_inputs,
                 limit_candidates=limit_candidates,
                 product_text=product.product_text,
+                trace_recorder=trace_recorder,
             )
         )
         disambiguation_result = _disambiguate_class_component_candidates(
@@ -3405,6 +3699,7 @@ def _run_pipeline_class_component_variants(
                 product_counter=product_counter,
                 sinapi_class_result=sinapi_class_result,
                 failure_stage="sinapi_class",
+                trace_recorder=prefix_trace_recorder,
             )
             for limit_candidates in limit_candidates_values:
                 results_by_limit[limit_candidates].append(copy.deepcopy(partial_item))
@@ -3436,6 +3731,7 @@ def _run_pipeline_class_component_variants(
                 sinapi_class_result=sinapi_class_result,
                 functional_group_result=functional_group_result,
                 failure_stage="functional_group",
+                trace_recorder=prefix_trace_recorder,
             )
             for limit_candidates in limit_candidates_values:
                 results_by_limit[limit_candidates].append(copy.deepcopy(partial_item))
@@ -3466,6 +3762,7 @@ def _run_pipeline_class_component_variants(
                 functional_group_result=functional_group_result,
                 caderno_result=caderno_result,
                 failure_stage="caderno",
+                trace_recorder=prefix_trace_recorder,
             )
             for limit_candidates in limit_candidates_values:
                 results_by_limit[limit_candidates].append(copy.deepcopy(partial_item))
@@ -3493,41 +3790,16 @@ def _run_pipeline_class_component_variants(
                 functional_group_result=functional_group_result,
                 caderno_result=caderno_result,
                 failure_stage="component_entries",
+                trace_recorder=prefix_trace_recorder,
             )
             for limit_candidates in limit_candidates_values:
                 results_by_limit[limit_candidates].append(copy.deepcopy(partial_item))
             product_counter += 1
             continue
-        valid_pairs = {
-            (
-                entry["caderno"],
-                entry["componente"],
-                entry.get("grupo_funcional_id") or "",
-            )
-            for entry in all_component_entries
-        }
-        group_by_triple: dict[tuple[str, str, str], dict[str, str]] = {}
-        group_ids_by_pair: dict[tuple[str, str], set[str]] = {}
-        for entry in all_component_entries:
-            group_id = entry.get("grupo_funcional_id") or ""
-            if not group_id:
-                continue
-            group_by_triple[
-                (entry["caderno"], entry["componente"], group_id)
-            ] = {
-                "grupo_funcional_id": group_id,
-                "grupo_funcional_label": entry.get("grupo_funcional_label") or "",
-            }
-            group_ids_by_pair.setdefault(
-                (entry["caderno"], entry["componente"]),
-                set(),
-            ).add(group_id)
         component_resolution: dict[str, Any] = {
             "input_count": len(all_component_entries),
             "selected": [],
         }
-        selected_component_items: list[ClassComponentResolutionCandidate] = []
-        seen_pairs: set[tuple[str, str, str]] = set()
 
         classe_label = ",".join(sinapi_class_codes)
         component_result = resolve_product_components_by_caderno(
@@ -3542,34 +3814,12 @@ def _run_pipeline_class_component_variants(
             token_usage_collector=prefix_token_usage_collector,
             trace_recorder=prefix_trace_recorder,
         )
-        accepted_items: list[dict[str, Any]] = []
-        for item in component_result.component_candidates:
-            group_id = (item.grupo_funcional_id or "").strip()
-            if not group_id:
-                possible_group_ids = group_ids_by_pair.get((item.caderno, item.componente), set())
-                if len(possible_group_ids) == 1:
-                    group_id = next(iter(possible_group_ids))
-            pair = (item.caderno, item.componente, group_id)
-            if pair not in valid_pairs:
-                continue
-            if pair in seen_pairs:
-                continue
-            seen_pairs.add(pair)
-            group_label = (item.grupo_funcional_label or "").strip()
-            if not group_label:
-                group_label = group_by_triple.get(pair, {}).get("grupo_funcional_label", "")
-            item = ClassComponentResolutionCandidate(
-                caderno=item.caderno,
-                componente=item.componente,
-                grupo_funcional_id=group_id or None,
-                grupo_funcional_label=group_label or None,
-                rationale=item.rationale,
-            )
-            selected_component_items.append(item)
-            accepted_items.append(item.model_dump())
-            if component_top_k is not None and len(selected_component_items) >= component_top_k:
-                break
-        component_resolution["selected"] = accepted_items
+        selected_component_items = _filter_component_result(
+            component_result, all_component_entries, component_top_k
+        )
+        component_resolution["selected"] = [item.model_dump() for item in selected_component_items]
+        component_resolution["decision_audit"] = result_audit(component_result)
+
 
         if not selected_component_items:
             partial_item = _build_partial_class_component_result_item(
@@ -3580,6 +3830,7 @@ def _run_pipeline_class_component_variants(
                 caderno_result=caderno_result,
                 component_resolution=component_resolution,
                 failure_stage="component_resolution",
+                trace_recorder=prefix_trace_recorder,
             )
             for limit_candidates in limit_candidates_values:
                 results_by_limit[limit_candidates].append(copy.deepcopy(partial_item))
@@ -3614,6 +3865,7 @@ def _run_pipeline_class_component_variants(
                     "component_item": component_item,
                     "attributes": attrs,
                     "attribute_rationale": attribute_result.rationale,
+                    "attribute_audit": result_audit(attribute_result),
                 }
             )
 
@@ -3640,6 +3892,7 @@ def _run_pipeline_class_component_variants(
                     retrieval_inputs=retrieval_inputs,
                     limit_candidates=limit_candidates,
                     product_text=product.product_text,
+                    trace_recorder=variant_trace_recorder,
                 )
             )
             disambiguation_result = _disambiguate_class_component_candidates(

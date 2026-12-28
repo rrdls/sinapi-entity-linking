@@ -66,7 +66,7 @@ def trace_reference_valid(result, *, require_legacy_path=False):
 def code_fingerprint(source, method):
     root = Path(source).resolve().parents[1]
     files = [Path(source), root / "config/models.py", root / "disambiguation_prompt_common.py",
-             root / "chain_kg/pipeline.py"]
+             root / "chain_kg/pipeline.py", root / "decision_audit.py", root / "selection_schema.py"]
     if method == "chain_kg":
         files.extend(root / "chain_kg" / name for name in (
             "kg_store.py", "graphdb_store.py", "iri.py", "group_context.py", "catalog_dimensions.py",

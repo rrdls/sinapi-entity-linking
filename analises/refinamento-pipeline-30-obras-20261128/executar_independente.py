@@ -23,7 +23,8 @@ import executar as reference
 from executar_modelo import retrieve_with_retry
 from orcamento import available_credit
 from disambiguation_prompt_common import service_input_context
-from evaluation_kg.benchmark_artifacts import current_result, digest_file
+from decision_audit import record_http_attempt
+from evaluation_kg.benchmark_artifacts import code_fingerprint, current_result, digest_file
 from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout as RequestsTimeout
 
 ROOT = reference.ROOT
@@ -190,7 +191,15 @@ def reusable_response(payload, body):
         value = json.loads(message.get("content"))
     except (ValueError, TypeError):
         return False
-    return Draft202012Validator(body["response_format"]["json_schema"]["schema"]).is_valid(value)
+    schema = body["response_format"]["json_schema"]["schema"]
+    properties = schema.get("properties", {})
+    if isinstance(value, dict) and "diagnostico" in properties:
+        # Diagnostic quality does not invalidate a reusable functional response.
+        schema = {**schema, "properties": {key: spec for key, spec in properties.items() if key != "diagnostico"}}
+        if "required" in schema:
+            schema["required"] = [key for key in schema["required"] if key != "diagnostico"]
+        value = {key: item for key, item in value.items() if key != "diagnostico"}
+    return Draft202012Validator(schema).is_valid(value)
 
 
 def completion_status(status, payload):
@@ -310,6 +319,7 @@ class Transport(reference.Capture):
         self.tail += 1
         prefix = self.folder / f"{self.tail:04d}"
         stage = body["response_format"]["json_schema"]["name"]
+        receipt_path = prefix.with_name(prefix.name + "-receipt.json")
         charged = bound
         started = monotonic()
         try:
@@ -324,9 +334,11 @@ class Transport(reference.Capture):
             except httpx.TransportError as error:
                 if isinstance(error, (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)):
                     charged = 0
-                write(prefix.with_name(prefix.name + "-receipt.json"),
+                correlation = record_http_attempt(str(receipt_path), status=None)
+                write(receipt_path,
                       dict(hash=digest, stage=stage, charged_usd=charged, usage={}, http=None,
-                           finish=[], transport_error=type(error).__name__, elapsed_seconds=monotonic() - started))
+                           finish=[], transport_error=type(error).__name__, elapsed_seconds=monotonic() - started,
+                           **correlation))
                 raise
             try:
                 payload = response.json()
@@ -353,11 +365,12 @@ class Transport(reference.Capture):
                 charged = 0
             response_path = prefix.with_name(prefix.name + "-response.json")
             write(response_path, payload)
-            write(prefix.with_name(prefix.name + "-receipt.json"),
+            correlation = record_http_attempt(str(receipt_path), status=status, response_id=payload.get("id"))
+            write(receipt_path,
                   dict(hash=digest, stage=stage, charged_usd=charged, usage=usage, http=status, finish=finish,
                        failure=failure,
                        provider=payload.get("provider"), response_model=payload.get("model"),
-                       response_id=payload.get("id"), elapsed_seconds=monotonic() - started))
+                       response_id=payload.get("id"), elapsed_seconds=monotonic() - started, **correlation))
             if self.reuse_identical and status == 200 and reusable_response(payload, body):
                 self.replay.setdefault(digest, []).append(response_path)
             if status in (401, 402, 403, 404):
@@ -377,8 +390,10 @@ class Transport(reference.Capture):
                     self.replay[digest].pop(0)
                 continue
             # Reuse is recorded apart from paid attempts and adds no reservation.
+            receipt_path = path.with_name(path.name.replace("-response", "-receipt"))
+            correlation = record_http_attempt(str(receipt_path), status=200, response_id=payload.get("id"), reused=True)
             with (self.folder / "reuses.jsonl").open("a") as log:
-                log.write(json.dumps(dict(hash=digest, response=path.name)) + "\n")
+                log.write(json.dumps(dict(hash=digest, response=path.name, **correlation)) + "\n")
             return httpx.Response(200, json=payload)
         headers = {name: value for name, value in request.headers.items() if name != "content-length"}
         wire = httpx.Request(request.method, request.url, headers=headers, json=body, extensions=request.extensions)
@@ -422,7 +437,11 @@ def configure(slug, model, settings):
 def create_plans(rows, slug, model, settings, graph):
     configure(slug, model, settings)
     stamp = dict(registro_sha256=digest_file(REGISTER), modelo=model, acervo=PROJECT,
-                 sinapi_classes=settings["classes"], disambiguation_top_k=1)
+                 sinapi_classes=settings["classes"], disambiguation_top_k=1,
+                 code_sha256={
+                     "chain_kg": code_fingerprint(reference.chain.__file__, "chain_kg"),
+                     "baseline": code_fingerprint(reference.baseline.__file__, "semantic_baseline"),
+                 })
     manifest_path = reference.WORK / "setup.json"
     if manifest_path.exists() and read(manifest_path) != stamp:
         raise ValueError(f"Configuração alterada em {manifest_path}")

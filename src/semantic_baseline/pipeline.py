@@ -17,6 +17,13 @@ from chain_kg.pipeline import (  # noqa: E402
     _invoke_structured,
 )
 from config.models import get_llm, list_models  # noqa: E402
+from decision_audit import (  # noqa: E402
+    AuditableResult,
+    ValidationAudit,
+    result_audit,
+    skipped,
+    structured_with_diagnostics,
+)
 from selection_schema import closed_selection_schema  # noqa: E402
 from disambiguation_prompt_common import (  # noqa: E402
     format_disambiguation_candidates,
@@ -44,7 +51,7 @@ class BaselineCandidateChoice(BaseModel):
     justification: str = Field(description="Justificativa técnica curta")
 
 
-class BaselineRerankResult(BaseModel):
+class BaselineRerankResult(AuditableResult):
     candidates: list[BaselineCandidateChoice] = Field(
         description="Serviços SINAPI escolhidos entre os candidatos recuperados",
     )
@@ -53,7 +60,7 @@ class BaselineRerankResult(BaseModel):
 def _baseline_rerank_result_model(disambiguation_top_k: int) -> type[BaseModel]:
     top_k = max(1, int(disambiguation_top_k))
 
-    class DynamicBaselineRerankResult(BaseModel):
+    class DynamicBaselineRerankResult(AuditableResult):
         candidates: list[BaselineCandidateChoice] = Field(
             max_length=top_k,
             description=f"Até {top_k} serviço(s) SINAPI escolhido(s) entre os candidatos recuperados",
@@ -69,9 +76,10 @@ def _coerce_rerank_result(
     disambiguation_top_k: int,
 ) -> BaselineRerankResult:
     top_k = max(1, int(disambiguation_top_k))
-    return BaselineRerankResult(
-        candidates=list(getattr(result, "candidates", []) or [])[:top_k]
-    )
+    raw = list(getattr(result, "candidates", []) or [])
+    audit = ValidationAudit("_coerce_rerank_result", result)
+    audit.limit(raw, top_k - 1)
+    return audit.finish(BaselineRerankResult(candidates=raw[:top_k]))
 
 
 def _jsonable(value: Any) -> Any:
@@ -196,17 +204,33 @@ def _selected_candidates(
     by_code = _candidate_index(retrieved_candidates)
     selected: list[dict[str, Any]] = []
     seen: set[str] = set()
-    for choice in rerank_result.candidates:
+    audit = ValidationAudit("_selected_candidates", rerank_result)
+    for position, choice in enumerate(rerank_result.candidates):
         code = str(choice.code).strip()
         if not code or code in seen or code not in by_code:
+            audit.item(choice, position, "deduplicated" if code in seen else "rejected",
+                       "codigo_ja_aceito" if code in seen else "codigo_nao_oferecido")
             continue
         item = dict(by_code[code])
         item["justification"] = choice.justification
         item["llm_description"] = choice.description
         selected.append(item)
         seen.add(code)
+        returned = _disambiguation_payload([item])["candidates"]
+        if returned:
+            changed = choice.model_dump() != returned[0]
+            audit.item(choice, position, "corrected" if changed else "accepted",
+                       "dados_do_candidato_recuperado" if changed else "admitido",
+                       result=returned[0], result_position=len(selected) - 1)
+        else:
+            audit.item(choice, position, "rejected_in_serialization", "candidato_sem_descricao_ou_codigo")
         if len(selected) >= max(1, int(disambiguation_top_k)):
+            audit.limit(rerank_result.candidates, position)
             break
+    payload = _disambiguation_payload(selected)
+    audit.finish(payload, offered=[{"code": code} for code in by_code],
+                 indicated=(audit.record.get("structured_response") or {}).get("candidates", rerank_result.candidates),
+                 accepted=payload["candidates"], fields=("code",))
     return selected
 
 
@@ -330,6 +354,7 @@ def _build_result_item(
         "disambiguation": _disambiguation_payload(selected_candidates)
         if rerank_result is not None
         else None,
+        "decision_audit": {"llm_rerank": result_audit(rerank_result)},
         **({"invalid_disambiguation_codes": rejected} if rejected else {}),
         "correction": {
             "enabled": False,
@@ -365,6 +390,9 @@ def run_pipeline(
 ) -> list[dict[str, Any]]:
     source_text = text.strip()
     if not source_text:
+        if trace_recorder is not None:
+            trace_recorder.not_executed("retrieval_qdrant", "entrada_vazia")
+            trace_recorder.not_executed("llm_rerank", "entrada_vazia")
         return []
     if disambiguation_top_k < 1:
         raise ValueError("disambiguation_top_k must be >= 1")
@@ -422,16 +450,24 @@ def run_pipeline(
         )
 
     if not candidates:
+        if trace_recorder is not None:
+            trace_recorder.not_executed("llm_rerank", "sem_candidatos")
+        rerank_result = BaselineRerankResult(candidates=[])
+        rerank_result._decision_audit = skipped("sem_candidatos")
         return [
             _build_result_item(
                 text=source_text,
                 retrieved_candidates=[],
                 selected_candidates=[],
-                rerank_result=BaselineRerankResult(candidates=[]),
+                rerank_result=rerank_result,
             )
         ]
 
     if disambiguation_mode == "rank":
+        if trace_recorder is not None:
+            trace_recorder.not_executed("llm_rerank", "selecao_por_posicao")
+        rerank_result = BaselineRerankResult(candidates=[])
+        rerank_result._decision_audit = skipped("selecao_por_posicao")
         selected = candidates[:disambiguation_top_k]
         for candidate in selected:
             candidate["justification"] = (
@@ -442,7 +478,7 @@ def run_pipeline(
                 text=source_text,
                 retrieved_candidates=candidates,
                 selected_candidates=selected,
-                rerank_result=BaselineRerankResult(candidates=[]),
+                rerank_result=rerank_result,
             )
         ]
 
@@ -452,7 +488,7 @@ def run_pipeline(
             temperature=temperature,
             reasoning_effort=reasoning_effort,
         )
-        structured_llm = llm.with_structured_output(closed_selection_schema(
+        structured_llm = structured_with_diagnostics(llm, closed_selection_schema(
             _baseline_rerank_result_model(disambiguation_top_k), BaselineCandidateChoice,
             code=_candidate_index(candidates),
         ))

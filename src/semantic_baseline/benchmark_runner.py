@@ -247,6 +247,8 @@ def run_benchmark_chunk_item(
         token_usage = getattr(exc, "token_usage", token_usage)
         status = "error"
         error = str(exc)
+        if trace_recorder is not None:
+            trace_recorder.mark_remaining(("retrieval_qdrant", "llm_rerank"), "interrupcao_do_processamento")
         print(f"  ERROR: {error}")
 
     elapsed = time.time() - start_time

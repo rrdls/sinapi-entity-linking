@@ -19,6 +19,7 @@ from chain_kg.graphdb_store import (  # noqa: E402
     DEFAULT_CHAIN_KG_QUERY_ENDPOINT, GraphDBKGStore, GraphDBPreflightError,
 )
 from chain_kg.diagnose_results import build_diagnostic_report  # noqa: E402
+from decision_audit import KG_STAGES  # noqa: E402
 from chain_kg.pipeline import (  # noqa: E402
     DEFAULT_CADERNO_TOP_K,
     DEFAULT_COMPONENT_TOP_K,
@@ -252,6 +253,8 @@ def run_benchmark_chunk_item(
         token_usage = getattr(exc, "token_usage", token_usage)
         status = "error"
         error = _run_error(exc, kg_provenance, graphdb_endpoint)
+        if trace_recorder is not None:
+            trace_recorder.mark_remaining(KG_STAGES, "interrupcao_do_processamento")
         print(f"  ERROR: {error}")
 
     elapsed = time.time() - start_time
@@ -393,6 +396,14 @@ def run_benchmark_chunk_item_variants(
             }
             for limit in limit_candidates_values
         }
+        prefix = next(iter(trace_recorders_by_limit.values()), None)
+        shared_steps = [
+            step for step in prefix.steps if step["step"] in KG_STAGES[:-1]
+        ] if prefix is not None else []
+        for recorder in trace_recorders_by_limit.values():
+            if not recorder.steps:
+                recorder.steps = list(shared_steps)
+            recorder.mark_remaining(KG_STAGES, "interrupcao_do_processamento")
         status_by_limit = {limit: "error" for limit in limit_candidates_values}
         error_by_limit = {limit: error for limit in limit_candidates_values}
         print(f"  ERROR: {error}")
