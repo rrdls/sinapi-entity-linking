@@ -18,7 +18,7 @@ import httpx
 from chain_kg import benchmark_runner as chain, pipeline
 from chain_kg.graphdb_store import DEFAULT_CHAIN_KG_QUERY_ENDPOINT as ENDPOINT, GraphDBKGStore
 from config import models
-from evaluation_kg.benchmark_artifacts import atomic_json
+from evaluation_kg.benchmark_artifacts import atomic_bytes, atomic_json
 
 from semantic_baseline import benchmark_runner as baseline
 from semantic_baseline.pipeline import _candidate_from_document, _class_filter_options
@@ -279,6 +279,19 @@ def retrieve(text, arm, k):
     return [_candidate_from_document(doc, rank=i) for i, doc in enumerate(docs, 1)]
 
 
+def preserve_pending_trace(path):
+    """Retain the trace of an earlier attempt before reusing the condition path."""
+    if not path.is_file():
+        return
+    previous = path.read_bytes()
+    fingerprint = sha256(previous).hexdigest()
+    archived = path.with_name(f"{path.name}.{fingerprint}.retomada")
+    if not archived.is_file():
+        atomic_bytes(archived, previous)
+    elif archived.read_bytes() != previous:
+        raise ValueError(f"Rastro anterior divergente: {archived.name}")
+
+
 def main(args):
     rows, provenance, plans = load_plan()
     budget = Budget(min(args.cap, 12.63))
@@ -300,6 +313,9 @@ def main(args):
                 MODEL, ident, variants[k], PROJECT, planned_input=plans[arm][k][ident])]
             if not pending:
                 continue
+            for k in pending:
+                if plans[arm][k][ident].get("condition"):
+                    preserve_pending_trace(runner.get_trace_path(MODEL, ident, variants[k], PROJECT))
             options = dict(model_key=MODEL, project_name=PROJECT, temperature=0,
                            reasoning_effort=None, disambiguation_mode="llm", disambiguation_top_k=1,
                            langfuse_enabled=False, local_trace_enabled=True)
