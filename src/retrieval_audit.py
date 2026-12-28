@@ -14,13 +14,16 @@ from typing import Any
 from uuid import uuid4
 from weakref import ref
 
+from evidence_persistence import persistence_failed, required_write, sync_directory, sync_file
+
 
 ACTIVE: ContextVar[RetrievalAudit | None] = ContextVar("retrieval_audit", default=None)
 CONTEXT: ContextVar[dict[str, Any] | None] = ContextVar("retrieval_context", default=None)
 
 
 def json_bytes(value: Any) -> bytes:
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    with required_write():
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
 def store_content(root: Path, data: bytes, kind: str) -> dict[str, Any]:
@@ -35,8 +38,10 @@ def store_content(root: Path, data: bytes, kind: str) -> dict[str, Any]:
             try:
                 with gzip.GzipFile(fileobj=temporary, mode="wb", compresslevel=3, mtime=0, filename="") as compressed:
                     compressed.write(data)
+                sync_file(temporary)
                 temporary.close()
                 path.replace(target)
+                sync_directory(target.parent)
             finally:
                 path.unlink(missing_ok=True)
     return {"path": relative.as_posix(), "sha256": digest, "bytes": len(data), "kind": kind}
@@ -68,6 +73,7 @@ class RetrievalAudit:
             self.problem(exc)
 
     def problem(self, exc: Exception) -> None:
+        persistence_failed()
         name = type(exc).__name__
         if name not in self.errors:
             self.errors.append(name)
@@ -85,6 +91,7 @@ class RetrievalAudit:
                 self.stream.write(json_bytes({
                     "id": event_id, "type": kind, "scope": CONTEXT.get() or {}, **details,
                 }).decode("utf-8") + "\n")
+                self.stream.flush()
                 self.event_count += 1
             except (OSError, TypeError, ValueError) as exc:
                 self.problem(exc)
@@ -119,6 +126,8 @@ class RetrievalAudit:
             try:
                 self.stream.close()
                 with (self.root / self.reference["events"]).open("rb") as source:
+                    sync_file(source)
+                    sync_directory((self.root / self.reference["events"]).parent)
                     self.reference["sha256"] = file_digest(source, "sha256").hexdigest()
                 self.reference["event_count"] = self.event_count
             except OSError as exc:

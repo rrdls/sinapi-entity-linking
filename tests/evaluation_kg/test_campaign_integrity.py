@@ -8,8 +8,10 @@ from types import SimpleNamespace
 import httpx
 import pytest
 from langchain_openai import ChatOpenAI
+from qdrant_client import QdrantClient, models
 
 from evaluation_kg.benchmark_artifacts import atomic_json, current_result, plan_inputs
+from evaluation_kg.campaign_consumption import usage_detail
 from evaluation_kg.campaign_freeze import LIMITS, METHODS, freeze_execution
 from evaluation_kg.campaign_integrity import validate_evidence
 from scripts.apurar_nova_campanha import aggregate, export_case, individual
@@ -17,6 +19,8 @@ from semantic_baseline import benchmark_runner as runner, pipeline as baseline
 from src.retrieval_audit import audit_run
 from test_decision_audit import CHOICE, DIAGNOSTIC
 from test_independent_transport import load_executor
+from test_qdrant_retrieval_modes import Dense, Lexical
+from sinapi import qdrant_simple
 
 
 def test_freeze_accepts_definitive_artifacts_only_and_isolates_identity(tmp_path):
@@ -78,14 +82,26 @@ def test_native_result_http_journals_resume_portability_and_gold_isolation(tmp_p
         "campaign_id": executor.CAMPAIGN_ID, "model_slug": "qwen", "modelo": settings,
         "arm": mode, "candidate_k": 15,
     })["case"]
-    chosen = [] if kind == "no_candidates" else [
-        {"code": "123", "description": "Tubo"}, {"code": "456", "description": "Tubo alternativo"},
-    ]
+    client = QdrantClient(":memory:")
+    monkeypatch.setattr(qdrant_simple, "QdrantClient", lambda **kwargs: client)
+    monkeypatch.setattr(qdrant_simple, "FastEmbedSparse", lambda **kwargs: Lexical())
+    index = qdrant_simple.QdrantSinapi(
+        collection_name="fixture", dense_provider="fixture", dense_model="fixture", dense_size=2,
+        dense_embeddings=Dense(),
+    )
+    index.create_collection()
+    if kind != "no_candidates":
+        client.upsert("fixture", [
+            models.PointStruct(id=position, vector={"dense": [1., 0.],
+                               "sparse": models.SparseVector(indices=[7], values=[1.])},
+                               payload={"page_content": label, "metadata": {"codigo_sinapi": code, "classe_sinapi": "INHI"}})
+            for position, (code, label) in enumerate([("123", "Tubo"), ("456", "Tubo alternativo")], 1)
+        ])
 
     def execute(reference):
         with audit_run(audit_dir, method=mode, model=settings["model_key"], service_id="case", limits=[15]) as audit:
-            blob = audit.content(b"resultados brutos simulados", "qdrant-fixture")
-            audit.emit("qdrant_wire", response=blob)
+            documents = index.similarity_search(chunk["text"], k=15, mode=mode, deduplicate=True)
+            chosen = [baseline._candidate_from_document(doc, rank=i) for i, doc in enumerate(documents, 1)]
         with httpx.Client(transport=transport(receipts, budget), trust_env=False) as client:
             llm = ChatOpenAI(model=settings["model"], api_key="fixture", temperature=0, http_client=client,
                              max_retries=0, base_url="https://fixture.invalid/api/v1",
@@ -155,6 +171,7 @@ def test_full_matrix_aggregation_from_observed_synthetic_records(tmp_path):
                            token_fields={**dict.fromkeys(("input_tokens", "output_tokens", "reasoning_tokens"), 1),
                                          "total_tokens": 2},
                            reason_empty=None if ok else "selecao_vazia", trace_path=f"{i}.json")
+            rows[i].update(usage_detail([("llm_rerank", rows[i]["token_fields"])]))
             if arm == "chain-kg":
                 rows[i].update(
                     loss="acerto" if ok else "decisão final", classes=["INHI"], groups=["G"], books=["B"],

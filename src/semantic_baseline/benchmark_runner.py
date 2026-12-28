@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from chain_kg.pipeline import LocalTraceRecorder  # noqa: E402
 from config.models import list_models, resolve_llm_config  # noqa: E402
 from disambiguation_prompt_common import service_input_context  # noqa: E402
+from evidence_persistence import persistence_failed
 from evaluation_kg.benchmark_artifacts import (  # noqa: E402
     atomic_json, code_fingerprint, current_result,
     read_result, save_plan,
@@ -262,6 +263,7 @@ def run_benchmark_chunk_item(
             trace_recorder.write(status=status, error=error)
             trace = trace_recorder.result_ref()
         except Exception as trace_exc:
+            persistence_failed()
             trace = {
                 "enabled": True,
                 "trace_id": trace_recorder.trace_id,

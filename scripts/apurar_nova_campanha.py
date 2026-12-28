@@ -16,13 +16,14 @@ ROOT = Path(__file__).resolve().parents[1]
 HISTORICAL = ROOT / "analises/apuracao-integrada-campanha-definitiva"
 sys.path[:0] = [str(ROOT / "src"), str(HISTORICAL)]
 import extrair
-from agregar import available, consumption, hit, outcome_summary, pair_stats, transitions
+from agregar import available, hit, outcome_summary, pair_stats, transitions
 from etapas import ROUTES, classify_stage, inspect_routes
 from evaluation_kg.benchmark_artifacts import atomic_json, current_result, digest_file, plan_inputs
+from evaluation_kg.campaign_consumption import attributed_usage, consumption, usage_detail
 from evaluation_kg.campaign_freeze import INPUTS, LIMITS, METHODS, indexed, read_fixture, read_json
 from evaluation_kg.campaign_integrity import content_links, receipt_inventory, reference_path
 from evaluation_kg.evaluator import evaluate_single
-from evaluation_kg.service_decisions import _decision
+from evaluation_kg.service_decisions import _decision, inadmissible_codes
 
 sys.path.append(str(ROOT / "scripts"))
 from apurar_consumo_fisico import measure
@@ -46,7 +47,9 @@ def manifest_tree(folder):
                 stream.write(f"{digest_file(path)}  {path.relative_to(folder).as_posix()}\n")
 
 
-def iter_condition(campaign, frozen, chunks, gold):
+def iter_condition(campaign, frozen, chunks, gold, *, result_ids=None):
+    if result_ids is None:
+        result_ids = chunks.keys()
     seen = set()
     expected_dirs = set()
     for condition in frozen["conditions"]:
@@ -56,7 +59,10 @@ def iter_condition(campaign, frozen, chunks, gold):
             raise ValueError(f"Condição duplicada: {key}")
         seen.add(key)
         family = "chain-kg" if method == "chain-kg" else "baseline"
-        folder, = (campaign / slug / family / "results").glob(f"*-{method}-k{k}")
+        folders = list((campaign / slug / family / "results").glob(f"*-{method}-k{k}"))
+        if len(folders) != 1:
+            raise ValueError(f"Condição ausente ou duplicada: {key}")
+        folder = folders[0]
         expected_dirs.add(folder)
         manifest = read_json(folder / "manifest.json")
         settings = manifest["settings"]
@@ -70,14 +76,14 @@ def iter_condition(campaign, frozen, chunks, gold):
             raise ValueError(f"Configuração divergente: {key}")
         expected = plan_inputs(chunks.values(), gold, settings | {"attempt": manifest.get("attempt")})
         found = {path.stem for path in folder.glob("*.json")} - {"manifest", "report", "analysis_report"}
-        if manifest["inputs"] != expected or found != chunks.keys():
+        if manifest["inputs"] != expected or found != result_ids:
             raise ValueError(f"Manifesto ou serviços divergentes: {key}")
         yield key, folder, expected
-    if len(seen) != 80 or expected_dirs != {p.parent for p in campaign.glob("*/*/results/*/manifest.json")}:
+    if len(seen) != 80 or expected_dirs != {p.parent for p in campaign.glob("*/*/results/*/*.json")}:
         raise ValueError("A matriz de resultados contém condições inesperadas ou ausentes")
 
 
-def individual(record, condition, item, acceptable):
+def individual(record, condition, item, acceptable, measurements=None):
     candidate_codes = [str(c.get("code", c.get("codigo_sinapi"))) for c in item.get("candidates", [])]
     if (len(candidate_codes) > condition["k"] or len(candidate_codes) != len(set(candidate_codes))
             or any(c in {"", "None"} for c in candidate_codes)):
@@ -86,7 +92,12 @@ def individual(record, condition, item, acceptable):
     outcome, selected = _decision(record)
     if outcome == "answered":
         outcome = "correct" if selected in acceptable else "incorrect"
-    if outcome not in {"correct", "incorrect", "empty"} or (outcome == "correct" and first is None):
+    rejected = inadmissible_codes(item)
+    if outcome == "invalid_output" and rejected:
+        allowed = True
+    else:
+        allowed = outcome in {"correct", "incorrect", "empty"}
+    if not allowed or (outcome == "correct" and first is None):
         raise ValueError("Decisão e disponibilidade inconsistentes")
     usage = record["token_usage"]
     calls = usage["calls"]
@@ -94,10 +105,15 @@ def individual(record, condition, item, acceptable):
     totals = {field: sum(c[field] for c in usable) for field in extrair.TOKEN_FIELDS} if usable else None
     if len(calls) != usage["call_count"] or len(usable) != usage["calls_with_usage"] or totals != usage["totals"]:
         raise ValueError("Consumo incoerente com os registros individuais")
-    return {
-        "outcome": outcome, "selected": [selected] if selected else [], "candidates": candidate_codes,
+    if measurements is None:
+        measurements = [(call["step"], {field: call[field] for field in extrair.TOKEN_FIELDS}
+                         if call["has_usage"] else {}) for call in calls]
+    if Counter(step for step, _ in measurements) != Counter(call["step"] for call in calls):
+        raise ValueError("Atribuição das chamadas diverge dos recibos interpretados")
+    return usage_detail(measurements) | {
+        "outcome": outcome, "inadmissible_codes": rejected, "selected": [selected] if selected else [], "candidates": candidate_codes,
         "first_acceptable_rank": first, "calls": len(calls), "calls_with_usage": len(usable), "token_fields": totals,
-        "calls_by_step": [[c["step"], c["total_tokens"]] for c in usable],
+        "calls_by_step": [[step, fields["total_tokens"]] for step, fields in measurements if "total_tokens" in fields],
         "reason_empty": ("sem_candidatos" if not candidate_codes else "selecao_vazia") if outcome == "empty" else None,
     }
 
@@ -189,11 +205,13 @@ def aggregate(matrix, services, entries, output):
                 raise ValueError("Saldo por disponibilidade divergente do saldo pareado")
             tkg = condition_metrics[model, k, "chain-kg"]["total_tokens_total"]
             tbase = condition_metrics[model, k, method]["total_tokens_total"]
+            difference = tkg - tbase if tkg is not None and tbase is not None else None
             comparisons.append(tags | pair | dict(
                 disponibilidade_comum=len(common), disponibilidade_so_kg=len(only_kg),
                 disponibilidade_so_baseline=len(only_base), saldo_comum=common_gain, saldo_exclusivo=exclusive_gain,
-                razao_tokens=tkg / tbase if tbase else None, diferenca_tokens=tkg - tbase,
-                tokens_por_acerto_liquido=(tkg - tbase) / pair["saldo"] if pair["saldo"] > 0 else None))
+                razao_tokens=tkg / tbase if difference is not None and tbase else None, diferenca_tokens=difference,
+                tokens_por_acerto_liquido=difference / pair["saldo"]
+                if difference is not None and pair["saldo"] > 0 else None))
             for label, group, subset in [("geral", "todos", ids), *(
                 (label, group, subset) for (label, group), subset in sorted(groups.items())
             )]:
@@ -222,7 +240,7 @@ def aggregate(matrix, services, entries, output):
                                            listas_iguais=n_equal))
     dominance = []
     for model in models:
-        pool = [row for row in summaries if row["modelo"] == model and row["n_com_consumo"] == row["n"]]
+        pool = [row for row in summaries if row["modelo"] == model and row["total_tokens_total"] is not None]
         for a, b in product(pool, repeat=2):
             if (a["acertos"] >= b["acertos"] and a["total_tokens_total"] <= b["total_tokens_total"]
                     and (a["acertos"] > b["acertos"] or a["total_tokens_total"] < b["total_tokens_total"])):
@@ -332,7 +350,7 @@ def reapure(campaign, fixture, output, export_ids=()):
                         raise ValueError(f"Tentativa duplicada em recibos diferentes: {attempt}")
                 item = record["pipeline_result"][0] if record["pipeline_result"] else {}
                 acceptable = set(services[identifier]["codes"])
-                row = individual(record, expected["condition"], item, acceptable) | {
+                row = individual(record, expected["condition"], item, acceptable, attributed_usage(campaign, refs)) | {
                     "id": identifier, "model": model, "k": k, "arm": method,
                     "result_path": path.relative_to(campaign).as_posix(), "trace_path": refs["trace"],
                     "http_attempt_ids": sorted(refs["attempts"]), "acceptable_codes": sorted(acceptable),
@@ -377,7 +395,10 @@ def reapure(campaign, fixture, output, export_ids=()):
         copyfile(fixture / "avaliacao" / path, output / path)
     atomic_json(output / "dicionario.json", {
         "base-individual.jsonl.gz": {
-            "key": ["id", "model", "arm", "k"], "outcome": ["correct", "incorrect", "empty"],
+            "key": ["id", "model", "arm", "k"], "outcome": ["correct", "incorrect", "empty", "invalid_output"],
+            "inadmissible_codes": "códigos indicados pelo modelo e rejeitados pelo programa",
+            "token_field_coverage": "chamadas com valor conhecido em cada campo",
+            "reported_token_sums": "somas observadas por campo, sem imputação dos valores ausentes",
             "reason_empty": ["sem_candidatos", "selecao_vazia", None],
             "first_acceptable_rank": "posição iniciada em 1 ou ausência (null)",
             "result_path": "caminho relativo à raiz da campanha", "trace_path": "respectivo rastro relativo",

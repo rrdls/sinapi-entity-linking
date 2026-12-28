@@ -1,7 +1,6 @@
 """Isolated probes of diagnostic flags and independent arithmetic for the audit."""
 
 import importlib.util
-from math import isclose
 from pathlib import Path
 
 import pytest
@@ -107,7 +106,7 @@ def test_falha_tecnica_e_codigo_inadmissivel_nao_viram_abstencao():
         calculate(make_record("B", ["A"]))
 
 
-def test_consumo_medio_ignora_zero_conhecido_e_falta_de_telemetria():
+def test_consumo_medio_inclui_zero_estrutural_e_falta_de_telemetria():
     module = load_aggregation()
     rows = [calculate(make_record("A", ["A"])),
             calculate(make_record(None, [])),
@@ -115,8 +114,12 @@ def test_consumo_medio_ignora_zero_conhecido_e_falta_de_telemetria():
     measured = module.consumption(rows)
     assert measured["n_com_consumo"] == 1
     assert measured["chamadas_atribuidas"] == 2 and measured["chamadas_com_uso"] == 1
-    assert measured["chamadas_media"] == 1 and not isclose(measured["chamadas_media"], 2/3)
-    assert measured["total_tokens_media"] == 35
+    assert measured["chamadas_media"] == 2 / 3
+    assert measured["n_sem_chamada"] == measured["n_sem_telemetria_com_chamada"] == 1
+    assert measured["total_tokens_media"] == 35 / 2
+    assert measured["total_tokens_total"] is None
+    assert measured["total_tokens_soma_observada"] == 35
+    assert measured["total_tokens_cobertura"] == 1 / 2
 
 
 def test_transicao_com_troca_de_saida_e_conjunto_igual():
@@ -128,3 +131,33 @@ def test_transicao_com_troca_de_saida_e_conjunto_igual():
     assert (result["ganho_disponibilidade"], result["perda_disponibilidade"]) == (1, 0)
     assert result["perda_com_disponibilidade_nos_dois"] == 1
     assert result["perda_lista_igual"] == 0
+
+
+def test_telemetria_parcial_nao_imputa_zero_para_raciocinio():
+    from evaluation_kg.campaign_consumption import reported_tokens
+
+    module = load_aggregation()
+    record = make_record("A", ["A"])
+    values = reported_tokens({"prompt_tokens": 30, "completion_tokens": 5})
+    row = module.individual(record, {"k": 5}, record["pipeline_result"][0], {"A"}, [("llm_rerank", values)])
+    measured = module.consumption([row])
+    assert measured["chamadas_com_uso_parcial"] == 1
+    assert measured["total_tokens_total"] == 35
+    assert measured["reasoning_tokens_total"] is None and measured["reasoning_tokens_cobertura"] == 0
+
+
+def test_piloto_contabiliza_diagnostico_invalido_sem_desconsiderar_decisao(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from validar_piloto import diagnostic_indicators
+
+    measurements = diagnostic_indicators({
+        "diagnostic": {"justificativa": ["inválido"], "avaliacoes": [{
+            "referencias": 42, "motivo": "tubo", "evidencias": ["tubo", "trecho ausente"],
+        }]},
+        "diagnostic_issues": [{"reason": "list_type"}],
+        "selection": {"offered": [["123"]], "without_individual_assessment": [["123"]]},
+    }, "Serviço-alvo: tubo")
+    assert measurements["eligible"] == measurements["present"] == 1
+    assert measurements["formally_valid"] == measurements["general_reason_nonempty"] == 0
+    assert measurements["localized_evidence"] == 1 and measurements["textual_evidence"] == 2
+    assert measurements["references_declared"] == 0

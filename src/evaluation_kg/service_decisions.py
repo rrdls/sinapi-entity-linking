@@ -8,6 +8,19 @@ def _code(value):
     return str(value).strip() or None
 
 
+def inadmissible_codes(item):
+    """Identify a rejected indication, distinct from an externally validated code."""
+    decision = item.get("disambiguation")
+    pool = item.get("candidates")
+    codes = item.get("invalid_disambiguation_codes")
+    if (not isinstance(decision, dict) or decision.get("candidates") != []
+            or not isinstance(pool, list) or not pool or not isinstance(codes, list) or len(codes) != 1):
+        return []
+    offered = {_code(c.get("code", c.get("codigo_sinapi"))) for c in pool}
+    code = _code(codes[0])
+    return [code] if code is not None and code not in offered else []
+
+
 def _decision(result):
     if result is None:
         return "missing_result", None

@@ -1,5 +1,6 @@
 """Measure full-size synthetic aggregation and integrity of existing simulated records."""
 
+import csv
 import json
 from itertools import product
 from pathlib import Path
@@ -9,6 +10,7 @@ from time import perf_counter
 
 from test_diagnosticos_e_metricas import load_aggregation
 from evaluation_kg.benchmark_artifacts import current_result
+from evaluation_kg.campaign_consumption import usage_detail
 from evaluation_kg.campaign_integrity import receipt_inventory
 
 
@@ -29,11 +31,14 @@ def aggregate_scale(folder):
                 id=identifier, candidates=["A", "B"] if category < 3 else [],
                 first_acceptable_rank=1 if category < 3 else None,
                 selected=["A" if category == 0 else "B"] if category < 2 else [],
-                outcome=outcome, calls=1, calls_with_usage=1, calls_by_step=[("decision", 35)],
-                token_fields=dict(input_tokens=30, output_tokens=5, reasoning_tokens=3, total_tokens=35),
+                outcome=outcome, calls=int(category != 3),
+                calls_by_step=[("decision", 35)] if category < 2 else [],
                 reason_empty=("selecao_vazia" if category == 2 else "sem_candidatos") if category >= 2 else None,
                 trace_path=f"{identifier}.json",
             )
+            telemetry = ({"input_tokens": 30, "output_tokens": 5, "reasoning_tokens": 3, "total_tokens": 35}
+                         if category < 2 else {"input_tokens": 30})
+            row.update(usage_detail([("decision", telemetry)] if category != 3 else []))
             if arm == "chain-kg":
                 viable = category < 3
                 loss = {0: "acerto", 1: "decisão final", 2: "decisão final", 3: "componente"}[category]
@@ -48,6 +53,15 @@ def aggregate_scale(folder):
     folder.mkdir()
     counts = module.aggregate(matrix, services, entries, folder)
     assert counts == {"records": 68_960, "conditions": 80, "correct": 17_280}
+    with (folder / "matriz-80.csv").open(encoding="utf-8-sig") as stream:
+        summaries = list(csv.DictReader(stream))
+    for cell in summaries:
+        assert int(cell["chamadas_atribuidas"]) == 647
+        assert float(cell["chamadas_media"]) == 647/862
+        assert int(cell["n_sem_chamada"]) == 215
+        assert int(cell["chamadas_com_uso_parcial"]) == 215
+        assert int(cell["total_tokens_chamadas_informadas"]) == 432
+        assert cell["total_tokens_total"] == "" and int(cell["total_tokens_soma_observada"]) == 15_120
     return counts | {
         "fixture_and_import_seconds": initialized - started,
         "aggregation_seconds": perf_counter() - initialized,

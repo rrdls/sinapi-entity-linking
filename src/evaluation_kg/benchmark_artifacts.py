@@ -7,39 +7,32 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
+from evidence_persistence import required_write, sync_directory, sync_file
 from evaluation_kg.service_decisions import summarize_service_decisions
 
 
 def atomic_json(path, value, *, with_digest=False):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = None
-    try:
-        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
-            temporary = Path(stream.name)
-            json.dump(value, stream, ensure_ascii=False, indent=2)
-            stream.write("\n")
-        digest = digest_file(temporary) if with_digest else None
-        os.replace(temporary, path)
-        return digest
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
-
+    with required_write():
+        data = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        atomic_bytes(path, data)
+        return hashlib.sha256(data).hexdigest() if with_digest else None
 
 
 def atomic_bytes(path, data):
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
-    try:
-        with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-            temporary = Path(stream.name)
-            stream.write(data)
-        os.replace(temporary, path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    with required_write():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+                temporary = Path(stream.name)
+                stream.write(data)
+                sync_file(stream)
+            os.replace(temporary, path)
+            sync_directory(path.parent)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
 
 def read_result(path):

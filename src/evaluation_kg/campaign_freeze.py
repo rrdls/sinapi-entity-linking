@@ -15,16 +15,25 @@ from evaluation_kg.benchmark_artifacts import atomic_json, digest_file
 METHODS = ("chain-kg", "hybrid", "dense", "sparse")
 LIMITS = (5, 10, 15, 20, 25)
 REGISTER_NAME = "REGISTRO-AVALIACAO-INDEPENDENTE.json"
-INPUTS = (
-    f"avaliacao/{REGISTER_NAME}", "avaliacao/configuracao.json",
-    "avaliacao/entradas.jsonl", "avaliacao/gold.json", "avaliacao/servicos.json",
-    "avaliacao/proveniencia.json", "avaliacao/documentos.json",
-    "avaliacao/atributos-a02/referencias-a02.json",
-    "avaliacao/atributos-a02/mapas-atributos-a02.json",
-    "avaliacao/atributos-a02/manifesto-atributos-a02.json",
-    "catalogo/catalogo-graphdb.jsonld.gz", "catalogo/catalogo-indice.jsonld.gz",
-    "catalogo/grafo.nq.gz",
-)
+DEFINITIVE_SOURCE = "41815437a0c5aca5e027fc0b1f939a0f16c6907b"
+
+# SHA-256 dos blobs Git da tag avaliacao-definitiva-2026-12-25.
+DEFINITIVE_INPUTS = {
+    "avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json": "f66c59c5697574e39d1716fb051aaad384d217ca36437bae8be5e37292756c43",
+    "avaliacao/configuracao.json": "b1c5bf4b3908c3be6f716fee2a3583f6f125163d88674611792d4fc238605c19",
+    "avaliacao/entradas.jsonl": "264cb5d8494ae71d71e22dcdf97d983ebf0e7cf2de1ba100442c702334b20499",
+    "avaliacao/gold.json": "a97967e36a3b49a060fcdc0cfc90c6a2e2391a3ecacf61a7944653e02a02921d",
+    "avaliacao/servicos.json": "15b9627d177640a4db37914ee9c49e7302da778e495c3a3b36587101cc2a26f0",
+    "avaliacao/proveniencia.json": "8c88278f7fe0df98de21bd8f3e295b0cecb5d6e8101f986106af29db4a182f9f",
+    "avaliacao/documentos.json": "b5cbb6764819af7b94997a13eeec4dfca47997caac9af3fe39526cb55f14466d",
+    "avaliacao/atributos-a02/referencias-a02.json": "d1e609200f59e77f58b581d17d4806013a631de36599633e56b1d556c7e4a8ad",
+    "avaliacao/atributos-a02/mapas-atributos-a02.json": "bfb63cc78b82bd6304f96135178cf553b1441126161b8893f117375db5d5b551",
+    "avaliacao/atributos-a02/manifesto-atributos-a02.json": "50f49c5e9c41e32cb4ac3344188debe7f03fd7fca2d2bb26022669f061ce0a89",
+    "catalogo/catalogo-graphdb.jsonld.gz": "83cc78c4e8ea52b54494edf9974933ce77ab898497b571fa3c6814da356b806b",
+    "catalogo/catalogo-indice.jsonld.gz": "f320afa6fc1664925f59ef6460252494d047656c4b0c8d90b4cccf8d994dc08d",
+    "catalogo/grafo.nq.gz": "4ef0cfd4858f79f24d185d6e1ec092d1a37806fa65187249e2792f9476d1f40d",
+}
+INPUTS = tuple(DEFINITIVE_INPUTS)
 CODE_DIRS = ("src", "scripts", "analises/campanha-gemini-20261126", "analises/campanha-modelos-20261126",
              "analises/refinamento-pipeline-30-obras-20261128", "analises/selecao-classe-sinapi-20261124",
              "analises/apuracao-integrada-campanha-definitiva")
@@ -52,6 +61,9 @@ def codes(reference):
 
 
 def read_fixture(fixture):
+    for name, expected in DEFINITIVE_INPUTS.items():
+        if digest_file(fixture / name) != expected:
+            raise ValueError(f"Insumo divergente da publicação {DEFINITIVE_SOURCE}: {name}")
     folder = fixture / "avaliacao"
     registered = read_json(folder / REGISTER_NAME)
     config = read_json(folder / "configuracao.json")
@@ -126,7 +138,7 @@ def frozen_manifest(root, fixture):
                        for model, method, k in product(settings["modelos"], METHODS, LIMITS)],
         "corpus": {"works": 30, "services": len(rows), "records": len(rows) * 80,
                    "service_ids": sorted(row["chunk"]["chunk_id"] for row in rows)},
-        "inputs": {name: digest_file(fixture / name) for name in INPUTS},
+        "inputs": DEFINITIVE_INPUTS.copy(), "definitive_source": DEFINITIVE_SOURCE,
         "graph": original["graph"], "index": original["index"], "collection": original["collection"],
         "implementation": {str(path.relative_to(root)): digest_file(path) for path in files},
         "historical_code_comparison": {

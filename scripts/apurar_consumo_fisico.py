@@ -19,7 +19,14 @@ def measure(folder: Path) -> dict:
             anomalies.append(str(path.relative_to(folder)))
             continue
         seen.add(attempt)
+        receipts["reservations_with_receipt"] += 1
+        outcome = payload.get("physical_send_outcome")
+        if outcome in {"not_started", "connection_failed"}:
+            receipts[f"send_{outcome}"] += 1
+            continue
         receipts["physical_attempts"] += 1
+        if outcome == "uncertain":
+            receipts["send_uncertain"] += 1
         regular = payload.get("http") == 200 and payload.get("finish") == ["stop"] and not payload.get("failure")
         receipts["regular" if regular else "failed_or_unfinished"] += 1
         usage = payload.get("usage") or {}

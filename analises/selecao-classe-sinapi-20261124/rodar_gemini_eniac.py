@@ -25,6 +25,9 @@ class CachedTransport(httpx.HTTPTransport):
         self.locks = locks
         self.warm_until = warm_until
 
+    def cache_usage(self, response):
+        return response.json().get("usage") or {}
+
     def handle_request(self, request):
         content = json.loads(request.content)["messages"][0]["content"]
         if isinstance(content, str):
@@ -38,7 +41,7 @@ class CachedTransport(httpx.HTTPTransport):
                 response = super().handle_request(request)
                 response.read()
                 if response.is_success:
-                    usage = response.json().get("usage") or {}
+                    usage = self.cache_usage(response)
                     details = usage.get("prompt_tokens_details") or {}
                     if details.get("cache_write_tokens"):
                         self.warm_until[prefix] = start + 285

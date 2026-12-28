@@ -2,13 +2,16 @@
 
 import gzip
 import json
+from collections import defaultdict
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 
-from decision_audit import KG_STAGES
+from config.models import MODELS
+from decision_audit import KG_STAGES, identity
+from disambiguation_prompt_common import format_disambiguation_candidates
 from evaluation_kg.benchmark_artifacts import digest_file, read_result
-from evaluation_kg.service_decisions import _decision
+from evaluation_kg.service_decisions import _decision, inadmissible_codes
 
 
 def reference_path(root, relative):
@@ -46,10 +49,11 @@ def content_links(value):
             yield from content_links(child)
 
 
-@lru_cache(maxsize=256)
+@lru_cache(maxsize=32)
 def read_journal(path, stamp):
     links = {}
-    linked_calls = set()
+    linked_calls = {}
+    lineage = defaultdict(list)
     origins = {}
     seen = set()
     digest = digest_file(path)
@@ -69,7 +73,18 @@ def read_journal(path, stamp):
                     and origin["run_id"] != run_id):
                 origins[origin["run_id"], origin.get("query_id") or origin["call_id"]] = event["type"]
             if event["type"] == "linked_model_call":
-                linked_calls.add(event["call_id"])
+                if event["call_id"] in linked_calls:
+                    raise ValueError("Chamada duplicada no diário")
+                linked_calls[event["call_id"]] = event
+            if event["type"] in {
+                "branch_formed", "branch_retrieval", "sparql_query", "sparql_logical", "candidate_search",
+                "candidate_cut", "final_model_candidates", "final_baseline_candidates", "qdrant_query",
+                "qdrant_http", "baseline_candidate_conversion", "baseline_final_documents", "stage_not_executed",
+                "candidate_without_query_origin",
+            }:
+                if event["type"] == "sparql_query":
+                    event["sparql"] = bool(event.get("sparql"))
+                lineage[event["type"]].append(event)
             for link in content_links(event):
                 ident = link["path"]
                 values = link["sha256"], link["bytes"]
@@ -80,14 +95,14 @@ def read_journal(path, stamp):
         raise ValueError("Diário incompleto")
     if event["execution_status"] != "completed" or event["audit_errors"]:
         raise ValueError("Diário não concluído")
-    return digest, count, opening, links, linked_calls, origins
+    return digest, count, opening, links, linked_calls, origins, lineage
 
 
 def check_journal(root, ref, result, condition):
     if ref["status"] != "recorded" or ref["events"] != f"runs/{ref['run_id']}.jsonl.gz":
         raise ValueError("Identidade do diário ausente")
     path = reference_path(root, ref["events"])
-    digest, count, opening, links, linked_calls, origins = read_journal(path, file_stamp(path))
+    digest, count, opening, links, linked_calls, origins, lineage = read_journal(path, file_stamp(path))
     if (digest != ref["sha256"] or count != ref["event_count"]
             or opening["id"].split(":")[0] != ref["run_id"]
             or opening["service_id"] != result["chunk_id"] or opening["model"] != condition["model_key"]
@@ -104,7 +119,27 @@ def check_journal(root, ref, result, condition):
             source = reference_path(root, link["path"])
             if uncompressed_identity(source, file_stamp(source)) != (link["sha256"], link["bytes"]):
                 raise ValueError("Conteúdo de origem do cache divergente")
-    return linked_calls
+    for query in lineage["sparql_query"]:
+        status = query["status"]
+        if not query.get("sparql") or status not in {"completed", "empty", "failed"}:
+            raise ValueError("Consulta SPARQL sem execução identificada")
+        if status == "failed":
+            if not query.get("error_type") or (query.get("http_status") is not None and not query.get("response")):
+                raise ValueError("Falha SPARQL sem motivo")
+            continue
+        response = query.get("response")
+        if not response or response["kind"] != "sparql-response":
+            raise ValueError("Consulta SPARQL sem resposta bruta")
+        body = reference_path(root, response["path"])
+        if rdf_row_count(body, file_stamp(body)) != query["row_count"] or (status == "empty") != (query["row_count"] == 0):
+            raise ValueError("Contagem RDF divergente da resposta bruta")
+    return linked_calls, lineage
+
+
+@lru_cache(maxsize=8192)
+def rdf_row_count(path, stamp):
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        return len(json.load(stream).get("results", {}).get("bindings", []))
 
 
 @lru_cache(maxsize=2048)
@@ -140,17 +175,251 @@ def verify_attempt(path, attempt, call_id, campaign_id):
             raise ValueError(f"Vínculo HTTP divergente: {key}")
     if receipt.get("http") != attempt["status"] or receipt.get("response_id") != attempt.get("response_id"):
         raise ValueError("Rastro e recibo HTTP divergentes")
+    if receipt.get("stage") != reservation.get("stage") or receipt.get("invocation") != reservation.get("invocation"):
+        raise ValueError("Etapa HTTP divergente da reserva")
+    if receipt.get("physical_send_outcome") == "not_started":
+        if receipt["http"] is not None or receipt["charged_usd"] != 0:
+            raise ValueError("Reserva sem envio apresenta resposta ou cobrança")
+        return reservation, None, None
+    if reservation.get("lifecycle") == 2:
+        send = read_result(path.with_name(prefix + "-send.json"))
+        received = read_result(path.with_name(prefix + "-received.json"))
+        if send != {"attempt_id": attempt["attempt_id"], "state": "send_started"}:
+            raise ValueError("Marco de envio ausente ou divergente")
+        if receipt["http"] is not None and (not received or received.get("state") != "response_received"
+                or received["attempt_id"] != attempt["attempt_id"]
+                or received["received_body_sha256"] != receipt["received_body_sha256"]
+                or received["http"] != receipt["original_http"]
+                or received["reported_cost_usd"] != receipt["reported_cost_usd"]
+                or received["cost_status"] != receipt["cost_status"]):
+            raise ValueError("Marco de recebimento ausente ou divergente")
     request = path.with_name(prefix + "-request.json")
     if read_wire(request, file_stamp(request)) != reservation["wire_body_sha256"]:
         raise ValueError("Corpo da requisição divergente")
+    wire = read_result(request)
+    if wire["response_format"]["json_schema"]["name"] != reservation["stage"]:
+        raise ValueError("Esquema da requisição diverge da etapa registrada")
+    payload = None
     if receipt.get("http") is not None:
         body = path.with_name(prefix + ("-response.json" if receipt["exact_response_json"] else "-response.bin"))
         if read_wire(body, file_stamp(body)) != receipt["received_body_sha256"]:
             raise ValueError("Corpo da resposta divergente")
-        if read_result(path.with_name(prefix + "-response.json")) is None:
-            raise ValueError("Resposta JSON indisponível")
+        payload = read_result(path.with_name(prefix + "-response.json"))
+        if (payload is None or receipt.get("response_id") != payload.get("id")
+                or receipt.get("response_model") != payload.get("model")
+                or receipt.get("provider") != payload.get("provider")):
+            raise ValueError("Resposta original diverge dos identificadores do recibo")
     elif not receipt.get("transport_error"):
         raise ValueError("Tentativa sem resposta e sem erro de transporte")
+    return reservation, wire, payload
+
+
+SCHEMAS = dict(zip(KG_STAGES, (
+    "SinapiClassClassificationResult", "FunctionalGroupClassificationResult", "CadernoClassificationResult",
+    "ClassComponentResolutionResult", "AttributeResolutionResult", "DisambiguationResultTop1",
+))) | {"llm_rerank": "BaselineRerankResultTop1"}
+SELECTION_KEYS = dict(zip(KG_STAGES, ("classes", "groups", "items", "component_candidates", None, "candidates")))
+SELECTION_KEYS["llm_rerank"] = "candidates"
+
+
+def wire_text(wire):
+    blocks = []
+    for message in wire["messages"]:
+        content = message.get("content")
+        if isinstance(content, str):
+            blocks.append(content)
+        elif isinstance(content, list):
+            blocks.extend(block["text"] for block in content if block.get("type") == "text")
+    return "".join(blocks)
+
+
+def validate_wire_step(step, decision, link, reservation, wire, raw, interpreted, model):
+    name = step["step"]
+    scope = link["scope"]
+    invocation = reservation.get("invocation") or []
+    if (reservation["stage"] != SCHEMAS[name] or wire is None or wire["model"] != model
+            or invocation[:7] != [SCHEMAS[name], *[scope.get(field) for field in (
+                "method", "k", "classes", "group_id", "caderno", "normalized_component",
+            )]]
+            or wire_text(wire) != step.get("prompt")):
+        raise ValueError("Requisição HTTP não corresponde à etapa do rastro")
+    if interpreted:
+        if raw is None:
+            raise ValueError("Resposta interpretada sem corpo")
+        decoded = json.loads(raw["choices"][0]["message"]["content"])
+        structured = decision["structured_response"]
+        key = SELECTION_KEYS[name] or "attributes"
+        if decoded.get(key, []) != structured.get(key, []):
+            raise ValueError("Seleção funcional divergente da resposta original")
+
+
+def validate_selection(step, decision):
+    checks = decision.get("program_checks")
+    if not checks or any(not check.get("rule") or not isinstance(check.get("operations"), list) for check in checks):
+        raise ValueError("Conferência programática obrigatória ausente")
+    selection = decision.get("selection")
+    if selection is None:
+        if step["step"] != "attribute_resolution":
+            raise ValueError("Relação decisória obrigatória ausente")
+        return
+    fields = selection["identity_fields"]
+    offered = selection["offered"]
+    indicated = selection["indicated"]
+    accepted = selection["accepted"]
+    if selection["not_indicated"] != [item for item in offered if item not in indicated]:
+        raise ValueError("Alternativas não indicadas divergentes")
+    key = SELECTION_KEYS[step["step"]]
+    source = decision["structured_response"]
+    source_values = source.get(key)
+    functional = decision["functional_result"]
+    accepted_values = functional.get(key) if isinstance(functional, dict) else functional
+    for rows, identities in ((source_values, indicated), (accepted_values, accepted)):
+        if rows is not None and [list(identity(row, fields)) for row in rows] != identities:
+            raise ValueError("Identificadores decisórios divergentes da resposta interpretada ou validada")
+    # A identificação do grupo pode ser preenchida pelo catálogo quando a resposta o omite.
+    for row in accepted:
+        if not any(all(not part or part == value for part, value in zip(option, row)) for option in offered):
+            raise ValueError("Alternativa aceita sem correspondência nas opções apresentadas")
+
+
+def object_json(root, descriptor):
+    with gzip.open(reference_path(root, descriptor["path"]), "rt", encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def baseline_retrieval(root, lineage, precomputed, expected, condition):
+    conversions = lineage["baseline_candidate_conversion"]
+    if (len(conversions) != 1 or conversions[0].get("input_is_precomputed") is not True
+            or object_json(root, conversions[0]["candidates"]) != expected):
+        raise ValueError("Conversão das composições da baseline divergente")
+    queries = precomputed["qdrant_query"]
+    final = precomputed["baseline_final_documents"]
+    if len(queries) != 1 or len(final) != 1 or queries[0]["exception"] is not None:
+        raise ValueError("Recuperação Qdrant sem consulta concluída ou lista final")
+    query = queries[0]
+    if (query["scope"].get("k") != condition["k"] or final[0]["scope"].get("mode") != condition["method"]
+            or object_json(root, query["request"]) is None
+            or len(object_json(root, query["points"])) != query["point_count"]):
+        raise ValueError("Parâmetros ou pontos do Qdrant divergentes")
+    for event in precomputed["qdrant_http"]:
+        if (event["scope"].get("qdrant_query_id") != query["query_id"]
+                or event["http_status"] == 200 and not event.get("response")):
+            raise ValueError("Resposta HTTP Qdrant sem ligação com a consulta")
+    from langchain_core.documents import Document
+    from semantic_baseline.pipeline import _candidate_from_document
+
+    documents = object_json(root, final[0]["documents"])
+    if [_candidate_from_document(Document.model_validate(doc), rank=rank)
+            for rank, doc in enumerate(documents, 1)] != expected:
+        raise ValueError("Documentos recuperados divergem dos candidatos da baseline")
+
+
+def kg_final_candidates(root, lineage, k, item, linked_calls):
+    recorded = item.get("candidates", [])
+    formed = {e["branch_id"]: e for e in lineage["branch_formed"]}
+    queries = {e["id"]: e for e in lineage["sparql_query"] + lineage["sparql_logical"]}
+    searches = [e for e in lineage["candidate_search"] if e["scope"].get("k") == k]
+    known = {e["id"]: e["candidate"] for e in lineage["candidate_without_query_origin"]}
+    for search in searches:
+        if search["query_id"] not in queries or not search["materialized"]:
+            raise ValueError("Ocorrências sem consulta ou conteúdo associado")
+        materialized = object_json(root, search["materialized"])
+        occurrences = search["occurrence_order"]
+        if (len(set(occurrences)) != len(materialized) or len(occurrences) != len(materialized)
+                or set(search["before_limit"]) != set(occurrences)
+                or search["retained"] + search["discarded"] != search["before_limit"]
+                or any(identifier in known for identifier in occurrences)):
+            raise ValueError("Ordem ou cardinalidade das ocorrências diverge da busca")
+        known.update(zip(occurrences, materialized, strict=True))
+    branches = {}
+    for branch in lineage["branch_retrieval"]:
+        if branch["scope"].get("k") != k:
+            continue
+        identifier = branch["branch_id"]
+        if identifier in branches or identifier not in formed:
+            raise ValueError("Recuperação sem ramificação inequívoca")
+        if (any(query not in queries for field in ("expansion_queries", "initial_queries", "corrected_queries")
+                for query in branch[field])
+                or not set(branch["initial_occurrences"] + branch["used_occurrences"]) <= known.keys()):
+            raise ValueError("Ramificação sem consultas ou ocorrências correspondentes")
+        branches[identifier] = branch
+    persisted_branches = item.get("component_branches", [])
+    if set(formed) != set(branches) or len(persisted_branches) != len(branches):
+        raise ValueError("Ramificação constituída sem evidência de recuperação")
+    ordered_branches = sorted(branches.values(), key=lambda branch: branch["branch_order"])
+    for branch, persisted in zip(ordered_branches, persisted_branches, strict=True):
+        call = branch["attribute_call_id"]
+        if ((branch["normalized_component"], branch["caderno"], branch["group_id"])
+                != (persisted["normalized_component"], persisted["caderno"], persisted["grupo_funcional_id"])
+                or branch["requested_before"] != persisted["extracted_attributes"]
+                or branch["requested_after"] != persisted["attributes"]
+                or call != (persisted.get("attribute_audit") or {}).get("call_id")
+                or (call and (call not in linked_calls or linked_calls[call]["stage"] != "attribute_resolution"
+                             or linked_calls[call]["scope"].get("branch_id") != branch["branch_id"]))):
+            raise ValueError("Atributos ou identidade persistida da ramificação divergentes")
+    relevant_cuts = [e for e in lineage["candidate_cut"] if e["scope"].get("k") == k]
+    cuts = {e["branch_id"]: e for e in relevant_cuts if e["level"] == "branch"}
+    consolidated = [e for e in relevant_cuts if e["level"] == "consolidation"]
+    for identifier, branch in branches.items():
+        cut = cuts.get(identifier)
+        if cut is None or cut["input_occurrences"] != branch["used_occurrences"]:
+            raise ValueError("Lista da ramificação diverge da recuperação")
+    if set(cuts) != set(branches) or len(relevant_cuts) != len(cuts) + len(consolidated):
+        raise ValueError("Cortes de candidatos ausentes ou duplicados")
+    if (formed and len(consolidated) != 1) or len(consolidated) > 1:
+        raise ValueError("Consolidação obrigatória ausente ou duplicada")
+    if consolidated:
+        cut = consolidated[0]
+        if (cut["input_occurrences"] != [item for branch in ordered_branches
+                                         for item in cuts[branch["branch_id"]]["retained"]]
+                or [known[item] for item in cut["retained"]] != recorded
+                or cut["limit"] != k):
+            raise ValueError("Ocorrências consolidadas divergem da lista persistida")
+    elif recorded:
+        raise ValueError("Candidatos persistidos sem origem registrada")
+    finals = [e for e in lineage["final_model_candidates"] if e["scope"].get("k") == k]
+    if len(finals) > 1 or (finals and (not consolidated or finals[0]["occurrences"] != consolidated[0]["retained"])):
+        raise ValueError("Lista da decisão final diverge da consolidação")
+    return finals[0]["rendered_candidates"] if finals else None
+
+
+def candidate_rendering(candidates, method):
+    if method == "chain-kg":
+        candidates = [dict(candidate, classe_sinapi=None, normalized_component=None) for candidate in candidates]
+    return format_disambiguation_candidates(candidates)
+
+
+def validate_final(result, condition, final, decisions, rendering, retrieved):
+    item = next(iter(result["pipeline_result"]), {})
+    pool = item.get("candidates", [])
+    if condition["method"] != "chain-kg" and retrieved != pool:
+        raise ValueError("Lista da baseline diverge da recuperação registrada")
+    decision = decisions[0]
+    if decision["execution_status"] == "not_executed":
+        if pool or rendering is not None or _decision(result)[0] != "empty":
+            raise ValueError("Decisão final dispensada apesar de haver candidatos ou seleção")
+        return
+    if decision["execution_status"] != "completed":
+        raise ValueError("Resultado concluído com falha na etapa final")
+    expected = candidate_rendering(pool, condition["method"])
+    if not expected or rendering != expected or expected not in final["prompt"]:
+        raise ValueError("Lista registrada diverge da lista ordenada apresentada ao modelo")
+    selection = decision["selection"]
+    offered = [[str(c.get("code", c.get("codigo_sinapi")))] for c in pool]
+    if selection["offered"] != offered:
+        raise ValueError("Códigos disponíveis divergem do registro decisório")
+    validated = decision["functional_result"]["candidates"]
+    if item["disambiguation"]["candidates"] != validated:
+        raise ValueError("Decisão validada diverge da decisão persistida")
+    rejected = inadmissible_codes(item)
+    if rejected or _decision(result)[0] == "invalid_output":
+        if not rejected or selection["indicated"] != [[code] for code in rejected] or validated:
+            raise ValueError("Indicação inadmissível sem rejeição coerente")
+        rejected_checks = [operation["original"].get("code")
+                           for check in decision["program_checks"] for operation in check["operations"]
+                           if operation["status"] == "rejected" and isinstance(operation["original"], dict)]
+        if not set(rejected) <= set(rejected_checks):
+            raise ValueError("Indicação inadmissível sem rejeição programática registrada")
 
 
 def validate_evidence(result, result_path, condition):
@@ -169,26 +438,30 @@ def validate_evidence(result, result_path, condition):
     meta = trace["metadata"]
     method = condition["method"]
     k_key = "limit_candidates" if method == "chain-kg" else "top_k"
-    if (trace["trace_id"] != reference["trace_id"] or trace["status"] != result["status"]
+    if (result.get("condition") != condition or trace["trace_id"] != reference["trace_id"] or trace["status"] != result["status"]
             or meta["chunk_id"] != result["chunk_id"] or meta["model_key"] != condition["model_key"]
             or result["model_key"] != condition["model_key"] or result[k_key] != condition["k"]
             or meta[k_key] != condition["k"]
             or (method != "chain-kg" and (result["retrieval_mode"] != method or meta["retrieval_mode"] != method))):
         raise ValueError("Identidade do rastro diverge da condição experimental")
-    if result["status"] == "success" and _decision(result)[0] not in {"answered", "empty"}:
-        raise ValueError("Resultado funcional inválido")
     evidence = trace["retrieval_evidence"]
     journal_root = reference_path(campaign, "retrieval-audit")
     if (trace_path.parent / evidence["root_relative_to_trace"]).resolve() != journal_root:
         raise ValueError("Referência relativa ao diário divergente")
-    linked_calls = check_journal(journal_root, evidence, result, condition)
+    linked_calls, lineage = check_journal(journal_root, evidence, result, condition)
 
     required = set(KG_STAGES) if method == "chain-kg" else {"retrieval_qdrant", "llm_rerank"}
     if result["status"] == "success" and not required <= {s["step"] for s in trace["steps"]}:
         raise ValueError("Rastro com etapas obrigatórias ausentes")
     attempts = {}
+    item = next(iter(result["pipeline_result"]), {})
+    intermediate_fields = dict(zip(KG_STAGES[:4], (
+        "sinapi_classification", "functional_group_classification", "caderno_classification", "component_resolution",
+    )))
     final_stage = "global_disambiguation" if method == "chain-kg" else "llm_rerank"
     finals = []
+    retrieved = []
+    final_step = None
     for order, step in enumerate(trace["steps"]):
         if step["index"] != order:
             raise ValueError("Sequência de etapas divergente")
@@ -196,18 +469,37 @@ def validate_evidence(result, result_path, condition):
             precomputed = step["output"].get("precomputed_retrieval")
             if not precomputed:
                 raise ValueError("Diário obrigatório da recuperação pré-computada ausente")
-            check_journal(journal_root, precomputed, result, condition)
+            _, precomputed_lineage = check_journal(journal_root, precomputed, result, condition)
+            retrieved = step["output"]["candidates"]
+            baseline_retrieval(journal_root, lineage, precomputed_lineage, retrieved, condition)
         decision = step.get("decision_audit")
         if step["step"] == final_stage:
             finals.append(decision)
+            final_step = step
+        if decision is None and step["step"] in required - {"retrieval_qdrant"}:
+            raise ValueError("Etapa sem registro de decisão ou dispensa")
         if decision is None:
             continue
         if decision["execution_status"] == "not_executed":
-            if not decision.get("reason") or decision.get("http_attempts"):
+            matching = [event for event in lineage["stage_not_executed"]
+                        if event["stage"] == step["step"] and event["reason"] == decision.get("reason")
+                        and event["scope"].get("k", condition["k"]) == condition["k"]]
+            if not matching or not decision.get("reason") or decision.get("http_attempts"):
                 raise ValueError("Etapa não executada sem motivo ou com chamadas")
             continue
-        if decision["call_id"] not in linked_calls:
-            raise ValueError("Chamada do rastro ausente no diário de eventos")
+        link = linked_calls.get(decision["call_id"])
+        if (link is None or decision["stage"] != step["step"] or link["stage"] != step["step"]
+                or link["scope"].get("k", condition["k"]) != condition["k"]):
+            raise ValueError("Chamada do rastro ausente ou divergente no diário")
+        if decision["execution_status"] == "completed":
+            validate_selection(step, decision)
+            if result["status"] == "success" and step["step"] in intermediate_fields:
+                field = intermediate_fields[step["step"]]
+                persisted = item[field]["selected"] if field == "component_resolution" else item[field]
+                if decision["functional_result"] != persisted:
+                    raise ValueError("Seleção intermediária validada diverge do resultado persistido")
+            if step["step"] == "attribute_resolution" and decision["functional_result"] != step.get("catalog_validated_output"):
+                raise ValueError("Conferência do atributo no catálogo diverge da decisão validada")
         if decision["execution_status"] == "completed" and not decision.get("interpreted_http_attempt_id"):
             raise ValueError("Resposta interpretada sem tentativa associada")
         for attempt in decision.get("http_attempts", []):
@@ -216,15 +508,27 @@ def validate_evidence(result, result_path, condition):
             if path.parent.name != f"{lane}-{result['chunk_id']}":
                 raise ValueError("Tentativa HTTP de outra origem")
             original_call = attempt["source_call_id"] if attempt.get("reused") else decision["call_id"]
-            verify_attempt(path, attempt, original_call, condition["campaign_id"])
+            reservation, wire, raw = verify_attempt(path, attempt, original_call, condition["campaign_id"])
+            validate_wire_step(step, decision, link, reservation, wire, raw,
+                               attempt["attempt_id"] == decision.get("interpreted_http_attempt_id"),
+                               MODELS[condition["model_key"]]["model"])
             attempts[attempt["attempt_id"]] = path.relative_to(campaign).as_posix()
         returned = decision.get("returned_http_attempt_id")
         interpreted = decision.get("interpreted_http_attempt_id")
         local_ids = {a["attempt_id"] for a in decision.get("http_attempts", [])}
         if (returned and returned not in local_ids) or (interpreted and interpreted != returned):
             raise ValueError("Resposta interpretada diverge das tentativas da etapa")
-    if result["status"] == "success" and (len(finals) != 1 or finals[0] is None):
-        raise ValueError("Etapa final sem registro de execução ou dispensa")
+    if result["status"] == "success":
+        if len(finals) != 1 or finals[0] is None:
+            raise ValueError("Etapa final sem registro de execução ou dispensa")
+        if method == "chain-kg":
+            rendering = kg_final_candidates(journal_root, lineage, condition["k"], item, linked_calls)
+        else:
+            baseline_renderings = lineage["final_baseline_candidates"]
+            if len(baseline_renderings) > 1:
+                raise ValueError("Registro duplicado da lista da baseline")
+            rendering = baseline_renderings[0]["rendered_candidates"] if baseline_renderings else None
+        validate_final(result, condition, final_step, finals, rendering, retrieved)
     return {"trace": trace_path.relative_to(campaign).as_posix(), "attempts": attempts}
 
 
@@ -232,11 +536,15 @@ def validate_evidence(result, result_path, condition):
 def receipt_inventory(campaign, campaign_id, linked):
     """Separate physical failures with known outcomes from unresolved or foreign attempts."""
     seen = set()
+    receipts = set()
     for path in sorted(campaign.glob("*/http/*/*-reservation.json")):
         reservation = read_result(path)
+        if not reservation:
+            raise ValueError(f"Reserva inválida: {path.relative_to(campaign)}")
         receipt_path = path.with_name(path.name.replace("-reservation", "-receipt"))
+        receipts.add(receipt_path)
         receipt = read_result(receipt_path)
-        if not reservation or not receipt or receipt.get("physical_send_outcome") == "uncertain":
+        if not receipt or receipt.get("physical_send_outcome") == "uncertain":
             raise ValueError(f"Resultado físico indeterminado: {path.relative_to(campaign)}")
         attempt = receipt["attempt_id"]
         relative = receipt_path.relative_to(campaign).as_posix()
@@ -251,5 +559,7 @@ def receipt_inventory(campaign, campaign_id, linked):
                        receipt["call_id"], campaign_id)
         seen.add(attempt)
         yield relative, receipt, attempt in linked
+    if receipts != set(campaign.glob("*/http/*/*-receipt.json")):
+        raise ValueError("Recibo sem reserva associada")
     if set(linked) - seen:
         raise ValueError("Há tentativas associadas sem reserva e recibo")

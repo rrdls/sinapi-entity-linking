@@ -11,12 +11,14 @@ import os
 from pathlib import Path
 from shutil import disk_usage
 import sys
+from threading import RLock
 from time import monotonic, sleep
 from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
 
 import httpx
+from copy import deepcopy
 from jsonschema import Draft202012Validator
 from qdrant_client.http.exceptions import ResponseHandlingException
 
@@ -26,12 +28,13 @@ import executar as reference
 from executar_modelo import retrieve_with_retry
 from orcamento import available_credit
 from disambiguation_prompt_common import service_input_context
+from evidence_persistence import on_persistence_failure, required_write, sync_file
 from decision_audit import ACTIVE_CALL, mark_returned_http_attempt, record_http_attempt
 from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, CONTEXT as AUDIT_SCOPE, audit_run
 from evaluation_kg.benchmark_artifacts import atomic_bytes, code_fingerprint, current_result, digest_file, read_result
 from evaluation_kg.campaign_freeze import freeze_execution, frozen_manifest, read_fixture
 from evaluation_kg.campaign_integrity import receipt_inventory
-from evaluation_kg.campaign_resume import UnsafeResume, recover_response, recovery_scope
+from evaluation_kg.campaign_resume import UnsafeResume, read_attempt, recover_response, recovery_scope
 from evaluation_kg.index_archive import archive_collection, scan_identity
 from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout as RequestsTimeout
 
@@ -42,6 +45,7 @@ PROJECT = "30-obras-independentes"
 RESERVE = .03
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 STOP_REASON = None
+LOCAL_ADMISSION = RLock()
 PARALLEL_BUDGET = None
 PARALLEL_SETTINGS = None
 PARALLEL_PLANS = None
@@ -208,6 +212,16 @@ def reusable_response(payload, body):
         if "required" in schema:
             schema["required"] = [key for key in schema["required"] if key != "diagnostico"]
         value = {key: item for key, item in value.items() if key != "diagnostico"}
+    # A seleção externa à lista é um desfecho funcional rejeitado pelo programa.
+    schema_name = body["response_format"]["json_schema"].get("name", schema.get("title"))
+    if schema_name in {"DisambiguationResultTop1", "BaselineRerankResultTop1"}:
+        schema = deepcopy(schema)
+        item = schema.get("properties", {}).get("candidates", {}).get("items", {})
+        if "$ref" in item:
+            item = schema.get("$defs", {}).get(item["$ref"].rsplit("/", 1)[-1], {})
+        code_spec = item.get("properties", {}).get("code", {})
+        for variant in code_spec.get("anyOf", [code_spec]):
+            variant.pop("enum", None)
     return Draft202012Validator(schema).is_valid(value)
 
 
@@ -245,11 +259,16 @@ def completion_status(status, payload):
 
 def stop(reason):
     global STOP_REASON
-    if STOP_REASON is None:
-        STOP_REASON = reason
     if PARALLEL_BUDGET is not None:
         PARALLEL_BUDGET.record_stop(reason)
-    reference.STOP.set()
+    with LOCAL_ADMISSION:
+        if STOP_REASON is None:
+            STOP_REASON = reason
+        reference.STOP.set()
+
+
+def guard_persistence():
+    on_persistence_failure((lambda: stop("armazenamento")) if CAMPAIGN_ID else None)
 
 
 class Budget(reference.Budget):
@@ -259,10 +278,19 @@ class Budget(reference.Budget):
         self.inflight = 0.
         for path in WORK.glob("*/http/*/*-reservation.json"):
             receipt = path.with_name(path.name.replace("-reservation", "-receipt"))
-            self.spent += read(receipt)["charged_usd"] if receipt.exists() else read(path)["bound"]
+            reservation = read(path)
+            if CAMPAIGN_ID:
+                try:
+                    _, recorded = read_attempt(path, reservation)
+                except UnsafeResume:
+                    self.spent += reservation["bound"]
+                else:
+                    self.spent += recorded["charged_usd"]
+            else:
+                self.spent += read(receipt)["charged_usd"] if receipt.exists() else reservation["bound"]
 
     def reserve(self, bound):
-        with reference.LOCK:
+        with LOCAL_ADMISSION, reference.LOCK:
             if reference.STOP.is_set():
                 raise RuntimeError("Campanha interrompida")
             if self.spent + bound > self.cap:
@@ -291,10 +319,10 @@ class SharedBudget:
             self.values[2] = min(self.values[2], cap)
 
     def record_stop(self, reason):
-        with self.reason.get_lock():
+        with self.values.get_lock(), self.reason.get_lock():
             if not self.reason.value:
                 self.reason.value = STOP_REASONS.index(reason)
-        self.event.set()
+            self.event.set()
 
     def reserve(self, bound):
         with self.values.get_lock():
@@ -318,6 +346,16 @@ class SharedBudget:
 class Transport(reference.Capture):
     """Persist reservations and receipts in the same layout used by previous campaigns."""
 
+    def cache_usage(self, response):
+        if CAMPAIGN_ID:
+            try:
+                payload = response.json()
+            except ValueError:
+                return {}
+            usage = payload.get("usage") if isinstance(payload, dict) else None
+            return usage if isinstance(usage, dict) else {}
+        return super().cache_usage(response)
+
     def send_recorded(self, request, body, digest, invocation=None):
         if CAMPAIGN_ID and disk_usage(WORK).free < MIN_FREE_BYTES:
             stop("armazenamento")
@@ -332,7 +370,7 @@ class Transport(reference.Capture):
         prefix = self.folder / f"{self.tail:04d}"
         stage = body["response_format"]["json_schema"]["name"]
         receipt_path = prefix.with_name(prefix.name + "-receipt.json")
-        charged = bound
+        charged = 0
         started = monotonic()
         call = ACTIVE_CALL.get()
         attempt_id = uuid4().hex
@@ -344,9 +382,16 @@ class Transport(reference.Capture):
             reservation["call_id"] = call["call_id"]
         campaign_fields = {"campaign_id": CAMPAIGN_ID, "invocation": invocation} if CAMPAIGN_ID else {}
         reservation.update(campaign_fields)
+        if CAMPAIGN_ID:
+            campaign_fields["lifecycle"] = reservation["lifecycle"] = 2
         try:
-            atomic_bytes(prefix.with_name(prefix.name + "-request.json"), request.content)
-            write(prefix.with_name(prefix.name + "-reservation.json"), reservation)
+            with required_write():
+                atomic_bytes(prefix.with_name(prefix.name + "-request.json"), request.content)
+                write(prefix.with_name(prefix.name + "-reservation.json"), reservation)
+                if CAMPAIGN_ID:
+                    write(prefix.with_name(prefix.name + "-send.json"),
+                          {"attempt_id": attempt_id, "state": "send_started"})
+            charged = bound
             try:
                 if self.model["model_key"] == "gemini-3.1-flash-lite":
                     response = reference.CachedTransport.handle_request(self, request)
@@ -361,6 +406,7 @@ class Transport(reference.Capture):
                       dict(hash=digest, stage=stage, charged_usd=charged, usage={}, http=None,
                            finish=[], transport_error=type(error).__name__, elapsed_seconds=monotonic() - started,
                            reservation_usd=bound, reported_cost_usd=None,
+                           cost_status="unknown" if charged else "not_charged",
                            physical_send_outcome="uncertain" if charged else "connection_failed",
                            **campaign_fields, **correlation))
                 raise
@@ -377,9 +423,11 @@ class Transport(reference.Capture):
                     use_exact_json = False
             if not isinstance(payload, dict):
                 payload = {"unexpected_payload": payload}
-            usage = payload.get("usage") or {}
+            usage = payload.get("usage")
+            if not isinstance(usage, dict):
+                usage = {}
             cost = usage.get("cost")
-            if isinstance(cost, (int, float)) and cost >= 0:
+            if type(cost) in (int, float) and math.isfinite(cost) and cost >= 0:
                 charged = cost
             choices = payload.get("choices") or []
             finish = [item.get("finish_reason") for item in choices if isinstance(item, dict)] if isinstance(choices, list) else []
@@ -394,6 +442,15 @@ class Transport(reference.Capture):
                 "generation_limit", "provider_refusal",
             ):
                 charged = 0
+            cost_status = ("reported" if type(cost) in (int, float) and math.isfinite(cost) and cost >= 0
+                           else "unknown" if charged else "not_charged")
+            if CAMPAIGN_ID:
+                write(prefix.with_name(prefix.name + "-received.json"), {
+                    "attempt_id": attempt_id, "state": "response_received", "http": original_http,
+                    "received_body_sha256": sha256(raw_response).hexdigest(),
+                    "reported_cost_usd": cost if cost_status == "reported" else None,
+                    "cost_status": cost_status,
+                })
             response_path = prefix.with_name(prefix.name + "-response.json")
             if use_exact_json:
                 atomic_bytes(response_path, raw_response)
@@ -405,7 +462,8 @@ class Transport(reference.Capture):
             )
             write(receipt_path,
                   dict(hash=digest, stage=stage, charged_usd=charged, usage=usage, http=status,
-                       original_http=original_http, reported_cost_usd=cost, reservation_usd=bound,
+                       original_http=original_http, reported_cost_usd=cost if cost_status == "reported" else None,
+                       reservation_usd=bound, cost_status=cost_status, physical_send_outcome="response_persisted",
                        wire_body_sha256=reservation["wire_body_sha256"], wire_body_bytes=reservation["wire_body_bytes"],
                        received_body_sha256=sha256(raw_response).hexdigest(), exact_response_json=use_exact_json,
                        finish=finish,
@@ -419,6 +477,10 @@ class Transport(reference.Capture):
             if status in (401, 402, 403, 404):
                 stop("saldo" if status == 402 else f"http_{status}")
             return response
+        except (OSError, ValueError, TypeError, OverflowError) as error:
+            if CAMPAIGN_ID and not isinstance(error, httpx.TransportError):
+                stop("armazenamento")
+            raise
         finally:
             self.budget.settle(bound, charged)
 
@@ -445,6 +507,7 @@ class Transport(reference.Capture):
         headers = {name: value for name, value in request.headers.items() if name != "content-length"}
         wire = httpx.Request(request.method, request.url, headers=headers, json=body, extensions=request.extensions)
         invocation = None
+        prior_attempts = 0
         if CAMPAIGN_ID:
             active = ACTIVE_CALL.get()
             if active is None:
@@ -457,8 +520,10 @@ class Transport(reference.Capture):
             self.invocations[key] += 1
             invocation = scope + [self.invocations[key]]
             try:
-                recovered = recover_response(self.folder, CAMPAIGN_ID, invocation,
-                                             sha256(wire.content).hexdigest(), lambda payload: reusable_response(payload, body))
+                recovered, prior_attempts = recover_response(
+                    self.folder, CAMPAIGN_ID, invocation, sha256(wire.content).hexdigest(),
+                    lambda payload: reusable_response(payload, body), RETRY_STATUS,
+                )
             except UnsafeResume:
                 stop("integridade")
                 raise
@@ -466,15 +531,20 @@ class Transport(reference.Capture):
                 path, receipt, replayed = recovered
                 record_http_attempt(str(path), status=200, response_id=receipt.get("response_id"), reused=True,
                                     attempt_id=receipt["attempt_id"], source_call_id=receipt["call_id"])
-                with (self.folder / "reuses.jsonl").open("a", encoding="utf-8") as log:
+                with required_write(), (self.folder / "reuses.jsonl").open("a", encoding="utf-8") as log:
                     log.write(json.dumps({"response": path.name, "attempt_id": receipt["attempt_id"],
                                           "source_call_id": receipt["call_id"], "call_id": active["call_id"],
                                           "campaign_id": CAMPAIGN_ID, "reason": "retomada_da_mesma_chamada"}) + "\n")
+                    sync_file(log)
                 replayed.extensions["costlink_attempt_id"] = receipt["attempt_id"]
                 mark_returned_http_attempt(replayed)
                 return replayed
+        delays = (0, 15, 30, 60)
+        if prior_attempts >= len(delays):
+            raise UnsafeResume("Limite de tentativas da chamada já atingido")
         wait_hint = 0
-        for attempt, delay in enumerate((0, 15, 30, 60)):
+        for attempt in range(prior_attempts, len(delays)):
+            delay = delays[attempt]
             if delay:
                 started = monotonic()
                 sleep(max(delay, wait_hint))
@@ -701,6 +771,7 @@ def parallel_worker_start(work, budget, settings, plans, new_campaign, endpoint,
     reference.ENDPOINT = endpoint
     reference.baseline.DEFAULT_COLLECTION = collection
     reference.STOP = budget.event
+    guard_persistence()
 
 
 def parallel_model(slug, pending, workers):
@@ -852,6 +923,7 @@ def main():
                 args.definitive_fixture.resolve(), args.kg_path, args.graphdb_endpoint, args.collection,
             ))
             CAMPAIGN_ID = frozen["campaign_id"]
+            guard_persistence()
         else:
             receipt, rows, graph = try_with_local_retry(load_registered)
         validate_service_inputs(rows, frozen["inputs"]["avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json"] if frozen else None)

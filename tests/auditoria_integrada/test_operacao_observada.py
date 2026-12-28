@@ -11,6 +11,7 @@ import httpx
 import pytest
 
 from decision_audit import ACTIVE_CALL
+import evidence_persistence
 from src import retrieval_audit
 
 
@@ -28,6 +29,8 @@ def experiment(tmp_path, monkeypatch):
     monkeypatch.setattr(executor, "NEW_CAMPAIGN", True)
     monkeypatch.setattr(executor, "WORK", tmp_path)
     monkeypatch.setattr(executor, "sleep", lambda _: None)
+    monkeypatch.setattr(evidence_persistence, "_failure_handler", None)
+    executor.guard_persistence()
     settings = json.loads(executor.REGISTER.read_text())["configuracao"]["modelos"]["qwen"]
     model = settings["model"]
     raw = {
@@ -70,7 +73,7 @@ def experiment(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("fault", ["open", "write", "serialization", "content"])
-def test_diario_incompleto_nao_interdita_envio(fault, experiment, monkeypatch):
+def test_diario_incompleto_interdita_envio(fault, experiment, monkeypatch):
     error = OSError(ENOSPC, "falta de espaço simulada")
     if fault == "open":
         def open_failure(*args, **kwargs):
@@ -95,9 +98,10 @@ def test_diario_incompleto_nao_interdita_envio(fault, experiment, monkeypatch):
             monkeypatch.setattr(retrieval_audit, "store_content", store_failure)
             assert diary.content(b"synthetic", "fixture") is None
         assert diary.reference["status"] == "incomplete"
-        assert experiment.invoke().status_code == 200
-        assert not experiment.executor.reference.STOP.is_set()
-    assert len(experiment.sends) == 1
+        with pytest.raises(RuntimeError, match="interrompida"):
+            experiment.invoke()
+        assert experiment.executor.reference.STOP.is_set()
+    assert experiment.sends == []
     assert diary.reference["status"] == "incomplete"
 
 
@@ -110,7 +114,7 @@ def test_margem_de_armazenamento_bloqueia_envio(experiment, monkeypatch):
     assert experiment.executor.reference.STOP.is_set()
 
 
-def test_falha_ao_reservar_antes_do_envio_nao_cobra_mas_debita_estimativa_transitoria(experiment, monkeypatch):
+def test_falha_ao_reservar_antes_do_envio_nao_cobra_e_interdita(experiment, monkeypatch):
     original = experiment.executor.write
 
     def fail_reservation(path, value):
@@ -122,12 +126,12 @@ def test_falha_ao_reservar_antes_do_envio_nao_cobra_mas_debita_estimativa_transi
     with pytest.raises(OSError, match="reserva não persistida"):
         experiment.invoke()
     assert experiment.sends == []
-    assert experiment.settlements[0][0] == experiment.settlements[0][1] > 0
-    assert not experiment.executor.reference.STOP.is_set()
+    assert experiment.settlements[0][0] > 0 and experiment.settlements[0][1] == 0
+    assert experiment.executor.reference.STOP.is_set()
 
 
 @pytest.mark.parametrize("file_kind", ["response", "receipt"])
-def test_falha_de_persistencia_apos_resposta_permite_outra_fila_antes_do_bloqueio(file_kind, experiment, monkeypatch):
+def test_falha_de_persistencia_apos_resposta_interdita_outra_fila(file_kind, experiment, monkeypatch):
     module = experiment.executor
     atomic_original, write_original = module.atomic_bytes, module.write
 
@@ -146,12 +150,14 @@ def test_falha_de_persistencia_apos_resposta_permite_outra_fila_antes_do_bloquei
     with pytest.raises(OSError):
         experiment.invoke()
     assert len(experiment.sends) == 1
-    assert not module.reference.STOP.is_set()
-    assert experiment.invoke("outra-fila").status_code == 200
-    assert len(experiment.sends) == 2
+    assert module.reference.STOP.is_set()
+    with pytest.raises(RuntimeError, match="interrompida"):
+        experiment.invoke("outra-fila")
+    assert len(experiment.sends) == 1
+    module.reference.STOP.clear()  # Retomada em outro processo.
     with pytest.raises(module.UnsafeResume, match="desfecho incerto"):
         experiment.invoke()
-    assert len(experiment.sends) == 2
+    assert len(experiment.sends) == 1
     assert module.reference.STOP.is_set()
 
 
@@ -196,6 +202,9 @@ def test_retry_de_resposta_cobrada_mas_invalidada_gera_quatro_tentativas_fisicas
     assert len(experiment.sends) == len(receipts) == 4
     assert {r["failure"] for r in receipts} == {"invalid_completion"}
     assert sum(r["reported_cost_usd"] for r in receipts) == pytest.approx(.004)
+    with pytest.raises(experiment.executor.UnsafeResume, match="Limite de tentativas"):
+        experiment.invoke()
+    assert len(experiment.sends) == 4
 
 
 def test_resposta_confirmada_recupera_em_duas_retomadas_sem_novos_envios(experiment):
@@ -228,7 +237,7 @@ def test_transporte_distingue_abstencao_limite_e_recusa(finish, content, refusal
     assert final.status_code == (200 if expected is None else 422)
 
 
-def test_gravacao_do_rastro_falha_sem_interditar_fila_irma(experiment, monkeypatch):
+def test_falha_do_rastro_interdita_fila_irma(experiment, monkeypatch):
     from semantic_baseline import benchmark_runner
 
     def fail(self, *, status, error=None):
@@ -246,5 +255,107 @@ def test_gravacao_do_rastro_falha_sem_interditar_fila_irma(experiment, monkeypat
     )
     assert row["status"] == "success"
     assert "rastro não persistido" in row["trace"]["write_error"]
-    assert not experiment.executor.reference.STOP.is_set()
-    assert experiment.invoke("outra-fila").status_code == 200
+    assert experiment.executor.reference.STOP.is_set()
+    with pytest.raises(RuntimeError, match="interrompida"):
+        experiment.invoke("outra-fila")
+    assert experiment.sends == []
+
+
+def test_retoma_reserva_pre_envio_sem_custo_e_sem_consumir_tentativa(experiment, monkeypatch):
+    original = experiment.executor.write
+
+    def fail_send_marker(path, value):
+        if path.name.endswith("-send.json"):
+            raise OSError(ENOSPC, "marco de envio não persistido")
+        return original(path, value)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(experiment.executor, "write", fail_send_marker)
+        with pytest.raises(OSError, match="marco de envio"):
+            experiment.invoke()
+    assert experiment.sends == []
+    assert experiment.settlements[-1][1] == 0
+    experiment.executor.reference.STOP.clear()
+    assert experiment.invoke().status_code == 200
+    receipts = [json.loads(path.read_bytes()) for path in sorted((experiment.tmp / "primary").glob("*-receipt.json"))]
+    assert len(experiment.sends) == 1
+    assert [data["physical_send_outcome"] for data in receipts] == ["not_started", "response_persisted"]
+    assert receipts[0]["charged_usd"] == 0
+
+
+def test_reconexao_anterior_ao_envio_e_contabilizada_sem_cobranca(experiment, monkeypatch):
+    first = True
+
+    def connection_then_recovery(transport, request):
+        nonlocal first
+        if first:
+            first = False
+            raise httpx.ConnectTimeout("conexão não estabelecida")
+        return experiment.wire(transport, request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", connection_then_recovery)
+    assert experiment.invoke().status_code == 200
+    receipts = [json.loads(path.read_bytes()) for path in sorted((experiment.tmp / "primary").glob("*-receipt.json"))]
+    assert len(experiment.sends) == 1 and len(receipts) == 2
+    assert receipts[0]["physical_send_outcome"] == "connection_failed"
+    assert receipts[0]["cost_status"] == "not_charged" and receipts[0]["charged_usd"] == 0
+
+
+def test_parada_compartilhada_recusa_nova_reserva_e_liquida_ja_admitida(experiment):
+    from multiprocessing import get_context
+
+    module = experiment.executor
+    budget = module.SharedBudget(get_context("spawn"), 0, 1)
+    assert budget.reserve(.1)
+    budget.record_stop("armazenamento")
+    with pytest.raises(RuntimeError, match="interrompida"):
+        budget.reserve(.1)
+    budget.settle(.1, .05)
+    assert budget.spent == .05 and budget.values[1] == 0
+
+
+def simulate_worker_failure(budget, fault_injected):
+    from evidence_persistence import on_persistence_failure, required_write
+
+    on_persistence_failure(lambda: budget.record_stop("armazenamento"))
+    try:
+        with required_write():
+            raise OSError(ENOSPC, "falha de persistência no trabalhador")
+    except OSError:
+        fault_injected.set()
+
+
+def verify_worker_admission(budget, fault_injected, outcomes):
+    if not fault_injected.wait(10):
+        outcomes.put("falha não sinalizada")
+        return
+    try:
+        budget.reserve(.10)
+    except RuntimeError:
+        outcomes.put("bloqueada")
+    else:
+        outcomes.put("admitida")
+
+
+def test_falha_de_gravacao_em_um_processo_bloqueia_os_tres_irmaos(experiment):
+    from multiprocessing import get_context
+
+    context = get_context("fork")
+    budget = experiment.executor.SharedBudget(context, 0, 1)
+    injected = context.Event()
+    outcomes = context.Queue()
+    siblings = [context.Process(target=verify_worker_admission, args=(budget, injected, outcomes)) for _ in range(3)]
+    failed = context.Process(target=simulate_worker_failure, args=(budget, injected))
+    workers = [*siblings, failed]
+    for worker in workers:
+        worker.start()
+    try:
+        assert [outcomes.get(timeout=15) for _ in siblings] == ["bloqueada"] * 3
+        assert budget.spent == budget.values[1] == 0
+    finally:
+        for worker in workers:
+            worker.join(2)
+            if worker.is_alive():
+                worker.terminate()
+                worker.join(2)
+    assert all(worker.exitcode == 0 for worker in workers)

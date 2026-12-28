@@ -1,8 +1,4 @@
-"""Pin observed evidence-validator behavior at public revision 4d27f79.
-
-These tests mutate copies of the synthetic evidence only. An accepted mutation
-documents a gap in the audited version and is not a desired contract.
-"""
+"""Inject semantic inconsistencies into copies of the published synthetic evidence."""
 
 from contextlib import contextmanager
 import gzip
@@ -74,11 +70,11 @@ def test_controle_exemplo_integro(case):
     assert check(case)
 
 
-def test_decisao_intermediaria_ausente_passa_se_o_nome_da_etapa_existe(case):
+def test_decisao_intermediaria_ausente_e_detectada(case):
     with edit_trace(case) as trace:
         step = next(x for x in trace["steps"] if x["step"] == "classification_sinapi_class")
         step.pop("decision_audit")
-    assert check(case)
+    assert not check(case)
 
 
 def test_etapa_intermediaria_ausente_inteira_e_detectada(case):
@@ -89,37 +85,37 @@ def test_etapa_intermediaria_ausente_inteira_e_detectada(case):
     assert not check(case)
 
 
-def test_consulta_com_registros_e_sem_corpo_de_resposta_passa(case):
+def test_consulta_sem_corpo_de_resposta_e_detectada(case):
     with edit_journal(case) as events:
         query = next(e for e in events if e["type"] == "sparql_query" and e["row_count"])
         query["response"] = None
-    assert check(case)
+    assert not check(case)
 
 
-def test_ramo_sem_eventos_de_recuperacao_passa(case):
+def test_ramo_sem_eventos_de_recuperacao_e_detectado(case):
     with edit_journal(case) as events:
         assert any(e["type"] == "branch_formed" for e in events)
         events[:] = [e for e in events if not (e["scope"].get("k") == 15 and e["type"] in {
             "branch_retrieval", "candidate_search", "candidate_cut", "component_expansion",
             "final_model_candidates", "sparql_query", "sparql_logical",
         })]
-    assert check(case)
+    assert not check(case)
 
 
-def test_lista_do_resultado_divergente_do_corpo_enviado_passa(case):
+def test_lista_do_resultado_divergente_e_detectada(case):
     _, result_path, result, _, _ = case
     pools = result["pipeline_result"][0]["candidates"]
     assert len(pools) == 2
     pools.reverse()
     write(result_path, result)
-    assert check(case)
+    assert not check(case)
 
 
-def test_lista_do_diario_divergente_do_corpo_enviado_passa(case):
+def test_lista_do_diario_divergente_e_detectada(case):
     with edit_journal(case) as events:
         rendered = next(e for e in events if e["type"] == "final_model_candidates" and e["scope"]["k"] == 15)
         rendered["rendered_candidates"] = "dados diferentes no diário de teste"
-    assert check(case)
+    assert not check(case)
 
 
 def test_codigo_fora_da_lista_e_detectado(case):
@@ -148,14 +144,14 @@ def test_decisor_sem_resposta_interpretada_e_detectado(case):
     assert not check(case)
 
 
-def test_chamada_interpretada_com_etapa_errada_no_recibo_passa(case):
+def test_chamada_interpretada_com_etapa_errada_e_detectada(case):
     root, result_path, result, _, _ = case
     refs = validate_evidence(result, result_path, result["condition"])
     path = root / next(iter(refs["attempts"].values()))
     receipt = read(path)
     receipt["stage"] = "etapa-divergente-sintetica"
     write(path, receipt)
-    assert check(case)
+    assert not check(case)
 
 
 def test_recibo_ausente_e_detectado(case):
@@ -194,4 +190,35 @@ def test_objeto_referenciado_ausente_e_detectado(case):
         response = next(e["response"] for e in map(json.loads, stream)
                         if e["type"] == "sparql_query" and e["response"])
     (root / "retrieval-audit" / response["path"]).unlink()
+    assert not check(case)
+
+
+def test_decisao_validada_diferente_do_resultado_e_detectada(case):
+    _, path, result, _, _ = case
+    item = result["pipeline_result"][0]
+    assert len(item["candidates"]) == 2
+    item["disambiguation"]["candidates"][0]["code"] = item["candidates"][1]["codigo_sinapi"]
+    write(path, result)
+    assert not check(case)
+
+
+def test_indicacao_intermediaria_diferente_da_resposta_arquivada_e_detectada(case):
+    with edit_trace(case) as trace:
+        step = trace["steps"][0]
+        step["decision_audit"]["structured_response"]["classes"][0]["codigo"] = "PISO"
+        step["decision_audit"]["selection"]["indicated"] = [["PISO"]]
+    assert not check(case)
+
+
+def test_resultado_intermediario_persistido_divergente_e_detectado(case):
+    _, path, result, _, _ = case
+    result["pipeline_result"][0]["sinapi_classification"]["classes"][0]["codigo"] = "PISO"
+    write(path, result)
+    assert not check(case)
+
+
+def test_atributo_empregado_divergente_do_ramo_e_detectado(case):
+    _, path, result, _, _ = case
+    result["pipeline_result"][0]["component_branches"][0]["attributes"] = {"DIAMETRO": "100 MM"}
+    write(path, result)
     assert not check(case)

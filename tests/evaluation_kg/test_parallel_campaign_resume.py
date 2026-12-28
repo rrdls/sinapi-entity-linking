@@ -126,9 +126,18 @@ def mock_endpoint(executor, slug):
         stage = body["response_format"]["json_schema"]["name"]
         if stage in {"DisambiguationResultTop1", "BaselineRerankResultTop1"}:
             content = {"candidates": [CHOICE], "diagnostico": DIAGNOSTIC}
+            if os.environ.get("FIXTURE_PILOT"):
+                text = json.dumps(body["messages"], ensure_ascii=False)
+                if slug == "qwen" and stage == "BaselineRerankResultTop1" and "tubo de 40 mm" in text:
+                    content["candidates"] = [dict(CHOICE, code="987654")]
+                if slug == "gemini" and stage == "DisambiguationResultTop1":
+                    content["candidates"] = []
         else:
             content = decisions[stage]
-        Draft202012Validator(body["response_format"]["json_schema"]["schema"]).validate(content)
+            if os.environ.get("FIXTURE_PILOT") and slug == "inkling" and stage == "SinapiClassClassificationResult":
+                content = dict(content, classes=[])
+        if not (content.get("candidates") and content["candidates"][0]["code"] == "987654"):
+            Draft202012Validator(body["response_format"]["json_schema"]["schema"]).validate(content)
         order += 1
         gen_id = f"simulado-{slug}-{order:03d}"
         with sends.open("a", encoding="utf-8") as stream:
@@ -188,20 +197,36 @@ def run_fixture(work):
     executor.AUTHORIZED_USD = 2.0
     executor.reference.ENDPOINT = "http://graph.fixture/repositories/case"
     settings = json.loads(executor.REGISTER.read_text())["configuracao"]
+    pilot = bool(os.environ.get("FIXTURE_PILOT"))
+    if pilot:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from validar_piloto import PILOT_SERVICES, validate_pilot
+    identifiers = sorted(PILOT_SERVICES) if pilot else [SERVICE]
     rows = [{
-        "chunk": {"chunk_id": SERVICE, "input_origin": "memorial", "text": "Serviço-alvo: tubo de 40 mm"},
-        "gold": {"chunk_id": SERVICE, "gold_items": [{"gold_disambiguation": [{"code": "123"}]}]},
+        "chunk": {"chunk_id": identifier, "input_origin": "memorial", "text": "Serviço-alvo: tubo de 40 mm"},
+        "gold": {"chunk_id": identifier, "gold_items": [{"gold_disambiguation": [{"code": "123"}]}]},
         "project": "obra-sintetica", "region": "sintetica",
-    }]
-    atomic_json(work / "configuracao-nova.json", {
+    } for identifier in identifiers]
+    frozen = {
         "campaign_id": CAMPAIGN, "fixture": True,
         "inputs": {"avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json": digest_file(executor.REGISTER)},
-    })
+        "settings": settings,
+        "conditions": [dict(model_slug=model, model_key=settings["modelos"][model]["model_key"], k=k, method=method)
+                       for model in settings["modelos"] for k in settings["k"] for method in settings["metodos"]],
+        "controlled_batch_proposal": [{"service_id": identifier} for identifier in identifiers],
+    }
+    atomic_json(work / "configuracao-nova.json", frozen)
     plans = {slug: executor.create_plans(rows, slug, model, settings, {})
              for slug, model in settings["modelos"].items()}
     executor.available_credit = lambda: 5.0
     executor.parallel_worker_start = start_fixture_worker
     executor.run_parallel(rows, settings, plans, workers=1)
+    if pilot:
+        chunks = {row["chunk"]["chunk_id"]: row["chunk"] for row in rows}
+        gold = {row["gold"]["chunk_id"]: row["gold"] for row in rows}
+        report = validate_pilot(work, frozen, chunks, gold)
+        atomic_json(work / "estado-piloto.json", json.loads(json.dumps(report, default=str)))
+        return
     attempts = {}
     status = {}
     for slug, model in settings["modelos"].items():
@@ -291,6 +316,58 @@ def test_four_model_processes_resume_without_duplicate_requests(tmp_path, stop_a
         "paid_calls": 0, "preserved_records": prior_results | prior_receipts,
         "preserved_traces": prior_traces, "archived_traces": archived_traces, **final,
     })
+
+
+def test_pilot_validates_160_and_rejects_missing_duplicate_and_inconsistent_evidence(tmp_path, monkeypatch):
+    work = tmp_path / "piloto"
+    work.mkdir()
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.pathsep.join(str(p) for p in (ROOT / "tests/offline", ROOT / "src", ROOT))
+    env["FIXTURE_PILOT"] = "1"
+    env["PYTHON_DOTENV_DISABLED"] = "1"
+    completed = subprocess.run([sys.executable, str(Path(__file__).resolve()), str(work)],
+                               env=env, capture_output=True, text=True, timeout=90)
+    assert completed.returncode == 0, completed.stderr + completed.stdout[-6000:]
+    report = json.loads((work / "estado-piloto.json").read_bytes())
+    assert report["piloto_completo"] and report["results"] == 160 and report["conditions"] == 80
+    assert report["results_by_method"] == {"chain-kg": 40, "dense": 40, "sparse": 40, "hybrid": 40}
+    assert report["physical_usage"]["counts"]["physical_attempts"] == 182
+    assert {row["empty_reason"]: row["n"] for row in report["outcomes"] if row["status"] == "empty"} == {
+        "sem_candidatos": 10, "selecao_vazia": 10,
+    }
+    assert sum(row["n"] for row in report["outcomes"] if row["status"] == "invalid_output") == 30
+    assert len(list(work.glob("qwen/http/baseline-*/*-receipt.json"))) == 30
+    assert all(row["total_tokens_media"] == (210 if row["method"] == "chain-kg" and row["model"] != "inkling" else 35)
+               for row in report["attributed_usage"])
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from validar_piloto import validate_pilot
+
+    frozen = json.loads((work / "configuracao-nova.json").read_bytes())
+    path = next(work.glob("qwen/baseline/results/*k15/ind-lins*.json"))
+    folder = path.parent
+    manifest = json.loads((folder / "manifest.json").read_bytes())
+    chunks = {key: {"chunk_id": key, "input_origin": "memorial", "text": "Serviço-alvo: tubo de 40 mm"}
+              for key in manifest["inputs"]}
+    gold = {key: {"chunk_id": key, "gold_items": row["gold_items"]} for key, row in manifest["inputs"].items()}
+    raw = path.read_bytes()
+    path.unlink()
+    with pytest.raises(ValueError, match="Manifesto ou serviços divergentes"):
+        validate_pilot(work, frozen, chunks, gold)
+    path.write_bytes(raw)
+    (folder.parent / ("copia-" + folder.name)).mkdir()
+    with pytest.raises(ValueError, match="Condição ausente ou duplicada"):
+        validate_pilot(work, frozen, chunks, gold)
+    (folder.parent / ("copia-" + folder.name)).rmdir()
+    altered = json.loads(raw)
+    altered["condition"]["k"] = 10
+    atomic_json(path, altered)
+    with pytest.raises(ValueError, match="evidência incompleta"):
+        validate_pilot(work, frozen, chunks, gold)
+    path.write_bytes(raw)
+    trace = work / altered["trace"]["campaign_relative_path"]
+    trace.unlink()
+    with pytest.raises(ValueError, match="evidência incompleta"):
+        validate_pilot(work, frozen, chunks, gold)
 
 
 if __name__ == "__main__":
