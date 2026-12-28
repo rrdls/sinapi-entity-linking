@@ -1,0 +1,112 @@
+{
+  "audited_revisions": {
+    "base": "c77e24fc7e544a558a98066768132c1c3f73b073",
+    "four_packages": "7c4e6eadeff50fd4760400d105013e7356e76d27",
+    "concurrent_resume": "4d27f7927827c5e545f6d7036ad9ea94ceee9821"
+  },
+  "offline_test_counts": {
+    "public_regression": 106,
+    "audit_probes": 47
+  },
+  "differential": {
+    "synthetic_conditions": 8,
+    "same_processed_and_ordered_list_outputs": true,
+    "same_raw_queries": 11,
+    "same_qdrant_results": 6,
+    "diagnostic_prompt_appendices_only": 14,
+    "gold_isolation_verified_within_each_revision": true
+  },
+  "historical_recount": {
+    "n": 68960,
+    "n_conditions": 80,
+    "services_per_condition": [
+      862
+    ],
+    "works": 30,
+    "outcomes": {
+      "correct": 51440,
+      "incorrect": 5452,
+      "empty": 12068
+    },
+    "contrasts_with_higher_hit_for_kg": 55,
+    "gemini_10_15": {
+      "perdas": 11,
+      "ganhos": 7,
+      "correct_10": 767,
+      "correct_15": 763,
+      "available_10": 791,
+      "available_15": 794
+    },
+    "transitions_kg": {
+      "ganho": 319,
+      "ganho_com_nova_disponibilidade": 105,
+      "perda": 215,
+      "ganho_lista_igual": 127,
+      "lista_igual/gemini": 8,
+      "perda_lista_igual": 129,
+      "lista_igual/nano": 134,
+      "lista_igual/qwen": 85,
+      "lista_igual/inkling": 29
+    },
+    "nano_hybrid_common": {
+      "n": 611,
+      "kg_only": 17,
+      "hybrid_only": 31,
+      "hybrid_only_kg_empty": 24,
+      "hybrid_correct_kg_no_option": 95,
+      "hybrid_correct_kg_first_four": 84
+    },
+    "unsuccessful_final_decision_kg": {
+      "incorrect": 65,
+      "empty": 89,
+      "inteiramente_aceitavel": 55,
+      "unitaria_aceitavel": 7
+    },
+    "attributed_calls": 157090,
+    "B": {
+      "n": 256,
+      "body": {
+        "igual": 256
+      },
+      "strict": {
+        "1": 139,
+        "0": 117
+      },
+      "body_provider_model_equal": 232,
+      "reported_model_distribution": {
+        "qwen": 85,
+        "nano": 134,
+        "inkling": 29,
+        "gemini": 8
+      }
+    }
+  },
+  "local_synthetic_scale": {
+    "fixture_integrity": {
+      "fixture_records": 80,
+      "fixture_attempts": 100,
+      "integrity_and_size_seconds": 0.17990092397667468,
+      "http_bytes": 921464,
+      "trace_bytes": 2646135,
+      "result_bytes": 2041388,
+      "audit_bytes": 203113
+    },
+    "aggregate_80_68960": {
+      "records": 68960,
+      "conditions": 80,
+      "correct": 17280,
+      "fixture_and_import_seconds": 0.38238975300919265,
+      "aggregation_seconds": 0.44529230101034045,
+      "output_csv_bytes": 1200507,
+      "peak_rss_kib_process": 718348
+    }
+  },
+  "criticals": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+  ],
+  "external_model_calls": 0,
+  "pilot_executed": false
+}
