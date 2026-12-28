@@ -9,10 +9,12 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 from threading import local
+from time import perf_counter
 from typing import Any
 from urllib.parse import unquote, urlsplit, urlunsplit
 
 import requests
+from src.retrieval_audit import ACTIVE, audit_scope, json_bytes
 from src.sinapi.catalog_revision import DEFAULT_CATALOG_REPOSITORY
 
 from .iri import BASE_IRI, caderno_id, slugify
@@ -131,18 +133,54 @@ class GraphDBKGStore:
         captured_queries = self._captured_queries.get()
         if captured_queries is not None:
             captured_queries.append(query.strip())
+        audit = ACTIVE.get()
+        started = perf_counter() if audit is not None else None
         session = _query_session()
         session.cookies.clear()
-        response = session.post(
-            self.config.query_endpoint,
-            data={"query": query},
-            headers={"Accept": "application/sparql-results+json"},
-            auth=self._auth,
-            timeout=self.config.timeout_seconds,
-        )
-        response.raise_for_status()
-        payload = response.json()
-        return payload.get("results", {}).get("bindings", [])
+        response = payload = rows = None
+        failure = None
+        try:
+            response = session.post(
+                self.config.query_endpoint,
+                data={"query": query},
+                headers={"Accept": "application/sparql-results+json"},
+                auth=self._auth,
+                timeout=self.config.timeout_seconds,
+            )
+            response.raise_for_status()
+            payload = response.json()
+            rows = payload.get("results", {}).get("bindings", [])
+            return rows
+        except Exception as exc:
+            failure = type(exc).__name__
+            raise
+        finally:
+            if audit is not None:
+                elapsed = perf_counter() - started
+                raw = getattr(response, "content", None)
+                if not isinstance(raw, bytes):
+                    raw = json_bytes(payload) if payload is not None else None
+                body = audit.content(raw, "sparql-response") if raw is not None else None
+                status = getattr(response, "status_code", None)
+                audit.queries.append(audit.emit(
+                    "sparql_query", sparql=query, response=body,
+                    endpoint=graphdb_endpoint_provenance(self.config.query_endpoint),
+                    transport_timeout_seconds=self.config.timeout_seconds,
+                    duration_seconds=elapsed, http_status=status if isinstance(status, int) else None,
+                    row_count=len(rows) if isinstance(rows, list) else None,
+                    status="failed" if failure else "completed" if rows else "empty",
+                    error_type=failure,
+                    redirects=[item.status_code for item in (getattr(response, "history", None) or [])
+                               if hasattr(item, "status_code")],
+                ))
+
+    def _read_rows(self, query: str, purpose: str, **parameters: Any):
+        audit = ACTIVE.get()
+        before = len(audit.queries) if audit is not None else 0
+        with audit_scope(purpose=purpose, parameters=parameters):
+            rows = self._select(query)
+        query_id = audit.queries[-1] if audit is not None and len(audit.queries) > before else None
+        return rows, query_id
 
     def require_sinapi_classes(self) -> dict[str, str]:
         try:
@@ -202,12 +240,18 @@ class GraphDBKGStore:
         for statement in statements:
             digest.update(statement)
             digest.update(b"\n")
-        return provenance | {
+        identity = provenance | {
             "kg_snapshot_status": "observed_at_preflight",
             "kg_snapshot_sha256": digest.hexdigest(),
             "kg_snapshot_statements": len(statements),
             "kg_snapshot_digest_method": "rdf4j-nquads-infer-true-sorted-lines-v1",
         }
+        audit = ACTIVE.get()
+        if audit is not None:
+            archive = audit.content(b"\n".join(statements) + b"\n", "observed-inferred-nquads")
+            audit.emit("graph_snapshot", identity=identity, snapshot=archive, infer=True,
+                       request="rdf4j_statements_export", media_type="application/n-quads")
+        return identity
 
     @staticmethod
     def _value(row: dict[str, dict[str, str]], key: str) -> str:
@@ -254,7 +298,7 @@ WHERE {{
 ORDER BY ?cadernoId ?componentLabel
 """
         grouped: dict[str, set[str]] = {}
-        for row in self._select(query):
+        for row in self._read_rows(query, "classification_entries")[0]:
             caderno = self._value(row, "cadernoId")
             component = self._value(row, "componentLabel")
             if caderno and component:
@@ -278,7 +322,7 @@ ORDER BY ?cadernoId
 """
         return [
             caderno
-            for row in self._select(query)
+            for row in self._read_rows(query, "list_cadernos")[0]
             if (caderno := self._value(row, "cadernoId"))
         ]
 
@@ -293,7 +337,7 @@ WHERE {{
 }}
 LIMIT 1
 """
-        for row in self._select(query):
+        for row in self._read_rows(query, "get_caderno_scope", caderno=caderno, server_limit=1)[0]:
             return self._value(row, "scope")
         return ""
 
@@ -312,7 +356,7 @@ WHERE {{
 ORDER BY ?code
 """
         classes: dict[str, str] = {}
-        for row in self._select(query):
+        for row in self._read_rows(query, "list_sinapi_classes")[0]:
             code = self._value(row, "code")
             if code:
                 classes.setdefault(
@@ -350,7 +394,7 @@ ORDER BY ?cadernoId
 """
         return [
             caderno
-            for row in self._select(query)
+            for row in self._read_rows(query, "list_cadernos_by_sinapi_class", classe=classe_codigo)[0]
             if (caderno := self._value(row, "cadernoId"))
         ]
 
@@ -375,7 +419,7 @@ WHERE {{
 ORDER BY ?classe ?groupId ?grupoSinapi
 """
         grouped: dict[tuple[str, str], dict[str, Any]] = {}
-        for row in self._select(query):
+        for row in self._read_rows(query, "list_functional_groups", classe=classe_codigo)[0]:
             classe = self._value(row, "classe")
             group_id = self._value(row, "groupId")
             if not classe or not group_id:
@@ -435,7 +479,7 @@ GROUP BY ?cadernoId ?normalized
 ORDER BY ?cadernoId ?componentLabel
 """
         entries: list[dict[str, str]] = []
-        for row in self._select(query):
+        for row in self._read_rows(query, "component_entries_by_sinapi_class", classe=classe_codigo)[0]:
             caderno = self._value(row, "cadernoId")
             component = self._value(row, "componentLabel")
             if caderno and component:
@@ -478,7 +522,7 @@ GROUP BY ?classe ?groupId ?groupLabel ?cadernoId ?normalized
 ORDER BY ?classe ?cadernoId ?componentLabel
 """
         entries: list[dict[str, str]] = []
-        for row in self._select(query):
+        for row in self._read_rows(query, "component_entries_by_functional_group", grupo_funcional_id=grupo_funcional_id)[0]:
             caderno = self._value(row, "cadernoId")
             component = self._value(row, "componentLabel")
             if caderno and component:
@@ -514,7 +558,7 @@ ORDER BY ?componentLabel
 """
         return [
             component
-            for row in self._select(query)
+            for row in self._read_rows(query, "list_components", caderno=caderno)[0]
             if (component := self._value(row, "componentLabel"))
         ]
 
@@ -543,12 +587,20 @@ WHERE {{
 }}
 ORDER BY ?componentLabel
 """
+        rows, query_id = self._read_rows(query, "expand_normalized_component", caderno=caderno,
+                                        componente_normalizado=componente)
         originals = [
             component
-            for row in self._select(query)
+            for row in rows
             if (component := self._value(row, "componentLabel"))
         ]
-        return originals or [componente]
+        employed = originals or [componente]
+        audit = ACTIVE.get()
+        if audit is not None:
+            audit.emit("component_expansion", query_id=query_id, caderno=caderno,
+                       normalized_component=componente, graph_labels=originals,
+                       searched_labels=employed, fallback=None if originals else "normalized_label")
+        return employed
 
     def get_component_attributes(self, caderno: str, componente: str) -> dict[str, list[str]]:
         combinations = self.get_component_attribute_combinations(caderno, componente)
@@ -626,14 +678,22 @@ WHERE {{
 }}
 ORDER BY ?service ?attrPred ?valueLabel
 """
+        rows, query_id = self._read_rows(query, "attribute_combinations", caderno=caderno,
+                                        componente_normalizado=componente, grupo_funcional_id=functional_group_id)
+        audit = ACTIVE.get()
         grouped: dict[str, dict[str, str]] = {}
-        for row in self._select(query):
+        overwrites = []
+        for position, row in enumerate(rows):
             service = self._value(row, "service")
             attr_pred = self._value(row, "attrPred")
             value = self._value(row, "valueLabel")
             if service and attr_pred and value:
                 attr = attr_pred.replace(KG_NS, "")
-                grouped.setdefault(service, {})[attr] = value
+                attributes = grouped.setdefault(service, {})
+                if audit is not None and attr in attributes:
+                    overwrites.append({"row_position": position, "service": service, "attribute": attr,
+                                       "previous": attributes[attr], "retained": value})
+                attributes[attr] = value
 
         seen: set[tuple[tuple[str, str], ...]] = set()
         unique: list[dict[str, str]] = []
@@ -644,6 +704,14 @@ ORDER BY ?service ?attrPred ?valueLabel
             seen.add(signature)
             unique.append(dict(sorted(attrs.items())))
         unique.sort(key=lambda item: tuple(item.items()))
+        if audit is not None:
+            positions = {tuple(attrs.items()): index for index, attrs in enumerate(unique)}
+            audit.emit("attribute_combinations", query_id=query_id,
+                       projection="last_nonempty_label_per_service_and_predicate",
+                       duplicate_rule="equal_attribute_value_map", overwrites=overwrites,
+                       service_to_combination={service: positions[tuple(sorted(attrs.items()))]
+                                               for service, attrs in grouped.items()},
+                       combinations=unique)
         return unique
 
     def search_services(
@@ -759,7 +827,12 @@ ORDER BY DESC(?score) ?code ?desc ?attrPred ?valueLabel
 """
         self.last_sparql_query = query.strip()
         grouped: dict[str, dict[str, Any]] = {}
-        for row in self._select(query):
+        rows, query_id = self._read_rows(
+            query, "search_services", caderno=caderno, componente_original=componente,
+            grupo_funcional_id=functional_group_id, requested_attributes=attributes,
+            sparql_requested_pairs=requested_pairs, python_limit=limit, server_limit=None,
+        )
+        for row in rows:
             service_uri = self._value(row, "service")
             code = self._value(row, "code")
             if not service_uri or not code:
@@ -828,5 +901,23 @@ ORDER BY DESC(?score) ?code ?desc ?attrPred ?valueLabel
             )
             for service_uri, item in grouped.items()
         ]
+        audit = ACTIVE.get()
+        if audit is not None:
+            materialized = audit.content(json_bytes([item.model_dump() for item in candidates]), "service-candidates")
+            before_order = [audit.occurrence(item, f"{query_id}:{index}" if query_id else None)
+                            for index, item in enumerate(candidates)]
         candidates.sort(key=lambda item: (-item.score, item.codigo_sinapi, item.descricao))
-        return candidates[:limit]
+        offered = candidates[:limit]
+        if audit is not None:
+            before_limit = [audit.occurrence(item) for item in candidates]
+            audit.emit(
+                "candidate_search", query_id=query_id, occurrence_order=before_order,
+                materialized=materialized, before_limit=before_limit,
+                retained=before_limit[:limit], discarded=before_limit[limit:] if limit is not None else [],
+                limit=limit, applied_in="python", server_limit=None,
+                sort=["score_desc", "codigo_sinapi_asc", "descricao_asc", "stable_input_order"],
+                scoring="max_graphdb_score_per_service_uri", scalar_attributes="last_nonempty_label",
+                matched_attributes="last_nonempty_matched_label", missing_score=0,
+                evidence="all_distinct_labels_or_unlabeled_rdf_values",
+            )
+        return offered

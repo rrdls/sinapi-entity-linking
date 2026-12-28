@@ -5,6 +5,8 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import Iterable
 
+from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT
+
 from .kg_store import ServiceCandidate
 
 
@@ -66,10 +68,15 @@ def explicit_target_inches(product_text: str) -> Fraction | None:
 def catalogue_diameter(
     candidates: Iterable[ServiceCandidate], inches: Fraction, extracted: str
 ) -> str | None:
+    audit = RETRIEVAL_AUDIT.get()
     current = _DIAMETER_MM.fullmatch(extracted)
     if current is None:
+        if audit is not None:
+            audit.emit("diameter_inference", rule="catalogue_diameter", reason="initial_label_not_in_mm",
+                       original=extracted, target_inches=str(inches))
         return None
     values: dict[Decimal, str] = {}
+    evidence = []
     for candidate in candidates:
         label = candidate.attributes.get("DIAMETRO", "")
         metric = _DIAMETER_MM.fullmatch(label)
@@ -79,8 +86,21 @@ def catalogue_diameter(
         for pair in _CATALOGUE_PAIR.finditer(candidate.descricao):
             if _inch_value(pair.groups()[1:]) == inches and value == _decimal(pair[1]):
                 values.setdefault(value, label)
+                if audit is not None:
+                    evidence.append({"occurrence": audit.occurrence(candidate),
+                                     "description_excerpt": pair[0], "catalogue_label": label})
+    corrected = None
+    reason = "no_catalogue_equivalence"
     if len(values) == 1:
         value, = values
         if value != _decimal(current[1]):
-            return values[value]
-    return None
+            corrected = values[value]
+            reason = "unique_distinct_catalogue_equivalence"
+        else:
+            reason = "same_as_initial_diameter"
+    elif values:
+        reason = "conflicting_catalogue_equivalences"
+    if audit is not None:
+        audit.emit("diameter_inference", rule="catalogue_diameter", reason=reason,
+                   original=extracted, target_inches=str(inches), result=corrected, evidence=evidence)
+    return corrected

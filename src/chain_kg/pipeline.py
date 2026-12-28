@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+from os.path import relpath
 import re
 import sys
 import time
@@ -31,6 +32,7 @@ from decision_audit import (
     result_audit,
     skipped,
 )
+from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, audit_scope, retrieval_run, retrieval_stage
 from selection_schema import closed_selection_schema  # noqa: E402
 from chain_kg.graphdb_store import (  # noqa: E402
     DEFAULT_CHAIN_KG_QUERY_ENDPOINT, DEFAULT_GRAPHDB_QUERY_ENDPOINT,
@@ -305,9 +307,12 @@ class LocalTraceRecorder:
         trace_id: str,
         trace_path: str | Path,
         metadata: dict[str, Any] | None = None,
+        retrieval_root: Path | None = None,
     ) -> None:
         self.trace_id = trace_id
         self.trace_path = Path(trace_path)
+        self.retrieval_root = retrieval_root or self.trace_path.parent / "retrieval-audit"
+        self.retrieval_evidence: dict[str, Any] | None = None
         self.metadata = metadata or {}
         self.steps: list[dict[str, Any]] = []
         self._sha256: str | None = None
@@ -343,6 +348,9 @@ class LocalTraceRecorder:
             step=step, prompt="", metadata={}, elapsed_seconds=0,
             decision_audit=skipped(reason),
         )
+        audit = RETRIEVAL_AUDIT.get()
+        if audit is not None:
+            audit.emit("stage_not_executed", stage=step, reason=reason, trace_id=self.trace_id)
 
     def mark_remaining(self, steps: tuple[str, ...], reason: str) -> None:
         seen = {entry["step"] for entry in self.steps}
@@ -358,6 +366,9 @@ class LocalTraceRecorder:
             "error": error,
             "metadata": _jsonable(self.metadata),
             "steps": self.steps,
+            **({"retrieval_evidence": self.retrieval_evidence | {
+                "root_relative_to_trace": relpath(self.retrieval_root, self.trace_path.parent),
+            }} if self.retrieval_evidence else {}),
         }
         self._sha256 = atomic_json(self.trace_path, payload, with_digest=True)
 
@@ -409,6 +420,9 @@ def _invoke_structured(
     if instrumented:
         prompt = diagnostic_prompt(prompt, fields or (), attributes=attributes)
     audit = {"call_id": uuid4().hex, "stage": step, "http_attempts": []} if instrumented else None
+    retrieval = RETRIEVAL_AUDIT.get()
+    if retrieval is not None and audit is not None:
+        retrieval.emit("linked_model_call", stage=step, call_id=audit["call_id"])
     start_call_index = (
         len(token_usage_collector.calls) if token_usage_collector is not None else 0
     )
@@ -1532,6 +1546,7 @@ def _service_candidate_prompt_payload(candidate: ServiceCandidate) -> dict[str, 
     }
 
 
+@retrieval_stage("prepare_component_alternatives")
 def _component_entries_for_functional_groups(
     kg_store: KGStoreProtocol,
     functional_groups: list[FunctionalGroupCandidate],
@@ -1574,6 +1589,7 @@ def _component_entries_for_functional_groups(
     )
 
 
+@retrieval_stage("prepare_caderno_alternatives")
 def _caderno_entries_for_functional_groups(
     kg_store: KGStoreProtocol,
     functional_groups: list[FunctionalGroupCandidate],
@@ -1783,6 +1799,7 @@ def build_store(
     raise ValueError(f"Backend KG inválido: {kg_backend}")
 
 
+@retrieval_stage("classification_caderno")
 def classify_cadernos(
     text: str,
     *,
@@ -1841,6 +1858,7 @@ def classify_cadernos(
                         indicated=functional.items, accepted=functional.items, fields=("caderno",))
 
 
+@retrieval_stage("classification_sinapi_class")
 def classify_sinapi_classes(
     text: str,
     *,
@@ -1900,6 +1918,7 @@ def classify_sinapi_classes(
     )
 
 
+@retrieval_stage("functional_group_classification")
 def classify_functional_groups(
     product: TextualProduct,
     *,
@@ -1966,6 +1985,7 @@ def classify_functional_groups(
     )
 
 
+@retrieval_stage("caderno_classification_by_functional_group")
 def classify_cadernos_by_functional_group(
     product: TextualProduct,
     *,
@@ -2034,6 +2054,7 @@ def classify_cadernos_by_functional_group(
     )
 
 
+@retrieval_stage("component_resolution")
 def resolve_product_component(
     product: TextualProduct,
     caderno: str,
@@ -2099,6 +2120,7 @@ def resolve_product_component(
                         fields=("componente",))
 
 
+@retrieval_stage("component_resolution_by_caderno")
 def resolve_product_components_by_caderno(
     product: TextualProduct,
     *,
@@ -2215,6 +2237,7 @@ def _validated_attributes(result: AttributeResolutionResult | None,
     return audit.finish(AttributeResolutionResult(attributes=accepted, rationale=result.rationale))
 
 
+@retrieval_stage("attribute_resolution")
 def resolve_product_attributes(
     product: TextualProduct,
     caderno: str,
@@ -2235,21 +2258,26 @@ def resolve_product_attributes(
     trace_recorder: LocalTraceRecorder | None = None,
 ) -> AttributeResolutionResult:
     group_filter = {"functional_group_id": functional_group_id} if functional_group_id else {}
-    combinations = _exclude_attribute_combinations(
-        kg_store.get_component_attribute_combinations(caderno, componente, **group_filter),
-        excluded_combinations,
-    )
+    retrieved_combinations = kg_store.get_component_attribute_combinations(caderno, componente, **group_filter)
+    combinations = _exclude_attribute_combinations(retrieved_combinations, excluded_combinations)
     reference = _build_component_reference(
         componente,
         combinations,
     )
-    example = _build_attribute_resolution_example(
-        kg_store=kg_store,
-        caderno=caderno,
-        componente=componente,
-        combinations=combinations,
-        **group_filter,
-    )
+    with audit_scope(use="attribute_prompt_example"):
+        example = _build_attribute_resolution_example(
+            kg_store=kg_store,
+            caderno=caderno,
+            componente=componente,
+            combinations=combinations,
+            **group_filter,
+        )
+    retrieval = RETRIEVAL_AUDIT.get()
+    if retrieval is not None:
+        retrieval.emit("attribute_prompt_inputs", caderno=caderno, normalized_component=componente,
+                       group_id=functional_group_id, combinations_before_exclusions=retrieved_combinations,
+                       excluded_combinations=excluded_combinations, offered_combinations=combinations,
+                       reference=reference, example=example)
     prompt = ATTRIBUTE_RESOLUTION_PROMPT.format(
         caderno=caderno,
         componente=componente,
@@ -2474,6 +2502,7 @@ REGRAS
     )
 
 
+@retrieval_stage("global_disambiguation")
 def disambiguate_global_kg(
     *,
     product: TextualProduct,
@@ -2489,9 +2518,12 @@ def disambiguate_global_kg(
     trace_recorder: LocalTraceRecorder | None = None,
 ) -> DisambiguationResult:
     disambiguation_top_k = max(1, int(disambiguation_top_k))
-    candidates_str = format_disambiguation_candidates(
-        [_service_candidate_prompt_payload(candidate) for candidate in candidates]
-    )
+    payload = [_service_candidate_prompt_payload(candidate) for candidate in candidates]
+    candidates_str = format_disambiguation_candidates(payload)
+    retrieval = RETRIEVAL_AUDIT.get()
+    if retrieval is not None:
+        retrieval.emit("final_model_candidates", occurrences=[retrieval.occurrence(candidate) for candidate in candidates],
+                       rendered_candidates=candidates_str, limit=disambiguation_top_k)
 
     branch_lines: list[str] = []
     for branch in caderno_branches:
@@ -2893,24 +2925,40 @@ def _attribute_values_compatible(actual: str, requested: str) -> bool:
 def _candidate_attribute_conflicts(
     candidate: ServiceCandidate,
     attributes: dict[str, Any],
+    checks: list[dict[str, Any]] | None = None,
 ) -> dict[str, dict[str, str]]:
     known = {key.upper(): value for key, value in candidate.attributes.items()}
     matched = {key.upper(): value for key, value in candidate.matched_attributes.items()}
     conflicts: dict[str, dict[str, str]] = {}
     for key, requested in attributes.items():
         if requested in (None, '', 'n/a'):
+            if checks is not None:
+                checks.append({"attribute": key, "requested": requested, "rule": "ignored_placeholder"})
             continue
         actual = known.get(key.upper())
         # Missing metadata is unknown. matched_attributes can retain a valid RDF
         # value even when the scalar attributes projection shows another value.
-        if actual is not None and not _attribute_values_compatible(str(actual), str(requested)):
-            same_cable_section = key.upper() == "SECAO" and cable_section_matches(
-                candidate, str(requested), str(actual)
-            )
-            if not same_cable_section and not _attribute_values_compatible(
-                str(matched.get(key.upper(), "")), str(requested)
-            ):
+        matched_value = matched.get(key.upper(), "")
+        matched_used = False
+        if actual is None:
+            rule = "unknown_scalar_no_exclusion"
+        elif _attribute_values_compatible(str(actual), str(requested)):
+            rule = "scalar_normalized_slug_and_operator_overlap"
+        elif key.upper() == "SECAO" and cable_section_matches(candidate, str(requested), str(actual)):
+            rule = "catalogue_cable_nominal_section"
+        else:
+            matched_used = True
+            if _attribute_values_compatible(str(matched_value), str(requested)):
+                rule = "matched_rdf_label_normalized_slug_and_operator_overlap"
+            else:
+                rule = "attribute_conflict"
                 conflicts[key] = {'requested': str(requested), 'candidate': str(actual)}
+        if checks is not None:
+            checks.append({
+                "attribute": key, "requested": requested, "scalar_value": actual,
+                "matched_label_considered": str(matched_value) if matched_used else None,
+                "rule": rule, "excluded": rule == "attribute_conflict",
+            })
     return conflicts
 
 
@@ -2952,6 +3000,44 @@ def _candidate_ordering(
     }
 
 
+def _emit_candidate_cut(
+    audit: Any,
+    original: list[ServiceCandidate],
+    deduplicated: list[ServiceCandidate],
+    compatible: list[ServiceCandidate],
+    limited: list[ServiceCandidate],
+    limit: int,
+    **metadata: Any,
+) -> None:
+    winner = {item.codigo_sinapi: item for item in deduplicated}
+    origins = {id(item) for item in deduplicated}
+    removed_duplicates = []
+    for position, item in enumerate(original):
+        if id(item) in origins:
+            origins.remove(id(item))
+            continue
+        retained = winner[item.codigo_sinapi]
+        removed_duplicates.append({
+            "occurrence": audit.occurrence(item), "retained_occurrence": audit.occurrence(retained),
+            "original_position": position, "code": item.codigo_sinapi,
+            "reason": "lower_score" if item.score < retained.score else "first_at_equal_score",
+        })
+    audit.emit(
+        "candidate_cut",
+        input_occurrences=[audit.occurrence(item) for item in original],
+        deduplication=removed_duplicates,
+        after_deduplication_and_sort=[audit.occurrence(item) for item in deduplicated],
+        before_limit=[audit.occurrence(item) for item in compatible],
+        limit=limit,
+        retained=[audit.occurrence(item) for item in limited],
+        discarded_by_limit=[audit.occurrence(item) for item in compatible[limit:]],
+        sort=["score_desc", "matched_count_desc", "first_branch_order_asc", "codigo_sinapi_asc",
+              "descricao_asc", "stable_input_order"],
+        **metadata,
+    )
+
+
+@retrieval_stage("candidate_retrieval")
 def _retrieve_class_component_branches(
     *,
     kg_store: KGStoreProtocol,
@@ -2971,10 +3057,15 @@ def _retrieve_class_component_branches(
     candidate_branch_order_by_code: dict[str, int] = {}
 
     retrieval_checks = []
+    audit = RETRIEVAL_AUDIT.get()
+    occurrence_branches = {}
+    trace_branches = {}
     target_inches = explicit_target_inches(product_text)
     for branch_order, item in enumerate(retrieval_inputs):
         component_item: ClassComponentResolutionCandidate = item["component_item"]
         attrs = item["attributes"]
+        lineage = item.get("retrieval_identity", {})
+        branch_id = lineage.get("branch_id") or (audit.identify() if audit is not None else None)
         def search(attributes: dict[str, Any]) -> list[ServiceCandidate]:
             has_constraints = any(value not in (None, '', 'n/a') for value in attributes.values())
             return [
@@ -2990,28 +3081,61 @@ def _retrieve_class_component_branches(
                 )
             ]
 
-        with _capture_retrieval_queries(kg_store) as sparql_queries:
+        with audit_scope(**(lineage | {"branch_id": branch_id})), _capture_retrieval_queries(kg_store) as sparql_queries:
+            start = len(audit.queries) if audit is not None else 0
             expanded_components = kg_store.original_components_for_normalized(
                 component_item.caderno,
                 component_item.componente,
             )
-            candidates = search(attrs)
+            write_expansion_ids = audit.queries[start:] if audit is not None else []
+            initial_start = len(audit.queries) if audit is not None else 0
+            with audit_scope(search_pass="initial"):
+                candidates = search(attrs)
+            initial_candidates = candidates
+            initial_ids = audit.queries[initial_start:] if audit is not None else []
             diameter = attrs.get("DIAMETRO")
             corrected_diameter = (
                 catalogue_diameter(candidates, target_inches, diameter)
                 if target_inches is not None and isinstance(diameter, str)
                 else None
             )
+            corrected_ids = []
             if corrected_diameter is not None:
                 attrs = {**attrs, "DIAMETRO": corrected_diameter}
-                candidates = search(attrs)
+                corrected_start = len(audit.queries) if audit is not None else 0
+                with audit_scope(search_pass="corrected"):
+                    candidates = search(attrs)
+                corrected_ids = audit.queries[corrected_start:] if audit is not None else []
+            if audit is not None:
+                audit.emit(
+                    "branch_retrieval", branch_id=branch_id, branch_order=branch_order,
+                    attribute_call_id=item.get("attribute_audit", {}).get("call_id"),
+                    normalized_component=component_item.componente, original_components_used=expanded_components,
+                    caderno=component_item.caderno, group_id=component_item.grupo_funcional_id,
+                    expansion_queries=write_expansion_ids, initial_queries=initial_ids,
+                    corrected_queries=corrected_ids,
+                    initial_occurrences=[audit.occurrence(candidate) for candidate in initial_candidates],
+                    used_occurrences=[audit.occurrence(candidate) for candidate in candidates],
+                    used_search_pass="corrected" if corrected_diameter is not None else "initial",
+                    requested_before=item["attributes"], requested_after=attrs,
+                    initial_diameter=diameter, target_inches=str(target_inches) if target_inches is not None else None,
+                    corrected_diameter=corrected_diameter, correction_rule="catalogue_diameter",
+                    correction_status=("applied" if corrected_diameter is not None else
+                                       "no_explicit_target_inches" if target_inches is None else
+                                       "no_extracted_diameter" if not isinstance(diameter, str) else "not_applied"),
+                )
         retrieved = candidates
         deduplicated = _dedupe_service_candidates(retrieved)
         candidates = deduplicated
         excluded = []
         compatible = []
+        attribute_checks = []
         for candidate in candidates:
-            conflicts = _candidate_attribute_conflicts(candidate, attrs)
+            checks = [] if audit is not None else None
+            conflicts = _candidate_attribute_conflicts(candidate, attrs, checks)
+            if audit is not None:
+                attribute_checks.append({"occurrence": audit.occurrence(candidate), "comparisons": checks,
+                                         "conflicts": conflicts, "retained": not bool(conflicts)})
             if conflicts:
                 excluded.append({'code': candidate.codigo_sinapi, 'conflicts': conflicts})
             else:
@@ -3064,7 +3188,13 @@ def _retrieve_class_component_branches(
                 "reason": "equivalencia_dimensional_com_evidencia_no_servico_alvo",
             }
         component_branches.append(branch)
+        if audit is not None:
+            trace_branches[id(branch)] = branch_id
+            _emit_candidate_cut(audit, retrieved, deduplicated, compatible, candidates, limit_candidates,
+                                level="branch", branch_id=branch_id, attribute_checks=attribute_checks)
         for candidate in candidates:
+            if audit is not None:
+                occurrence_branches[audit.occurrence(candidate)] = branch_id
             global_candidates.append(candidate)
             previous_score = candidate_branch_score_by_code.get(
                 candidate.codigo_sinapi,
@@ -3087,6 +3217,12 @@ def _retrieve_class_component_branches(
         branch_order_by_code=candidate_branch_order_by_code,
     )
     limited = merged[:limit_candidates]
+    if audit is not None:
+        _emit_candidate_cut(audit, global_candidates, merged, merged, limited, limit_candidates,
+                            level="consolidation", input_branches=occurrence_branches,
+                            sort_branch_order_by_code=candidate_branch_order_by_code,
+                            metadata_branch_by_code={code: trace_branches[id(branch)]
+                                                     for code, branch in candidate_branch_by_code.items()})
     if trace_recorder is not None:
         trace_recorder.record_step(
             step="candidate_retrieval_checks", prompt="", metadata={"limit_candidates": limit_candidates},
@@ -3569,22 +3705,39 @@ def _run_pipeline_class_component(
         retrieval_inputs: list[dict[str, Any]] = []
 
         for component_item in selected_component_items:
-            attribute_result = resolve_product_attributes(
-                product,
-                component_item.caderno,
-                component_item.componente,
-                product.source_excerpt,
-                functional_group_id=component_item.grupo_funcional_id,
-                model_key=model_key,
-                kg_store=kg_store,
-                chunk_text=text,
-                temperature=temperature,
-                reasoning_effort=reasoning_effort,
-                langfuse_enabled=langfuse_enabled,
-                token_usage_collector=token_usage_collector,
-                validate_catalog=True,
-                trace_recorder=trace_recorder,
-            )
+            retrieval = RETRIEVAL_AUDIT.get()
+            branch_identity = {}
+            if retrieval is not None:
+                signature = (component_item.caderno, component_item.componente, component_item.grupo_funcional_id or "")
+                related_classes = list(dict.fromkeys(entry["classe"] for entry in all_component_entries if
+                    entry.get("classe") and (
+                        entry["caderno"], entry["componente"], entry.get("grupo_funcional_id") or ""
+                    ) == signature))
+                branch_identity = {
+                    "branch_id": retrieval.identify(),
+                    "classes": related_classes,
+                    "group_id": component_item.grupo_funcional_id,
+                    "caderno": component_item.caderno,
+                    "normalized_component": component_item.componente,
+                }
+                retrieval.emit("branch_formed", **branch_identity)
+            with audit_scope(**branch_identity):
+                attribute_result = resolve_product_attributes(
+                    product,
+                    component_item.caderno,
+                    component_item.componente,
+                    product.source_excerpt,
+                    functional_group_id=component_item.grupo_funcional_id,
+                    model_key=model_key,
+                    kg_store=kg_store,
+                    chunk_text=text,
+                    temperature=temperature,
+                    reasoning_effort=reasoning_effort,
+                    langfuse_enabled=langfuse_enabled,
+                    token_usage_collector=token_usage_collector,
+                    validate_catalog=True,
+                    trace_recorder=trace_recorder,
+                )
             attrs = {
                 attr.name: attr.value
                 for attr in attribute_result.attributes
@@ -3596,32 +3749,34 @@ def _run_pipeline_class_component(
                     "attributes": attrs,
                     "attribute_rationale": attribute_result.rationale,
                     "attribute_audit": result_audit(attribute_result),
+                    "retrieval_identity": branch_identity,
                 }
             )
 
-        component_branches, global_candidates, candidate_branch_by_code = (
-            _retrieve_class_component_branches(
-                kg_store=kg_store,
-                retrieval_inputs=retrieval_inputs,
-                limit_candidates=limit_candidates,
-                product_text=product.product_text,
+        with audit_scope(k=limit_candidates):
+            component_branches, global_candidates, candidate_branch_by_code = (
+                _retrieve_class_component_branches(
+                    kg_store=kg_store,
+                    retrieval_inputs=retrieval_inputs,
+                    limit_candidates=limit_candidates,
+                    product_text=product.product_text,
+                    trace_recorder=trace_recorder,
+                )
+            )
+            disambiguation_result = _disambiguate_class_component_candidates(
+                product=product,
+                text=text,
+                component_branches=component_branches,
+                global_candidates=global_candidates,
+                model_key=model_key,
+                temperature=temperature,
+                reasoning_effort=reasoning_effort,
+                langfuse_enabled=langfuse_enabled,
+                disambiguation_mode=disambiguation_mode,
+                disambiguation_top_k=disambiguation_top_k,
+                token_usage_collector=token_usage_collector,
                 trace_recorder=trace_recorder,
             )
-        )
-        disambiguation_result = _disambiguate_class_component_candidates(
-            product=product,
-            text=text,
-            component_branches=component_branches,
-            global_candidates=global_candidates,
-            model_key=model_key,
-            temperature=temperature,
-            reasoning_effort=reasoning_effort,
-            langfuse_enabled=langfuse_enabled,
-            disambiguation_mode=disambiguation_mode,
-            disambiguation_top_k=disambiguation_top_k,
-            token_usage_collector=token_usage_collector,
-            trace_recorder=trace_recorder,
-        )
 
         results.append(
             _build_class_component_result_item(
@@ -3839,22 +3994,39 @@ def _run_pipeline_class_component_variants(
 
         retrieval_inputs: list[dict[str, Any]] = []
         for component_item in selected_component_items:
-            attribute_result = resolve_product_attributes(
-                product,
-                component_item.caderno,
-                component_item.componente,
-                product.source_excerpt,
-                functional_group_id=component_item.grupo_funcional_id,
-                model_key=model_key,
-                kg_store=kg_store,
-                chunk_text=text,
-                temperature=temperature,
-                reasoning_effort=reasoning_effort,
-                langfuse_enabled=langfuse_enabled,
-                token_usage_collector=prefix_token_usage_collector,
-                validate_catalog=True,
-                trace_recorder=prefix_trace_recorder,
-            )
+            retrieval = RETRIEVAL_AUDIT.get()
+            branch_identity = {}
+            if retrieval is not None:
+                signature = (component_item.caderno, component_item.componente, component_item.grupo_funcional_id or "")
+                related_classes = list(dict.fromkeys(entry["classe"] for entry in all_component_entries if
+                    entry.get("classe") and (
+                        entry["caderno"], entry["componente"], entry.get("grupo_funcional_id") or ""
+                    ) == signature))
+                branch_identity = {
+                    "branch_id": retrieval.identify(),
+                    "classes": related_classes,
+                    "group_id": component_item.grupo_funcional_id,
+                    "caderno": component_item.caderno,
+                    "normalized_component": component_item.componente,
+                }
+                retrieval.emit("branch_formed", **branch_identity)
+            with audit_scope(**branch_identity):
+                attribute_result = resolve_product_attributes(
+                    product,
+                    component_item.caderno,
+                    component_item.componente,
+                    product.source_excerpt,
+                    functional_group_id=component_item.grupo_funcional_id,
+                    model_key=model_key,
+                    kg_store=kg_store,
+                    chunk_text=text,
+                    temperature=temperature,
+                    reasoning_effort=reasoning_effort,
+                    langfuse_enabled=langfuse_enabled,
+                    token_usage_collector=prefix_token_usage_collector,
+                    validate_catalog=True,
+                    trace_recorder=prefix_trace_recorder,
+                )
             attrs = {
                 attr.name: attr.value
                 for attr in attribute_result.attributes
@@ -3866,6 +4038,7 @@ def _run_pipeline_class_component_variants(
                     "attributes": attrs,
                     "attribute_rationale": attribute_result.rationale,
                     "attribute_audit": result_audit(attribute_result),
+                    "retrieval_identity": branch_identity,
                 }
             )
 
@@ -3886,30 +4059,31 @@ def _run_pipeline_class_component_variants(
             if variant_trace_recorder is not None and prefix_steps is not None:
                 variant_trace_recorder.steps = copy.deepcopy(prefix_steps)
 
-            component_branches, global_candidates, candidate_branch_by_code = (
-                _retrieve_class_component_branches(
-                    kg_store=kg_store,
-                    retrieval_inputs=retrieval_inputs,
-                    limit_candidates=limit_candidates,
-                    product_text=product.product_text,
+            with audit_scope(k=limit_candidates):
+                component_branches, global_candidates, candidate_branch_by_code = (
+                    _retrieve_class_component_branches(
+                        kg_store=kg_store,
+                        retrieval_inputs=retrieval_inputs,
+                        limit_candidates=limit_candidates,
+                        product_text=product.product_text,
+                        trace_recorder=variant_trace_recorder,
+                    )
+                )
+                disambiguation_result = _disambiguate_class_component_candidates(
+                    product=product,
+                    text=text,
+                    component_branches=component_branches,
+                    global_candidates=global_candidates,
+                    model_key=model_key,
+                    temperature=temperature,
+                    reasoning_effort=reasoning_effort,
+                    langfuse_enabled=langfuse_enabled,
+                    disambiguation_mode=disambiguation_mode,
+                    disambiguation_top_k=disambiguation_top_k,
+                    token_usage_collector=variant_token_usage_collector,
                     trace_recorder=variant_trace_recorder,
                 )
-            )
-            disambiguation_result = _disambiguate_class_component_candidates(
-                product=product,
-                text=text,
-                component_branches=component_branches,
-                global_candidates=global_candidates,
-                model_key=model_key,
-                temperature=temperature,
-                reasoning_effort=reasoning_effort,
-                langfuse_enabled=langfuse_enabled,
-                disambiguation_mode=disambiguation_mode,
-                disambiguation_top_k=disambiguation_top_k,
-                token_usage_collector=variant_token_usage_collector,
-                trace_recorder=variant_trace_recorder,
-            )
-            collectors_by_limit[limit_candidates] = variant_token_usage_collector
+                collectors_by_limit[limit_candidates] = variant_token_usage_collector
             results_by_limit[limit_candidates].append(
                 _build_class_component_result_item(
                     product=product,
@@ -3957,6 +4131,7 @@ def _run_pipeline_class_component_variants(
     return output_by_limit
 
 
+@retrieval_run
 def run_pipeline(
     text: str,
     *,
@@ -3985,7 +4160,8 @@ def run_pipeline(
     if disambiguation_top_k < 1:
         raise ValueError("disambiguation_top_k must be >= 1")
     kg_store = GraphDBKGStore(graphdb_endpoint)
-    available_classes = kg_store.require_sinapi_classes()
+    with audit_scope(stage="load_catalogue_classes"):
+        available_classes = kg_store.require_sinapi_classes()
     class_context = _normalize_allowed_sinapi_classes(
         allowed_sinapi_classes,
         available_classes,
@@ -4035,6 +4211,7 @@ def run_pipeline(
         )
 
 
+@retrieval_run
 def run_pipeline_variants_with_usage(
     text: str,
     *,
@@ -4061,7 +4238,8 @@ def run_pipeline_variants_with_usage(
     if disambiguation_top_k < 1:
         raise ValueError("disambiguation_top_k must be >= 1")
     kg_store = GraphDBKGStore(graphdb_endpoint)
-    available_classes = kg_store.require_sinapi_classes()
+    with audit_scope(stage="load_catalogue_classes"):
+        available_classes = kg_store.require_sinapi_classes()
     class_context = _normalize_allowed_sinapi_classes(
         allowed_sinapi_classes,
         available_classes,

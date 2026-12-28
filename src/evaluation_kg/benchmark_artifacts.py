@@ -68,6 +68,7 @@ def code_fingerprint(source, method):
     files = [Path(source), root / "config/models.py", root / "disambiguation_prompt_common.py",
              root / "chain_kg/pipeline.py", root / "decision_audit.py", root / "selection_schema.py"]
     if method == "chain_kg":
+        files.append(root / "retrieval_audit.py")
         files.extend(root / "chain_kg" / name for name in (
             "kg_store.py", "graphdb_store.py", "iri.py", "group_context.py", "catalog_dimensions.py",
         ))

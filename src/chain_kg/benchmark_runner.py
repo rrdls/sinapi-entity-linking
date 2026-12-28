@@ -20,6 +20,7 @@ from chain_kg.graphdb_store import (  # noqa: E402
 )
 from chain_kg.diagnose_results import build_diagnostic_report  # noqa: E402
 from decision_audit import KG_STAGES  # noqa: E402
+from src.retrieval_audit import audit_run  # noqa: E402
 from chain_kg.pipeline import (  # noqa: E402
     DEFAULT_CADERNO_TOP_K,
     DEFAULT_COMPONENT_TOP_K,
@@ -41,6 +42,7 @@ from evaluation_kg.evaluator import evaluate_experiment, evaluate_single, print_
 BASE_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = BASE_DIR / "results"
 TRACES_DIR = BASE_DIR / "traces"
+RETRIEVAL_AUDIT_DIR: Path | None = None
 
 
 def _run_error(exc: Exception, kg_provenance: dict[str, Any], graphdb_endpoint: str) -> str:
@@ -206,6 +208,7 @@ def run_benchmark_chunk_item(
         trace_recorder = LocalTraceRecorder(
             trace_id=f"{get_experiment_folder(model_key, experiment_id, project_name)}:{chunk_id}",
             trace_path=trace_path,
+            retrieval_root=RETRIEVAL_AUDIT_DIR or TRACES_DIR.parent / "retrieval-audit",
             metadata={
                 "chunk_id": chunk_id,
                 "project_name": project_name,
@@ -346,6 +349,7 @@ def run_benchmark_chunk_item_variants(
             trace_recorders_by_limit[limit_candidates] = LocalTraceRecorder(
                 trace_id=f"{get_experiment_folder(model_key, experiment_id, project_name)}:{chunk_id}",
                 trace_path=trace_path,
+                retrieval_root=RETRIEVAL_AUDIT_DIR or TRACES_DIR.parent / "retrieval-audit",
                 metadata={
                     "chunk_id": chunk_id,
                     "project_name": project_name,
@@ -581,7 +585,12 @@ def run_benchmark_chunks(
     )}
     settings["code_sha256"] = code_fingerprint(__file__, "chain_kg")
     settings["llm_config"] = resolve_llm_config(model_key, reasoning_effort)
-    kg_provenance = GraphDBKGStore(graphdb_endpoint).snapshot_provenance(allowed_sinapi_classes)
+    root = RETRIEVAL_AUDIT_DIR or TRACES_DIR.parent / "retrieval-audit"
+    if local_trace_enabled:
+        with audit_run(root, stage="benchmark_graph_preflight", model=model_key):
+            kg_provenance = GraphDBKGStore(graphdb_endpoint).snapshot_provenance(allowed_sinapi_classes)
+    else:
+        kg_provenance = GraphDBKGStore(graphdb_endpoint).snapshot_provenance(allowed_sinapi_classes)
     settings.update(kg_provenance)
     if kg_provenance["graphdb_endpoint_redacted"]:
         # Omitting the private URL fields must not make different destinations

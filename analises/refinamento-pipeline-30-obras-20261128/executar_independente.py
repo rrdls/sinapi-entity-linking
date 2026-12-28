@@ -24,6 +24,7 @@ from executar_modelo import retrieve_with_retry
 from orcamento import available_credit
 from disambiguation_prompt_common import service_input_context
 from decision_audit import record_http_attempt
+from src.retrieval_audit import audit_run
 from evaluation_kg.benchmark_artifacts import code_fingerprint, current_result, digest_file
 from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout as RequestsTimeout
 
@@ -65,7 +66,12 @@ def load_registered(new_catalog=None):
     settings = receipt["configuracao"]
     infra = receipt["catalogo_e_indice"]
     native = reference.baseline
-    graph = reference.GraphDBKGStore(reference.ENDPOINT).snapshot_provenance(settings["classes"])
+    if new_catalog is not None:
+        with audit_run(WORK / "retrieval-audit", stage="campaign_graph_preflight",
+                       register_sha256=digest_file(REGISTER)):
+            graph = reference.GraphDBKGStore(reference.ENDPOINT).snapshot_provenance(settings["classes"])
+    else:
+        graph = reference.GraphDBKGStore(reference.ENDPOINT).snapshot_provenance(settings["classes"])
     index = native._collection_identity(native.DEFAULT_QDRANT_URL, native.DEFAULT_COLLECTION,
                                         native.DEFAULT_DENSE_PROVIDER, native.DEFAULT_DENSE_MODEL, None)
     if new_catalog is None:
@@ -73,6 +79,10 @@ def load_registered(new_catalog=None):
             raise ValueError("Identidade do GraphDB ou Qdrant diverge do registro")
     else:
         freeze_new_campaign(new_catalog, receipt, graph, index)
+        with audit_run(WORK / "retrieval-audit", stage="graph_source_archive") as audit:
+            source = audit.content(new_catalog.read_bytes(), "registered-source-jsonld")
+            audit.emit("graph_source", source=source, filename=new_catalog.name,
+                       seed_source_sha256=index["seed"]["kg_sha256"], graph_snapshot=graph["kg_snapshot_sha256"])
     rows = []
     for project, work in receipt["acervo"]["obras"].items():
         for origin, group in work["origens"].items():
@@ -128,7 +138,7 @@ def freeze_new_campaign(kg_path, receipt, graph, index):
     paths.update(str(path.relative_to(ROOT)) for path in (
         Path(__file__).resolve(), Path(reference.__file__).resolve(), ROOT / "src/selection_schema.py",
         ROOT / "src/config/ollama_embeddings.py", ROOT / "src/sinapi/embeddings_factory.py",
-        ROOT / "src/sinapi/bm25_settings.py",
+        ROOT / "src/sinapi/bm25_settings.py", ROOT / "src/decision_audit.py", ROOT / "src/retrieval_audit.py",
     ))
     stamp = dict(
         input_register=digest_file(REGISTER),
@@ -142,7 +152,7 @@ def freeze_new_campaign(kg_path, receipt, graph, index):
         if read(path) != stamp:
             raise ValueError(f"Configuração alterada em {path}.")
     else:
-        if {item.name for item in WORK.iterdir()} - {"campaign.lock"}:
+        if {item.name for item in WORK.iterdir()} - {"campaign.lock", "retrieval-audit"}:
             raise ValueError("Use uma pasta vazia para iniciar uma campanha nova.")
         write(path, stamp)
 
@@ -427,6 +437,7 @@ def configure(slug, model, settings):
     reference.PROJECT = PROJECT
     reference.CLASSES = settings["classes"]
     reference.K = settings["k"]
+    reference.chain.RETRIEVAL_AUDIT_DIR = WORK / "retrieval-audit"
     reference.EXPERIMENTS = {arm: {k: f"independente-{arm}-k{k}" for k in reference.K}
                              for arm in settings["metodos"]}
     for method, native in (("chain-kg", reference.chain), ("baseline", reference.baseline)):
