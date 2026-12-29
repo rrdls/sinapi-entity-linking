@@ -32,7 +32,7 @@ from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, CONTEXT as AUDIT_SCOP
 from evaluation_kg.benchmark_artifacts import atomic_bytes, code_fingerprint, current_result, digest_file, read_result
 from evaluation_kg.campaign_freeze import GENERATION_RETRY_RECORD, PILOT_SERVICES, freeze_execution, frozen_manifest, read_fixture
 from evaluation_kg.campaign_integrity import receipt_inventory
-from evaluation_kg.campaign_resume import UnsafeResume, reconcile_attempts, recover_response, recovery_scope
+from evaluation_kg.campaign_resume import ATTEMPTS_PER_ROUND, RETRY_STATUS, UnsafeResume, reconcile_attempts, recover_response, recovery_scope
 from evaluation_kg.campaign_response import completion_status, completion_usage, recorded_cost
 from evaluation_kg.index_archive import archive_collection, scan_identity
 from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout as RequestsTimeout
@@ -42,7 +42,6 @@ REGISTER = HERE / "REGISTRO-AVALIACAO-INDEPENDENTE.json"
 WORK = ROOT / "dados-locais/campanha-independente-30-obras"
 PROJECT = "30-obras-independentes"
 RESERVE = .03
-RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 STOP_REASON = None
 LOCAL_ADMISSION = RLock()
 PARALLEL_BUDGET = None
@@ -303,7 +302,7 @@ class Transport(reference.Capture):
             return usage if isinstance(usage, dict) else {}
         return super().cache_usage(response)
 
-    def send_recorded(self, request, body, digest, invocation=None):
+    def send_recorded(self, request, body, digest, invocation=None, *, retry_round=1):
         if MIN_CREDIT_USD > RESERVE and (body.get("tools") or body.get("plugins") or body.get("web_search_options")):
             stop("integridade")
             raise UnsafeResume("Requisição do piloto inclui serviços fora da reserva autorizada")
@@ -339,6 +338,8 @@ class Transport(reference.Capture):
         if CAMPAIGN_ID:
             campaign_fields["lifecycle"] = reservation["lifecycle"] = 3
             reservation["conservative_cost"] = MIN_CREDIT_USD > RESERVE
+            if retry_round > 1:
+                campaign_fields["retry_round"] = reservation["retry_round"] = retry_round
         try:
             with required_write():
                 atomic_bytes(prefix.with_name(prefix.name + "-request.json"), request.content)
@@ -498,6 +499,10 @@ class Transport(reference.Capture):
                 mark_returned_http_attempt(replayed)
                 return replayed
         delays = (0, 15, 30, 60)
+        retry_round = 1
+        if GENERATION_RETRY:
+            completed_rounds, prior_attempts = divmod(prior_attempts, ATTEMPTS_PER_ROUND)
+            retry_round += completed_rounds
         if prior_attempts >= len(delays):
             raise UnsafeResume("Limite de tentativas da chamada já atingido")
         wait_hint = 0
@@ -518,8 +523,12 @@ class Transport(reference.Capture):
                     stop("integridade")
                     raise
             try:
-                response = (self.send_recorded(wire, body, digest, invocation)
-                            if CAMPAIGN_ID else self.send_recorded(wire, body, digest))
+                if retry_round > 1:
+                    response = self.send_recorded(wire, body, digest, invocation, retry_round=retry_round)
+                elif CAMPAIGN_ID:
+                    response = self.send_recorded(wire, body, digest, invocation)
+                else:
+                    response = self.send_recorded(wire, body, digest)
             except httpx.TransportError as error:
                 safe_connection_failure = isinstance(error, (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout))
                 if CAMPAIGN_ID and not safe_connection_failure:
@@ -720,7 +729,7 @@ def run_campaign(rows, graph, settings, plans_by_model, workers):
                 return
             if not run_batch(slug, start, settings, plans_by_model, workers, budget):
                 remaining.append((slug, start))
-        pending = [] if NEW_CAMPAIGN else remaining
+        pending = remaining if GENERATION_RETRY or not NEW_CAMPAIGN else []
         if pending and not reference.STOP.is_set():
             print(f"Nova tentativa para {len(pending)} lotes pendentes em 60 s.", flush=True)
             sleep(60)
@@ -755,7 +764,7 @@ def parallel_model(slug, pending, workers):
                 return
             if not run_batch(slug, start, PARALLEL_SETTINGS, PARALLEL_PLANS, workers, budget):
                 remaining.append(start)
-        pending = [] if NEW_CAMPAIGN else remaining
+        pending = remaining if GENERATION_RETRY or not NEW_CAMPAIGN else []
         if pending and not budget.event.is_set():
             print(f"Nova tentativa para {len(pending)} lotes de {slug} em 60 s.", flush=True)
             budget.event.wait(60)

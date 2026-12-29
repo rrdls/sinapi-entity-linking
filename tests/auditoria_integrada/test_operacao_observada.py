@@ -254,7 +254,8 @@ def test_retentativa_de_truncamento_autorizada(experiment, monkeypatch, scenario
         choice = payload["choices"][0]
         if scenario == "refused":
             choice.update(finish_reason="content_filter")
-        elif len(experiment.sends) == 1 or scenario in {"exhausted", "other_model"}:
+        elif (len(experiment.sends) == 1 or scenario == "other_model"
+              or (scenario == "exhausted" and len(experiment.sends) <= 4)):
             choice.update(finish_reason="length")
         payloads.append(choice["finish_reason"])
         return httpx.Response(200, json=payload, request=request)
@@ -270,16 +271,36 @@ def test_retentativa_de_truncamento_autorizada(experiment, monkeypatch, scenario
     elif scenario == "exhausted":
         assert experiment.invoke().status_code == 422
         assert not executor.reference.STOP.is_set()
-        with pytest.raises(executor.UnsafeResume, match="Limite"):
-            experiment.invoke()
+        assert experiment.invoke().status_code == 200
+        assert experiment.invoke().status_code == 200
         assert not executor.reference.STOP.is_set()
-        assert payloads == ["length"] * 4
+        assert payloads == ["length"] * 4 + ["stop"]
     else:
         assert experiment.invoke().status_code == 422
         assert len(payloads) == 1
     assert len(set(experiment.sends)) == 1
     receipts = sorted((experiment.tmp / "primary").glob("*-receipt.json"))
     assert len(receipts) == len(payloads)
+    if scenario == "exhausted":
+        assert [json.loads(path.read_bytes()).get("retry_round", 1) for path in receipts] == [1, 1, 1, 1, 2]
+
+
+def test_nova_rodada_roda_apos_os_demais_lotes(experiment, monkeypatch):
+    executor = experiment.executor
+    observed = []
+    delay = []
+
+    def run_batch(_slug, start, _settings, _plans, _workers, _budget):
+        observed.append(start)
+        return start != 0 or observed.count(0) > 1
+
+    event = SimpleNamespace(is_set=lambda: False, wait=delay.append)
+    monkeypatch.setattr(executor, "GENERATION_RETRY", True)
+    monkeypatch.setattr(executor, "PARALLEL_BUDGET", SimpleNamespace(event=event))
+    monkeypatch.setattr(executor, "run_batch", run_batch)
+    executor.parallel_model("inkling", [0, 16], 1)
+    assert observed == [0, 16, 0]
+    assert delay == [60]
 
 
 def test_falha_do_rastro_interdita_fila_irma(experiment, monkeypatch):

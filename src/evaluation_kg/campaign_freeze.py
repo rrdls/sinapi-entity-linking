@@ -275,7 +275,8 @@ def generation_retry_transition(work, frozen, observed, revision):
         "scope_sha256": digest_file(scope_path),
         "original_commit": GENERATION_RETRY_BASE,
         "retry_commit": revision,
-        "policy": {"model_key": "inkling-2-mini", "failure": "generation_limit", "max_attempts": 4},
+        "policy": {"model_key": "inkling-2-mini", "failure": "generation_limit",
+                   "attempts_per_round": 4, "requeue_pending": True},
         "implementation_changes": {name: {"original": before[name], "revised": after[name]}
                                    for name in sorted(changed)},
     }

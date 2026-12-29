@@ -12,6 +12,17 @@ class UnsafeResume(ValueError):
     pass
 
 
+ATTEMPTS_PER_ROUND = 4
+RETRY_STATUS = frozenset({408, 429, 500, 502, 503, 504})
+
+
+def retryable_failure(receipt, retry_status, retry_generation_limit):
+    return (receipt.get("http") in retry_status or receipt["physical_send_outcome"] == "connection_failed"
+            or (retry_generation_limit and receipt["physical_send_outcome"] == "response_persisted"
+                and receipt.get("original_http") == 200 and receipt.get("http") == 422
+                and receipt.get("failure") == "generation_limit"))
+
+
 def recovery_scope(stage, scope):
     # Branch and journal UUIDs are assigned again after interruption.
     return [stage, *[scope.get(field) for field in (
@@ -38,6 +49,8 @@ def read_attempt(path, reservation):
                 "charged_usd": 0, "reported_cost_usd": None, "cost_status": "not_charged",
                 "finish": [], "usage": {}, "transport_error": "interrupted_before_send",
             }
+            if "retry_round" in reservation:
+                receipt["retry_round"] = reservation["retry_round"]
             atomic_json(receipt_path, receipt)
     if receipt is None or receipt.get("physical_send_outcome") == "uncertain":
         raise UnsafeResume(f"Tentativa com desfecho incerto: {path.name}")
@@ -76,13 +89,23 @@ def reconcile_attempts(folder, campaign_id, *, recover_not_started=True):
             if key in attempts:
                 raise UnsafeResume(f"Identificador de tentativa duplicado: {path.name}")
             expected = dict(attempt_id=key, status=receipt["http"], response_id=receipt.get("response_id"))
-            _, _, payload = verify_attempt(receipt_path, expected, receipt["call_id"], campaign_id)
+            _, wire, payload = verify_attempt(receipt_path, expected, receipt["call_id"], campaign_id)
             logical_key = json.dumps(reservation["invocation"], sort_keys=True)
             previous = logical_calls.setdefault(logical_key, [])
+            retry_round = receipt.get("retry_round", 1)
+            expected_round, within_round = divmod(len(previous), ATTEMPTS_PER_ROUND)
+            if (type(retry_round) is not int or retry_round != reservation.get("retry_round", 1)
+                    or retry_round != expected_round + 1):
+                raise UnsafeResume("Rodada física incompatível com o histórico da chamada")
             if receipt.get("physical_send_outcome") != "not_started":
-                if (len(previous) >= 4 or any(entry["http"] == 200 and not entry.get("failure") for entry in previous)
+                if (any(entry["http"] == 200 and not entry.get("failure") for entry in previous)
                         or any(entry["wire_body_sha256"] != reservation["wire_body_sha256"] for entry in previous)):
                     raise UnsafeResume("Sequência física incompatível com a mesma chamada lógica")
+                if (retry_round > 1 and within_round == 0
+                        and not all(retryable_failure(entry, RETRY_STATUS,
+                                                      wire.get("model") == "thinkingmachines/inkling-2-mini")
+                                    for entry in previous[-ATTEMPTS_PER_ROUND:])):
+                    raise UnsafeResume("Rodada posterior a uma falha fora da política de retentativa")
                 previous.append(receipt | {"wire_body_sha256": reservation["wire_body_sha256"]})
             attempts[key] = (receipt_path.name, receipt)
             verified.append((receipt_path, receipt, reservation, payload))
@@ -122,10 +145,7 @@ def recover_response(folder: Path, campaign_id, invocation, body_hash, matches_b
         prior.append(receipt)
         if receipt.get("http") == 200 and not receipt.get("failure"):
             compatible.append((receipt_path, receipt, payload))
-        elif (outcome != "connection_failed" and receipt.get("http") not in retry_status
-              and not (retry_generation_limit and outcome == "response_persisted"
-                       and receipt.get("original_http") == 200 and receipt.get("http") == 422
-                       and receipt.get("failure") == "generation_limit")):
+        elif not retryable_failure(receipt, retry_status, retry_generation_limit):
             raise UnsafeResume(f"Tentativa concluída fora da política de retentativa: {receipt_path.name}")
     if not compatible:
         return None, len(prior)
