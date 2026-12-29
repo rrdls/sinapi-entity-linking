@@ -339,6 +339,46 @@ def test_paralelismo_revisado_preserva_escopo_e_fronteiras(experiment, monkeypat
     assert batches == [16, 16, 30, 30, 4]
 
 
+def test_capacidades_individuais_preservam_lotes_anteriores(experiment, monkeypatch):
+    from concurrent.futures import Future
+
+    executor = experiment.executor
+    sizes = {"nano": 16, "gemini": 30, "inkling": 20, "qwen": 30}
+    workers = {"nano": 12, "gemini": 20, "inkling": 16, "qwen": 20}
+    executor.write(experiment.tmp / executor.MODEL_CAPACITY_RECORD, {
+        "batch_sizes": sizes, "model_workers": workers,
+        "legacy_until": {"nano": 0, "gemini": 32, "inkling": 16, "qwen": 0},
+    })
+    submitted = {}
+
+    class Pool:
+        def __init__(self, *, max_workers, **kwargs):
+            assert max_workers == 4
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def submit(self, target, slug, batches, count):
+            submitted[slug] = batches, count
+            future = Future()
+            future.set_result(None)
+            return future
+
+    monkeypatch.setattr(executor, "configure", lambda *_: None)
+    monkeypatch.setattr(executor, "observe", lambda *_: {"success": 0})
+    monkeypatch.setattr(executor, "available_credit", lambda: 1)
+    monkeypatch.setattr(executor, "record_launch", lambda *_: None)
+    monkeypatch.setattr(executor, "ProcessPoolExecutor", Pool)
+    rows = list(range(64))
+    settings = {"modelos": {slug: {} for slug in workers}}
+    executor.run_parallel(rows, settings, {slug: (rows, {}, {}) for slug in workers}, 12)
+    assert submitted == {"nano": ([0, 16, 32, 48], 12), "gemini": ([0, 16, 32, 62], 20),
+                         "inkling": ([0, 16, 36, 56], 16), "qwen": ([0, 30, 60], 20)}
+
+
 def test_falha_do_rastro_interdita_fila_irma(experiment, monkeypatch):
     from semantic_baseline import benchmark_runner
 

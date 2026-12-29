@@ -57,6 +57,10 @@ QDRANT_VALIDATOR_RECORD = "revisao-validador-qdrant.json"
 CAMPAIGN_RESUME_FILES = GENERATION_RETRY_FILES | {"src/evaluation_kg/campaign_integrity.py"}
 PARALLELISM_BASE = "57ef7953a64fa277abad2dcf9160e23115b4d06a"
 PARALLELISM_RECORD = "revisao-paralelismo-campanha.json"
+MODEL_CAPACITY_BASE = "11b9b407c94e9454ec50f7f7efdb8eb80b045626"
+MODEL_CAPACITY_RECORD = "revisao-capacidade-por-modelo.json"
+MODEL_WORKERS = {"gemini": 20, "nano": 12, "inkling": 16, "qwen": 20}
+MODEL_BATCH_SIZES = {"gemini": 30, "nano": 16, "inkling": 20, "qwen": 30}
 
 
 def read_json(path):
@@ -356,7 +360,7 @@ def record_generation_retry_revision(work, backup, fixture, revision, *, qdrant_
         return receipt
 
 
-def parallelism_transition(work, frozen, observed, revision, qwen_legacy_until):
+def parallelism_transition(work, frozen, observed, revision, qwen_legacy_until, *, require_head=True):
     previous_path = work / QDRANT_VALIDATOR_RECORD
     previous = read_json(previous_path)
     if previous["validator_commit"] != PARALLELISM_BASE:
@@ -381,7 +385,7 @@ def parallelism_transition(work, frozen, observed, revision, qwen_legacy_until):
     if changed != allowed or before.keys() != after.keys():
         raise ValueError("A revisão alteraria arquivos fora do controle de execução")
     root = Path(__file__).resolve().parents[2]
-    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision:
+    if require_head and subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision:
         raise ValueError("Checkout diferente da revisão autorizada de paralelismo")
     if subprocess.run(["git", "merge-base", "--is-ancestor", PARALLELISM_BASE, revision],
                       cwd=root, capture_output=True).returncode:
@@ -434,6 +438,84 @@ def record_parallelism_revision(work, backup, fixture, revision):
         return receipt
 
 
+def model_capacity_transition(work, frozen, observed, revision, legacy_until):
+    previous_path = work / PARALLELISM_RECORD
+    previous = read_json(previous_path)
+    if previous["executor_commit"] != MODEL_CAPACITY_BASE:
+        raise ValueError("Revisão de origem da capacidade divergente")
+    before = frozen["implementation"].copy()
+    for source in (read_json(work / QDRANT_VALIDATOR_RECORD), previous):
+        before.update({name: change["revised"] for name, change in source["implementation_changes"].items()})
+    if previous != parallelism_transition(
+            work, frozen, observed | {"implementation": before},
+            MODEL_CAPACITY_BASE, previous["qwen_legacy_until"], require_head=False):
+        raise ValueError("Paralelismo anterior divergente")
+    if (set(legacy_until) != set(MODEL_WORKERS)
+            or legacy_until["qwen"] != previous["qwen_legacy_until"] or legacy_until["nano"] != 0
+            or any(type(end) is not int or end % 16 or not 0 <= end <= frozen["corpus"]["services"]
+                   for end in legacy_until.values())):
+        raise ValueError("Limites dos lotes anteriores divergentes")
+    after = observed["implementation"]
+    changed = {name for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
+    if changed != set(previous["implementation_changes"]) or after.keys() != before.keys():
+        raise ValueError("A revisão alteraria arquivos fora do controle de execução")
+    root = Path(__file__).resolve().parents[2]
+    if (subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision
+            or subprocess.run(["git", "merge-base", "--is-ancestor", MODEL_CAPACITY_BASE, revision],
+                              cwd=root, capture_output=True).returncode):
+        raise ValueError("Revisão de capacidade fora do histórico verificado")
+    for commit, expected in ((MODEL_CAPACITY_BASE, before), (revision, after)):
+        for name in sorted(changed):
+            blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=root)
+            if sha256(blob).hexdigest() != expected[name]:
+                raise ValueError(f"SHA-256 divergente da revisão {commit}: {name}")
+    return {
+        "format": "costlink-campaign-model-capacity-v1", "campaign_id": frozen["campaign_id"],
+        "scope_sha256": previous["scope_sha256"], "frozen_sha256": previous["frozen_sha256"],
+        "previous_revision_sha256": digest_file(previous_path), "previous_commit": MODEL_CAPACITY_BASE,
+        "executor_commit": revision, "workers_per_model": previous["workers_per_model"],
+        "model_workers": MODEL_WORKERS, "batch_sizes": MODEL_BATCH_SIZES, "legacy_until": legacy_until,
+        "implementation_changes": {name: {"original": before[name], "revised": after[name]}
+                                   for name in sorted(changed)},
+    }
+
+
+def record_model_capacity(work, backup, fixture, revision):
+    import fcntl
+
+    if work.resolve() == backup.resolve():
+        raise ValueError("A capacidade deve ser conferida com uma restauração separada")
+    with (work / "campaign.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for name in ("configuracao-nova.json", "escopo-atual.json", GENERATION_RETRY_RECORD,
+                     QDRANT_VALIDATOR_RECORD, PARALLELISM_RECORD):
+            if digest_file(work / name) != digest_file(backup / name):
+                raise ValueError(f"Documento original divergente do backup: {name}")
+        frozen = read_json(work / "configuracao-nova.json")
+        root = Path(__file__).resolve().parents[2]
+        observed = frozen_manifest(root, fixture) | {"observed_graph": frozen["observed_graph"]}
+        path = work / MODEL_CAPACITY_RECORD
+        if path.exists():
+            old = read_json(path)
+            record = model_capacity_transition(work, frozen, observed, revision, old["legacy_until"])
+            if old != record:
+                raise ValueError("Já existe outro registro de capacidade")
+            return record
+        previous = read_json(work / PARALLELISM_RECORD)
+        legacy_until = {name: 0 for name in MODEL_WORKERS}
+        legacy_until["qwen"] = previous["qwen_legacy_until"]
+        for model in ("gemini", "inkling"):
+            for folder in ("lotes", "lotes-revalidados"):
+                for marker in (work / model / folder).glob("*.json"):
+                    lot = read_json(marker)
+                    if (lot["modelo"] == model and lot["fim"] % 16 == 0 and lot["fim"] - lot["inicio"] == 15
+                            and lot["contagens"] == {"success": 320}):
+                        legacy_until[model] = max(legacy_until[model], lot["fim"])
+        record = model_capacity_transition(work, frozen, observed, revision, legacy_until)
+        atomic_json(path, record)
+        return record
+
+
 def freeze_execution(work, manifest, graph, index, collection):
     validate_infrastructure(graph, index, manifest, collection)
     stamp_path = work / "configuracao-nova.json"
@@ -444,7 +526,15 @@ def freeze_execution(work, manifest, graph, index, collection):
         retry_path = work / GENERATION_RETRY_RECORD
         qdrant_path = work / QDRANT_VALIDATOR_RECORD
         parallelism_path = work / PARALLELISM_RECORD
-        if parallelism_path.exists():
+        capacity_path = work / MODEL_CAPACITY_RECORD
+        if capacity_path.exists():
+            recorded = read_json(capacity_path)
+            if (transition_path.exists() or not retry_path.exists() or not qdrant_path.exists()
+                    or not parallelism_path.exists()
+                    or recorded != model_capacity_transition(work, old, observed, recorded["executor_commit"],
+                                                              recorded["legacy_until"])):
+                raise ValueError("Registro da capacidade por modelo divergente")
+        elif parallelism_path.exists():
             recorded = read_json(parallelism_path)
             if (transition_path.exists() or not retry_path.exists() or not qdrant_path.exists()
                     or recorded != parallelism_transition(work, old, observed, recorded["executor_commit"],
@@ -486,8 +576,11 @@ if __name__ == "__main__":
     mode.add_argument("--generation-retry", action="store_true")
     mode.add_argument("--qdrant-validator", action="store_true")
     mode.add_argument("--parallelism", action="store_true")
+    mode.add_argument("--model-capacity", action="store_true")
     args = parser.parse_args()
-    if args.parallelism:
+    if args.model_capacity:
+        result = record_model_capacity(args.work, args.backup, args.fixture, args.revision)
+    elif args.parallelism:
         result = record_parallelism_revision(args.work, args.backup, args.fixture, args.revision)
     elif args.generation_retry or args.qdrant_validator:
         result = record_generation_retry_revision(args.work, args.backup, args.fixture, args.revision,
