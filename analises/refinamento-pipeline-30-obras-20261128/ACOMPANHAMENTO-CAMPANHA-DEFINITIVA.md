@@ -1,0 +1,7 @@
+# Acompanhamento da campanha definitiva
+
+A matriz prevê 68.960 resultados para 862 serviços e 80 condições. Cada resultado regular entra uma vez na contagem. Condições com falha técnica podem voltar à fila e integram a contagem de pendências.
+
+| Conferência | Situação | Validados | Pendentes | Falhas técnicas pendentes | Tentativas físicas no recorte |
+|---|---|---:|---:|---:|---:|
+| 2026-12-28 22:20 (UTC−03) | Interrupção técnica e preservação das evidências | 231 | 68729 | 11 | 304 | <!-- checkpoint:ocorrencia-001 -->
