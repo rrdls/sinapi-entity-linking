@@ -89,7 +89,7 @@ def reconcile_attempts(folder, campaign_id, *, recover_not_started=True):
             if key in attempts:
                 raise UnsafeResume(f"Identificador de tentativa duplicado: {path.name}")
             expected = dict(attempt_id=key, status=receipt["http"], response_id=receipt.get("response_id"))
-            _, wire, payload = verify_attempt(receipt_path, expected, receipt["call_id"], campaign_id)
+            _, _, payload = verify_attempt(receipt_path, expected, receipt["call_id"], campaign_id)
             logical_key = json.dumps(reservation["invocation"], sort_keys=True)
             previous = logical_calls.setdefault(logical_key, [])
             retry_round = receipt.get("retry_round", 1)
@@ -102,8 +102,7 @@ def reconcile_attempts(folder, campaign_id, *, recover_not_started=True):
                         or any(entry["wire_body_sha256"] != reservation["wire_body_sha256"] for entry in previous)):
                     raise UnsafeResume("Sequência física incompatível com a mesma chamada lógica")
                 if (retry_round > 1 and within_round == 0
-                        and not all(retryable_failure(entry, RETRY_STATUS,
-                                                      wire.get("model") == "thinkingmachines/inkling-2-mini")
+                        and not all(retryable_failure(entry, RETRY_STATUS, retry_generation_limit=True)
                                     for entry in previous[-ATTEMPTS_PER_ROUND:])):
                     raise UnsafeResume("Rodada posterior a uma falha fora da política de retentativa")
                 previous.append(receipt | {"wire_body_sha256": reservation["wire_body_sha256"]})

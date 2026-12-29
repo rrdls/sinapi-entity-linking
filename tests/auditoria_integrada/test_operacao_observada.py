@@ -238,10 +238,10 @@ def test_transporte_distingue_abstencao_limite_e_recusa(finish, content, refusal
     assert final.status_code == (200 if expected is None else 422)
 
 
-@pytest.mark.parametrize("scenario", ["new", "resume", "exhausted", "refused", "other_model"])
+@pytest.mark.parametrize("scenario", ["new", "resume", "exhausted", "refused", "other_model", "not_authorized"])
 def test_retentativa_de_truncamento_autorizada(experiment, monkeypatch, scenario):
     executor = experiment.executor
-    if scenario != "other_model":
+    if scenario not in {"other_model", "not_authorized"}:
         settings = json.loads(executor.REGISTER.read_text())["configuracao"]["modelos"]["inkling"]
         experiment.settings.update(settings)
         experiment.raw.update({k: settings[k] for k in ("model", "reasoning", "max_tokens")})
@@ -254,7 +254,7 @@ def test_retentativa_de_truncamento_autorizada(experiment, monkeypatch, scenario
         choice = payload["choices"][0]
         if scenario == "refused":
             choice.update(finish_reason="content_filter")
-        elif (len(experiment.sends) == 1 or scenario == "other_model"
+        elif (len(experiment.sends) == 1
               or (scenario == "exhausted" and len(experiment.sends) <= 4)):
             choice.update(finish_reason="length")
         payloads.append(choice["finish_reason"])
@@ -263,8 +263,8 @@ def test_retentativa_de_truncamento_autorizada(experiment, monkeypatch, scenario
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", endpoint)
     if scenario == "resume":
         assert experiment.invoke().status_code == 422
-    monkeypatch.setattr(executor, "GENERATION_RETRY", True)
-    if scenario in {"new", "resume"}:
+    monkeypatch.setattr(executor, "GENERATION_RETRY", scenario != "not_authorized")
+    if scenario in {"new", "resume", "other_model"}:
         assert experiment.invoke().status_code == 200
         assert experiment.invoke().status_code == 200
         assert payloads == ["length", "stop"]

@@ -54,7 +54,7 @@ GENERATION_RETRY_FILES = {
 }
 QDRANT_VALIDATOR_BASE = "287fab8049536b923fc6aaa0420fd640e106e153"
 QDRANT_VALIDATOR_RECORD = "revisao-validador-qdrant.json"
-QDRANT_VALIDATOR_FILES = {"src/evaluation_kg/campaign_freeze.py", "src/evaluation_kg/campaign_integrity.py"}
+CAMPAIGN_RESUME_FILES = GENERATION_RETRY_FILES | {"src/evaluation_kg/campaign_integrity.py"}
 
 
 def read_json(path):
@@ -298,7 +298,7 @@ def qdrant_validator_transition(work, frozen, observed, revision):
         raise ValueError("Registro anterior das rodadas divergente")
     after = observed["implementation"]
     changed = {name for name in prior.keys() | after.keys() if prior.get(name) != after.get(name)}
-    if changed != QDRANT_VALIDATOR_FILES or prior.keys() != after.keys():
+    if changed != CAMPAIGN_RESUME_FILES or prior.keys() != after.keys():
         raise ValueError("A revisão do Qdrant alteraria a implementação experimental")
     root = Path(__file__).resolve().parents[2]
     if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision:
@@ -319,6 +319,7 @@ def qdrant_validator_transition(work, frozen, observed, revision):
         "retry_record_sha256": digest_file(retry_path),
         "retry_commit": QDRANT_VALIDATOR_BASE,
         "validator_commit": revision,
+        "retry_models": sorted(frozen["settings"]["modelos"]),
         "implementation_changes": {name: {"original": prior[name], "revised": after[name]} for name in sorted(changed)},
     }
 

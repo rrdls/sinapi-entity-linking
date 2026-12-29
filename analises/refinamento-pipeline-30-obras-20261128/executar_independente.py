@@ -441,7 +441,7 @@ class Transport(reference.Capture):
             self.budget.settle(bound, charged)
 
     def handle_request(self, request):
-        retry_generation_limit = GENERATION_RETRY and self.model["model_key"] == "inkling-2-mini"
+        retry_generation_limit = GENERATION_RETRY
         body = request_body(request, self.model)
         digest = sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         while not NEW_CAMPAIGN and self.replay.get(digest):
