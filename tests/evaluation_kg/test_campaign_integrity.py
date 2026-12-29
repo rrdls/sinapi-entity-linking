@@ -13,7 +13,7 @@ from qdrant_client import QdrantClient, models
 from evaluation_kg.benchmark_artifacts import atomic_json, current_result, plan_inputs
 from evaluation_kg.campaign_consumption import usage_detail
 from evaluation_kg.campaign_freeze import LIMITS, METHODS, freeze_execution
-from evaluation_kg.campaign_integrity import validate_evidence
+from evaluation_kg.campaign_integrity import baseline_retrieval, validate_evidence
 from scripts.apurar_nova_campanha import aggregate, export_case, individual
 from semantic_baseline import benchmark_runner as runner, pipeline as baseline
 from src.retrieval_audit import audit_run
@@ -21,6 +21,49 @@ from test_decision_audit import CHOICE, DIAGNOSTIC
 from test_independent_transport import load_executor
 from test_qdrant_retrieval_modes import Dense, Lexical
 from sinapi import qdrant_simple
+
+
+@pytest.mark.parametrize("change", [None, "two_successes", "missing_http", "different_wire", "other_k"])
+def test_baseline_qdrant_validates_retry_and_its_successful_response(tmp_path, change):
+    with audit_run(tmp_path) as audit:
+        def object_record(payload):
+            return audit.content(json.dumps(payload).encode(), "fixture")
+
+        empty = object_record([])
+        request = object_record({"kwargs": {"collection_name": "fixture", "limit": 5, "using": "sparse"}})
+        wire = object_record({"limit": 5, "using": "sparse"})
+        start = dict(collection="fixture", mode="sparse", k=5)
+        failed_scope = start | {"baseline_search_id": "first", "qdrant_query_id": "failed"}
+        valid_scope = start | {"baseline_search_id": "second", "qdrant_query_id": "valid"}
+        failed = dict(query_id="failed", scope=failed_scope, exception="ResponseHandlingException",
+                      point_count=0, points=empty, request=request)
+        valid = dict(query_id="valid", scope=valid_scope, exception=None, point_count=0, points=empty, request=request)
+        first_http = dict(method="POST", path="/collections/fixture/points/query", scope=failed_scope,
+                          http_status=None, exception="ResponseHandlingException", request=wire, response=None)
+        final_http = first_http | dict(scope=valid_scope, http_status=200, exception=None,
+                                      response=object_record({"status": "ok", "result": {"points": []}}))
+        precomputed = dict(qdrant_query=[failed, valid], qdrant_http=[first_http, final_http],
+                           baseline_final_documents=[dict(scope=start | {"baseline_search_id": "second"},
+                                                          documents=empty)])
+        lineage = dict(baseline_candidate_conversion=[dict(input_is_precomputed=True, candidates=empty)])
+        if change == "two_successes":
+            failed["exception"] = None
+        elif change == "missing_http":
+            precomputed["qdrant_http"].pop(0)
+        elif change == "different_wire":
+            first_http["request"] = object_record({"limit": 10, "using": "sparse"})
+        elif change == "other_k":
+            failed_scope["k"] = 10
+
+        def verify():
+            return baseline_retrieval(tmp_path, lineage, precomputed, [], {"k": 5, "method": "sparse"},
+                                      requires_http=True)
+
+        if change is None:
+            verify()
+        else:
+            with pytest.raises(ValueError, match="Qdrant"):
+                verify()
 
 
 def test_freeze_accepts_definitive_artifacts_only_and_isolates_identity(tmp_path):

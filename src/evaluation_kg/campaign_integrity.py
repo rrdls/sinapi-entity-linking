@@ -356,9 +356,19 @@ def baseline_retrieval(root, lineage, precomputed, expected, condition, *, requi
         raise ValueError("Conversão das composições da baseline divergente")
     queries = precomputed["qdrant_query"]
     final = precomputed["baseline_final_documents"]
-    if len(queries) != 1 or len(final) != 1 or queries[0]["exception"] is not None:
+    if not queries or len(final) != 1 or queries[-1]["exception"] is not None:
         raise ValueError("Recuperação Qdrant sem consulta concluída ou lista final")
-    query = queries[0]
+    query = queries[-1]
+    failed = queries[:-1]
+    attempt_keys = ("collection", "mode", "k")
+    if (len({attempt["query_id"] for attempt in queries}) != len(queries)
+            or any(attempt["scope"].get("qdrant_query_id") != attempt["query_id"] for attempt in queries)
+            or any(not attempt["exception"] or attempt["point_count"] != 0
+                   or object_json(root, attempt["points"]) != []
+                   or attempt["request"] != query["request"]
+                   or any(attempt["scope"].get(key) != query["scope"].get(key) for key in attempt_keys)
+                   for attempt in failed)):
+        raise ValueError("Retentativas do Qdrant divergentes da consulta concluída")
     request = object_json(root, query["request"])
     points = object_json(root, query["points"])
     if (query["scope"].get("k") != condition["k"] or final[0]["scope"].get("mode") != condition["method"]
@@ -369,7 +379,7 @@ def baseline_retrieval(root, lineage, precomputed, expected, condition, *, requi
         raise ValueError("Parâmetros ou pontos do Qdrant divergentes")
     if requires_http and not precomputed["qdrant_http"]:
         raise ValueError("Recuperação Qdrant remota sem registro HTTP")
-    validate_qdrant_http(root, precomputed["qdrant_http"], query, request, points)
+    validate_qdrant_http(root, precomputed["qdrant_http"], query, request, points, failed=failed)
     from langchain_core.documents import Document
     from semantic_baseline.pipeline import _candidate_from_document
     from sinapi.qdrant_simple import deduplicate_documents
@@ -392,13 +402,16 @@ def baseline_retrieval(root, lineage, precomputed, expected, condition, *, requi
         raise ValueError("Documentos recuperados divergem dos candidatos da baseline")
 
 
-def validate_qdrant_http(root, events, query, request, points):
+def validate_qdrant_http(root, events, query, request, points, *, failed=()):
     if not events:
         # The embedded Qdrant client yields SDK points without an HTTP exchange.
         return
     from qdrant_client.models import ScoredPoint
 
     collection_path = f"/collections/{query['scope']['collection']}"
+    failed_by_id = {attempt["query_id"]: attempt for attempt in failed}
+    failed_requests = {}
+    completed_request = None
     completed = 0
     for event in events:
         method, path = event["method"], event["path"]
@@ -411,8 +424,16 @@ def validate_qdrant_http(root, events, query, request, points):
                     or not {"config", "points_count"} <= payload["result"].keys()):
                 raise ValueError("Metadados HTTP da coleção Qdrant divergentes")
             continue
-        if (method != "POST" or path != f"{collection_path}/points/query"
-                or event["scope"] != query["scope"] or not event.get("request")):
+        if method != "POST" or path != f"{collection_path}/points/query" or not event.get("request"):
+            raise ValueError("Resposta HTTP Qdrant sem ligação com a consulta")
+        query_id = event["scope"].get("qdrant_query_id")
+        if query_id in failed_by_id:
+            if (event["scope"] != failed_by_id[query_id]["scope"] or query_id in failed_requests
+                    or event["http_status"] == 200 or (response is None and not event["exception"])):
+                raise ValueError("Resposta HTTP Qdrant divergente de uma tentativa malsucedida")
+            failed_requests[query_id] = event["request"]
+            continue
+        if event["scope"] != query["scope"]:
             raise ValueError("Resposta HTTP Qdrant sem ligação com a consulta")
         if event["http_status"] != 200:
             if response is None and not event["exception"]:
@@ -427,7 +448,9 @@ def validate_qdrant_http(root, events, query, request, points):
                     for point in payload["result"]["points"]] != [entry["point"] for entry in points]):
             raise ValueError("Resposta HTTP Qdrant divergente dos pontos retornados")
         completed += 1
-    if completed != 1:
+        completed_request = event["request"]
+    if (completed != 1 or failed_requests.keys() != failed_by_id.keys()
+            or any(descriptor != completed_request for descriptor in failed_requests.values())):
         raise ValueError("Recuperação Qdrant sem resposta HTTP concluída e inequívoca")
 
 

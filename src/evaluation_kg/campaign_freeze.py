@@ -52,6 +52,9 @@ GENERATION_RETRY_FILES = {
     "src/evaluation_kg/campaign_resume.py",
     "analises/refinamento-pipeline-30-obras-20261128/executar_independente.py",
 }
+QDRANT_VALIDATOR_BASE = "287fab8049536b923fc6aaa0420fd640e106e153"
+QDRANT_VALIDATOR_RECORD = "revisao-validador-qdrant.json"
+QDRANT_VALIDATOR_FILES = {"src/evaluation_kg/campaign_freeze.py", "src/evaluation_kg/campaign_integrity.py"}
 
 
 def read_json(path):
@@ -237,7 +240,7 @@ def record_pilot_validator_revision(work, backup, fixture, revision):
         return receipt
 
 
-def generation_retry_transition(work, frozen, observed, revision):
+def generation_retry_transition(work, frozen, observed, revision, *, require_head=True):
     scope_path = work / "escopo-atual.json"
     scope = read_json(scope_path)
     frozen_hash = digest_file(work / "configuracao-nova.json")
@@ -258,7 +261,7 @@ def generation_retry_transition(work, frozen, observed, revision):
     if (not isinstance(revision, str) or len(revision) != 40
             or any(c not in "0123456789abcdef" for c in revision)):
         raise ValueError("Informe o SHA completo da revisão aprovada da retentativa")
-    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision:
+    if require_head and subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision:
         raise ValueError("Checkout diferente da revisão aprovada da retentativa")
     if subprocess.run(["git", "merge-base", "--is-ancestor", GENERATION_RETRY_BASE, revision],
                       cwd=root, capture_output=True).returncode:
@@ -282,21 +285,66 @@ def generation_retry_transition(work, frozen, observed, revision):
     }
 
 
-def record_generation_retry_revision(work, backup, fixture, revision):
+def qdrant_validator_transition(work, frozen, observed, revision):
+    retry_path = work / GENERATION_RETRY_RECORD
+    retry = read_json(retry_path)
+    if retry["retry_commit"] != QDRANT_VALIDATOR_BASE:
+        raise ValueError("A revisão do Qdrant exige o registro original das rodadas")
+    prior = frozen["implementation"] | {
+        name: change["revised"] for name, change in retry["implementation_changes"].items()
+    }
+    if retry != generation_retry_transition(work, frozen, observed | {"implementation": prior},
+                                           QDRANT_VALIDATOR_BASE, require_head=False):
+        raise ValueError("Registro anterior das rodadas divergente")
+    after = observed["implementation"]
+    changed = {name for name in prior.keys() | after.keys() if prior.get(name) != after.get(name)}
+    if changed != QDRANT_VALIDATOR_FILES or prior.keys() != after.keys():
+        raise ValueError("A revisão do Qdrant alteraria a implementação experimental")
+    root = Path(__file__).resolve().parents[2]
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision:
+        raise ValueError("Checkout diferente da revisão aprovada do Qdrant")
+    if subprocess.run(["git", "merge-base", "--is-ancestor", QDRANT_VALIDATOR_BASE, revision],
+                      cwd=root, capture_output=True).returncode:
+        raise ValueError("A revisão do Qdrant deve descender da versão com rodadas")
+    for commit, expected in ((QDRANT_VALIDATOR_BASE, prior), (revision, after)):
+        for name in sorted(changed):
+            blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=root)
+            if sha256(blob).hexdigest() != expected[name]:
+                raise ValueError(f"SHA-256 divergente da revisão {commit}: {name}")
+    return {
+        "format": "costlink-qdrant-validator-revision-v1",
+        "campaign_id": frozen["campaign_id"],
+        "frozen_sha256": retry["frozen_sha256"],
+        "scope_sha256": retry["scope_sha256"],
+        "retry_record_sha256": digest_file(retry_path),
+        "retry_commit": QDRANT_VALIDATOR_BASE,
+        "validator_commit": revision,
+        "implementation_changes": {name: {"original": prior[name], "revised": after[name]} for name in sorted(changed)},
+    }
+
+
+def record_generation_retry_revision(work, backup, fixture, revision, *, qdrant_validator=False):
     import fcntl
 
     if work.resolve() == backup.resolve():
         raise ValueError("A revisão deve ser confrontada com uma restauração separada")
     with (work / "campaign.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for name in ("configuracao-nova.json", "escopo-atual.json"):
+        names = ["configuracao-nova.json", "escopo-atual.json"]
+        if qdrant_validator:
+            names.append(GENERATION_RETRY_RECORD)
+        for name in names:
             if digest_file(work / name) != digest_file(backup / name):
                 raise ValueError(f"Documento original divergente do backup: {name}")
         frozen = read_json(work / "configuracao-nova.json")
         root = Path(__file__).resolve().parents[2]
         observed = frozen_manifest(root, fixture) | {"observed_graph": frozen["observed_graph"]}
-        receipt = generation_retry_transition(work, frozen, observed, revision)
-        path = work / GENERATION_RETRY_RECORD
+        if qdrant_validator:
+            receipt = qdrant_validator_transition(work, frozen, observed, revision)
+            path = work / QDRANT_VALIDATOR_RECORD
+        else:
+            receipt = generation_retry_transition(work, frozen, observed, revision)
+            path = work / GENERATION_RETRY_RECORD
         if path.exists():
             if read_json(path) != receipt:
                 raise ValueError("Já existe outro registro de revisão da retentativa")
@@ -313,7 +361,13 @@ def freeze_execution(work, manifest, graph, index, collection):
         old = read_json(stamp_path)
         transition_path = work / PILOT_VALIDATOR_RECORD
         retry_path = work / GENERATION_RETRY_RECORD
-        if retry_path.exists():
+        qdrant_path = work / QDRANT_VALIDATOR_RECORD
+        if qdrant_path.exists():
+            recorded = read_json(qdrant_path)
+            if (transition_path.exists() or not retry_path.exists()
+                    or recorded != qdrant_validator_transition(work, old, observed, recorded["validator_commit"])):
+                raise ValueError("Registro de revisão do Qdrant divergente")
+        elif retry_path.exists():
             recorded = read_json(retry_path)
             if (transition_path.exists()
                     or recorded != generation_retry_transition(work, old, observed, recorded["retry_commit"])):
@@ -340,7 +394,13 @@ if __name__ == "__main__":
     parser.add_argument("backup", type=Path)
     parser.add_argument("fixture", type=Path)
     parser.add_argument("revision")
-    parser.add_argument("--generation-retry", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--generation-retry", action="store_true")
+    mode.add_argument("--qdrant-validator", action="store_true")
     args = parser.parse_args()
-    record = record_generation_retry_revision if args.generation_retry else record_pilot_validator_revision
-    print(json.dumps(record(args.work, args.backup, args.fixture, args.revision)))
+    if args.generation_retry or args.qdrant_validator:
+        result = record_generation_retry_revision(args.work, args.backup, args.fixture, args.revision,
+                                                  qdrant_validator=args.qdrant_validator)
+    else:
+        result = record_pilot_validator_revision(args.work, args.backup, args.fixture, args.revision)
+    print(json.dumps(result))
