@@ -107,7 +107,8 @@ def reconcile_attempts(folder, campaign_id, *, recover_not_started=True):
     return verified
 
 
-def recover_response(folder: Path, campaign_id, invocation, body_hash, matches_body, retry_status):
+def recover_response(folder: Path, campaign_id, invocation, body_hash, matches_body, retry_status,
+                     *, retry_generation_limit=False):
     compatible = []
     prior = []
     for receipt_path, receipt, reservation, payload in reconcile_attempts(folder, campaign_id):
@@ -121,7 +122,10 @@ def recover_response(folder: Path, campaign_id, invocation, body_hash, matches_b
         prior.append(receipt)
         if receipt.get("http") == 200 and not receipt.get("failure"):
             compatible.append((receipt_path, receipt, payload))
-        elif outcome != "connection_failed" and receipt.get("http") not in retry_status:
+        elif (outcome != "connection_failed" and receipt.get("http") not in retry_status
+              and not (retry_generation_limit and outcome == "response_persisted"
+                       and receipt.get("original_http") == 200 and receipt.get("http") == 422
+                       and receipt.get("failure") == "generation_limit")):
             raise UnsafeResume(f"Tentativa concluída fora da política de retentativa: {receipt_path.name}")
     if not compatible:
         return None, len(prior)

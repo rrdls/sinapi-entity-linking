@@ -69,7 +69,7 @@ def experiment(tmp_path, monkeypatch):
         finally:
             ACTIVE_CALL.reset(token)
 
-    return SimpleNamespace(executor=executor, invoke=invoke, raw=raw, wire=wire, sends=sends,
+    return SimpleNamespace(executor=executor, invoke=invoke, raw=raw, wire=wire, sends=sends, settings=settings,
                            provider_payload=provider_payload, settlements=settlements, tmp=tmp_path)
 
 
@@ -236,6 +236,50 @@ def test_transporte_distingue_abstencao_limite_e_recusa(finish, content, refusal
     receipt, = (experiment.tmp / "primary").glob("*-receipt.json")
     assert json.loads(receipt.read_text())["failure"] == expected
     assert final.status_code == (200 if expected is None else 422)
+
+
+@pytest.mark.parametrize("scenario", ["new", "resume", "exhausted", "refused", "other_model"])
+def test_retentativa_de_truncamento_autorizada(experiment, monkeypatch, scenario):
+    executor = experiment.executor
+    if scenario != "other_model":
+        settings = json.loads(executor.REGISTER.read_text())["configuracao"]["modelos"]["inkling"]
+        experiment.settings.update(settings)
+        experiment.raw.update({k: settings[k] for k in ("model", "reasoning", "max_tokens")})
+    payloads = []
+
+    def endpoint(_self, request):
+        experiment.sends.append(request.content)
+        payload = experiment.provider_payload()
+        payload["model"] = experiment.settings["model"]
+        choice = payload["choices"][0]
+        if scenario == "refused":
+            choice.update(finish_reason="content_filter")
+        elif len(experiment.sends) == 1 or scenario in {"exhausted", "other_model"}:
+            choice.update(finish_reason="length")
+        payloads.append(choice["finish_reason"])
+        return httpx.Response(200, json=payload, request=request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", endpoint)
+    if scenario == "resume":
+        assert experiment.invoke().status_code == 422
+    monkeypatch.setattr(executor, "GENERATION_RETRY", True)
+    if scenario in {"new", "resume"}:
+        assert experiment.invoke().status_code == 200
+        assert experiment.invoke().status_code == 200
+        assert payloads == ["length", "stop"]
+    elif scenario == "exhausted":
+        assert experiment.invoke().status_code == 422
+        assert not executor.reference.STOP.is_set()
+        with pytest.raises(executor.UnsafeResume, match="Limite"):
+            experiment.invoke()
+        assert not executor.reference.STOP.is_set()
+        assert payloads == ["length"] * 4
+    else:
+        assert experiment.invoke().status_code == 422
+        assert len(payloads) == 1
+    assert len(set(experiment.sends)) == 1
+    receipts = sorted((experiment.tmp / "primary").glob("*-receipt.json"))
+    assert len(receipts) == len(payloads)
 
 
 def test_falha_do_rastro_interdita_fila_irma(experiment, monkeypatch):

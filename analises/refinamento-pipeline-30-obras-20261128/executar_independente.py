@@ -30,7 +30,7 @@ from evidence_persistence import on_persistence_failure, required_write, sync_fi
 from decision_audit import ACTIVE_CALL, mark_returned_http_attempt, record_http_attempt
 from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, CONTEXT as AUDIT_SCOPE, audit_run
 from evaluation_kg.benchmark_artifacts import atomic_bytes, code_fingerprint, current_result, digest_file, read_result
-from evaluation_kg.campaign_freeze import PILOT_SERVICES, freeze_execution, frozen_manifest, read_fixture
+from evaluation_kg.campaign_freeze import GENERATION_RETRY_RECORD, PILOT_SERVICES, freeze_execution, frozen_manifest, read_fixture
 from evaluation_kg.campaign_integrity import receipt_inventory
 from evaluation_kg.campaign_resume import UnsafeResume, reconcile_attempts, recover_response, recovery_scope
 from evaluation_kg.campaign_response import completion_status, completion_usage, recorded_cost
@@ -50,6 +50,7 @@ PARALLEL_SETTINGS = None
 PARALLEL_PLANS = None
 NEW_CAMPAIGN = False
 CAMPAIGN_ID = None
+GENERATION_RETRY = False
 AUTHORIZED_USD = None
 MIN_FREE_BYTES = 0
 MIN_CREDIT_USD = RESERVE
@@ -393,6 +394,8 @@ class Transport(reference.Capture):
                     status, json={"error": {"message": failure}},
                     headers={"retry-after": response.headers.get("retry-after", "")}, request=request,
                 )
+                if original_http == 200 and failure == "generation_limit":
+                    response.extensions["costlink_generation_limit"] = True
             if CAMPAIGN_ID:
                 write(prefix.with_name(prefix.name + "-received.json"), {
                     "attempt_id": attempt_id, "state": "response_received", "http": original_http,
@@ -437,6 +440,7 @@ class Transport(reference.Capture):
             self.budget.settle(bound, charged)
 
     def handle_request(self, request):
+        retry_generation_limit = GENERATION_RETRY and self.model["model_key"] == "inkling-2-mini"
         body = request_body(request, self.model)
         digest = sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         while not NEW_CAMPAIGN and self.replay.get(digest):
@@ -475,6 +479,7 @@ class Transport(reference.Capture):
                 recovered, prior_attempts = recover_response(
                     self.folder, CAMPAIGN_ID, invocation, sha256(wire.content).hexdigest(),
                     lambda payload: reusable_response(payload, body), RETRY_STATUS,
+                    retry_generation_limit=retry_generation_limit,
                 )
             except UnsafeResume:
                 stop("integridade")
@@ -523,7 +528,9 @@ class Transport(reference.Capture):
                 if attempt == 3:
                     raise
                 continue
-            if response.status_code not in RETRY_STATUS:
+            if (response.status_code not in RETRY_STATUS
+                    and not (retry_generation_limit and response.status_code == 422
+                             and response.extensions.get("costlink_generation_limit") is True)):
                 mark_returned_http_attempt(response)
                 return response
             header = response.headers.get("retry-after", "")
@@ -722,7 +729,9 @@ def run_campaign(rows, graph, settings, plans_by_model, workers):
 def parallel_worker_start(work, budget, settings, plans, new_campaign, endpoint, collection,
                           campaign_id, min_free_bytes):
     global WORK, PARALLEL_BUDGET, PARALLEL_SETTINGS, PARALLEL_PLANS, NEW_CAMPAIGN, CAMPAIGN_ID, MIN_FREE_BYTES, MIN_CREDIT_USD
+    global GENERATION_RETRY
     CAMPAIGN_ID = campaign_id
+    GENERATION_RETRY = bool(campaign_id and (work / GENERATION_RETRY_RECORD).is_file())
     MIN_FREE_BYTES = min_free_bytes
     WORK = work
     scope = read_result(WORK / "escopo-atual.json")
@@ -884,6 +893,7 @@ def bind_scope(args, frozen, rows):
 
 def main():
     global WORK, NEW_CAMPAIGN, CAMPAIGN_ID, AUTHORIZED_USD, MIN_FREE_BYTES, MIN_CREDIT_USD
+    global GENERATION_RETRY
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--workers", type=int, default=10, help="Trabalhadores por modelo")
@@ -938,6 +948,7 @@ def main():
                 args.definitive_fixture.resolve(), args.kg_path, args.graphdb_endpoint, args.collection,
             ))
             CAMPAIGN_ID = frozen["campaign_id"]
+            GENERATION_RETRY = (WORK / GENERATION_RETRY_RECORD).is_file()
             guard_persistence()
         else:
             receipt, rows, graph = try_with_local_retry(load_registered)

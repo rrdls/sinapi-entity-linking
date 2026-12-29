@@ -45,6 +45,13 @@ PILOT_VALIDATOR_FILES = {
     "src/evaluation_kg/campaign_freeze.py",
     "src/evaluation_kg/campaign_integrity.py",
 }
+GENERATION_RETRY_BASE = "718c4c4b950e0ffeba2ebec2ef986a10d0f67863"
+GENERATION_RETRY_RECORD = "revisao-retentativa-inkling.json"
+GENERATION_RETRY_FILES = {
+    "src/evaluation_kg/campaign_freeze.py",
+    "src/evaluation_kg/campaign_resume.py",
+    "analises/refinamento-pipeline-30-obras-20261128/executar_independente.py",
+}
 
 
 def read_json(path):
@@ -230,6 +237,73 @@ def record_pilot_validator_revision(work, backup, fixture, revision):
         return receipt
 
 
+def generation_retry_transition(work, frozen, observed, revision):
+    scope_path = work / "escopo-atual.json"
+    scope = read_json(scope_path)
+    frozen_hash = digest_file(work / "configuracao-nova.json")
+    campaign = frozen["campaign_id"]
+    if (scope.get("controlled_batch") is not False or scope.get("campaign_id") != campaign
+            or scope.get("service_ids") != frozen["corpus"]["service_ids"]
+            or scope.get("planned_results") != 68960 or scope.get("conditions") != 80
+            or scope.get("frozen_sha256") != frozen_hash):
+        raise ValueError("A revisão da retentativa exige o escopo integral original")
+    before = frozen["implementation"]
+    after = observed["implementation"]
+    changed = {name for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
+    if (changed != GENERATION_RETRY_FILES or before.keys() != after.keys()
+            or frozen != observed | {"implementation": before, "campaign_id": campaign}):
+        raise ValueError("Revisão da retentativa alteraria a configuração experimental congelada")
+
+    root = Path(__file__).resolve().parents[2]
+    if (not isinstance(revision, str) or len(revision) != 40
+            or any(c not in "0123456789abcdef" for c in revision)):
+        raise ValueError("Informe o SHA completo da revisão aprovada da retentativa")
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision:
+        raise ValueError("Checkout diferente da revisão aprovada da retentativa")
+    if subprocess.run(["git", "merge-base", "--is-ancestor", GENERATION_RETRY_BASE, revision],
+                      cwd=root, capture_output=True).returncode:
+        raise ValueError("A revisão deve descender da implementação original da campanha")
+    for commit, expected in ((GENERATION_RETRY_BASE, before), (revision, after)):
+        for name in sorted(changed):
+            blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=root)
+            if sha256(blob).hexdigest() != expected[name]:
+                raise ValueError(f"SHA-256 divergente da revisão {commit}: {name}")
+    return {
+        "format": "costlink-generation-retry-revision-v1",
+        "campaign_id": campaign,
+        "frozen_sha256": frozen_hash,
+        "scope_sha256": digest_file(scope_path),
+        "original_commit": GENERATION_RETRY_BASE,
+        "retry_commit": revision,
+        "policy": {"model_key": "inkling-2-mini", "failure": "generation_limit", "max_attempts": 4},
+        "implementation_changes": {name: {"original": before[name], "revised": after[name]}
+                                   for name in sorted(changed)},
+    }
+
+
+def record_generation_retry_revision(work, backup, fixture, revision):
+    import fcntl
+
+    if work.resolve() == backup.resolve():
+        raise ValueError("A revisão deve ser confrontada com uma restauração separada")
+    with (work / "campaign.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for name in ("configuracao-nova.json", "escopo-atual.json"):
+            if digest_file(work / name) != digest_file(backup / name):
+                raise ValueError(f"Documento original divergente do backup: {name}")
+        frozen = read_json(work / "configuracao-nova.json")
+        root = Path(__file__).resolve().parents[2]
+        observed = frozen_manifest(root, fixture) | {"observed_graph": frozen["observed_graph"]}
+        receipt = generation_retry_transition(work, frozen, observed, revision)
+        path = work / GENERATION_RETRY_RECORD
+        if path.exists():
+            if read_json(path) != receipt:
+                raise ValueError("Já existe outro registro de revisão da retentativa")
+        else:
+            atomic_json(path, receipt)
+        return receipt
+
+
 def freeze_execution(work, manifest, graph, index, collection):
     validate_infrastructure(graph, index, manifest, collection)
     stamp_path = work / "configuracao-nova.json"
@@ -237,7 +311,13 @@ def freeze_execution(work, manifest, graph, index, collection):
     if stamp_path.exists():
         old = read_json(stamp_path)
         transition_path = work / PILOT_VALIDATOR_RECORD
-        if old.get("campaign_id") and transition_path.exists():
+        retry_path = work / GENERATION_RETRY_RECORD
+        if retry_path.exists():
+            recorded = read_json(retry_path)
+            if (transition_path.exists()
+                    or recorded != generation_retry_transition(work, old, observed, recorded["retry_commit"])):
+                raise ValueError("Registro de revisão da retentativa divergente")
+        elif old.get("campaign_id") and transition_path.exists():
             recorded = read_json(transition_path)
             if recorded != pilot_validator_transition(work, old, observed, recorded["validator_commit"]):
                 raise ValueError("Registro de revisão do validador divergente")
@@ -254,10 +334,12 @@ def freeze_execution(work, manifest, graph, index, collection):
 if __name__ == "__main__":
     from argparse import ArgumentParser
 
-    parser = ArgumentParser(description="Registra uma revisão exclusivamente do validador do piloto.")
+    parser = ArgumentParser(description="Registra uma revisão autorizada sem reescrever o congelamento.")
     parser.add_argument("work", type=Path)
     parser.add_argument("backup", type=Path)
     parser.add_argument("fixture", type=Path)
     parser.add_argument("revision")
+    parser.add_argument("--generation-retry", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(record_pilot_validator_revision(args.work, args.backup, args.fixture, args.revision)))
+    record = record_generation_retry_revision if args.generation_retry else record_pilot_validator_revision
+    print(json.dumps(record(args.work, args.backup, args.fixture, args.revision)))
