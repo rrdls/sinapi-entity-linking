@@ -395,7 +395,7 @@ def parallelism_transition(work, frozen, observed, revision, qwen_legacy_until):
         "format": "costlink-campaign-parallelism-v1", "campaign_id": frozen["campaign_id"],
         "scope_sha256": previous["scope_sha256"], "frozen_sha256": previous["frozen_sha256"],
         "previous_revision_sha256": digest_file(previous_path), "previous_commit": PARALLELISM_BASE,
-        "executor_commit": revision, "workers_per_model": 4,
+        "executor_commit": revision, "workers_per_model": 12,
         "batch_sizes": {"gemini": 16, "nano": 16, "inkling": 16, "qwen": 30},
         "qwen_legacy_until": qwen_legacy_until,
         "implementation_changes": {name: {"original": before[name], "revised": after[name]}

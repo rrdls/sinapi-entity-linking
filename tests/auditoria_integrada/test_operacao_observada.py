@@ -315,12 +315,12 @@ def test_paralelismo_revisado_preserva_escopo_e_fronteiras(experiment, monkeypat
     scope = root / "escopo-atual.json"
     original = scope.read_bytes()
     executor.write(root / executor.PARALLELISM_RECORD, {
-        "workers_per_model": 4, "batch_sizes": {"nano": 16, "gemini": 16, "inkling": 16, "qwen": 30},
+        "workers_per_model": 12, "batch_sizes": {"nano": 16, "gemini": 16, "inkling": 16, "qwen": 30},
         "qwen_legacy_until": 32,
     })
     with pytest.raises(ValueError, match="Paralelismo"):
         executor.bind_scope(args, frozen, rows)
-    args.workers = 4
+    args.workers = 12
     assert executor.bind_scope(args, frozen, rows) == rows
     assert scope.read_bytes() == original
     assert executor.batch_layout("gemini") == (0, 16)
@@ -335,7 +335,7 @@ def test_paralelismo_revisado_preserva_escopo_e_fronteiras(experiment, monkeypat
                         lambda **_: (_ for _ in ()).throw(InterruptedError("filas planejadas")))
     settings = {"modelos": {"qwen": {}}}
     with pytest.raises(InterruptedError, match="filas planejadas"):
-        executor.run_parallel(rows, settings, {"qwen": (rows, {}, {})}, 4)
+        executor.run_parallel(rows, settings, {"qwen": (rows, {}, {})}, 12)
     assert batches == [16, 16, 30, 30, 4]
 
 

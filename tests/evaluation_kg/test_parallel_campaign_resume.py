@@ -1,11 +1,13 @@
 """Exercise the real four-process executor with an offline, restartable fixture."""
 
+from itertools import count
 import json
 import os
 from pathlib import Path
 import signal
 import subprocess
 import sys
+from threading import Barrier, get_ident
 from time import monotonic, sleep
 
 import httpx
@@ -118,12 +120,15 @@ def mock_endpoint(executor, slug):
     }
     sends = executor.WORK / "envios-simulados" / f"{slug}.jsonl"
     sends.parent.mkdir(exist_ok=True)
-    order = len(sends.read_text().splitlines()) if sends.exists() else 0
+    order = count(1 + (len(sends.read_text().splitlines()) if sends.exists() else 0))
+    services = int(os.environ.get("FIXTURE_SERVICES", "1"))
+    barrier = Barrier(services) if services > 1 else None
 
     def wire(_transport, request):
-        nonlocal order
         body = json.loads(request.content)
         stage = body["response_format"]["json_schema"]["name"]
+        if barrier is not None and stage == "SinapiClassClassificationResult":
+            barrier.wait(timeout=45)
         if stage in {"DisambiguationResultTop1", "BaselineRerankResultTop1"}:
             content = {"candidates": [CHOICE], "diagnostico": DIAGNOSTIC}
             if os.environ.get("FIXTURE_PILOT"):
@@ -138,10 +143,10 @@ def mock_endpoint(executor, slug):
                 content = dict(content, classes=[])
         if not (content.get("candidates") and content["candidates"][0]["code"] == "987654"):
             Draft202012Validator(body["response_format"]["json_schema"]["schema"]).validate(content)
-        order += 1
-        gen_id = f"simulado-{slug}-{order:03d}"
+        gen_id = f"simulado-{slug}-{next(order):03d}"
         with sends.open("a", encoding="utf-8") as stream:
-            stream.write(json.dumps({"response_id": gen_id, "stage": stage, "model": body["model"]}) + "\n")
+            stream.write(json.dumps({"response_id": gen_id, "stage": stage, "model": body["model"],
+                                     "worker_thread": get_ident()}) + "\n")
         return httpx.Response(200, request=request, json={
             "id": gen_id, "object": "chat.completion", "created": 1, "provider": "simulado",
             "model": body["model"], "choices": [{"index": 0, "finish_reason": "stop",
@@ -201,7 +206,8 @@ def run_fixture(work):
     if pilot:
         sys.path.insert(0, str(ROOT / "scripts"))
         from validar_piloto import PILOT_SERVICES, validate_pilot
-    identifiers = sorted(PILOT_SERVICES) if pilot else [SERVICE]
+    services = int(os.environ.get("FIXTURE_SERVICES", "1"))
+    identifiers = sorted(PILOT_SERVICES) if pilot else [SERVICE, *(f"{SERVICE}-{i}" for i in range(2, services + 1))]
     rows = [{
         "chunk": {"chunk_id": identifier, "input_origin": "memorial", "text": "Serviço-alvo: tubo de 40 mm"},
         "gold": {"chunk_id": identifier, "gold_items": [{"gold_disambiguation": [{"code": "123"}]}]},
