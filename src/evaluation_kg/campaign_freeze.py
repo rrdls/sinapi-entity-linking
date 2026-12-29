@@ -61,6 +61,8 @@ MODEL_CAPACITY_BASE = "11b9b407c94e9454ec50f7f7efdb8eb80b045626"
 MODEL_CAPACITY_RECORD = "revisao-capacidade-por-modelo.json"
 MODEL_WORKERS = {"gemini": 20, "nano": 12, "inkling": 16, "qwen": 20}
 MODEL_BATCH_SIZES = {"gemini": 30, "nano": 16, "inkling": 20, "qwen": 30}
+NANO_CAPACITY_BASE = "84fd735293926a52975ae9ef2d690f8323bd1efb"
+NANO_CAPACITY_RECORD = "revisao-capacidade-nano.json"
 
 
 def read_json(path):
@@ -438,7 +440,24 @@ def record_parallelism_revision(work, backup, fixture, revision):
         return receipt
 
 
-def model_capacity_transition(work, frozen, observed, revision, legacy_until):
+def capacity_implementation_changes(before, after, allowed, base, revision, *, require_head=True):
+    changed = {name for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
+    if changed != set(allowed) or after.keys() != before.keys():
+        raise ValueError("A revisão alteraria arquivos fora do controle de execução")
+    root = Path(__file__).resolve().parents[2]
+    if (require_head and subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision
+            or subprocess.run(["git", "merge-base", "--is-ancestor", base, revision],
+                              cwd=root, capture_output=True).returncode):
+        raise ValueError("Revisão de capacidade fora do histórico verificado")
+    for commit, expected in ((base, before), (revision, after)):
+        for name in sorted(changed):
+            blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=root)
+            if sha256(blob).hexdigest() != expected[name]:
+                raise ValueError(f"SHA-256 divergente da revisão {commit}: {name}")
+    return {name: {"original": before[name], "revised": after[name]} for name in sorted(changed)}
+
+
+def model_capacity_transition(work, frozen, observed, revision, legacy_until, *, require_head=True):
     previous_path = work / PARALLELISM_RECORD
     previous = read_json(previous_path)
     if previous["executor_commit"] != MODEL_CAPACITY_BASE:
@@ -455,28 +474,15 @@ def model_capacity_transition(work, frozen, observed, revision, legacy_until):
             or any(type(end) is not int or end % 16 or not 0 <= end <= frozen["corpus"]["services"]
                    for end in legacy_until.values())):
         raise ValueError("Limites dos lotes anteriores divergentes")
-    after = observed["implementation"]
-    changed = {name for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
-    if changed != set(previous["implementation_changes"]) or after.keys() != before.keys():
-        raise ValueError("A revisão alteraria arquivos fora do controle de execução")
-    root = Path(__file__).resolve().parents[2]
-    if (subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision
-            or subprocess.run(["git", "merge-base", "--is-ancestor", MODEL_CAPACITY_BASE, revision],
-                              cwd=root, capture_output=True).returncode):
-        raise ValueError("Revisão de capacidade fora do histórico verificado")
-    for commit, expected in ((MODEL_CAPACITY_BASE, before), (revision, after)):
-        for name in sorted(changed):
-            blob = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=root)
-            if sha256(blob).hexdigest() != expected[name]:
-                raise ValueError(f"SHA-256 divergente da revisão {commit}: {name}")
+    changes = capacity_implementation_changes(before, observed["implementation"], previous["implementation_changes"],
+                                              MODEL_CAPACITY_BASE, revision, require_head=require_head)
     return {
         "format": "costlink-campaign-model-capacity-v1", "campaign_id": frozen["campaign_id"],
         "scope_sha256": previous["scope_sha256"], "frozen_sha256": previous["frozen_sha256"],
         "previous_revision_sha256": digest_file(previous_path), "previous_commit": MODEL_CAPACITY_BASE,
         "executor_commit": revision, "workers_per_model": previous["workers_per_model"],
         "model_workers": MODEL_WORKERS, "batch_sizes": MODEL_BATCH_SIZES, "legacy_until": legacy_until,
-        "implementation_changes": {name: {"original": before[name], "revised": after[name]}
-                                   for name in sorted(changed)},
+        "implementation_changes": changes,
     }
 
 
@@ -516,6 +522,64 @@ def record_model_capacity(work, backup, fixture, revision):
         return record
 
 
+def nano_capacity_transition(work, frozen, observed, revision, cutoff):
+    previous_path = work / MODEL_CAPACITY_RECORD
+    previous = read_json(previous_path)
+    if previous["executor_commit"] != NANO_CAPACITY_BASE:
+        raise ValueError("Revisão de origem da capacidade do Nano divergente")
+    before = observed["implementation"] | {
+        name: change["revised"] for name, change in previous["implementation_changes"].items()
+    }
+    if previous != model_capacity_transition(
+            work, frozen, observed | {"implementation": before}, NANO_CAPACITY_BASE,
+            previous["legacy_until"], require_head=False):
+        raise ValueError("Capacidade anterior divergente")
+    if type(cutoff) is not int or cutoff % 16 or not 0 <= cutoff <= frozen["corpus"]["services"]:
+        raise ValueError("Limite dos lotes anteriores do Nano divergente")
+    changes = capacity_implementation_changes(before, observed["implementation"], previous["implementation_changes"],
+                                              NANO_CAPACITY_BASE, revision)
+    return previous | {
+        "format": "costlink-campaign-nano-capacity-v1", "previous_revision_sha256": digest_file(previous_path),
+        "previous_commit": NANO_CAPACITY_BASE, "executor_commit": revision,
+        "model_workers": previous["model_workers"] | {"nano": 16},
+        "batch_sizes": previous["batch_sizes"] | {"nano": 20},
+        "legacy_until": previous["legacy_until"] | {"nano": cutoff},
+        "implementation_changes": changes,
+    }
+
+
+def record_nano_capacity(work, backup, fixture, revision):
+    import fcntl
+
+    if work.resolve() == backup.resolve():
+        raise ValueError("A capacidade deve ser conferida com uma restauração separada")
+    with (work / "campaign.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for name in ("configuracao-nova.json", "escopo-atual.json", GENERATION_RETRY_RECORD,
+                     QDRANT_VALIDATOR_RECORD, PARALLELISM_RECORD, MODEL_CAPACITY_RECORD):
+            if digest_file(work / name) != digest_file(backup / name):
+                raise ValueError(f"Documento original divergente do backup: {name}")
+        frozen = read_json(work / "configuracao-nova.json")
+        root = Path(__file__).resolve().parents[2]
+        observed = frozen_manifest(root, fixture) | {"observed_graph": frozen["observed_graph"]}
+        path = work / NANO_CAPACITY_RECORD
+        if path.exists():
+            old = read_json(path)
+            if old != nano_capacity_transition(work, frozen, observed, revision, old["legacy_until"]["nano"]):
+                raise ValueError("Já existe outro registro de capacidade do Nano")
+            return old
+        cutoff = 0
+        for folder in ("lotes", "lotes-revalidados"):
+            for marker in (work / "nano" / folder).glob("*.json"):
+                lot = read_json(marker)
+                if (lot["modelo"] == "nano" and lot["fim"] % 16 == 0 and lot["fim"] - lot["inicio"] == 15
+                        and lot["contagens"] == {"success": 320}):
+                    cutoff = max(cutoff, lot["fim"])
+        record = nano_capacity_transition(work, frozen, observed, revision, cutoff)
+        atomic_json(path, record)
+        return record
+
+
 def freeze_execution(work, manifest, graph, index, collection):
     validate_infrastructure(graph, index, manifest, collection)
     stamp_path = work / "configuracao-nova.json"
@@ -527,7 +591,15 @@ def freeze_execution(work, manifest, graph, index, collection):
         qdrant_path = work / QDRANT_VALIDATOR_RECORD
         parallelism_path = work / PARALLELISM_RECORD
         capacity_path = work / MODEL_CAPACITY_RECORD
-        if capacity_path.exists():
+        nano_path = work / NANO_CAPACITY_RECORD
+        if nano_path.exists():
+            recorded = read_json(nano_path)
+            if (transition_path.exists() or not retry_path.exists() or not qdrant_path.exists()
+                    or not parallelism_path.exists() or not capacity_path.exists()
+                    or recorded != nano_capacity_transition(work, old, observed, recorded["executor_commit"],
+                                                             recorded["legacy_until"]["nano"])):
+                raise ValueError("Registro da capacidade do Nano divergente")
+        elif capacity_path.exists():
             recorded = read_json(capacity_path)
             if (transition_path.exists() or not retry_path.exists() or not qdrant_path.exists()
                     or not parallelism_path.exists()
@@ -577,8 +649,11 @@ if __name__ == "__main__":
     mode.add_argument("--qdrant-validator", action="store_true")
     mode.add_argument("--parallelism", action="store_true")
     mode.add_argument("--model-capacity", action="store_true")
+    mode.add_argument("--nano-capacity", action="store_true")
     args = parser.parse_args()
-    if args.model_capacity:
+    if args.nano_capacity:
+        result = record_nano_capacity(args.work, args.backup, args.fixture, args.revision)
+    elif args.model_capacity:
         result = record_model_capacity(args.work, args.backup, args.fixture, args.revision)
     elif args.parallelism:
         result = record_parallelism_revision(args.work, args.backup, args.fixture, args.revision)

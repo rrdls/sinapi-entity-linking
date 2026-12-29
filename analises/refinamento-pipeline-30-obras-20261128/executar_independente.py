@@ -30,7 +30,10 @@ from evidence_persistence import on_persistence_failure, required_write, sync_fi
 from decision_audit import ACTIVE_CALL, mark_returned_http_attempt, record_http_attempt
 from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, CONTEXT as AUDIT_SCOPE, audit_run
 from evaluation_kg.benchmark_artifacts import atomic_bytes, code_fingerprint, current_result, digest_file, read_result
-from evaluation_kg.campaign_freeze import GENERATION_RETRY_RECORD, MODEL_CAPACITY_RECORD, PARALLELISM_RECORD, PILOT_SERVICES, freeze_execution, frozen_manifest, read_fixture
+from evaluation_kg.campaign_freeze import (
+    GENERATION_RETRY_RECORD, MODEL_CAPACITY_RECORD, NANO_CAPACITY_RECORD, PARALLELISM_RECORD, PILOT_SERVICES,
+    freeze_execution, frozen_manifest, read_fixture,
+)
 from evaluation_kg.campaign_integrity import receipt_inventory
 from evaluation_kg.campaign_resume import ATTEMPTS_PER_ROUND, RETRY_STATUS, UnsafeResume, reconcile_attempts, recover_response, recovery_scope
 from evaluation_kg.campaign_response import completion_status, completion_usage, recorded_cost
@@ -642,8 +645,12 @@ def try_with_local_retry(call):
             sleep(delay)
 
 
+def current_capacity():
+    return read_result(WORK / NANO_CAPACITY_RECORD) or read_result(WORK / MODEL_CAPACITY_RECORD)
+
+
 def batch_layout(slug):
-    if capacity := read_result(WORK / MODEL_CAPACITY_RECORD):
+    if capacity := current_capacity():
         return capacity["legacy_until"][slug], capacity["batch_sizes"][slug]
     record = read_result(WORK / PARALLELISM_RECORD)
     if record is None:
@@ -705,7 +712,7 @@ def record_launch(started_spend, credit, workers, parallel_models):
     entry = dict(registro_sha256=digest_file(REGISTER), executor_sha256=digest_file(Path(__file__)),
                  saldo_usd=credit, reserva_usd=MIN_CREDIT_USD, registrado_antes_usd=started_spend,
                  workers=workers, modelos_em_paralelo=parallel_models, fila_por_modelo=parallel_models)
-    if capacity := read_result(WORK / MODEL_CAPACITY_RECORD):
+    if capacity := current_capacity():
         entry.update(batch_sizes=capacity["batch_sizes"], model_workers=capacity["model_workers"],
                      legacy_until=capacity["legacy_until"])
     elif operational := read_result(WORK / PARALLELISM_RECORD):
@@ -813,7 +820,7 @@ def run_parallel(rows, settings, plans_by_model, workers):
     if not pending:
         return
 
-    capacity = read_result(WORK / MODEL_CAPACITY_RECORD)
+    capacity = current_capacity()
     model_workers = capacity["model_workers"] if capacity else dict.fromkeys(pending, workers)
     context = multiprocessing.get_context("spawn")
     cap = started_spend + credit - MIN_CREDIT_USD

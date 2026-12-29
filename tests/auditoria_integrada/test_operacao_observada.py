@@ -339,7 +339,8 @@ def test_paralelismo_revisado_preserva_escopo_e_fronteiras(experiment, monkeypat
     assert batches == [16, 16, 30, 30, 4]
 
 
-def test_capacidades_individuais_preservam_lotes_anteriores(experiment, monkeypatch):
+@pytest.mark.parametrize("revisa_nano", [False, True])
+def test_capacidades_individuais_preservam_lotes_anteriores(experiment, monkeypatch, revisa_nano):
     from concurrent.futures import Future
 
     executor = experiment.executor
@@ -349,6 +350,11 @@ def test_capacidades_individuais_preservam_lotes_anteriores(experiment, monkeypa
         "batch_sizes": sizes, "model_workers": workers,
         "legacy_until": {"nano": 0, "gemini": 32, "inkling": 16, "qwen": 0},
     })
+    if revisa_nano:
+        executor.write(experiment.tmp / executor.NANO_CAPACITY_RECORD, {
+            "batch_sizes": sizes | {"nano": 20}, "model_workers": workers | {"nano": 16},
+            "legacy_until": {"nano": 16, "gemini": 32, "inkling": 16, "qwen": 0},
+        })
     submitted = {}
 
     class Pool:
@@ -375,7 +381,8 @@ def test_capacidades_individuais_preservam_lotes_anteriores(experiment, monkeypa
     rows = list(range(64))
     settings = {"modelos": {slug: {} for slug in workers}}
     executor.run_parallel(rows, settings, {slug: (rows, {}, {}) for slug in workers}, 12)
-    assert submitted == {"nano": ([0, 16, 32, 48], 12), "gemini": ([0, 16, 32, 62], 20),
+    nano = ([0, 16, 36, 56], 16) if revisa_nano else ([0, 16, 32, 48], 12)
+    assert submitted == {"nano": nano, "gemini": ([0, 16, 32, 62], 20),
                          "inkling": ([0, 16, 36, 56], 16), "qwen": ([0, 30, 60], 20)}
 
 
