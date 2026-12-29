@@ -220,7 +220,7 @@ def run_fixture(work):
              for slug, model in settings["modelos"].items()}
     executor.available_credit = lambda: 5.0
     executor.parallel_worker_start = start_fixture_worker
-    executor.run_parallel(rows, settings, plans, workers=1)
+    executor.run_parallel(rows, settings, plans, workers=int(os.environ.get("FIXTURE_WORKERS", "1")))
     if pilot:
         chunks = {row["chunk"]["chunk_id"]: row["chunk"] for row in rows}
         gold = {row["gold"]["chunk_id"]: row["gold"] for row in rows}

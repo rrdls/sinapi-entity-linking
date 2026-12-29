@@ -30,7 +30,7 @@ from evidence_persistence import on_persistence_failure, required_write, sync_fi
 from decision_audit import ACTIVE_CALL, mark_returned_http_attempt, record_http_attempt
 from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, CONTEXT as AUDIT_SCOPE, audit_run
 from evaluation_kg.benchmark_artifacts import atomic_bytes, code_fingerprint, current_result, digest_file, read_result
-from evaluation_kg.campaign_freeze import GENERATION_RETRY_RECORD, PILOT_SERVICES, freeze_execution, frozen_manifest, read_fixture
+from evaluation_kg.campaign_freeze import GENERATION_RETRY_RECORD, PARALLELISM_RECORD, PILOT_SERVICES, freeze_execution, frozen_manifest, read_fixture
 from evaluation_kg.campaign_integrity import receipt_inventory
 from evaluation_kg.campaign_resume import ATTEMPTS_PER_ROUND, RETRY_STATUS, UnsafeResume, reconcile_attempts, recover_response, recovery_scope
 from evaluation_kg.campaign_response import completion_status, completion_usage, recorded_cost
@@ -642,12 +642,21 @@ def try_with_local_retry(call):
             sleep(delay)
 
 
+def batch_layout(slug):
+    record = read_result(WORK / PARALLELISM_RECORD)
+    if record is None:
+        return 0, 16
+    legacy_until = record["qwen_legacy_until"] if slug == "qwen" else 0
+    return legacy_until, record["batch_sizes"][slug]
+
+
 def run_batch(slug, start, settings, plans_by_model, workers, budget):
     model = settings["modelos"][slug]
     configure(slug, model, settings)
     registered_plan = plans_by_model[slug]
     rows, _, plans = registered_plan
-    end = min(start + 16, len(rows))
+    legacy_until, batch_size = batch_layout(slug)
+    end = min(start + (16 if start < legacy_until else batch_size), len(rows))
     batch = rows[start:end]
     expected = len(batch) * 20
     counts = observe(batch, plans)
@@ -691,9 +700,12 @@ def run_batch(slug, start, settings, plans_by_model, workers, budget):
 def record_launch(started_spend, credit, workers, parallel_models):
     launch = WORK / "lancamentos.json"
     launches = read(launch) if launch.exists() else []
-    launches.append(dict(registro_sha256=digest_file(REGISTER), executor_sha256=digest_file(Path(__file__)),
-                         saldo_usd=credit, reserva_usd=MIN_CREDIT_USD, registrado_antes_usd=started_spend,
-                         workers=workers, modelos_em_paralelo=parallel_models, fila_por_modelo=parallel_models))
+    entry = dict(registro_sha256=digest_file(REGISTER), executor_sha256=digest_file(Path(__file__)),
+                 saldo_usd=credit, reserva_usd=MIN_CREDIT_USD, registrado_antes_usd=started_spend,
+                 workers=workers, modelos_em_paralelo=parallel_models, fila_por_modelo=parallel_models)
+    if operational := read_result(WORK / PARALLELISM_RECORD):
+        entry.update(batch_sizes=operational["batch_sizes"], qwen_legacy_until=operational["qwen_legacy_until"])
+    launches.append(entry)
     write(launch, launches)
     print(f"Saldo OpenRouter US$ {credit:.6f}, reserva US$ {MIN_CREDIT_USD:.2f}", flush=True)
 
@@ -784,8 +796,10 @@ def run_parallel(rows, settings, plans_by_model, workers):
     for slug, model in settings["modelos"].items():
         configure(slug, model, settings)
         unfinished = []
-        for start in range(0, len(rows), 16):
-            batch = rows[start:start + 16]
+        legacy_until, batch_size = batch_layout(slug)
+        starts = [*range(0, legacy_until, 16), *range(legacy_until, len(rows), batch_size)]
+        for start in starts:
+            batch = rows[start:start + (16 if start < legacy_until else batch_size)]
             counts = observe(batch, plans_by_model[slug][2])
             if counts["success"] != len(batch) * 20:
                 unfinished.append(start)
@@ -891,6 +905,12 @@ def bind_scope(args, frozen, rows):
         "workers_per_model": args.workers,
     }
     if path.exists():
+        if operational := read_result(WORK / PARALLELISM_RECORD):
+            if (not args.full_campaign or not args.parallel_models
+                    or args.workers != operational["workers_per_model"]):
+                raise ValueError("Paralelismo diferente da revisão autorizada")
+            # Compare the unchanged base scope. The worker override is pinned separately.
+            stamp["workers_per_model"] = 1
         if read_result(path) != stamp:
             raise ValueError("Escopo autorizado ou limites operacionais divergentes")
     else:

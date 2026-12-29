@@ -303,6 +303,42 @@ def test_nova_rodada_roda_apos_os_demais_lotes(experiment, monkeypatch):
     assert delay == [60]
 
 
+def test_paralelismo_revisado_preserva_escopo_e_fronteiras(experiment, monkeypatch):
+    executor = experiment.executor
+    root = experiment.tmp
+    frozen = {"campaign_id": "fixture"}
+    rows = [{"chunk": {"chunk_id": f"service-{number}"}} for number in range(96)]
+    executor.write(root / "configuracao-nova.json", frozen)
+    monkeypatch.setattr(executor, "AUTHORIZED_USD", 96)
+    args = SimpleNamespace(controlled_batch=False, full_campaign=True, parallel_models=True, workers=1)
+    assert executor.bind_scope(args, frozen, rows) == rows
+    scope = root / "escopo-atual.json"
+    original = scope.read_bytes()
+    executor.write(root / executor.PARALLELISM_RECORD, {
+        "workers_per_model": 4, "batch_sizes": {"nano": 16, "gemini": 16, "inkling": 16, "qwen": 30},
+        "qwen_legacy_until": 32,
+    })
+    with pytest.raises(ValueError, match="Paralelismo"):
+        executor.bind_scope(args, frozen, rows)
+    args.workers = 4
+    assert executor.bind_scope(args, frozen, rows) == rows
+    assert scope.read_bytes() == original
+    assert executor.batch_layout("gemini") == (0, 16)
+    assert executor.batch_layout("qwen") == (32, 30)
+
+    batches = []
+    monkeypatch.setattr(executor, "configure", lambda *_: None)
+    monkeypatch.setattr(executor, "observe", lambda selected, _: batches.append(len(selected)) or {"success": 0})
+    monkeypatch.setattr(executor, "available_credit", lambda: 1)
+    monkeypatch.setattr(executor, "record_launch", lambda *_: None)
+    monkeypatch.setattr(executor, "ProcessPoolExecutor",
+                        lambda **_: (_ for _ in ()).throw(InterruptedError("filas planejadas")))
+    settings = {"modelos": {"qwen": {}}}
+    with pytest.raises(InterruptedError, match="filas planejadas"):
+        executor.run_parallel(rows, settings, {"qwen": (rows, {}, {})}, 4)
+    assert batches == [16, 16, 30, 30, 4]
+
+
 def test_falha_do_rastro_interdita_fila_irma(experiment, monkeypatch):
     from semantic_baseline import benchmark_runner
 
