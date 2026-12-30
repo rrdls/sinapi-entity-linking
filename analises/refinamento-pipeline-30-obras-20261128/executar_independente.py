@@ -33,6 +33,7 @@ from src.retrieval_audit import ACTIVE as RETRIEVAL_AUDIT, CONTEXT as AUDIT_SCOP
 from evaluation_kg.benchmark_artifacts import atomic_bytes, code_fingerprint, current_result, digest_file, read_result
 from evaluation_kg.campaign_freeze import (
     GENERATION_RETRY_RECORD, MODEL_CAPACITY_RECORD, NANO_CAPACITY_RECORD, PARALLELISM_RECORD, PILOT_SERVICES,
+    STORAGE_MARGIN_RECORD,
     freeze_execution, frozen_manifest, read_fixture,
 )
 from evaluation_kg.campaign_integrity import receipt_inventory
@@ -57,6 +58,7 @@ FROZEN_DIAGNOSTIC_PROFILE = None
 FULL_OPERATION = None
 PROVIDER_BLOCKS = set()
 STORAGE_VOLUME = None
+STORAGE_VOLUME_MIN_FREE_BYTES = None
 GENERATION_RETRY = False
 AUTHORIZED_USD = None
 MIN_FREE_BYTES = 0
@@ -122,7 +124,8 @@ def load_registered():
 
 
 def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None, *, enable_credit_refresh=False,
-                        enable_lost_response_retry=False, enable_provider_block=False, enable_balance_retry=False):
+                        enable_lost_response_retry=False, enable_provider_block=False, enable_balance_retry=False,
+                        enable_storage_margin=False):
     manifest = frozen_manifest(ROOT, fixture)
     receipt, _, rows = read_fixture(fixture)
     native = reference.baseline
@@ -141,7 +144,7 @@ def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None, *
     stamp = freeze_execution(WORK, manifest, graph, index, native.DEFAULT_COLLECTION,
                              enable_credit_refresh=enable_credit_refresh,
                              enable_lost_response_retry=enable_lost_response_retry, enable_provider_block=enable_provider_block,
-                             enable_balance_retry=enable_balance_retry)
+                             enable_balance_retry=enable_balance_retry, enable_storage_margin=enable_storage_margin)
     archive = WORK / "index-archive"
     metadata = archive / "index-archive.json"
     if metadata.exists():
@@ -340,7 +343,8 @@ def storage_available():
     if STORAGE_VOLUME is None:
         return True
     try:
-        return os.path.ismount(STORAGE_VOLUME) and disk_usage(STORAGE_VOLUME).free >= MIN_FREE_BYTES
+        margin = STORAGE_VOLUME_MIN_FREE_BYTES if STORAGE_VOLUME_MIN_FREE_BYTES is not None else MIN_FREE_BYTES
+        return os.path.ismount(STORAGE_VOLUME) and disk_usage(STORAGE_VOLUME).free >= margin
     except OSError:
         return False
 
@@ -852,15 +856,16 @@ def run_campaign(rows, graph, settings, plans_by_model, workers):
 
 def parallel_worker_start(work, budget, settings, plans, new_campaign, endpoint, collection,
                           campaign_id, min_free_bytes, diagnostic_profile=None, full_operation=None, storage_volume=None,
-                          provider_blocks=()):
+                          provider_blocks=(), storage_volume_min_free_bytes=None):
     global WORK, PARALLEL_BUDGET, PARALLEL_SETTINGS, PARALLEL_PLANS, NEW_CAMPAIGN, CAMPAIGN_ID, MIN_FREE_BYTES, MIN_CREDIT_USD
     global GENERATION_RETRY
-    global FROZEN_DIAGNOSTIC_PROFILE, FULL_OPERATION, STORAGE_VOLUME
+    global FROZEN_DIAGNOSTIC_PROFILE, FULL_OPERATION, STORAGE_VOLUME, STORAGE_VOLUME_MIN_FREE_BYTES
     CAMPAIGN_ID = campaign_id
     FROZEN_DIAGNOSTIC_PROFILE = diagnostic_profile
     FULL_OPERATION = full_operation
     PROVIDER_BLOCKS.update(provider_blocks)
     STORAGE_VOLUME = storage_volume
+    STORAGE_VOLUME_MIN_FREE_BYTES = storage_volume_min_free_bytes
     GENERATION_RETRY = bool(campaign_id and ((work / GENERATION_RETRY_RECORD).is_file()
                                            or (full_operation or {}).get("retry_generation_rounds")))
     MIN_FREE_BYTES = min_free_bytes
@@ -949,7 +954,8 @@ def run_parallel(rows, settings, plans_by_model, workers):
                              initargs=(WORK, budget, settings, plans_by_model, NEW_CAMPAIGN,
                                        reference.ENDPOINT, reference.baseline.DEFAULT_COLLECTION,
                                        CAMPAIGN_ID, MIN_FREE_BYTES, FROZEN_DIAGNOSTIC_PROFILE,
-                                       FULL_OPERATION, STORAGE_VOLUME, PROVIDER_BLOCKS)) as pool:
+                                       FULL_OPERATION, STORAGE_VOLUME, PROVIDER_BLOCKS,
+                                       STORAGE_VOLUME_MIN_FREE_BYTES)) as pool:
         try:
             running = {pool.submit(parallel_model, slug, batches, model_workers[slug])
                        for slug, batches in pending.items()}
@@ -1075,7 +1081,7 @@ def bind_scope(args, frozen, rows):
 def main():
     global WORK, NEW_CAMPAIGN, CAMPAIGN_ID, AUTHORIZED_USD, MIN_FREE_BYTES, MIN_CREDIT_USD
     global GENERATION_RETRY
-    global FROZEN_DIAGNOSTIC_PROFILE, FULL_OPERATION, STORAGE_VOLUME
+    global FROZEN_DIAGNOSTIC_PROFILE, FULL_OPERATION, STORAGE_VOLUME, STORAGE_VOLUME_MIN_FREE_BYTES
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--workers", type=int, default=10, help="Trabalhadores por modelo")
@@ -1095,6 +1101,8 @@ def main():
                         help="Registra a revisão de isolamento do bloqueio do provedor")
     parser.add_argument("--enable-balance-retry", action="store_true",
                         help="Registra a revisão de retentativa após recusa por saldo")
+    parser.add_argument("--enable-storage-margin", action="store_true",
+                        help="Registra a margem operacional revisada do volume C:")
     parser.add_argument("--min-free-gib", type=float)
     parser.add_argument("--storage-volume", type=Path, help="Volume montado adicional sujeito à mesma margem livre")
     scope = parser.add_mutually_exclusive_group()
@@ -1104,7 +1112,7 @@ def main():
     if args.workers < 1:
         parser.error("--workers deve ser positivo")
     if (args.enable_credit_refresh or args.enable_lost_response_retry or args.enable_provider_block
-            or args.enable_balance_retry) and not (
+            or args.enable_balance_retry or args.enable_storage_margin) and not (
             args.new_campaign and args.full_campaign and args.parallel_models):
         parser.error("A revisão requer retomada explícita da campanha integral em paralelo")
     revised = read(REGISTER)["estado"] == "configuracao_congelada_acervo_revisado"
@@ -1112,6 +1120,7 @@ def main():
     FROZEN_DIAGNOSTIC_PROFILE = None
     FULL_OPERATION = None
     STORAGE_VOLUME = args.storage_volume.resolve() if args.storage_volume else None
+    STORAGE_VOLUME_MIN_FREE_BYTES = None
     if NEW_CAMPAIGN:
         if not args.work_dir or not args.definitive_fixture:
             parser.error("--new-campaign requer --work-dir e --definitive-fixture")
@@ -1150,6 +1159,8 @@ def main():
                 revision_options["enable_provider_block"] = True
             if args.enable_balance_retry:
                 revision_options["enable_balance_retry"] = True
+            if args.enable_storage_margin:
+                revision_options["enable_storage_margin"] = True
             receipt, rows, graph, frozen = try_with_local_retry(lambda: freeze_new_campaign(
                 args.definitive_fixture.resolve(), args.kg_path, args.graphdb_endpoint, args.collection,
                 **revision_options,
@@ -1157,6 +1168,11 @@ def main():
             CAMPAIGN_ID = frozen["campaign_id"]
             FROZEN_DIAGNOSTIC_PROFILE = frozen["diagnostic_profile"]
             FULL_OPERATION = frozen.get("full_campaign_operation") if args.full_campaign else None
+            if (WORK / STORAGE_MARGIN_RECORD).is_file():
+                margin = read(WORK / STORAGE_MARGIN_RECORD)
+                if not FULL_OPERATION or str(STORAGE_VOLUME) != margin["storage_volume"]:
+                    raise ValueError("A revisão de disco diverge do volume autorizado para a campanha integral")
+                STORAGE_VOLUME_MIN_FREE_BYTES = margin["minimum_free_bytes"]
             if FULL_OPERATION and not args.parallel_models:
                 parser.error("A campanha integral congelada requer --parallel-models")
             GENERATION_RETRY = ((WORK / GENERATION_RETRY_RECORD).is_file()

@@ -72,6 +72,13 @@ PROVIDER_BLOCK_BASE = "840bb7621e59757ea122599bfd003f611e4e24fa"
 PROVIDER_BLOCK_RECORD = "revisao-bloqueio-provedor.json"
 BALANCE_RETRY_BASE = "a51938f6c18693203af6c482ed89049d8e1dfef1"
 BALANCE_RETRY_RECORD = "revisao-retentativa-saldo.json"
+STORAGE_MARGIN_BASE = "171a4aa0282df4c43719d55bc9967e2eb22210fa"
+STORAGE_MARGIN_RECORD = "revisao-margem-disco-c.json"
+STORAGE_MARGIN_BYTES = 2 * 1024**3
+STORAGE_MARGIN_FILES = {
+    "src/evaluation_kg/campaign_freeze.py",
+    "analises/refinamento-pipeline-30-obras-20261128/executar_independente.py",
+}
 BALANCE_RETRY_FILES = {
     "src/evaluation_kg/campaign_freeze.py", "src/evaluation_kg/campaign_resume.py",
     "src/evaluation_kg/campaign_integrity.py",
@@ -668,7 +675,7 @@ def provider_block_revision(work, frozen, observed, revision, *, require_head=Tr
             "executor_commit": revision, "implementation_changes": changes}
 
 
-def balance_retry_revision(work, frozen, observed, revision):
+def balance_retry_revision(work, frozen, observed, revision, *, require_head=True):
     previous_path = work / PROVIDER_BLOCK_RECORD
     previous = read_json(previous_path)
     earlier = (read_json(work / CREDIT_REFRESH_RECORD), read_json(work / LOST_RESPONSE_RECORD), previous)
@@ -679,15 +686,38 @@ def balance_retry_revision(work, frozen, observed, revision):
                                            BALANCE_RETRY_BASE, require_head=False):
         raise ValueError("Registro anterior do bloqueio do provedor divergente")
     changes = capacity_implementation_changes(before, observed["implementation"], BALANCE_RETRY_FILES,
-                                              BALANCE_RETRY_BASE, revision)
+                                              BALANCE_RETRY_BASE, revision, require_head=require_head)
     return {"format": "costlink-campaign-balance-retry-v1", "campaign_id": frozen["campaign_id"],
             "frozen_sha256": previous["frozen_sha256"], "scope_sha256": previous["scope_sha256"],
             "previous_revision_sha256": digest_file(previous_path), "previous_commit": BALANCE_RETRY_BASE,
             "executor_commit": revision, "implementation_changes": changes}
 
 
+def storage_margin_revision(work, frozen, observed, revision):
+    previous_path = work / BALANCE_RETRY_RECORD
+    previous = read_json(previous_path)
+    prior_records = [read_json(work / name) for name in (CREDIT_REFRESH_RECORD, LOST_RESPONSE_RECORD,
+                                                         PROVIDER_BLOCK_RECORD)] + [previous]
+    before = frozen["implementation"] | {
+        name: change["revised"] for record in prior_records for name, change in record["implementation_changes"].items()
+    }
+    if read_json(work / "escopo-atual.json").get("storage_volume") != "/mnt/c":
+        raise ValueError("A margem revisada se aplica ao volume C: desta campanha")
+    if previous != balance_retry_revision(work, frozen, observed | {"implementation": before},
+                                          STORAGE_MARGIN_BASE, require_head=False):
+        raise ValueError("Registro anterior da retentativa por saldo divergente")
+    changes = capacity_implementation_changes(before, observed["implementation"], STORAGE_MARGIN_FILES,
+                                              STORAGE_MARGIN_BASE, revision)
+    return {"format": "costlink-campaign-storage-margin-v1", "campaign_id": frozen["campaign_id"],
+            "frozen_sha256": previous["frozen_sha256"], "scope_sha256": previous["scope_sha256"],
+            "previous_revision_sha256": digest_file(previous_path), "previous_commit": STORAGE_MARGIN_BASE,
+            "executor_commit": revision, "implementation_changes": changes,
+            "storage_volume": "/mnt/c", "minimum_free_bytes": STORAGE_MARGIN_BYTES}
+
+
 def freeze_execution(work, manifest, graph, index, collection, *, enable_credit_refresh=False,
-                     enable_lost_response_retry=False, enable_provider_block=False, enable_balance_retry=False):
+                     enable_lost_response_retry=False, enable_provider_block=False, enable_balance_retry=False,
+                     enable_storage_margin=False):
     validate_infrastructure(graph, index, manifest, collection)
     stamp_path = work / "configuracao-nova.json"
     observed = manifest | {"observed_graph": graph}
@@ -703,7 +733,19 @@ def freeze_execution(work, manifest, graph, index, collection, *, enable_credit_
         lost_path = work / LOST_RESPONSE_RECORD
         provider_path = work / PROVIDER_BLOCK_RECORD
         balance_path = work / BALANCE_RETRY_RECORD
-        if balance_path.exists() or enable_balance_retry:
+        margin_path = work / STORAGE_MARGIN_RECORD
+        if margin_path.exists() or enable_storage_margin:
+            if not balance_path.exists() or any(path.exists() for path in (transition_path, retry_path, qdrant_path,
+                                                                             parallelism_path, capacity_path, nano_path)):
+                raise ValueError("A revisão de disco requer o registro da retentativa por saldo")
+            root = Path(__file__).resolve().parents[2]
+            revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            expected = storage_margin_revision(work, old, observed, revision)
+            if not margin_path.exists():
+                atomic_json(margin_path, expected)
+            elif read_json(margin_path) != expected:
+                raise ValueError("Registro da revisão de disco divergente")
+        elif balance_path.exists() or enable_balance_retry:
             if not provider_path.exists() or any(path.exists() for path in (transition_path, retry_path, qdrant_path,
                                                                               parallelism_path, capacity_path, nano_path)):
                 raise ValueError("A revisão de saldo requer o registro do bloqueio do provedor")
@@ -785,6 +827,7 @@ def freeze_execution(work, manifest, graph, index, collection, *, enable_credit_
             raise ValueError("A campanha existente tem outra configuração ou identidade")
         return old
     if (enable_credit_refresh or enable_lost_response_retry or enable_provider_block or enable_balance_retry
+            or enable_storage_margin
             or {path.name for path in work.iterdir()} - {"campaign.lock", "retrieval-audit"}):
         raise ValueError("A nova campanha requer um diretório próprio vazio")
     observed["campaign_id"] = uuid4().hex

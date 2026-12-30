@@ -190,6 +190,24 @@ def test_retomada_apos_402_distingue_recusa_sem_cobranca(experiment, monkeypatch
         assert not executor.reference.STOP.is_set()
 
 
+def test_margem_revisada_so_no_volume_windows(experiment, monkeypatch):
+    executor = experiment.executor
+    gib = 1024**3
+    windows = Path("/mnt/c")
+    available = {experiment.tmp: 8 * gib, windows: 2 * gib}
+    monkeypatch.setattr(executor, "STORAGE_VOLUME", windows)
+    monkeypatch.setattr(executor, "STORAGE_VOLUME_MIN_FREE_BYTES", 2 * gib)
+    monkeypatch.setattr(executor, "MIN_FREE_BYTES", 8 * gib)
+    monkeypatch.setattr(executor.os.path, "ismount", lambda path: path == windows)
+    monkeypatch.setattr(executor, "disk_usage", lambda path: SimpleNamespace(free=available[path]))
+    assert executor.storage_available()
+    available[windows] -= 1
+    assert not executor.storage_available()
+    available[windows] += 1
+    available[experiment.tmp] -= 1
+    assert not executor.storage_available()
+
+
 @pytest.mark.parametrize("fault", ["open", "write", "serialization", "content"])
 def test_diario_incompleto_interdita_envio(fault, experiment, monkeypatch):
     error = OSError(ENOSPC, "falta de espaço simulada")
