@@ -938,12 +938,6 @@ def finalize(rows, settings, plans_by_model):
         configure(slug, model, settings)
         counts = observe(rows, plans_by_model[slug][2], evidence_out=attempts, expected_folders=expected_folders)
         results[slug] = dict(counts)
-        if counts["success"] == 0 and counts["error"] == 0:
-            continue
-        for arm, variants in reference.EXPERIMENTS.items():
-            native = reference.chain if arm == "chain-kg" else reference.baseline
-            for variant in variants.values():
-                native.save_report(reference.MODEL, variant, PROJECT)
     assert sum(sum(counts.values()) for counts in results.values()) == settings["registros_planejados"]
     complete = all(counts.get("success", 0) == len(rows) * 20 for counts in results.values())
     integrity_error = None

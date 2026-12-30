@@ -102,6 +102,25 @@ def test_campanha_integral_refaz_resposta_perdida_com_reserva(experiment, monkey
     assert not executor.reference.STOP.is_set()
 
 
+def test_fechamento_registra_estado_sem_gerar_resumos(experiment, monkeypatch):
+    from collections import Counter
+
+    executor = experiment.executor
+    monkeypatch.setattr(executor, "configure", lambda *args: None)
+    monkeypatch.setattr(executor, "observe", lambda *args, **kwargs: Counter(success=1, missing=19))
+    monkeypatch.setattr(executor, "STOP_REASON", "saldo")
+
+    def unexpected_report(*args):
+        pytest.fail("O encerramento não deve gerar relatórios")
+
+    monkeypatch.setattr(executor.reference, "EXPERIMENTS", {"chain-kg": {5: "fixture"}})
+    monkeypatch.setattr(executor.reference.chain, "save_report", unexpected_report)
+    monkeypatch.setattr(executor.reference.baseline, "save_report", unexpected_report)
+    executor.finalize([{}], {"modelos": {"qwen": {}}, "registros_planejados": 20}, {"qwen": ([], {}, {})})
+    state = json.loads((experiment.tmp / "estado.json").read_bytes())
+    assert state["parada"] == "saldo" and state["resultados"] == {"qwen": {"success": 1, "missing": 19}}
+
+
 @pytest.mark.parametrize("fault", ["open", "write", "serialization", "content"])
 def test_diario_incompleto_interdita_envio(fault, experiment, monkeypatch):
     error = OSError(ENOSPC, "falta de espaço simulada")
