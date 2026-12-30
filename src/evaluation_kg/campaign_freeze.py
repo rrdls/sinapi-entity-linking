@@ -72,6 +72,7 @@ LOST_RESPONSE_FILES = {
     "src/evaluation_kg/campaign_freeze.py",
     "src/evaluation_kg/campaign_resume.py",
     "src/evaluation_kg/campaign_integrity.py",
+    "src/evaluation_kg/benchmark_artifacts.py",
     "analises/refinamento-pipeline-30-obras-20261128/executar_independente.py",
 }
 CREDIT_REFRESH_FILES = {

@@ -637,6 +637,10 @@ def create_plans(rows, slug, model, settings, graph):
     return rows, graph, plans
 
 
+def resume_result(path, identifier, plan):
+    return current_result(path, identifier, plan, verify_evidence=not FULL_OPERATION)
+
+
 def observe(batch, plans, *, evidence_out=None, expected_folders=None):
     counts = Counter()
     for arm, variants in reference.EXPERIMENTS.items():
@@ -646,7 +650,9 @@ def observe(batch, plans, *, evidence_out=None, expected_folders=None):
                 ident = row["chunk"]["chunk_id"]
                 path = native.get_result_path(reference.MODEL, ident, variant, PROJECT)
                 evidence = {} if evidence_out is not None else None
-                result = current_result(path, ident, plans[arm][k][ident], evidence_out=evidence)
+                plan = plans[arm][k][ident]
+                result = (resume_result(path, ident, plan) if evidence is None
+                          else current_result(path, ident, plan, evidence_out=evidence))
                 if expected_folders is not None:
                     expected_folders.add(path.parent)
                 if result:
@@ -721,6 +727,8 @@ def run_batch(slug, start, settings, plans_by_model, workers, budget):
                   patch.object(reference, "Budget", lambda _: budget),
                   patch.object(reference, "load_plan", lambda: registered_plan),
                   patch.object(reference, "retrieve", retrieve_with_retry),
+                  patch.object(reference.chain, "current_result", resume_result),
+                  patch.object(reference.baseline, "current_result", resume_result),
                   patch.object(reference.chain, "save_report", lambda *args: None),
                   patch.object(reference.baseline, "save_report", lambda *args: None)):
                 reference.main(opts)
@@ -932,8 +940,8 @@ def run_parallel(rows, settings, plans_by_model, workers):
 
 def finalize(rows, settings, plans_by_model):
     results = {}
-    attempts = {} if CAMPAIGN_ID else None
-    expected_folders = set() if CAMPAIGN_ID else None
+    attempts = {} if CAMPAIGN_ID and not FULL_OPERATION else None
+    expected_folders = set() if attempts is not None else None
     for slug, model in settings["modelos"].items():
         configure(slug, model, settings)
         counts = observe(rows, plans_by_model[slug][2], evidence_out=attempts, expected_folders=expected_folders)
@@ -943,6 +951,15 @@ def finalize(rows, settings, plans_by_model):
     integrity_error = None
     if complete and CAMPAIGN_ID:
         try:
+            if FULL_OPERATION:
+                attempts = {}
+                expected_folders = set()
+                for slug, model in settings["modelos"].items():
+                    configure(slug, model, settings)
+                    results[slug] = dict(observe(rows, plans_by_model[slug][2], evidence_out=attempts,
+                                                 expected_folders=expected_folders))
+                if any(counts.get("success", 0) != len(rows) * 20 for counts in results.values()):
+                    raise ValueError("Resultados com evidências a conferir na apuração final")
             frozen = read(WORK / "configuracao-nova.json")
             ids = set(frozen["corpus"]["service_ids"])
             actual_folders = {p.parent for p in WORK.glob("*/*/results/*/*.json")}

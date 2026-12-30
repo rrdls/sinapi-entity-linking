@@ -135,7 +135,7 @@ def save_plan(folder, chunks, gold_map, settings, final_top_k, resume):
     return inputs
 
 
-def current_result(path, identifier, plan, *, evidence_out=None):
+def current_result(path, identifier, plan, *, evidence_out=None, verify_evidence=True):
     result = read_result(path)
     if (result and result.get("chunk_id") == identifier
             and result.get("experiment_fingerprint") == plan["fingerprint"]
@@ -143,8 +143,8 @@ def current_result(path, identifier, plan, *, evidence_out=None):
             and isinstance(result.get("pipeline_result"), list)
             and result.get("status") in ("success", "error")
             and (plan.get("condition") is None or result.get("condition") == plan["condition"])
-            and trace_reference_valid(result, require_legacy_path=True, result_path=path,
-                                      condition=plan.get("condition"), evidence_out=evidence_out)):
+            and (not verify_evidence or trace_reference_valid(result, require_legacy_path=True, result_path=path,
+                                                               condition=plan.get("condition"), evidence_out=evidence_out))):
         return result
     return None
 

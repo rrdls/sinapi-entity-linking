@@ -121,6 +121,19 @@ def test_fechamento_registra_estado_sem_gerar_resumos(experiment, monkeypatch):
     assert state["parada"] == "saldo" and state["resultados"] == {"qwen": {"success": 1, "missing": 19}}
 
 
+def test_resume_confere_identidade_e_adia_rastros_na_campanha_integral(experiment, monkeypatch):
+    executor = experiment.executor
+    monkeypatch.setattr(executor, "FULL_OPERATION", {"retry_generation_rounds": True})
+    path = experiment.tmp / "resultado.json"
+    plan = {"fingerprint": "condição congelada", "gold_items": [], "condition": {"k": 15}}
+    row = {"chunk_id": "serviço", "experiment_fingerprint": plan["fingerprint"], "gold_items": [],
+           "condition": plan["condition"], "pipeline_result": [], "status": "success"}
+    executor.write(path, row)
+    assert executor.resume_result(path, "serviço", plan) == row
+    assert executor.current_result(path, "serviço", plan) is None
+    assert executor.resume_result(path, "serviço", plan | {"condition": {"k": 20}}) is None
+
+
 @pytest.mark.parametrize("fault", ["open", "write", "serialization", "content"])
 def test_diario_incompleto_interdita_envio(fault, experiment, monkeypatch):
     error = OSError(ENOSPC, "falta de espaço simulada")
