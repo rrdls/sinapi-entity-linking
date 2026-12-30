@@ -386,6 +386,76 @@ def test_capacidades_individuais_preservam_lotes_anteriores(experiment, monkeypa
                          "inkling": ([0, 16, 36, 56], 16), "qwen": ([0, 30, 60], 20)}
 
 
+@pytest.mark.parametrize(("funded", "ceiling", "expected_sends"), [
+    (1.5, 2., [.8, .3]),
+    (1., 2., [.8]),
+    (1.5, 1., [.8]),
+])
+def test_recarga_confirmada_na_mesma_execucao(experiment, monkeypatch, funded, ceiling, expected_sends):
+    from concurrent.futures import ThreadPoolExecutor
+    from time import monotonic, sleep
+
+    executor = experiment.executor
+    submitted = []
+    checked = []
+    shared = {}
+
+    class Pool(ThreadPoolExecutor):
+        def __init__(self, *, max_workers, initargs, **kwargs):
+            super().__init__(max_workers=max_workers)
+            shared["budget"] = initargs[1]
+
+    def account():
+        checked.append(True)
+        # Deliberately leave the usage counter stale on the refresh.
+        return {"total_credits": 1. if len(checked) == 1 else funded, "total_usage": 0.}
+
+    def send(*_):
+        budget = shared["budget"]
+        for bound in (.8, .3):
+            deadline = monotonic() + 5
+            while not budget.event.is_set():
+                if budget.reserve(bound):
+                    submitted.append(bound)
+                    budget.settle(bound, bound)
+                    break
+                assert monotonic() < deadline
+                sleep(.01)
+
+    monkeypatch.setattr(executor, "FULL_OPERATION", {
+        "batch_sizes": {"qwen": 1}, "model_workers": {"qwen": 1},
+    })
+    monkeypatch.setattr(executor, "AUTHORIZED_USD", ceiling)
+    monkeypatch.setattr(executor, "configure", lambda *_: None)
+    monkeypatch.setattr(executor, "observe", lambda *_: {"success": 0})
+    monkeypatch.setattr(executor, "credit_account", account)
+    monkeypatch.setattr(executor, "parallel_model", send)
+    monkeypatch.setattr(executor, "ProcessPoolExecutor", Pool)
+    executor.run_parallel([{}], {"modelos": {"qwen": {}}}, {"qwen": ([], {}, {})}, 1)
+    assert submitted == expected_sends
+    assert len(checked) == 2
+    assert executor.STOP_REASON == (None if len(expected_sends) == 2 else "saldo")
+
+
+def test_recarga_preserva_reservas_e_queda_de_saldo(experiment):
+    from multiprocessing import get_context
+
+    executor = experiment.executor
+    budget = executor.SharedBudget(get_context("spawn"), .5, 1., refresh_credit=True)
+    assert budget.reserve(.4)
+    assert not budget.reserve(.2)
+    assert not budget.refresh_requested.is_set()
+    cap = executor.refreshed_cap(1., 1., 1.5, .65, budget.spent)
+    assert cap == pytest.approx(1.12)
+    budget.apply_credit(cap)
+    assert budget.reserve(.2)
+    cap = executor.refreshed_cap(cap, 1.5, 1.5, .1, budget.spent)
+    assert cap == pytest.approx(.57)
+    budget.apply_credit(cap)
+    assert not budget.reserve(.05)
+    assert not budget.refresh_requested.is_set()
+
+
 def test_falha_do_rastro_interdita_fila_irma(experiment, monkeypatch):
     from semantic_baseline import benchmark_runner
 

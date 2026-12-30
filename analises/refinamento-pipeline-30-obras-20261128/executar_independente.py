@@ -25,7 +25,7 @@ sys.path[:0] = [str(HERE.parent / name) for name in ("campanha-modelos-20261126"
 import executar as reference
 import decision_audit
 from executar_modelo import retrieve_with_retry
-from orcamento import available_credit
+from orcamento import available_credit, credit_account
 from disambiguation_prompt_common import service_input_context
 from evidence_persistence import on_persistence_failure, required_write, sync_file
 from decision_audit import ACTIVE_CALL, mark_returned_http_attempt, record_http_attempt
@@ -120,7 +120,7 @@ def load_registered():
     return receipt, rows, graph
 
 
-def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None):
+def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None, *, enable_credit_refresh=False):
     manifest = frozen_manifest(ROOT, fixture)
     receipt, _, rows = read_fixture(fixture)
     native = reference.baseline
@@ -136,7 +136,8 @@ def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None):
                                         native.DEFAULT_DENSE_PROVIDER, native.DEFAULT_DENSE_MODEL, None)
     if index is None:
         raise ValueError("Não foi possível identificar a coleção Qdrant")
-    stamp = freeze_execution(WORK, manifest, graph, index, native.DEFAULT_COLLECTION)
+    stamp = freeze_execution(WORK, manifest, graph, index, native.DEFAULT_COLLECTION,
+                             enable_credit_refresh=enable_credit_refresh)
     archive = WORK / "index-archive"
     metadata = archive / "index-archive.json"
     if metadata.exists():
@@ -249,10 +250,11 @@ class Budget(reference.Budget):
 class SharedBudget:
     """Use one cap and one set of call reservations across the model processes."""
 
-    def __init__(self, context, initial_spend, cap):
-        self.values = context.Array("d", [initial_spend, 0., cap])
+    def __init__(self, context, initial_spend, cap, *, refresh_credit=False):
+        self.values = context.Array("d", [initial_spend, 0., cap, 0.])
         self.reason = context.Value("i", 0)
         self.event = context.Event()
+        self.refresh_requested = context.Event() if refresh_credit else None
 
     @property
     def spent(self):
@@ -261,6 +263,15 @@ class SharedBudget:
     def tighten(self, cap):
         with self.values.get_lock():
             self.values[2] = min(self.values[2], cap)
+
+    def apply_credit(self, cap):
+        with self.values.get_lock():
+            self.values[2] = cap
+            waiting_bound = self.values[3]
+            self.values[3] = 0.
+            self.refresh_requested.clear()
+            if waiting_bound and self.spent + waiting_bound > cap:
+                self.record_stop("saldo")
 
     def record_stop(self, reason):
         with self.values.get_lock(), self.reason.get_lock():
@@ -272,8 +283,12 @@ class SharedBudget:
         with self.values.get_lock():
             if self.event.is_set():
                 raise RuntimeError("Campanha interrompida")
-            spent, inflight, cap = self.values[:]
+            spent, inflight, cap, _ = self.values[:]
             if spent + bound > cap:
+                if self.refresh_requested is not None:
+                    self.values[3] = max(self.values[3], bound)
+                    self.refresh_requested.set()
+                    return False
                 stop("saldo")
                 raise RuntimeError("Saldo insuficiente para reservar a próxima chamada")
             if spent + inflight + bound > cap:
@@ -817,9 +832,27 @@ def parallel_model(slug, pending, workers):
             budget.event.wait(60)
 
 
+def confirmed_credit():
+    account = try_with_local_retry(credit_account)
+    funded, used = account["total_credits"], account["total_usage"]
+    if not all(math.isfinite(amount) and amount >= 0 for amount in (funded, used)):
+        raise ValueError("Crédito disponível não pôde ser confirmado")
+    return funded, funded - used
+
+
+def refreshed_cap(previous_cap, previous_funded, funded, credit, observed_spend):
+    # Only a confirmed change in total funding can increase admission. A lagging
+    # usage counter cannot replenish the amount already counted locally.
+    return min(previous_cap + (funded - previous_funded), observed_spend + credit - MIN_CREDIT_USD)
+
+
 def run_parallel(rows, settings, plans_by_model, workers):
     started_spend = Budget().spent
-    credit = try_with_local_retry(available_credit)
+    refresh_credit = bool(FULL_OPERATION)
+    if refresh_credit:
+        funded, credit = confirmed_credit()
+    else:
+        credit = try_with_local_retry(available_credit)
     if not math.isfinite(credit):
         raise ValueError("Crédito disponível não pôde ser confirmado")
     record_launch(started_spend, credit, workers, True)
@@ -846,10 +879,11 @@ def run_parallel(rows, settings, plans_by_model, workers):
     capacity = current_capacity() or FULL_OPERATION
     model_workers = capacity["model_workers"] if capacity else dict.fromkeys(pending, workers)
     context = multiprocessing.get_context("spawn")
-    cap = started_spend + credit - MIN_CREDIT_USD
+    funded_cap = started_spend + credit - MIN_CREDIT_USD
+    cap = funded_cap
     if AUTHORIZED_USD is not None:
         cap = min(cap, AUTHORIZED_USD)
-    budget = SharedBudget(context, started_spend, cap)
+    budget = SharedBudget(context, started_spend, cap, refresh_credit=refresh_credit)
     with ProcessPoolExecutor(max_workers=len(pending), mp_context=context,
                              initializer=parallel_worker_start,
                              initargs=(WORK, budget, settings, plans_by_model, NEW_CAMPAIGN,
@@ -859,12 +893,26 @@ def run_parallel(rows, settings, plans_by_model, workers):
         try:
             running = {pool.submit(parallel_model, slug, batches, model_workers[slug])
                        for slug, batches in pending.items()}
+            next_credit_check = monotonic() + 30
             while running:
-                done, running = wait(running, timeout=30, return_when=FIRST_COMPLETED)
+                done, running = wait(running, timeout=.25 if refresh_credit else 30, return_when=FIRST_COMPLETED)
                 for future in done:
                     future.result()
-                if running and not budget.event.is_set():
-                    observed_spend = budget.spent
+                if not running or budget.event.is_set():
+                    continue
+                observed_spend = budget.spent
+                if refresh_credit:
+                    if not budget.refresh_requested.is_set() and monotonic() < next_credit_check:
+                        continue
+                    latest_funded, recent_credit = confirmed_credit()
+                    funded_cap = refreshed_cap(funded_cap, funded, latest_funded, recent_credit, observed_spend)
+                    funded = latest_funded
+                    if recent_credit <= MIN_CREDIT_USD:
+                        budget.record_stop("saldo")
+                    else:
+                        budget.apply_credit(min(funded_cap, AUTHORIZED_USD) if AUTHORIZED_USD is not None else funded_cap)
+                    next_credit_check = monotonic() + 30
+                else:
                     recent_credit = try_with_local_retry(available_credit)
                     if not math.isfinite(recent_credit) or recent_credit <= MIN_CREDIT_USD:
                         budget.record_stop("saldo")
@@ -977,6 +1025,8 @@ def main():
     parser.add_argument("--kg-path", type=Path)
     parser.add_argument("--definitive-fixture", type=Path)
     parser.add_argument("--budget-usd", type=float)
+    parser.add_argument("--enable-credit-refresh", action="store_true",
+                        help="Registra a revisão de recarga no congelamento existente da campanha integral")
     parser.add_argument("--min-free-gib", type=float)
     parser.add_argument("--storage-volume", type=Path, help="Volume montado adicional sujeito à mesma margem livre")
     scope = parser.add_mutually_exclusive_group()
@@ -985,6 +1035,8 @@ def main():
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers deve ser positivo")
+    if args.enable_credit_refresh and not (args.new_campaign and args.full_campaign and args.parallel_models):
+        parser.error("A revisão de recarga requer retomada explícita da campanha integral em paralelo")
     revised = read(REGISTER)["estado"] == "configuracao_congelada_acervo_revisado"
     NEW_CAMPAIGN = args.new_campaign
     FROZEN_DIAGNOSTIC_PROFILE = None
@@ -1021,8 +1073,10 @@ def main():
         if NEW_CAMPAIGN and not args.preflight and not (args.controlled_batch or args.full_campaign):
             raise ValueError("Escolha explicitamente o escopo da execução")
         if NEW_CAMPAIGN:
+            revision_options = {"enable_credit_refresh": True} if args.enable_credit_refresh else {}
             receipt, rows, graph, frozen = try_with_local_retry(lambda: freeze_new_campaign(
                 args.definitive_fixture.resolve(), args.kg_path, args.graphdb_endpoint, args.collection,
+                **revision_options,
             ))
             CAMPAIGN_ID = frozen["campaign_id"]
             FROZEN_DIAGNOSTIC_PROFILE = frozen["diagnostic_profile"]

@@ -30,14 +30,18 @@ class CaptureProviderFailures(campaign.Capture):
         return response
 
 
-def available_credit():
+def credit_account():
     key = os.environ["OPENROUTER_API_KEY"]
     reply = httpx.get(
         "https://openrouter.ai/api/v1/credits",
         headers={"Authorization": f"Bearer {key}"}, timeout=15,
     )
     reply.raise_for_status()
-    account = reply.json()["data"]
+    return reply.json()["data"]
+
+
+def available_credit():
+    account = credit_account()
     return account["total_credits"] - account["total_usage"]
 
 
