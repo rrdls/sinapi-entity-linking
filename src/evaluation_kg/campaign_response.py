@@ -7,8 +7,19 @@ import math
 from pydantic import ValidationError
 
 
-@lru_cache(maxsize=16)
-def response_model(stage):
+def response_profile(stage, schema):
+    from decision_audit import APPROVED_PROFILE
+
+    fields = schema.get("schema", {}).get("properties", {})
+    diagnostic = fields.get("diagnostico", {}).get("properties", {})
+    if ("justificativa_geral" in fields or "motivos_de_nao_selecao" in diagnostic
+            or stage == "AttributeResolutionResult" and "diagnostico" not in fields and "attributes" in fields):
+        return APPROVED_PROFILE
+    return None
+
+
+@lru_cache(maxsize=32)
+def response_model(stage, profile=None):
     from chain_kg import pipeline as kg
     from decision_audit import diagnostic_schema
     from semantic_baseline import pipeline as baseline
@@ -25,7 +36,7 @@ def response_model(stage):
     model = models.get(stage)
     # Closed selections constrain the wire schema only. Their runtime fields
     # inherit the functional models and permit reporting an inadmissible choice.
-    return diagnostic_schema(model, attributes=stage == "AttributeResolutionResult") if model else None
+    return diagnostic_schema(model, attributes=stage == "AttributeResolutionResult", profile=profile) if model else None
 
 
 def completion_status(status, payload, schema=None, *, functional=True):
@@ -60,7 +71,8 @@ def completion_status(status, payload, schema=None, *, functional=True):
     if not functional or schema is None:
         return (200, None) if isinstance(value, dict) else (502, "invalid_completion")
     if schema is not None:
-        model = response_model(schema.get("name") or schema.get("schema", {}).get("title"))
+        stage = schema.get("name") or schema.get("schema", {}).get("title")
+        model = response_model(stage, response_profile(stage, schema))
         if model is not None:
             try:
                 model.model_validate_json(content)

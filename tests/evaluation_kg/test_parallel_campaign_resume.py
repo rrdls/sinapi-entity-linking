@@ -1,6 +1,7 @@
 """Exercise the real four-process executor with an offline, restartable fixture."""
 
 from itertools import count
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,9 @@ from jsonschema import Draft202012Validator
 from qdrant_client import QdrantClient, models
 
 from chain_kg import pipeline as kg
+from decision_audit import APPROVED_PROFILE, FINAL_JUSTIFICATION_INSTRUCTION
 from evaluation_kg.benchmark_artifacts import atomic_json, digest_file
+from evaluation_kg.campaign_integrity import wire_text
 from semantic_baseline.pipeline import _candidate_from_document, _class_filter_options
 from sinapi import qdrant_simple
 from test_decision_audit import CHOICE, DIAGNOSTIC
@@ -126,7 +129,8 @@ def mock_endpoint(executor, slug):
 
     def wire(_transport, request):
         body = json.loads(request.content)
-        stage = body["response_format"]["json_schema"]["name"]
+        format_schema = body["response_format"]["json_schema"]
+        stage = format_schema["name"]
         if barrier is not None and stage == "SinapiClassClassificationResult":
             barrier.wait(timeout=45)
         if stage in {"DisambiguationResultTop1", "BaselineRerankResultTop1"}:
@@ -141,6 +145,32 @@ def mock_endpoint(executor, slug):
             content = decisions[stage]
             if os.environ.get("FIXTURE_PILOT") and slug == "inkling" and stage == "SinapiClassClassificationResult":
                 content = dict(content, classes=[])
+        if os.environ.get("FIXTURE_APPROVED_PROMPTS"):
+            content = deepcopy(content)
+            content.pop("diagnostico")
+            fields = format_schema["schema"]["properties"]
+            text = wire_text(body)
+            if stage in {"DisambiguationResultTop1", "BaselineRerankResultTop1"}:
+                assert FINAL_JUSTIFICATION_INSTRUCTION in text
+                assert set(fields) == {"candidates", "justificativa_geral"}
+                content["justificativa_geral"] = "A evidência aponta para um tubo compatível."
+            elif stage == "AttributeResolutionResult":
+                assert set(fields) == {"attributes", "rationale"}
+                assert "REGISTRO DIAGNÓSTICO" not in text
+            else:
+                assert "Em motivo_da_escolha" in text and "Em rationale" not in text
+                assert set(fields["diagnostico"]["properties"]) == {
+                    "motivo_da_selecao_vazia", "informacoes_ausentes", "motivos_de_nao_selecao",
+                }
+                indications = [item for key in ("classes", "groups", "items", "component_candidates")
+                               for item in content.get(key, [])]
+                for item in indications:
+                    del item["rationale"]
+                    item["motivo_da_escolha"] = "A descrição menciona um tubo."
+                content["diagnostico"] = {
+                    "motivo_da_selecao_vazia": None if indications else "Faltam características para selecionar.",
+                    "informacoes_ausentes": [], "motivos_de_nao_selecao": [],
+                }
         if not (content.get("candidates") and content["candidates"][0]["code"] == "987654"):
             Draft202012Validator(body["response_format"]["json_schema"]["schema"]).validate(content)
         gen_id = f"simulado-{slug}-{next(order):03d}"
@@ -157,10 +187,11 @@ def mock_endpoint(executor, slug):
     httpx.HTTPTransport.handle_request = wire
 
 
-def start_fixture_worker(work, budget, settings, plans, new, endpoint, collection, campaign_id, min_free_bytes):
+def start_fixture_worker(work, budget, settings, plans, new, endpoint, collection, campaign_id, min_free_bytes,
+                         diagnostic_profile=None):
     executor = executor_module()
     executor.parallel_worker_start(work, budget, settings, plans, new, endpoint, collection,
-                                   campaign_id, min_free_bytes)
+                                   campaign_id, min_free_bytes, diagnostic_profile)
     fixture_retrieval(executor, settings)
     # Resolve the effective model inside the worker after native configure() has established it.
     native_run_batch = executor.run_batch
@@ -221,6 +252,9 @@ def run_fixture(work):
                        for model in settings["modelos"] for k in settings["k"] for method in settings["metodos"]],
         "controlled_batch_proposal": [{"service_id": identifier} for identifier in identifiers],
     }
+    if os.environ.get("FIXTURE_APPROVED_PROMPTS"):
+        frozen["diagnostic_profile"] = APPROVED_PROFILE
+    executor.FROZEN_DIAGNOSTIC_PROFILE = frozen.get("diagnostic_profile")
     atomic_json(work / "configuracao-nova.json", frozen)
     plans = {slug: executor.create_plans(rows, slug, model, settings, {})
              for slug, model in settings["modelos"].items()}
@@ -255,13 +289,18 @@ def receipts_at(work):
 
 
 @pytest.mark.parametrize("stop_at", ["kg", "baseline"])
-def test_four_model_processes_resume_without_duplicate_requests(tmp_path, stop_at):
+@pytest.mark.parametrize("approved_prompts", [False, True])
+def test_four_model_processes_resume_without_duplicate_requests(tmp_path, stop_at, approved_prompts):
     work = tmp_path / "execucao"
     work.mkdir()
     env = os.environ.copy()
-    env["PYTHONPATH"] = os.pathsep.join(str(p) for p in (ROOT / "tests/offline", ROOT / "src", ROOT))
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (
+        str(ROOT / "tests/offline"), str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH"),
+    )))
     env["PYTHON_DOTENV_DISABLED"] = "1"
     env["FIXTURE_INTERRUPT"] = stop_at
+    if approved_prompts:
+        env["FIXTURE_APPROVED_PROMPTS"] = "1"
     command = [sys.executable, str(Path(__file__).resolve()), str(work)]
     interruption_stdout = tmp_path / "interrupcao.log"
     with interruption_stdout.open("w") as stream:
@@ -324,12 +363,17 @@ def test_four_model_processes_resume_without_duplicate_requests(tmp_path, stop_a
     })
 
 
-def test_pilot_validates_160_and_rejects_missing_duplicate_and_inconsistent_evidence(tmp_path, monkeypatch):
+@pytest.mark.parametrize("approved_prompts", [False, True])
+def test_pilot_validates_160_and_rejects_missing_duplicate_and_inconsistent_evidence(tmp_path, monkeypatch, approved_prompts):
     work = tmp_path / "piloto"
     work.mkdir()
     env = os.environ.copy()
-    env["PYTHONPATH"] = os.pathsep.join(str(p) for p in (ROOT / "tests/offline", ROOT / "src", ROOT))
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (
+        str(ROOT / "tests/offline"), str(ROOT / "src"), str(ROOT), env.get("PYTHONPATH"),
+    )))
     env["FIXTURE_PILOT"] = "1"
+    if approved_prompts:
+        env["FIXTURE_APPROVED_PROMPTS"] = "1"
     env["PYTHON_DOTENV_DISABLED"] = "1"
     completed = subprocess.run([sys.executable, str(Path(__file__).resolve()), str(work)],
                                env=env, capture_output=True, text=True, timeout=90)
@@ -345,6 +389,9 @@ def test_pilot_validates_160_and_rejects_missing_duplicate_and_inconsistent_evid
     assert len(list(work.glob("qwen/http/baseline-*/*-receipt.json"))) == 30
     assert all(row["total_tokens_media"] == (210 if row["method"] == "chain-kg" and row["model"] != "inkling" else 35)
                for row in report["attributed_usage"])
+    if approved_prompts:
+        assert not any(row["stage"] == "attribute_resolution" for row in report["diagnostics"])
+        assert all(row["formal_coverage"] == 1 for row in report["diagnostics"])
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     from validar_piloto import validate_pilot
 

@@ -11,6 +11,7 @@ from itertools import product
 from pathlib import Path
 from uuid import uuid4
 
+from decision_audit import APPROVED_PROFILE
 from evaluation_kg.benchmark_artifacts import atomic_json, digest_file
 
 METHODS = ("chain-kg", "hybrid", "dense", "sparse")
@@ -159,6 +160,7 @@ def frozen_manifest(root, fixture):
                       "text_characters": len(sample["chunk"]["text"])})
     return {
         "format": "costlink-campaign-v1",
+        "diagnostic_profile": APPROVED_PROFILE,
         "settings": settings,
         "conditions": [dict(model_slug=model, model_key=settings["modelos"][model]["model_key"], method=method, k=k)
                        for model, method, k in product(settings["modelos"], METHODS, LIMITS)],

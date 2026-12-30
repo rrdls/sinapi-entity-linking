@@ -10,7 +10,7 @@ from pathlib import Path
 from config.models import MODELS
 from decision_audit import KG_STAGES, attribute_diagnostic_issues, capture_parsed, diagnostic_references, identity
 from evaluation_kg.campaign_consumption import reported_tokens
-from evaluation_kg.campaign_response import completion_status, completion_usage, recorded_cost, response_model
+from evaluation_kg.campaign_response import completion_status, completion_usage, recorded_cost, response_model, response_profile
 from disambiguation_prompt_common import format_disambiguation_candidates
 from evaluation_kg.benchmark_artifacts import digest_file, read_result
 from evaluation_kg.service_decisions import _decision, inadmissible_codes
@@ -283,12 +283,15 @@ def validate_wire_step(step, decision, link, reservation, wire, raw, interpreted
     if interpreted:
         if raw is None:
             raise ValueError("Resposta interpretada sem corpo")
-        parsed = response_model(SCHEMAS[name]).model_validate_json(raw["choices"][0]["message"]["content"])
+        profile = response_profile(SCHEMAS[name], wire["response_format"]["json_schema"])
+        parsed = response_model(SCHEMAS[name], profile).model_validate_json(raw["choices"][0]["message"]["content"])
         expected = {}
         attribute_stage = name == "attribute_resolution"
-        capture_parsed(expected, parsed, None, attributes=attribute_stage)
+        capture_parsed(expected, parsed, None, attributes=attribute_stage, profile=profile)
         if (expected["structured_response"] != decision["structured_response"]
                 or expected["diagnostic"] != decision.get("diagnostic")
+                or expected.get("diagnostic_profile") != decision.get("diagnostic_profile")
+                or expected.get("diagnostic_applicable") != decision.get("diagnostic_applicable")
                 or expected["functional_parse"] != decision.get("functional_parse")):
             raise ValueError("Seleção ou diagnóstico diverge da resposta original")
         issues = expected["diagnostic_issues"]
@@ -296,7 +299,9 @@ def validate_wire_step(step, decision, link, reservation, wire, raw, interpreted
             issues.extend(attribute_diagnostic_issues(expected["diagnostic"], {(a.name, a.value) for a in parsed.attributes}))
         elif decision.get("selection"):
             selection = decision["selection"]
-            judged, reference_issues = diagnostic_references(expected["diagnostic"], set(map(tuple, selection["offered"])))
+            judged, reference_issues = diagnostic_references(
+                expected["diagnostic"], set(map(tuple, selection["offered"])), set(map(tuple, selection["indicated"])),
+            )
             issues.extend(reference_issues)
             if selection["without_individual_assessment"] != [row for row in selection["offered"] if tuple(row) not in judged]:
                 raise ValueError("Cobertura diagnóstica diverge da resposta original")

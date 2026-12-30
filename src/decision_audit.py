@@ -2,10 +2,27 @@
 
 from collections.abc import Iterable
 from contextvars import ContextVar
-from typing import Annotated, Any, Literal
+import re
+from typing import Annotated, Any, Literal, get_args, get_origin
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError, WithJsonSchema, create_model
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, PrivateAttr, ValidationError, WithJsonSchema, create_model
+
+
+APPROVED_PROFILE = "campos-descritivos-20261229"
+CAMPAIGN_PROMPT_PROFILE = None
+FINAL_JUSTIFICATION_INSTRUCTION = (
+    "Em justificativa_geral, explique a decisão em até duas frases. "
+    "Se selecionar uma composição, indique a principal informação técnica que sustentou a escolha. "
+    "Em caso de abstenção, indique o principal motivo da abstenção."
+)
+CHOICE_REASON = "Indique o principal motivo técnico para selecionar esta alternativa."
+EMPTY_REASON = "Se nenhuma alternativa foi selecionada, indique o principal motivo. Caso contrário, retorne null."
+MISSING_INFORMATION = "Liste apenas as informações técnicas ausentes que limitaram a decisão. Se nenhuma foi identificada, use []."
+NON_SELECTION_REASONS = (
+    "Registre as alternativas que você considerou e deixou de selecionar quando houver um motivo técnico identificável. "
+    "Agrupe as que compartilham o mesmo motivo. Se não houver nenhuma, use []."
+)
 
 
 class DiagnosticModel(BaseModel):
@@ -27,6 +44,13 @@ class SelectionDiagnostic(DiagnosticModel):
     justificativa: str
     informacoes_ausentes: list[str]
     avaliacoes: list[AlternativeAssessment]
+
+
+class DescriptiveSelectionDiagnostic(DiagnosticModel):
+    model_config = ConfigDict(title="SelectionDiagnostic")
+    motivo_da_selecao_vazia: str | None = Field(description=EMPTY_REASON)
+    informacoes_ausentes: list[str] = Field(description=MISSING_INFORMATION)
+    motivos_de_nao_selecao: list[AlternativeAssessment] = Field(description=NON_SELECTION_REASONS)
 
 
 class AttributeEvidence(DiagnosticModel):
@@ -78,10 +102,49 @@ def mark_returned_http_attempt(response: Any) -> None:
     if call is not None and response.extensions.get("costlink_attempt_id") is not None:
         call["returned_http_attempt_id"] = response.extensions["costlink_attempt_id"]
 
-def diagnostic_schema(functional_schema: type[BaseModel], *, attributes: bool = False) -> type[BaseModel]:
+def descriptive_selection_model(functional_schema: type[BaseModel]) -> type[BaseModel]:
+    """Expose the approved choice reason while retaining the native rationale attribute."""
+    models = {}
+    fields = {}
+    for name, info in functional_schema.model_fields.items():
+        args = get_args(info.annotation)
+        if not args:
+            continue
+        candidate = args[0]
+        if not isinstance(candidate, type) or not issubclass(candidate, BaseModel) or "rationale" not in candidate.model_fields:
+            continue
+        if candidate not in models:
+            renamed = create_model(
+                candidate.__qualname__.rsplit(".", 1)[-1], __base__=candidate, __module__=candidate.__module__,
+                rationale=(str | None, Field(
+                    default=None, title="Motivo Da Escolha", description=CHOICE_REASON,
+                    validation_alias=AliasChoices("motivo_da_escolha", "rationale"),
+                    serialization_alias="motivo_da_escolha",
+                )),
+            )
+            renamed.__name__ = candidate.__name__
+            models[candidate] = renamed
+        renamed = models[candidate]
+        fields[name] = (list[renamed] if get_origin(info.annotation) is list else renamed | None, info)
+    return create_model(functional_schema.__name__, __base__=functional_schema, **fields)
+
+
+def diagnostic_schema(functional_schema: type[BaseModel], *, attributes: bool = False,
+                      profile: str | None = None) -> type[BaseModel]:
     """Advertise a precise wire schema without letting diagnosis invalidate functional parsing."""
     functional_schema.model_rebuild()
-    schema = (AttributeDiagnostic if attributes else SelectionDiagnostic).model_json_schema()
+    if profile == APPROVED_PROFILE:
+        if attributes:
+            return functional_schema
+        if "candidates" in functional_schema.model_fields:
+            justification = Annotated[Any, WithJsonSchema({"type": "string"})]
+            return create_model(functional_schema.__name__, __base__=functional_schema,
+                                justificativa_geral=(justification, None))
+        functional_schema = descriptive_selection_model(functional_schema)
+        kind = DescriptiveSelectionDiagnostic
+    else:
+        kind = AttributeDiagnostic if attributes else SelectionDiagnostic
+    schema = kind.model_json_schema()
     definitions = schema.pop("$defs", {})
 
     def inline(value: Any) -> Any:
@@ -98,10 +161,42 @@ def diagnostic_schema(functional_schema: type[BaseModel], *, attributes: bool = 
 
 
 def structured_with_diagnostics(llm: Any, schema: type[BaseModel], *, attributes: bool = False) -> Any:
-    return llm.with_structured_output(diagnostic_schema(schema, attributes=attributes), include_raw=True)
+    return llm.with_structured_output(
+        diagnostic_schema(schema, attributes=attributes, profile=CAMPAIGN_PROMPT_PROFILE), include_raw=True,
+    )
 
 
 def diagnostic_prompt(prompt: str, fields: tuple[str, ...], *, attributes: bool = False) -> str:
+    if CAMPAIGN_PROMPT_PROFILE == APPROVED_PROFILE:
+        if attributes:
+            return prompt
+        if fields == ("code",):
+            return (
+                prompt.rstrip() + "\n\nREGISTRO DIAGNÓSTICO\n\n"
+                "Preencha candidates conforme os critérios de seleção acima. " + FINAL_JUSTIFICATION_INSTRUCTION + "\n"
+            )
+        prefix, boundary, remainder = prompt.partition("Texto do chunk:")
+        prefix = re.sub(r"(?m)^(\s*\d+\. Em )rationale\b", r"\g<1>motivo_da_escolha", prefix)
+        service, header, formatting = remainder.rpartition("\nFORMATO DA RESPOSTA\n")
+        before_rules, rules_header, rules = service.rpartition("\nREGRAS DE SELEÇÃO\n")
+        if rules_header:
+            rules = rules.replace(
+                "\n12. Em rationale, explique em uma frase curta a evidência técnica que sustenta o par escolhido.",
+                "\n12. Em motivo_da_escolha, explique em uma frase curta a evidência técnica que sustenta o par escolhido.",
+            )
+            service = before_rules + rules_header + rules
+        prompt = prefix + boundary + service + header + formatting.replace(" e rationale.", " e motivo_da_escolha.")
+        return (
+            prompt.rstrip() + "\n\nREGISTRO DIAGNÓSTICO\n"
+            "No objeto diagnostico, preencha os campos abaixo.\n"
+            f"motivo_da_selecao_vazia. {EMPTY_REASON}\n"
+            f"informacoes_ausentes. {MISSING_INFORMATION}\n"
+            f"motivos_de_nao_selecao. {NON_SELECTION_REASONS}\n"
+            f"Em referencias, use uma lista por alternativa, na ordem dos campos: {', '.join(fields)}. "
+            "Use uma string vazia para identificador opcional ausente. Use os identificadores exibidos e trechos curtos "
+            "como evidência, quando disponíveis. Não invente motivos nem reproduza descrições.\n"
+            "Este registro é descritivo. Mantenha as regras da tarefa e os campos funcionais.\n"
+        )
     if attributes:
         appendix = (
             "No campo independente diagnostico, relacione cada indicação de attributes ao valor "
@@ -142,11 +237,12 @@ def identity(value: Any, fields: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(str(value.get(field) or "") for field in fields)
 
 
-def diagnostic_references(declared, options):
+def diagnostic_references(declared, options, indicated=()):
     judged = set()
     issues = []
     declared = declared or {}
-    assessments = declared.get("avaliacoes") if isinstance(declared, dict) else None
+    descriptive = isinstance(declared, dict) and "motivos_de_nao_selecao" in declared
+    assessments = declared.get("motivos_de_nao_selecao" if descriptive else "avaliacoes") if isinstance(declared, dict) else None
     for assessment in assessments if isinstance(assessments, list) else []:
         if not isinstance(assessment, dict) or not isinstance(assessment.get("referencias"), list):
             continue
@@ -156,6 +252,8 @@ def diagnostic_references(declared, options):
             key = tuple(reference)
             if key not in options:
                 issues.append({"reason": "referencia_diagnostica_nao_oferecida", "reference": reference})
+            elif descriptive and key in indicated:
+                issues.append({"reason": "referencia_a_alternativa_indicada", "reference": reference})
             elif assessment.get("categoria") != "nao_individualizada":
                 judged.add(key)
     return judged, issues
@@ -182,7 +280,7 @@ def summarize_selection(
     kept = [identity(item, fields) for item in accepted]
     indicated_options = set(proposed)
     options = set(available)
-    judged, issues = diagnostic_references(audit.get("diagnostic"), options)
+    judged, issues = diagnostic_references(audit.get("diagnostic"), options, indicated_options)
     audit.setdefault("diagnostic_issues", []).extend(issues)
     audit["selection"] = {
         "identity_fields": fields,
@@ -197,18 +295,39 @@ def summarize_selection(
     )
 
 
-def capture_parsed(audit: dict[str, Any], result: Any, raw: Any, *, attributes: bool) -> None:
-    data = result.model_dump(mode="json", exclude_unset=True) if isinstance(result, BaseModel) else None
+def capture_parsed(audit: dict[str, Any], result: Any, raw: Any, *, attributes: bool,
+                   profile: str | None = None) -> None:
+    approved = profile == APPROVED_PROFILE
+    data = result.model_dump(mode="json", by_alias=approved, exclude_unset=True) if isinstance(result, BaseModel) else None
     audit["structured_response"] = data
     if data is not None and audit.get("returned_http_attempt_id"):
         audit["interpreted_http_attempt_id"] = audit["returned_http_attempt_id"]
     if raw is not None:
         audit["sdk_response"] = export_model(raw)
-    declared = data.get("diagnostico") if data else None
+    final = approved and isinstance(result, BaseModel) and "justificativa_geral" in type(result).model_fields
+    if final:
+        declared = {"justificativa_geral": data["justificativa_geral"]} if "justificativa_geral" in data else None
+    else:
+        declared = data.get("diagnostico") if data else None
     audit["diagnostic"] = declared
     audit["diagnostic_issues"] = []
     audit["functional_parse"] = "interpreted" if data is not None else "unavailable"
-    kind = AttributeDiagnostic if attributes else SelectionDiagnostic
+    if isinstance(result, AuditableResult):
+        result._decision_audit = audit
+    if approved:
+        audit["diagnostic_profile"] = profile
+        audit["diagnostic_applicable"] = not attributes
+        if attributes:
+            return
+    if final:
+        if declared is None:
+            audit["diagnostic_issues"].append({"reason": "diagnostico_ausente"})
+        elif not isinstance(declared["justificativa_geral"], str):
+            audit["diagnostic_issues"].append({"reason": "string_type", "location": ("justificativa_geral",)})
+        elif not declared["justificativa_geral"].strip():
+            audit["diagnostic_issues"].append({"reason": "justificativa_geral_ausente"})
+        return
+    kind = DescriptiveSelectionDiagnostic if approved else AttributeDiagnostic if attributes else SelectionDiagnostic
     if declared is None:
         audit["diagnostic_issues"].append({"reason": "diagnostico_ausente"})
     else:
@@ -219,10 +338,21 @@ def capture_parsed(audit: dict[str, Any], result: Any, raw: Any, *, attributes: 
                 {"reason": error["type"], "location": error["loc"]}
                 for error in exc.errors(include_input=False, include_url=False)
             )
-        if not attributes and isinstance(declared, dict) and not str(declared.get("justificativa") or "").strip():
+        if approved and isinstance(declared, dict):
+            indications = [item for field in ("classes", "groups", "items", "component_candidates")
+                           for item in data.get(field, ())]
+            if data.get("group") is not None:
+                indications.append(data["group"])
+            if any(not str(item.get("motivo_da_escolha") or "").strip() for item in indications):
+                audit["diagnostic_issues"].append({"reason": "motivo_da_escolha_ausente"})
+            if "motivo_da_selecao_vazia" in declared:
+                reason = declared["motivo_da_selecao_vazia"]
+                if indications and reason is not None:
+                    audit["diagnostic_issues"].append({"reason": "motivo_da_selecao_vazia_com_indicacao"})
+                elif not indications and (not isinstance(reason, str) or not reason.strip()):
+                    audit["diagnostic_issues"].append({"reason": "motivo_da_selecao_vazia_ausente"})
+        elif not attributes and isinstance(declared, dict) and not str(declared.get("justificativa") or "").strip():
             audit["diagnostic_issues"].append({"reason": "justificativa_geral_ausente"})
-    if isinstance(result, AuditableResult):
-        result._decision_audit = audit
 
 
 class ValidationAudit:
@@ -262,7 +392,7 @@ class ValidationAudit:
         if fields:
             summarize_selection(self.record, offered, indicated, accepted, fields)
         self.record["functional_result"] = (
-            result.model_dump(mode="json", exclude={"diagnostico"}) if isinstance(result, BaseModel) else result
+            result.model_dump(mode="json", exclude={"diagnostico", "justificativa_geral"}) if isinstance(result, BaseModel) else result
         )
         self.record["diagnostic_status"] = "incomplete_or_inconsistent" if self.record.get("diagnostic_issues") else (
             "complete" if self.record.get("diagnostic") is not None else "unavailable"

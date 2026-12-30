@@ -23,6 +23,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / name) for name in ("campanha-modelos-20261126", "campanha-gemini-20261126")]
 import executar as reference
+import decision_audit
 from executar_modelo import retrieve_with_retry
 from orcamento import available_credit
 from disambiguation_prompt_common import service_input_context
@@ -52,6 +53,7 @@ PARALLEL_SETTINGS = None
 PARALLEL_PLANS = None
 NEW_CAMPAIGN = False
 CAMPAIGN_ID = None
+FROZEN_DIAGNOSTIC_PROFILE = None
 GENERATION_RETRY = False
 AUTHORIZED_USD = None
 MIN_FREE_BYTES = 0
@@ -681,7 +683,8 @@ def run_batch(slug, start, settings, plans_by_model, workers, budget):
         if reference.STOP.is_set():
             break
         try:
-            with (patch.object(reference, "Capture", type("ModelTransport", (Transport,), {"model": model})),
+            with (patch.object(decision_audit, "CAMPAIGN_PROMPT_PROFILE", FROZEN_DIAGNOSTIC_PROFILE),
+                  patch.object(reference, "Capture", type("ModelTransport", (Transport,), {"model": model})),
                   patch.object(reference, "Budget", lambda _: budget),
                   patch.object(reference, "load_plan", lambda: registered_plan),
                   patch.object(reference, "retrieve", retrieve_with_retry),
@@ -760,10 +763,12 @@ def run_campaign(rows, graph, settings, plans_by_model, workers):
 
 
 def parallel_worker_start(work, budget, settings, plans, new_campaign, endpoint, collection,
-                          campaign_id, min_free_bytes):
+                          campaign_id, min_free_bytes, diagnostic_profile=None):
     global WORK, PARALLEL_BUDGET, PARALLEL_SETTINGS, PARALLEL_PLANS, NEW_CAMPAIGN, CAMPAIGN_ID, MIN_FREE_BYTES, MIN_CREDIT_USD
     global GENERATION_RETRY
+    global FROZEN_DIAGNOSTIC_PROFILE
     CAMPAIGN_ID = campaign_id
+    FROZEN_DIAGNOSTIC_PROFILE = diagnostic_profile
     GENERATION_RETRY = bool(campaign_id and (work / GENERATION_RETRY_RECORD).is_file())
     MIN_FREE_BYTES = min_free_bytes
     WORK = work
@@ -831,7 +836,7 @@ def run_parallel(rows, settings, plans_by_model, workers):
                              initializer=parallel_worker_start,
                              initargs=(WORK, budget, settings, plans_by_model, NEW_CAMPAIGN,
                                        reference.ENDPOINT, reference.baseline.DEFAULT_COLLECTION,
-                                       CAMPAIGN_ID, MIN_FREE_BYTES)) as pool:
+                                       CAMPAIGN_ID, MIN_FREE_BYTES, FROZEN_DIAGNOSTIC_PROFILE)) as pool:
         try:
             running = {pool.submit(parallel_model, slug, batches, model_workers[slug])
                        for slug, batches in pending.items()}
@@ -937,6 +942,7 @@ def bind_scope(args, frozen, rows):
 def main():
     global WORK, NEW_CAMPAIGN, CAMPAIGN_ID, AUTHORIZED_USD, MIN_FREE_BYTES, MIN_CREDIT_USD
     global GENERATION_RETRY
+    global FROZEN_DIAGNOSTIC_PROFILE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--workers", type=int, default=10, help="Trabalhadores por modelo")
@@ -957,6 +963,7 @@ def main():
         parser.error("--workers deve ser positivo")
     revised = read(REGISTER)["estado"] == "configuracao_congelada_acervo_revisado"
     NEW_CAMPAIGN = args.new_campaign
+    FROZEN_DIAGNOSTIC_PROFILE = None
     if NEW_CAMPAIGN:
         if not args.work_dir or not args.definitive_fixture:
             parser.error("--new-campaign requer --work-dir e --definitive-fixture")
@@ -991,6 +998,7 @@ def main():
                 args.definitive_fixture.resolve(), args.kg_path, args.graphdb_endpoint, args.collection,
             ))
             CAMPAIGN_ID = frozen["campaign_id"]
+            FROZEN_DIAGNOSTIC_PROFILE = frozen["diagnostic_profile"]
             GENERATION_RETRY = (WORK / GENERATION_RETRY_RECORD).is_file()
             guard_persistence()
         else:

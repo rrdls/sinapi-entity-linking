@@ -17,6 +17,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
+from decision_audit import APPROVED_PROFILE
 from evaluation_kg.benchmark_artifacts import current_result
 from evaluation_kg.campaign_consumption import consumption, reported_tokens, usage_detail
 from evaluation_kg.campaign_integrity import validate_evidence
@@ -310,7 +311,8 @@ def test_omissao_ou_alteracao_do_modo_preserva_escopo_do_piloto(experiment, monk
     settings = registered["configuracao"]
     identifiers = [PILOT_ID, "indep-parnaiba-joaz-rabelo-quant-hidro-af-16", "fora-dos-dois-servicos"]
     jobs = [{"chunk": {"chunk_id": item}} for item in identifiers]
-    frozen = {"campaign_id": "fixture", "inputs": {"avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json": "fixture"},
+    frozen = {"campaign_id": "fixture", "diagnostic_profile": APPROVED_PROFILE,
+              "inputs": {"avaliacao/REGISTRO-AVALIACAO-INDEPENDENTE.json": "fixture"},
               "controlled_batch_proposal": [{"service_id": item} for item in identifiers[:2]]}
     def freeze(*_):
         if not (root / "configuracao-nova.json").exists():
@@ -323,7 +325,7 @@ def test_omissao_ou_alteracao_do_modo_preserva_escopo_do_piloto(experiment, monk
     monkeypatch.setattr(module, "finalize", lambda *args: None)
     monkeypatch.setattr(module, "disk_usage", lambda _: SimpleNamespace(free=100 * 1024**3))
     observed = []
-    monkeypatch.setattr(module, "run_parallel", lambda rows, *args: observed.append(len(rows)))
+    monkeypatch.setattr(module, "run_parallel", lambda rows, *args: observed.append((len(rows), module.FROZEN_DIAGNOSTIC_PROFILE)))
     arguments = ["executor", "--new-campaign", "--work-dir", str(root), "--definitive-fixture", str(root),
                  "--budget-usd", "1", "--min-free-gib", "1", "--parallel-models"]
     monkeypatch.setattr(sys, "argv", arguments + ["--controlled-batch"])
@@ -336,7 +338,7 @@ def test_omissao_ou_alteracao_do_modo_preserva_escopo_do_piloto(experiment, monk
             module.main()
     monkeypatch.setattr(sys, "argv", arguments + ["--controlled-batch"])
     module.main()
-    assert observed == [2, 2]
+    assert observed == [(2, APPROVED_PROFILE), (2, APPROVED_PROFILE)]
     assert stamp == (root / "escopo-atual.json").read_bytes()
 
 

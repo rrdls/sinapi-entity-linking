@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config.models import get_llm, list_models  # noqa: E402
+import decision_audit
 from decision_audit import (
     ACTIVE_CALL,
     KG_STAGES,
@@ -437,7 +438,7 @@ def _invoke_structured(
                 raw, error, result = result["raw"], result.get("parsing_error"), result["parsed"]
             else:
                 raw, error = None, None
-            capture_parsed(audit, result, raw, attributes=attributes)
+            capture_parsed(audit, result, raw, attributes=attributes, profile=decision_audit.CAMPAIGN_PROMPT_PROFILE)
             audit["execution_status"] = "completed"
             if error is not None:
                 raise error
@@ -483,8 +484,8 @@ def _invoke_structured(
             prompt=prompt,
             metadata=metadata or {},
             output=(
-                result.model_dump(exclude={"diagnostico"})
-                if isinstance(result, BaseModel) and hasattr(result, "diagnostico") else result
+                result.model_dump(exclude={"diagnostico", "justificativa_geral"})
+                if isinstance(result, BaseModel) and audit is not None else result
             ),
             elapsed_seconds=time.time() - start_time,
             token_usage_calls=usage_calls,

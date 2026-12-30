@@ -23,6 +23,8 @@ def normalized(text):
 
 
 def diagnostic_indicators(decision, text):
+    if decision.get("diagnostic_applicable") is False:
+        return {}
     diagnostic = decision.get("diagnostic")
     issues = decision.get("diagnostic_issues", [])
     reasons = {issue["reason"] for issue in issues}
@@ -35,13 +37,18 @@ def diagnostic_indicators(decision, text):
         "justificativa_geral_ausente", "referencia_diagnostica_nao_oferecida",
     })
     statuses["incomplete_or_inconsistent"] = int(bool(reasons))
-    statuses["inconsistent_references"] = int("referencia_diagnostica_nao_oferecida" in reasons)
+    statuses["inconsistent_references"] = int(bool(reasons & {
+        "referencia_diagnostica_nao_oferecida", "referencia_a_alternativa_indicada",
+    }))
     if not isinstance(diagnostic, dict):
         return statuses
-    assessments = diagnostic.get("avaliacoes")
+    assessments = diagnostic.get("motivos_de_nao_selecao", diagnostic.get("avaliacoes"))
+    if "justificativa_geral" in diagnostic:
+        justification = diagnostic["justificativa_geral"]
+        statuses["general_reason_nonempty"] = int(isinstance(justification, str) and bool(justification.strip()))
     excerpts = []
     if isinstance(assessments, list):
-        justification = diagnostic.get("justificativa")
+        justification = diagnostic.get("motivo_da_selecao_vazia", diagnostic.get("justificativa"))
         statuses["general_reason_nonempty"] = int(isinstance(justification, str) and bool(justification.strip()))
         statuses["options_offered"] = len(selection.get("offered", []))
         statuses["options_without_individual_assessment"] = len(selection.get("without_individual_assessment", []))
@@ -120,7 +127,9 @@ def validate_pilot(campaign, frozen, chunks, gold):
                         continue
                     seen_calls.add(call)
                     if decision.get("execution_status") == "completed":
-                        diag_by_stage[model, arm, stage].update(diagnostic_indicators(decision, chunks[identifier]["text"]))
+                        counts = diagnostic_indicators(decision, chunks[identifier]["text"])
+                        if counts:
+                            diag_by_stage[model, arm, stage].update(counts)
                 if step.get("elapsed_seconds") is not None:
                     operation_times[model, arm, stage].append(step["elapsed_seconds"])
     if seen != expected_keys or len(seen) != 160:
