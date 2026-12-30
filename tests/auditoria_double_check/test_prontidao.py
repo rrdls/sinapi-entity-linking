@@ -21,7 +21,7 @@ from decision_audit import APPROVED_PROFILE
 from evaluation_kg.benchmark_artifacts import current_result
 from evaluation_kg.campaign_consumption import consumption, reported_tokens, usage_detail
 from evaluation_kg.campaign_integrity import validate_evidence
-from evaluation_kg.campaign_freeze import DEFINITIVE_INPUTS, DEFINITIVE_SOURCE, read_fixture
+from evaluation_kg.campaign_freeze import DEFINITIVE_INPUTS, DEFINITIVE_SOURCE, FULL_CAMPAIGN_OPERATION, read_fixture
 from test_operacao_observada import experiment  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -351,3 +351,30 @@ def test_piso_financeiro_impede_criar_processos_quando_o_saldo_e_insuficiente(ex
     assert module.reference.STOP.is_set()
     launch, = read(experiment.tmp / "lancamentos.json")
     assert launch["saldo_usd"] == 1.09 and launch["reserva_usd"] == 1.10
+
+
+def test_nova_rodada_usa_capacidade_da_execucao_anterior(experiment, monkeypatch):
+    module = experiment.executor
+    monkeypatch.setattr(module, "FULL_OPERATION", FULL_CAMPAIGN_OPERATION)
+    assert {
+        model: module.batch_layout(model) for model in ("gemini", "nano", "qwen", "inkling")
+    } == {"gemini": (0, 30), "nano": (0, 20), "qwen": (0, 30), "inkling": (0, 20)}
+    module.record_launch(0, 4.0, 1, True)
+    launch, = read(experiment.tmp / "lancamentos.json")
+    assert launch["model_workers"] == {"gemini": 20, "nano": 16, "qwen": 20, "inkling": 16}
+    assert launch["retry_generation_rounds"] is True
+
+
+def test_margem_de_armazenamento_exige_volume_adicional_montado(experiment, monkeypatch):
+    module = experiment.executor
+    volume = Path("/mnt/c")
+    free = {module.WORK: 50, volume: 7}
+    monkeypatch.setattr(module, "MIN_FREE_BYTES", 8)
+    monkeypatch.setattr(module, "STORAGE_VOLUME", volume)
+    monkeypatch.setattr(module, "disk_usage", lambda path: SimpleNamespace(free=free[path]))
+    monkeypatch.setattr(module.os.path, "ismount", lambda path: path == volume)
+    assert not module.storage_available()
+    free[volume] = 8
+    assert module.storage_available()
+    monkeypatch.setattr(module.os.path, "ismount", lambda path: False)
+    assert not module.storage_available()

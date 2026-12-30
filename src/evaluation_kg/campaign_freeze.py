@@ -64,6 +64,11 @@ MODEL_WORKERS = {"gemini": 20, "nano": 12, "inkling": 16, "qwen": 20}
 MODEL_BATCH_SIZES = {"gemini": 30, "nano": 16, "inkling": 20, "qwen": 30}
 NANO_CAPACITY_BASE = "84fd735293926a52975ae9ef2d690f8323bd1efb"
 NANO_CAPACITY_RECORD = "revisao-capacidade-nano.json"
+FULL_CAMPAIGN_OPERATION = {
+    "batch_sizes": MODEL_BATCH_SIZES | {"nano": 20},
+    "model_workers": MODEL_WORKERS | {"nano": 16},
+    "retry_generation_rounds": True,
+}
 
 
 def read_json(path):
@@ -161,6 +166,7 @@ def frozen_manifest(root, fixture):
     return {
         "format": "costlink-campaign-v1",
         "diagnostic_profile": APPROVED_PROFILE,
+        "full_campaign_operation": FULL_CAMPAIGN_OPERATION,
         "settings": settings,
         "conditions": [dict(model_slug=model, model_key=settings["modelos"][model]["model_key"], method=method, k=k)
                        for model, method, k in product(settings["modelos"], METHODS, LIMITS)],

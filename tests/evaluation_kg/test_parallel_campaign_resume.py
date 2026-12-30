@@ -188,10 +188,10 @@ def mock_endpoint(executor, slug):
 
 
 def start_fixture_worker(work, budget, settings, plans, new, endpoint, collection, campaign_id, min_free_bytes,
-                         diagnostic_profile=None):
+                         diagnostic_profile=None, full_operation=None, storage_volume=None):
     executor = executor_module()
     executor.parallel_worker_start(work, budget, settings, plans, new, endpoint, collection,
-                                   campaign_id, min_free_bytes, diagnostic_profile)
+                                   campaign_id, min_free_bytes, diagnostic_profile, full_operation, storage_volume)
     fixture_retrieval(executor, settings)
     # Resolve the effective model inside the worker after native configure() has established it.
     native_run_batch = executor.run_batch

@@ -17,3 +17,20 @@ Os prompts históricos em `avaliacao/prompts/` pertencem à publicação de refe
 A pré-checagem com o grafo e o índice locais conferiu os 862 serviços, as 80 condições e a previsão de 68.960 resultados. O teste integrado simulou os 160 resultados do lote de dois serviços com quatro processos, cobriu o CostLink-KG e as três baselines e conciliou 182 chamadas simuladas. A reapuração offline de 368 respostas do braço aprovado confirmou a interpretação do conteúdo arquivado. A comparação dos prompts detectou somente a atualização da chave na instrução do componente normalizado descrita acima.
 
 A suíte offline obteve 234 aprovações, incluindo a interrupção e a retomada concorrente no CostLink-KG e nas baselines, com ambos os perfis. Os testes conferiram também registros do piloto anterior. Não foram enviadas chamadas reais aos modelos.
+
+## Operação da rodada integral
+
+O congelamento inclui a capacidade operacional usada no encerramento da rodada anterior.
+
+| Modelo | Serviços simultâneos | Serviços por lote |
+|---|---:|---:|
+| Gemini 3.1 Flash-Lite | 20 | 30 |
+| GPT-5.4 nano | 16 | 20 |
+| Qwen3.8-Flash | 20 | 30 |
+| Inkling 2 Mini | 16 | 20 |
+
+Os quatro modelos executam em paralelo. O executor conserva a política de até quatro tentativas por rodada para falhas técnicas elegíveis. Os lotes pendentes voltam para a fila. Tentativas de desfecho indeterminado permanecem bloqueadas para repetição automática.
+
+No WSL desta máquina, a operação integral usa `--full-campaign --parallel-models --min-free-gib 8 --storage-volume /mnt/c`. O volume montado adicional entra na conferência antes do início e de cada chamada. O painel local na porta 8765 consulta o diretório da nova rodada e lê os resultados ali persistidos. O executor não agenda relatórios parciais nem backups no D:.
+
+Na conferência operacional, a suíte offline com as amostras arquivadas passou com 236 testes aprovados. A pré-checagem após o reinício confirmou o grafo, o índice, o codificador e os 80 manifestos com 862 serviços por condição. O painel foi iniciado com os 68.960 resultados previstos, zero resultados concluídos e nenhum recibo físico na nova pasta.

@@ -54,6 +54,8 @@ PARALLEL_PLANS = None
 NEW_CAMPAIGN = False
 CAMPAIGN_ID = None
 FROZEN_DIAGNOSTIC_PROFILE = None
+FULL_OPERATION = None
+STORAGE_VOLUME = None
 GENERATION_RETRY = False
 AUTHORIZED_USD = None
 MIN_FREE_BYTES = 0
@@ -285,6 +287,17 @@ class SharedBudget:
             self.values[0] += charged
 
 
+def storage_available():
+    if disk_usage(WORK).free < MIN_FREE_BYTES:
+        return False
+    if STORAGE_VOLUME is None:
+        return True
+    try:
+        return os.path.ismount(STORAGE_VOLUME) and disk_usage(STORAGE_VOLUME).free >= MIN_FREE_BYTES
+    except OSError:
+        return False
+
+
 class Transport(reference.Capture):
     """Persist reservations and receipts in the same layout used by previous campaigns."""
 
@@ -311,7 +324,7 @@ class Transport(reference.Capture):
         if MIN_CREDIT_USD > RESERVE and (body.get("tools") or body.get("plugins") or body.get("web_search_options")):
             stop("integridade")
             raise UnsafeResume("Requisição do piloto inclui serviços fora da reserva autorizada")
-        if CAMPAIGN_ID and disk_usage(WORK).free < MIN_FREE_BYTES:
+        if CAMPAIGN_ID and not storage_available():
             stop("armazenamento")
             raise RuntimeError("Espaço livre inferior à margem autorizada")
         rates = self.model["provider"]["max_price"]
@@ -656,7 +669,7 @@ def batch_layout(slug):
         return capacity["legacy_until"][slug], capacity["batch_sizes"][slug]
     record = read_result(WORK / PARALLELISM_RECORD)
     if record is None:
-        return 0, 16
+        return 0, FULL_OPERATION["batch_sizes"][slug] if FULL_OPERATION else 16
     legacy_until = record["qwen_legacy_until"] if slug == "qwen" else 0
     return legacy_until, record["batch_sizes"][slug]
 
@@ -720,6 +733,8 @@ def record_launch(started_spend, credit, workers, parallel_models):
                      legacy_until=capacity["legacy_until"])
     elif operational := read_result(WORK / PARALLELISM_RECORD):
         entry.update(batch_sizes=operational["batch_sizes"], qwen_legacy_until=operational["qwen_legacy_until"])
+    elif FULL_OPERATION:
+        entry.update(FULL_OPERATION)
     launches.append(entry)
     write(launch, launches)
     print(f"Saldo OpenRouter US$ {credit:.6f}, reserva US$ {MIN_CREDIT_USD:.2f}", flush=True)
@@ -763,13 +778,16 @@ def run_campaign(rows, graph, settings, plans_by_model, workers):
 
 
 def parallel_worker_start(work, budget, settings, plans, new_campaign, endpoint, collection,
-                          campaign_id, min_free_bytes, diagnostic_profile=None):
+                          campaign_id, min_free_bytes, diagnostic_profile=None, full_operation=None, storage_volume=None):
     global WORK, PARALLEL_BUDGET, PARALLEL_SETTINGS, PARALLEL_PLANS, NEW_CAMPAIGN, CAMPAIGN_ID, MIN_FREE_BYTES, MIN_CREDIT_USD
     global GENERATION_RETRY
-    global FROZEN_DIAGNOSTIC_PROFILE
+    global FROZEN_DIAGNOSTIC_PROFILE, FULL_OPERATION, STORAGE_VOLUME
     CAMPAIGN_ID = campaign_id
     FROZEN_DIAGNOSTIC_PROFILE = diagnostic_profile
-    GENERATION_RETRY = bool(campaign_id and (work / GENERATION_RETRY_RECORD).is_file())
+    FULL_OPERATION = full_operation
+    STORAGE_VOLUME = storage_volume
+    GENERATION_RETRY = bool(campaign_id and ((work / GENERATION_RETRY_RECORD).is_file()
+                                           or (full_operation or {}).get("retry_generation_rounds")))
     MIN_FREE_BYTES = min_free_bytes
     WORK = work
     scope = read_result(WORK / "escopo-atual.json")
@@ -825,7 +843,7 @@ def run_parallel(rows, settings, plans_by_model, workers):
     if not pending:
         return
 
-    capacity = current_capacity()
+    capacity = current_capacity() or FULL_OPERATION
     model_workers = capacity["model_workers"] if capacity else dict.fromkeys(pending, workers)
     context = multiprocessing.get_context("spawn")
     cap = started_spend + credit - MIN_CREDIT_USD
@@ -836,7 +854,8 @@ def run_parallel(rows, settings, plans_by_model, workers):
                              initializer=parallel_worker_start,
                              initargs=(WORK, budget, settings, plans_by_model, NEW_CAMPAIGN,
                                        reference.ENDPOINT, reference.baseline.DEFAULT_COLLECTION,
-                                       CAMPAIGN_ID, MIN_FREE_BYTES, FROZEN_DIAGNOSTIC_PROFILE)) as pool:
+                                       CAMPAIGN_ID, MIN_FREE_BYTES, FROZEN_DIAGNOSTIC_PROFILE,
+                                       FULL_OPERATION, STORAGE_VOLUME)) as pool:
         try:
             running = {pool.submit(parallel_model, slug, batches, model_workers[slug])
                        for slug, batches in pending.items()}
@@ -923,6 +942,10 @@ def bind_scope(args, frozen, rows):
         "minimum_credit_usd": MIN_CREDIT_USD, "parallel_models": args.parallel_models,
         "workers_per_model": args.workers,
     }
+    if FULL_OPERATION:
+        stamp["full_campaign_operation"] = FULL_OPERATION
+    if STORAGE_VOLUME is not None:
+        stamp["storage_volume"] = str(STORAGE_VOLUME)
     if path.exists():
         if operational := read_result(WORK / PARALLELISM_RECORD):
             if (not args.full_campaign or not args.parallel_models
@@ -942,7 +965,7 @@ def bind_scope(args, frozen, rows):
 def main():
     global WORK, NEW_CAMPAIGN, CAMPAIGN_ID, AUTHORIZED_USD, MIN_FREE_BYTES, MIN_CREDIT_USD
     global GENERATION_RETRY
-    global FROZEN_DIAGNOSTIC_PROFILE
+    global FROZEN_DIAGNOSTIC_PROFILE, FULL_OPERATION, STORAGE_VOLUME
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--workers", type=int, default=10, help="Trabalhadores por modelo")
@@ -955,6 +978,7 @@ def main():
     parser.add_argument("--definitive-fixture", type=Path)
     parser.add_argument("--budget-usd", type=float)
     parser.add_argument("--min-free-gib", type=float)
+    parser.add_argument("--storage-volume", type=Path, help="Volume montado adicional sujeito à mesma margem livre")
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--controlled-batch", action="store_true")
     scope.add_argument("--full-campaign", action="store_true")
@@ -964,6 +988,8 @@ def main():
     revised = read(REGISTER)["estado"] == "configuracao_congelada_acervo_revisado"
     NEW_CAMPAIGN = args.new_campaign
     FROZEN_DIAGNOSTIC_PROFILE = None
+    FULL_OPERATION = None
+    STORAGE_VOLUME = args.storage_volume.resolve() if args.storage_volume else None
     if NEW_CAMPAIGN:
         if not args.work_dir or not args.definitive_fixture:
             parser.error("--new-campaign requer --work-dir e --definitive-fixture")
@@ -980,7 +1006,8 @@ def main():
             AUTHORIZED_USD = args.budget_usd
             MIN_FREE_BYTES = int(args.min_free_gib * 1024**3)
     elif any((args.graphdb_endpoint, args.collection, args.kg_path, args.definitive_fixture,
-              args.budget_usd is not None, args.min_free_gib is not None, args.controlled_batch, args.full_campaign)):
+              args.budget_usd is not None, args.min_free_gib is not None, STORAGE_VOLUME is not None,
+              args.controlled_batch, args.full_campaign)):
         parser.error("A seleção de artefatos ou limites requer --new-campaign")
     WORK = (args.work_dir or (WORK / "revisada" if revised else WORK)).resolve()
     WORK.mkdir(parents=True, exist_ok=True)
@@ -999,7 +1026,11 @@ def main():
             ))
             CAMPAIGN_ID = frozen["campaign_id"]
             FROZEN_DIAGNOSTIC_PROFILE = frozen["diagnostic_profile"]
-            GENERATION_RETRY = (WORK / GENERATION_RETRY_RECORD).is_file()
+            FULL_OPERATION = frozen.get("full_campaign_operation") if args.full_campaign else None
+            if FULL_OPERATION and not args.parallel_models:
+                parser.error("A campanha integral congelada requer --parallel-models")
+            GENERATION_RETRY = ((WORK / GENERATION_RETRY_RECORD).is_file()
+                                or bool((FULL_OPERATION or {}).get("retry_generation_rounds")))
             guard_persistence()
         else:
             receipt, rows, graph = try_with_local_retry(load_registered)
@@ -1018,7 +1049,7 @@ def main():
             assert transfer["registro_atual_sha256"] == digest_file(REGISTER)
             assert transfer["resultados_reaproveitados"] == 220
         if NEW_CAMPAIGN:
-            if disk_usage(WORK).free < MIN_FREE_BYTES:
+            if not storage_available():
                 raise RuntimeError("Espaço livre inferior à margem aprovada")
             plans = {slug: (selected_rows, prefix_graph, plan)
                      for slug, (_, prefix_graph, plan) in plans.items()}
