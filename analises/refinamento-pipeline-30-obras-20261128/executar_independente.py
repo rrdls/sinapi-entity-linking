@@ -55,6 +55,7 @@ NEW_CAMPAIGN = False
 CAMPAIGN_ID = None
 FROZEN_DIAGNOSTIC_PROFILE = None
 FULL_OPERATION = None
+PROVIDER_BLOCKS = set()
 STORAGE_VOLUME = None
 GENERATION_RETRY = False
 AUTHORIZED_USD = None
@@ -121,7 +122,7 @@ def load_registered():
 
 
 def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None, *, enable_credit_refresh=False,
-                        enable_lost_response_retry=False):
+                        enable_lost_response_retry=False, enable_provider_block=False):
     manifest = frozen_manifest(ROOT, fixture)
     receipt, _, rows = read_fixture(fixture)
     native = reference.baseline
@@ -139,7 +140,7 @@ def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None, *
         raise ValueError("Não foi possível identificar a coleção Qdrant")
     stamp = freeze_execution(WORK, manifest, graph, index, native.DEFAULT_COLLECTION,
                              enable_credit_refresh=enable_credit_refresh,
-                             enable_lost_response_retry=enable_lost_response_retry)
+                             enable_lost_response_retry=enable_lost_response_retry, enable_provider_block=enable_provider_block)
     archive = WORK / "index-archive"
     metadata = archive / "index-archive.json"
     if metadata.exists():
@@ -221,6 +222,28 @@ def guard_persistence():
     on_persistence_failure((lambda: stop("armazenamento")) if CAMPAIGN_ID else None)
 
 
+def provider_denied(http, original_http, failure):
+    return http == 403 and original_http == 200 and failure == "provider_error"
+
+
+def remember_provider_block(folder, invocation):
+    family, service = folder.name.split("-", 1) if folder.name.startswith("baseline-") else (
+        "chain-kg", folder.name.removeprefix("chain-kg-"),
+    )
+    method, k = invocation[1:3]
+    if family == "chain-kg":
+        method = "chain-kg"
+    PROVIDER_BLOCKS.add((folder.parent.parent.name, service, method, k))
+
+
+def provider_blocked(identifier, plan):
+    condition = (plan or {}).get("condition")
+    if not FULL_OPERATION or not condition:
+        return False
+    prefix = condition["model_slug"], identifier, condition["method"]
+    return (*prefix, condition["k"]) in PROVIDER_BLOCKS or (*prefix, None) in PROVIDER_BLOCKS
+
+
 class Budget(reference.Budget):
     def __init__(self, cap=None):
         self.cap = cap
@@ -229,8 +252,10 @@ class Budget(reference.Budget):
         if CAMPAIGN_ID:
             for lane in sorted(WORK.glob("*/http/*")):
                 if lane.is_dir():
-                    self.spent += sum(record["charged_usd"] for _, record, _, _ in
-                                      reconcile_attempts(lane, CAMPAIGN_ID, retry_uncertain=bool(FULL_OPERATION)))
+                    for _, record, reservation, _ in reconcile_attempts(lane, CAMPAIGN_ID, retry_uncertain=bool(FULL_OPERATION)):
+                        self.spent += record["charged_usd"]
+                        if FULL_OPERATION and provider_denied(record["http"], record.get("original_http"), record.get("failure")):
+                            remember_provider_block(lane, reservation["invocation"])
         else:
             for path in WORK.glob("*/http/*/*-reservation.json"):
                 receipt = path.with_name(path.name.replace("-reservation", "-receipt"))
@@ -465,7 +490,9 @@ class Transport(reference.Capture):
                 response.extensions["costlink_attempt_id"] = correlation["attempt_id"]
             if self.reuse_identical and status == 200 and reusable_response(payload, body):
                 self.replay.setdefault(digest, []).append(response_path)
-            if status in (401, 402, 403, 404):
+            if FULL_OPERATION and provider_denied(status, original_http, failure):
+                remember_provider_block(self.folder, invocation)
+            elif status in (401, 402, 403, 404):
                 stop("saldo" if status == 402 else f"http_{status}")
             return response
         except (OSError, ValueError, TypeError, OverflowError) as error:
@@ -641,6 +668,14 @@ def resume_result(path, identifier, plan):
     return current_result(path, identifier, plan, verify_evidence=not FULL_OPERATION)
 
 
+def skip_provider_blocks(is_completed):
+    def check(model, identifier, experiment=None, project=None, *, planned_input=None):
+        return provider_blocked(identifier, planned_input) or is_completed(
+            model, identifier, experiment, project, planned_input=planned_input,
+        )
+    return check
+
+
 def observe(batch, plans, *, evidence_out=None, expected_folders=None):
     counts = Counter()
     for arm, variants in reference.EXPERIMENTS.items():
@@ -655,6 +690,9 @@ def observe(batch, plans, *, evidence_out=None, expected_folders=None):
                           else current_result(path, ident, plan, evidence_out=evidence))
                 if expected_folders is not None:
                     expected_folders.add(path.parent)
+                if (not result or result["status"] != "success") and provider_blocked(ident, plan):
+                    counts["provider_blocked"] += 1
+                    continue
                 if result:
                     if evidence_out is not None:
                         for attempt, relative in evidence["attempts"].items():
@@ -710,7 +748,7 @@ def run_batch(slug, start, settings, plans_by_model, workers, budget):
     batch = rows[start:end]
     expected = len(batch) * 20
     counts = observe(batch, plans)
-    if counts["success"] == expected:
+    if counts["success"] + counts["provider_blocked"] == expected:
         return True
     if counts["invalid_evidence"]:
         stop("integridade")
@@ -729,6 +767,8 @@ def run_batch(slug, start, settings, plans_by_model, workers, budget):
                   patch.object(reference, "retrieve", retrieve_with_retry),
                   patch.object(reference.chain, "current_result", resume_result),
                   patch.object(reference.baseline, "current_result", resume_result),
+                  patch.object(reference.chain, "is_completed", skip_provider_blocks(reference.chain.is_completed)),
+                  patch.object(reference.baseline, "is_completed", skip_provider_blocks(reference.baseline.is_completed)),
                   patch.object(reference.chain, "save_report", lambda *args: None),
                   patch.object(reference.baseline, "save_report", lambda *args: None)):
                 reference.main(opts)
@@ -742,7 +782,7 @@ def run_batch(slug, start, settings, plans_by_model, workers, budget):
         checkpoint = reference.WORK / "lotes" / f"{start+1:03d}-{end:03d}.json"
         write(checkpoint, dict(modelo=slug, inicio=start + 1, fim=end, contagens=dict(counts)))
         print(f"LOTE {slug} {start+1}-{end} {dict(counts)} USD {budget.spent:.5f}", flush=True)
-        if counts["success"] == expected:
+        if counts["success"] + counts["provider_blocked"] == expected:
             return True
         if counts["invalid_evidence"]:
             stop("integridade")
@@ -806,13 +846,15 @@ def run_campaign(rows, graph, settings, plans_by_model, workers):
 
 
 def parallel_worker_start(work, budget, settings, plans, new_campaign, endpoint, collection,
-                          campaign_id, min_free_bytes, diagnostic_profile=None, full_operation=None, storage_volume=None):
+                          campaign_id, min_free_bytes, diagnostic_profile=None, full_operation=None, storage_volume=None,
+                          provider_blocks=()):
     global WORK, PARALLEL_BUDGET, PARALLEL_SETTINGS, PARALLEL_PLANS, NEW_CAMPAIGN, CAMPAIGN_ID, MIN_FREE_BYTES, MIN_CREDIT_USD
     global GENERATION_RETRY
     global FROZEN_DIAGNOSTIC_PROFILE, FULL_OPERATION, STORAGE_VOLUME
     CAMPAIGN_ID = campaign_id
     FROZEN_DIAGNOSTIC_PROFILE = diagnostic_profile
     FULL_OPERATION = full_operation
+    PROVIDER_BLOCKS.update(provider_blocks)
     STORAGE_VOLUME = storage_volume
     GENERATION_RETRY = bool(campaign_id and ((work / GENERATION_RETRY_RECORD).is_file()
                                            or (full_operation or {}).get("retry_generation_rounds")))
@@ -882,7 +924,7 @@ def run_parallel(rows, settings, plans_by_model, workers):
         for start in starts:
             batch = rows[start:start + (16 if start < legacy_until else batch_size)]
             counts = observe(batch, plans_by_model[slug][2])
-            if counts["success"] != len(batch) * 20:
+            if counts.get("success", 0) + counts.get("provider_blocked", 0) != len(batch) * 20:
                 unfinished.append(start)
         if unfinished:
             pending[slug] = unfinished
@@ -902,7 +944,7 @@ def run_parallel(rows, settings, plans_by_model, workers):
                              initargs=(WORK, budget, settings, plans_by_model, NEW_CAMPAIGN,
                                        reference.ENDPOINT, reference.baseline.DEFAULT_COLLECTION,
                                        CAMPAIGN_ID, MIN_FREE_BYTES, FROZEN_DIAGNOSTIC_PROFILE,
-                                       FULL_OPERATION, STORAGE_VOLUME)) as pool:
+                                       FULL_OPERATION, STORAGE_VOLUME, PROVIDER_BLOCKS)) as pool:
         try:
             running = {pool.submit(parallel_model, slug, batches, model_workers[slug])
                        for slug, batches in pending.items()}
@@ -939,6 +981,12 @@ def run_parallel(rows, settings, plans_by_model, workers):
 
 
 def finalize(rows, settings, plans_by_model):
+    integrity_error = None
+    try:
+        spent = Budget().spent
+    except UnsafeResume as error:
+        spent = None
+        integrity_error = str(error)
     results = {}
     attempts = {} if CAMPAIGN_ID and not FULL_OPERATION else None
     expected_folders = set() if attempts is not None else None
@@ -947,8 +995,7 @@ def finalize(rows, settings, plans_by_model):
         counts = observe(rows, plans_by_model[slug][2], evidence_out=attempts, expected_folders=expected_folders)
         results[slug] = dict(counts)
     assert sum(sum(counts.values()) for counts in results.values()) == settings["registros_planejados"]
-    complete = all(counts.get("success", 0) == len(rows) * 20 for counts in results.values())
-    integrity_error = None
+    complete = integrity_error is None and all(counts.get("success", 0) == len(rows) * 20 for counts in results.values())
     if complete and CAMPAIGN_ID:
         try:
             if FULL_OPERATION:
@@ -974,12 +1021,6 @@ def finalize(rows, settings, plans_by_model):
         except (ValueError, OSError, KeyError) as error:
             integrity_error = str(error)
             complete = False
-    try:
-        spent = Budget().spent
-    except UnsafeResume as error:
-        spent = None
-        complete = False
-        integrity_error = str(error)
     state = dict(completa=complete, parada=STOP_REASON, resultados=results, custo_contabilizado_usd=spent)
     if CAMPAIGN_ID:
         state.update(campaign_id=CAMPAIGN_ID, erro_integridade=integrity_error)
@@ -1045,6 +1086,8 @@ def main():
                         help="Registra a revisão de recarga no congelamento existente da campanha integral")
     parser.add_argument("--enable-lost-response-retry", action="store_true",
                         help="Registra a revisão de retentativas de transporte na campanha integral")
+    parser.add_argument("--enable-provider-block", action="store_true",
+                        help="Registra a revisão de isolamento do bloqueio do provedor")
     parser.add_argument("--min-free-gib", type=float)
     parser.add_argument("--storage-volume", type=Path, help="Volume montado adicional sujeito à mesma margem livre")
     scope = parser.add_mutually_exclusive_group()
@@ -1053,7 +1096,7 @@ def main():
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers deve ser positivo")
-    if (args.enable_credit_refresh or args.enable_lost_response_retry) and not (
+    if (args.enable_credit_refresh or args.enable_lost_response_retry or args.enable_provider_block) and not (
             args.new_campaign and args.full_campaign and args.parallel_models):
         parser.error("A revisão requer retomada explícita da campanha integral em paralelo")
     revised = read(REGISTER)["estado"] == "configuracao_congelada_acervo_revisado"
@@ -1095,6 +1138,8 @@ def main():
             revision_options = {"enable_credit_refresh": True} if args.enable_credit_refresh else {}
             if args.enable_lost_response_retry:
                 revision_options["enable_lost_response_retry"] = True
+            if args.enable_provider_block:
+                revision_options["enable_provider_block"] = True
             receipt, rows, graph, frozen = try_with_local_retry(lambda: freeze_new_campaign(
                 args.definitive_fixture.resolve(), args.kg_path, args.graphdb_endpoint, args.collection,
                 **revision_options,

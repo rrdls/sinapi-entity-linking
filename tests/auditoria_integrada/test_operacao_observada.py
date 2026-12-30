@@ -134,6 +134,33 @@ def test_resume_confere_identidade_e_adia_rastros_na_campanha_integral(experimen
     assert executor.resume_result(path, "serviço", plan | {"condition": {"k": 20}}) is None
 
 
+@pytest.mark.parametrize("upstream_status", [200, 403])
+def test_403_da_resposta_afeta_so_a_condicao(experiment, monkeypatch, upstream_status):
+    executor = experiment.executor
+    monkeypatch.setattr(executor, "FULL_OPERATION", {"retry_generation_rounds": True})
+
+    def blocked(_transport, request):
+        payload = experiment.provider_payload() | {"choices": [
+            {"finish_reason": "error", "error": {"code": 403, "message": "saída bloqueada"}},
+        ]}
+        return httpx.Response(upstream_status, json=payload, request=request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", blocked)
+    token = retrieval_audit.CONTEXT.set({"k": 25})
+    try:
+        assert experiment.invoke("qwen/http/chain-kg-servico").status_code == 403
+    finally:
+        retrieval_audit.CONTEXT.reset(token)
+    condition = {"model_slug": "qwen", "method": "chain-kg", "k": 25}
+    assert executor.reference.STOP.is_set() == (upstream_status == 403)
+    executor.PROVIDER_BLOCKS.clear()
+    executor.Budget()
+    skip = executor.skip_provider_blocks(lambda *args, **kwargs: False)
+    assert skip("qwen", "servico", planned_input={"condition": condition}) == (upstream_status == 200)
+    assert not skip("qwen", "outro", planned_input={"condition": condition})
+    assert not skip("qwen", "servico", planned_input={"condition": condition | {"k": 20}})
+
+
 @pytest.mark.parametrize("fault", ["open", "write", "serialization", "content"])
 def test_diario_incompleto_interdita_envio(fault, experiment, monkeypatch):
     error = OSError(ENOSPC, "falta de espaço simulada")

@@ -68,6 +68,12 @@ CREDIT_REFRESH_BASE = "f91b57cfe1b7cfc488ee325d763f24fa1f269bc8"
 CREDIT_REFRESH_RECORD = "revisao-recarga-campanha.json"
 LOST_RESPONSE_BASE = "3580f0c5a7866394eefce38c94ebae4d14162479"
 LOST_RESPONSE_RECORD = "revisao-retentativa-transporte.json"
+PROVIDER_BLOCK_BASE = "840bb7621e59757ea122599bfd003f611e4e24fa"
+PROVIDER_BLOCK_RECORD = "revisao-bloqueio-provedor.json"
+PROVIDER_BLOCK_FILES = {
+    "src/evaluation_kg/campaign_freeze.py",
+    "analises/refinamento-pipeline-30-obras-20261128/executar_independente.py",
+}
 LOST_RESPONSE_FILES = {
     "src/evaluation_kg/campaign_freeze.py",
     "src/evaluation_kg/campaign_resume.py",
@@ -621,7 +627,7 @@ def credit_refresh_revision(work, frozen, observed, revision, *, require_head=Tr
             "implementation_changes": changes}
 
 
-def lost_response_revision(work, frozen, observed, revision):
+def lost_response_revision(work, frozen, observed, revision, *, require_head=True):
     credit_path = work / CREDIT_REFRESH_RECORD
     credit = read_json(credit_path)
     before = frozen["implementation"] | {name: change["revised"] for name, change in credit["implementation_changes"].items()}
@@ -629,15 +635,34 @@ def lost_response_revision(work, frozen, observed, revision):
                                          LOST_RESPONSE_BASE, require_head=False):
         raise ValueError("Registro anterior da recarga divergente")
     changes = capacity_implementation_changes(before, observed["implementation"], LOST_RESPONSE_FILES,
-                                              LOST_RESPONSE_BASE, revision)
+                                              LOST_RESPONSE_BASE, revision, require_head=require_head)
     return {"format": "costlink-campaign-lost-response-retry-v1", "campaign_id": frozen["campaign_id"],
             "frozen_sha256": credit["frozen_sha256"], "scope_sha256": credit["scope_sha256"],
             "previous_revision_sha256": digest_file(credit_path), "previous_commit": LOST_RESPONSE_BASE,
             "executor_commit": revision, "implementation_changes": changes}
 
 
+def provider_block_revision(work, frozen, observed, revision):
+    previous_path = work / LOST_RESPONSE_RECORD
+    previous = read_json(previous_path)
+    credit = read_json(work / CREDIT_REFRESH_RECORD)
+    before = frozen["implementation"] | {
+        name: change["revised"] for record in (credit, previous)
+        for name, change in record["implementation_changes"].items()
+    }
+    if previous != lost_response_revision(work, frozen, observed | {"implementation": before},
+                                          PROVIDER_BLOCK_BASE, require_head=False):
+        raise ValueError("Registro anterior da retentativa divergente")
+    changes = capacity_implementation_changes(before, observed["implementation"], PROVIDER_BLOCK_FILES,
+                                              PROVIDER_BLOCK_BASE, revision)
+    return {"format": "costlink-campaign-provider-block-v1", "campaign_id": frozen["campaign_id"],
+            "frozen_sha256": previous["frozen_sha256"], "scope_sha256": previous["scope_sha256"],
+            "previous_revision_sha256": digest_file(previous_path), "previous_commit": PROVIDER_BLOCK_BASE,
+            "executor_commit": revision, "implementation_changes": changes}
+
+
 def freeze_execution(work, manifest, graph, index, collection, *, enable_credit_refresh=False,
-                     enable_lost_response_retry=False):
+                     enable_lost_response_retry=False, enable_provider_block=False):
     validate_infrastructure(graph, index, manifest, collection)
     stamp_path = work / "configuracao-nova.json"
     observed = manifest | {"observed_graph": graph}
@@ -651,7 +676,19 @@ def freeze_execution(work, manifest, graph, index, collection, *, enable_credit_
         nano_path = work / NANO_CAPACITY_RECORD
         credit_path = work / CREDIT_REFRESH_RECORD
         lost_path = work / LOST_RESPONSE_RECORD
-        if lost_path.exists() or enable_lost_response_retry:
+        provider_path = work / PROVIDER_BLOCK_RECORD
+        if provider_path.exists() or enable_provider_block:
+            if not lost_path.exists() or any(path.exists() for path in (transition_path, retry_path, qdrant_path,
+                                                                          parallelism_path, capacity_path, nano_path)):
+                raise ValueError("A revisão do provedor requer o registro da retentativa de transporte")
+            root = Path(__file__).resolve().parents[2]
+            revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            expected = provider_block_revision(work, old, observed, revision)
+            if not provider_path.exists():
+                atomic_json(provider_path, expected)
+            elif read_json(provider_path) != expected:
+                raise ValueError("Registro de revisão do provedor divergente")
+        elif lost_path.exists() or enable_lost_response_retry:
             if not credit_path.exists() or any(path.exists() for path in (transition_path, retry_path, qdrant_path,
                                                                            parallelism_path, capacity_path, nano_path)):
                 raise ValueError("Retentativa de transporte requer a revisão de recarga da campanha integral")
@@ -710,7 +747,7 @@ def freeze_execution(work, manifest, graph, index, collection, *, enable_credit_
         elif not old.get("campaign_id") or old != observed | {"campaign_id": old["campaign_id"]}:
             raise ValueError("A campanha existente tem outra configuração ou identidade")
         return old
-    if (enable_credit_refresh or enable_lost_response_retry
+    if (enable_credit_refresh or enable_lost_response_retry or enable_provider_block
             or {path.name for path in work.iterdir()} - {"campaign.lock", "retrieval-audit"}):
         raise ValueError("A nova campanha requer um diretório próprio vazio")
     observed["campaign_id"] = uuid4().hex
