@@ -73,6 +73,35 @@ def experiment(tmp_path, monkeypatch):
                            provider_payload=provider_payload, settlements=settlements, tmp=tmp_path)
 
 
+@pytest.mark.parametrize("retomada", [False, True])
+def test_campanha_integral_refaz_resposta_perdida_com_reserva(experiment, monkeypatch, retomada):
+    executor = experiment.executor
+    physical = []
+
+    def wire(transport, request):
+        physical.append(request.content)
+        if len(physical) == 1:
+            raise httpx.ReadError("resposta perdida", request=request)
+        return experiment.wire(transport, request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", wire)
+    if retomada:
+        with pytest.raises(httpx.ReadError):
+            experiment.invoke()
+        assert executor.reference.STOP.is_set()
+        executor.reference.STOP.clear()
+    monkeypatch.setattr(executor, "FULL_OPERATION", {"retry_generation_rounds": True})
+    response = experiment.invoke()
+    assert response.status_code == 200
+    assert len(physical) == 2 and physical[0] == physical[1]
+    records = executor.reconcile_attempts(experiment.tmp / "primary", executor.CAMPAIGN_ID, retry_uncertain=True)
+    _, lost, reservation, payload = records[0]
+    assert payload is None and lost["physical_send_outcome"] == "uncertain"
+    assert lost["cost_status"] == "unknown" and lost["charged_usd"] == reservation["bound"] > 0
+    assert records[1][1]["http"] == 200
+    assert not executor.reference.STOP.is_set()
+
+
 @pytest.mark.parametrize("fault", ["open", "write", "serialization", "content"])
 def test_diario_incompleto_interdita_envio(fault, experiment, monkeypatch):
     error = OSError(ENOSPC, "falta de espaço simulada")

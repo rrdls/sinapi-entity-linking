@@ -243,6 +243,15 @@ def verify_attempt(path, attempt, call_id, campaign_id):
                 or cost != receipt.get("reported_cost_usd") or charged != receipt["charged_usd"]
                 or ("cost_status" in receipt and cost_status != receipt["cost_status"])):
             raise ValueError("Cobrança ou estado técnico diverge da resposta original")
+    elif receipt.get("physical_send_outcome") == "uncertain":
+        if (reservation.get("lifecycle") != 3 or receipt.get("transport_error") not in {
+                "ReadError", "ReadTimeout", "WriteError", "WriteTimeout", "RemoteProtocolError", "CloseError",
+        } or receipt.get("cost_status") != "unknown" or receipt.get("reported_cost_usd") is not None
+                or receipt.get("response_id") is not None or receipt["charged_usd"] != reservation["bound"]
+                or receipt["reservation_usd"] != reservation["bound"] or receipt["usage"] or receipt.get("finish")
+                or any(path.with_name(prefix + suffix).exists() for suffix in
+                       ("-received.json", "-response.json", "-response.bin"))):
+            raise ValueError("Evidências da interrupção de transporte inconsistentes")
     elif (receipt.get("physical_send_outcome") != "connection_failed"
           or receipt.get("transport_error") not in ("ConnectError", "ConnectTimeout", "PoolTimeout")
           or receipt["charged_usd"] != 0 or receipt["usage"] or receipt.get("finish")
@@ -705,7 +714,7 @@ def validate_evidence(result, result_path, condition):
 
 
 
-def receipt_inventory(campaign, campaign_id, linked):
+def receipt_inventory(campaign, campaign_id, linked, *, retry_uncertain=False):
     """Separate physical failures with known outcomes from unresolved or foreign attempts."""
     from evaluation_kg.campaign_resume import reconcile_attempts
 
@@ -713,7 +722,8 @@ def receipt_inventory(campaign, campaign_id, linked):
     for folder in sorted(campaign.glob("*/http/*")):
         if not folder.is_dir():
             continue
-        for receipt_path, receipt, _, _ in reconcile_attempts(folder, campaign_id, recover_not_started=False):
+        for receipt_path, receipt, _, _ in reconcile_attempts(
+                folder, campaign_id, recover_not_started=False, retry_uncertain=retry_uncertain):
             attempt = receipt["attempt_id"]
             relative = receipt_path.relative_to(campaign).as_posix()
             if attempt in seen or (attempt in linked and linked[attempt] != relative):

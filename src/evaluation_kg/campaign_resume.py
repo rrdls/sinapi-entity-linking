@@ -16,8 +16,9 @@ ATTEMPTS_PER_ROUND = 4
 RETRY_STATUS = frozenset({408, 429, 500, 502, 503, 504})
 
 
-def retryable_failure(receipt, retry_status, retry_generation_limit):
+def retryable_failure(receipt, retry_status, retry_generation_limit, *, retry_uncertain=False):
     return (receipt.get("http") in retry_status or receipt["physical_send_outcome"] == "connection_failed"
+            or (retry_uncertain and receipt["physical_send_outcome"] == "uncertain")
             or (retry_generation_limit and receipt["physical_send_outcome"] == "response_persisted"
                 and receipt.get("original_http") == 200 and receipt.get("http") == 422
                 and receipt.get("failure") == "generation_limit"))
@@ -30,7 +31,7 @@ def recovery_scope(stage, scope):
     )]]
 
 
-def read_attempt(path, reservation):
+def read_attempt(path, reservation, *, retry_uncertain=False):
     receipt_path = path.with_name(path.name.replace("-reservation", "-receipt"))
     receipt = read_result(receipt_path)
     if receipt is None and not receipt_path.exists() and reservation.get("lifecycle") in (2, 3):
@@ -52,7 +53,7 @@ def read_attempt(path, reservation):
             if "retry_round" in reservation:
                 receipt["retry_round"] = reservation["retry_round"]
             atomic_json(receipt_path, receipt)
-    if receipt is None or receipt.get("physical_send_outcome") == "uncertain":
+    if receipt is None or (receipt.get("physical_send_outcome") == "uncertain" and not retry_uncertain):
         raise UnsafeResume(f"Tentativa com desfecho incerto: {path.name}")
     return receipt_path, receipt
 
@@ -63,7 +64,7 @@ ATTEMPT_FILES = (
 )
 
 
-def reconcile_attempts(folder, campaign_id, *, recover_not_started=True):
+def reconcile_attempts(folder, campaign_id, *, recover_not_started=True, retry_uncertain=False):
     """Check all evidence in a lane before it is used for spending or resuming."""
     from evaluation_kg.campaign_integrity import verify_attempt
 
@@ -79,11 +80,11 @@ def reconcile_attempts(folder, campaign_id, *, recover_not_started=True):
             if not reservation or reservation.get("campaign_id") != campaign_id:
                 raise UnsafeResume(f"Reserva ausente, ilegível ou vinculada a outra campanha: {path.name}")
             if recover_not_started:
-                receipt_path, receipt = read_attempt(path, reservation)
+                receipt_path, receipt = read_attempt(path, reservation, retry_uncertain=retry_uncertain)
             else:
                 receipt_path = folder / (prefix + "-receipt.json")
                 receipt = read_result(receipt_path)
-                if not receipt or receipt.get("physical_send_outcome") == "uncertain":
+                if not receipt or (receipt.get("physical_send_outcome") == "uncertain" and not retry_uncertain):
                     raise UnsafeResume(f"Resultado físico indeterminado: {path.name}")
             key = receipt["attempt_id"]
             if key in attempts:
@@ -102,7 +103,8 @@ def reconcile_attempts(folder, campaign_id, *, recover_not_started=True):
                         or any(entry["wire_body_sha256"] != reservation["wire_body_sha256"] for entry in previous)):
                     raise UnsafeResume("Sequência física incompatível com a mesma chamada lógica")
                 if (retry_round > 1 and within_round == 0
-                        and not all(retryable_failure(entry, RETRY_STATUS, retry_generation_limit=True)
+                        and not all(retryable_failure(entry, RETRY_STATUS, retry_generation_limit=True,
+                                                      retry_uncertain=retry_uncertain)
                                     for entry in previous[-ATTEMPTS_PER_ROUND:])):
                     raise UnsafeResume("Rodada posterior a uma falha fora da política de retentativa")
                 previous.append(receipt | {"wire_body_sha256": reservation["wire_body_sha256"]})
@@ -130,10 +132,10 @@ def reconcile_attempts(folder, campaign_id, *, recover_not_started=True):
 
 
 def recover_response(folder: Path, campaign_id, invocation, body_hash, matches_body, retry_status,
-                     *, retry_generation_limit=False):
+                     *, retry_generation_limit=False, retry_uncertain=False):
     compatible = []
     prior = []
-    for receipt_path, receipt, reservation, payload in reconcile_attempts(folder, campaign_id):
+    for receipt_path, receipt, reservation, payload in reconcile_attempts(folder, campaign_id, retry_uncertain=retry_uncertain):
         if reservation.get("invocation") != invocation:
             continue
         if reservation["wire_body_sha256"] != body_hash:
@@ -144,7 +146,7 @@ def recover_response(folder: Path, campaign_id, invocation, body_hash, matches_b
         prior.append(receipt)
         if receipt.get("http") == 200 and not receipt.get("failure"):
             compatible.append((receipt_path, receipt, payload))
-        elif not retryable_failure(receipt, retry_status, retry_generation_limit):
+        elif not retryable_failure(receipt, retry_status, retry_generation_limit, retry_uncertain=retry_uncertain):
             raise UnsafeResume(f"Tentativa concluída fora da política de retentativa: {receipt_path.name}")
     if not compatible:
         return None, len(prior)
