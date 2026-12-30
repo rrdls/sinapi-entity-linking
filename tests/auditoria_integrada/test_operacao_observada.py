@@ -161,6 +161,35 @@ def test_403_da_resposta_afeta_so_a_condicao(experiment, monkeypatch, upstream_s
     assert not skip("qwen", "servico", planned_input={"condition": condition | {"k": 20}})
 
 
+@pytest.mark.parametrize("charged", [False, True])
+def test_retomada_apos_402_distingue_recusa_sem_cobranca(experiment, monkeypatch, charged):
+    executor = experiment.executor
+    monkeypatch.setattr(executor, "FULL_OPERATION", {"retry_generation_rounds": True})
+    sends = []
+
+    def wire(transport, request):
+        sends.append(request.content)
+        if len(sends) == 1:
+            body = {"error": {"code": 402, "message": "saldo insuficiente"}}
+            if charged:
+                body["usage"] = {"cost": 0.001}
+            return httpx.Response(402, json=body, request=request)
+        return experiment.wire(transport, request)
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", wire)
+    assert experiment.invoke().status_code == 402
+    assert executor.reference.STOP.is_set()
+    executor.reference.STOP.clear()
+    if charged:
+        with pytest.raises(executor.UnsafeResume, match="fora da política"):
+            experiment.invoke()
+        assert len(sends) == 1
+    else:
+        assert experiment.invoke().status_code == 200
+        assert len(sends) == 2 and sends[0] == sends[1]
+        assert not executor.reference.STOP.is_set()
+
+
 @pytest.mark.parametrize("fault", ["open", "write", "serialization", "content"])
 def test_diario_incompleto_interdita_envio(fault, experiment, monkeypatch):
     error = OSError(ENOSPC, "falta de espaço simulada")

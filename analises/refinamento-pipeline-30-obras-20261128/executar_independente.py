@@ -122,7 +122,7 @@ def load_registered():
 
 
 def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None, *, enable_credit_refresh=False,
-                        enable_lost_response_retry=False, enable_provider_block=False):
+                        enable_lost_response_retry=False, enable_provider_block=False, enable_balance_retry=False):
     manifest = frozen_manifest(ROOT, fixture)
     receipt, _, rows = read_fixture(fixture)
     native = reference.baseline
@@ -140,7 +140,8 @@ def freeze_new_campaign(fixture, kg_path=None, endpoint=None, collection=None, *
         raise ValueError("Não foi possível identificar a coleção Qdrant")
     stamp = freeze_execution(WORK, manifest, graph, index, native.DEFAULT_COLLECTION,
                              enable_credit_refresh=enable_credit_refresh,
-                             enable_lost_response_retry=enable_lost_response_retry, enable_provider_block=enable_provider_block)
+                             enable_lost_response_retry=enable_lost_response_retry, enable_provider_block=enable_provider_block,
+                             enable_balance_retry=enable_balance_retry)
     archive = WORK / "index-archive"
     metadata = archive / "index-archive.json"
     if metadata.exists():
@@ -244,6 +245,10 @@ def provider_blocked(identifier, plan):
     return (*prefix, condition["k"]) in PROVIDER_BLOCKS or (*prefix, None) in PROVIDER_BLOCKS
 
 
+def recovery_policy():
+    return {"retry_uncertain": bool(FULL_OPERATION), "retry_balance_denial": bool(FULL_OPERATION)}
+
+
 class Budget(reference.Budget):
     def __init__(self, cap=None):
         self.cap = cap
@@ -252,7 +257,7 @@ class Budget(reference.Budget):
         if CAMPAIGN_ID:
             for lane in sorted(WORK.glob("*/http/*")):
                 if lane.is_dir():
-                    for _, record, reservation, _ in reconcile_attempts(lane, CAMPAIGN_ID, retry_uncertain=bool(FULL_OPERATION)):
+                    for _, record, reservation, _ in reconcile_attempts(lane, CAMPAIGN_ID, **recovery_policy()):
                         self.spent += record["charged_usd"]
                         if FULL_OPERATION and provider_denied(record["http"], record.get("original_http"), record.get("failure")):
                             remember_provider_block(lane, reservation["invocation"])
@@ -346,7 +351,7 @@ class Transport(reference.Capture):
     def __init__(self, folder, budget, reuse_identical=False):
         if CAMPAIGN_ID:
             try:
-                reconcile_attempts(folder, CAMPAIGN_ID, retry_uncertain=bool(FULL_OPERATION))
+                reconcile_attempts(folder, CAMPAIGN_ID, **recovery_policy())
             except UnsafeResume:
                 stop("integridade")
                 raise
@@ -543,7 +548,7 @@ class Transport(reference.Capture):
                     self.folder, CAMPAIGN_ID, invocation, sha256(wire.content).hexdigest(),
                     lambda payload: reusable_response(payload, body), RETRY_STATUS,
                     retry_generation_limit=retry_generation_limit,
-                    retry_uncertain=bool(FULL_OPERATION),
+                    **recovery_policy(),
                 )
             except UnsafeResume:
                 stop("integridade")
@@ -581,7 +586,7 @@ class Transport(reference.Capture):
                 raise RuntimeError("Campanha interrompida")
             if CAMPAIGN_ID and attempt > prior_attempts:
                 try:
-                    reconcile_attempts(self.folder, CAMPAIGN_ID, retry_uncertain=bool(FULL_OPERATION))
+                    reconcile_attempts(self.folder, CAMPAIGN_ID, **recovery_policy())
                 except UnsafeResume:
                     stop("integridade")
                     raise
@@ -1016,7 +1021,7 @@ def finalize(rows, settings, plans_by_model):
                 actual = {p.stem for p in folder.glob("*.json")} - {"manifest", "report", "analysis_report"}
                 if actual != ids:
                     raise ValueError(f"Serviços ausentes ou excedentes em {folder.name}")
-            for _ in receipt_inventory(WORK, CAMPAIGN_ID, attempts, retry_uncertain=bool(FULL_OPERATION)):
+            for _ in receipt_inventory(WORK, CAMPAIGN_ID, attempts, **recovery_policy()):
                 pass
         except (ValueError, OSError, KeyError) as error:
             integrity_error = str(error)
@@ -1088,6 +1093,8 @@ def main():
                         help="Registra a revisão de retentativas de transporte na campanha integral")
     parser.add_argument("--enable-provider-block", action="store_true",
                         help="Registra a revisão de isolamento do bloqueio do provedor")
+    parser.add_argument("--enable-balance-retry", action="store_true",
+                        help="Registra a revisão de retentativa após recusa por saldo")
     parser.add_argument("--min-free-gib", type=float)
     parser.add_argument("--storage-volume", type=Path, help="Volume montado adicional sujeito à mesma margem livre")
     scope = parser.add_mutually_exclusive_group()
@@ -1096,7 +1103,8 @@ def main():
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers deve ser positivo")
-    if (args.enable_credit_refresh or args.enable_lost_response_retry or args.enable_provider_block) and not (
+    if (args.enable_credit_refresh or args.enable_lost_response_retry or args.enable_provider_block
+            or args.enable_balance_retry) and not (
             args.new_campaign and args.full_campaign and args.parallel_models):
         parser.error("A revisão requer retomada explícita da campanha integral em paralelo")
     revised = read(REGISTER)["estado"] == "configuracao_congelada_acervo_revisado"
@@ -1140,6 +1148,8 @@ def main():
                 revision_options["enable_lost_response_retry"] = True
             if args.enable_provider_block:
                 revision_options["enable_provider_block"] = True
+            if args.enable_balance_retry:
+                revision_options["enable_balance_retry"] = True
             receipt, rows, graph, frozen = try_with_local_retry(lambda: freeze_new_campaign(
                 args.definitive_fixture.resolve(), args.kg_path, args.graphdb_endpoint, args.collection,
                 **revision_options,

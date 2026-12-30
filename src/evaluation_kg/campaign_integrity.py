@@ -714,7 +714,7 @@ def validate_evidence(result, result_path, condition):
 
 
 
-def receipt_inventory(campaign, campaign_id, linked, *, retry_uncertain=False):
+def receipt_inventory(campaign, campaign_id, linked, *, retry_uncertain=False, retry_balance_denial=False):
     """Separate physical failures with known outcomes from unresolved or foreign attempts."""
     from evaluation_kg.campaign_resume import reconcile_attempts
 
@@ -723,7 +723,8 @@ def receipt_inventory(campaign, campaign_id, linked, *, retry_uncertain=False):
         if not folder.is_dir():
             continue
         for receipt_path, receipt, _, _ in reconcile_attempts(
-                folder, campaign_id, recover_not_started=False, retry_uncertain=retry_uncertain):
+                folder, campaign_id, recover_not_started=False, retry_uncertain=retry_uncertain,
+                retry_balance_denial=retry_balance_denial):
             attempt = receipt["attempt_id"]
             relative = receipt_path.relative_to(campaign).as_posix()
             if attempt in seen or (attempt in linked and linked[attempt] != relative):
