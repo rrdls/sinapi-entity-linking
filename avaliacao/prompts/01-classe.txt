@@ -17,7 +17,7 @@ REGRAS
 5. Não invente classe. Em cada item de classes, use um código da lista.
 6. Quando houver divergência entre título/hierarquia e descrição técnica, priorize a ação técnica explícita do corpo do texto. O título/hierarquia é contexto auxiliar e não deve prevalecer sobre o serviço efetivamente prescrito.
 7. Em trecho, copie a frase ou expressão que sustenta a classe.
-8. Em rationale, explique em uma frase curta por que essa classe é necessária.
+8. Em motivo_da_escolha, explique em uma frase curta por que essa classe é necessária.
 
 Classes SINAPI disponíveis:
 {context}
@@ -29,5 +29,13 @@ FORMATO DA RESPOSTA
 Responda em JSON válido, obedecendo ao schema estruturado solicitado.
 Retorne somente o objeto JSON final.
 Não escreva raciocínio, análise, markdown, comentários ou texto fora do JSON.
-Cada item em classes deve conter obrigatoriamente os campos codigo, descricao, trecho e rationale.
+Cada item em classes deve conter obrigatoriamente os campos codigo, descricao, trecho e motivo_da_escolha.
 Use os nomes de campos exatamente como definidos no schema estruturado.
+
+REGISTRO DIAGNÓSTICO
+No objeto diagnostico, preencha os campos abaixo.
+motivo_da_selecao_vazia. Se nenhuma alternativa foi selecionada, indique o principal motivo. Caso contrário, retorne null.
+informacoes_ausentes. Liste apenas as informações técnicas ausentes que limitaram a decisão. Se nenhuma foi identificada, use [].
+motivos_de_nao_selecao. Registre as alternativas que você considerou e deixou de selecionar quando houver um motivo técnico identificável. Agrupe as que compartilham o mesmo motivo. Se não houver nenhuma, use [].
+Em referencias, use uma lista por alternativa, na ordem dos campos: codigo. Use uma string vazia para identificador opcional ausente. Use os identificadores exibidos e trechos curtos como evidência, quando disponíveis. Não invente motivos nem reproduza descrições.
+Este registro é descritivo. Mantenha as regras da tarefa e os campos funcionais.

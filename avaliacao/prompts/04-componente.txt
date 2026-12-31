@@ -23,7 +23,7 @@ REGRAS DE SELEÇÃO
 9. Não extraia atributos nesta etapa.
 10. Retorne os pares em ordem de plausibilidade técnica, do mais compatível para o menos compatível.
 11. Se a linha escolhida tiver grupo_funcional_id, copie exatamente esse valor no resultado.
-12. Em rationale, explique em uma frase curta a evidência técnica que sustenta o par escolhido.
+12. Em motivo_da_escolha, explique em uma frase curta a evidência técnica que sustenta o par escolhido.
 13. Campos identificadores devem ser atômicos: caderno, componente e grupo_funcional_id não podem conter "|", "=", JSON serializado, rótulos de outros campos ou texto explicativo.
 14. Exemplo de erro: "caderno": "SINAPI-CT-X | componente=Y". Exemplo correto: "caderno": "SINAPI-CT-X", "componente": "Y".
 15. Ao comparar componentes compatíveis, priorize cobertura dos componentes tecnicamente plausíveis com evidência textual objetiva. Quando um componente genérico e um componente mais específico forem ambos compatíveis com o texto, retorne ambos, mesmo que o genérico pareça representar o núcleo principal. Inclua o componente mais específico quando ele incorporar qualificadores explícitos e tecnicamente discriminantes do texto, desde que não contradiga a descrição. Não inclua componentes apenas por associação ampla de tema.
@@ -37,3 +37,11 @@ Não escreva raciocínio, análise, markdown, comentários ou texto fora do JSON
 Os campos caderno, componente, grupo_funcional_id e grupo_funcional_label são campos separados. Nunca concatene esses campos.
 No campo caderno, copie somente o valor de "caderno" listado no bloco. No campo componente, copie somente o valor de "componente" listado no bloco.
 Não inclua classe, componente, grupo_funcional_id, grupo_funcional_label, separadores ou metadados dentro do campo caderno.
+
+REGISTRO DIAGNÓSTICO
+No objeto diagnostico, preencha os campos abaixo.
+motivo_da_selecao_vazia. Se nenhuma alternativa foi selecionada, indique o principal motivo. Caso contrário, retorne null.
+informacoes_ausentes. Liste apenas as informações técnicas ausentes que limitaram a decisão. Se nenhuma foi identificada, use [].
+motivos_de_nao_selecao. Registre as alternativas que você considerou e deixou de selecionar quando houver um motivo técnico identificável. Agrupe as que compartilham o mesmo motivo. Se não houver nenhuma, use [].
+Em referencias, use uma lista por alternativa, na ordem dos campos: caderno, componente, grupo_funcional_id. Use uma string vazia para identificador opcional ausente. Use os identificadores exibidos e trechos curtos como evidência, quando disponíveis. Não invente motivos nem reproduza descrições.
+Este registro é descritivo. Mantenha as regras da tarefa e os campos funcionais.

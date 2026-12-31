@@ -28,7 +28,7 @@ REGRAS
 16. Quando mais de um caderno listado for compatível com o núcleo técnico principal e não houver contradição objetiva, retorne todos eles.
 17. Não descarte caderno compatível apenas porque outro caderno do mesmo grupo também parece plausível; descarte somente por contradição objetiva ou ausência de relação com o núcleo técnico principal.
 18. Em trecho, copie a frase completa que descreve o item.
-19. Em rationale, escreva uma frase curta citando o termo que levou ao caderno.
+19. Em motivo_da_escolha, escreva uma frase curta citando o termo que levou ao caderno.
 20. Campos identificadores devem ser atômicos: valores de caderno, classe e grupo_funcional_id não podem conter "|", "=", JSON serializado, rótulos de outros campos ou texto de escopo.
 21. Exemplo de erro: "caderno": "SINAPI-CT-X | classe=INEL". Exemplo correto: "caderno": "SINAPI-CT-X", "classe": "INEL".
 
@@ -45,3 +45,11 @@ No campo classe, copie somente o valor de "classe". No campo grupo_funcional_id,
 Responda em JSON válido, obedecendo ao schema estruturado solicitado.
 Retorne somente o objeto JSON final.
 Não escreva raciocínio, análise, markdown, comentários ou texto fora do JSON.
+
+REGISTRO DIAGNÓSTICO
+No objeto diagnostico, preencha os campos abaixo.
+motivo_da_selecao_vazia. Se nenhuma alternativa foi selecionada, indique o principal motivo. Caso contrário, retorne null.
+informacoes_ausentes. Liste apenas as informações técnicas ausentes que limitaram a decisão. Se nenhuma foi identificada, use [].
+motivos_de_nao_selecao. Registre as alternativas que você considerou e deixou de selecionar quando houver um motivo técnico identificável. Agrupe as que compartilham o mesmo motivo. Se não houver nenhuma, use [].
+Em referencias, use uma lista por alternativa, na ordem dos campos: caderno, grupo_funcional_id. Use uma string vazia para identificador opcional ausente. Use os identificadores exibidos e trechos curtos como evidência, quando disponíveis. Não invente motivos nem reproduza descrições.
+Este registro é descritivo. Mantenha as regras da tarefa e os campos funcionais.

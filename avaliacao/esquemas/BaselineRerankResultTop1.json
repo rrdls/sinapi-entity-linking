@@ -7,13 +7,6 @@
           "properties": {
             "code": {
               "description": "Código SINAPI do candidato escolhido",
-              "enum": [
-                "101905",
-                "101906",
-                "101907",
-                "101908",
-                "101909"
-              ],
               "title": "Code",
               "type": "string"
             },
@@ -47,10 +40,15 @@
           "maxItems": 1,
           "title": "Candidates",
           "type": "array"
+        },
+        "justificativa_geral": {
+          "title": "Justificativa Geral",
+          "type": "string"
         }
       },
       "required": [
-        "candidates"
+        "candidates",
+        "justificativa_geral"
       ],
       "title": "BaselineRerankResultTop1",
       "type": "object",

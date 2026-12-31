@@ -7,29 +7,12 @@
           "properties": {
             "caderno": {
               "description": "Identificador exato do caderno técnico de origem. Copie somente o valor do campo caderno listado, sem componente, classe, grupo, separadores ou metadados.",
-              "enum": [
-                "SINAPI-CT-CANALETAS-GRELHAS-E-CAIXAS-COM-GRELHA-PARA-DRENAGEM"
-              ],
               "pattern": "^[^|=]+$",
               "title": "Caderno",
               "type": "string"
             },
             "componente": {
               "description": "Componente normalizado exato do caderno técnico. Copie somente o valor do campo componente listado, sem caderno, grupo, separadores ou metadados.",
-              "enum": [
-                "AUXILIAR VALETA/ CANALETA DE CONCRETO MOLDADA IN LOCO",
-                "CAIXA COM GRELHA RETANGULAR DE FERRO FUNDIDO",
-                "CANALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA QUADRADA",
-                "CANALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA RETANGULAR, COM GRELHA DE CONCRETO",
-                "CANALETA DE CONCRETO POLIMÉRICO COM GRELHA",
-                "CANALETA DE CONCRETO PRÉ-MOLDADA, GEOMETRIA RETANGULAR, COM GRELHA DE CONCRETO",
-                "CANALETA MEIA CANA",
-                "GRELHA ARTICULADA PARA CALHA DE PISO",
-                "GRELHA DE FERRO FUNDIDO SIMPLES COM REQUADRO",
-                "GRELHA PARA CALHA DE PISO",
-                "VALETA DE CONCRETO ARMADO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL",
-                "VALETA DE CONCRETO MOLDADA IN LOCO, GEOMETRIA TRAPEZOIDAL"
-              ],
               "pattern": "^[^|=]+$",
               "title": "Componente",
               "type": "string"
@@ -37,9 +20,6 @@
             "grupo_funcional_id": {
               "anyOf": [
                 {
-                  "enum": [
-                    "DRENAGEM_SUPERFICIAL"
-                  ],
                   "pattern": "^[^|=]+$",
                   "type": "string"
                 },
@@ -62,7 +42,7 @@
               "description": "Rótulo do grupo funcional quando listado na entrada",
               "title": "Grupo Funcional Label"
             },
-            "rationale": {
+            "motivo_da_escolha": {
               "anyOf": [
                 {
                   "type": "string"
@@ -71,8 +51,8 @@
                   "type": "null"
                 }
               ],
-              "description": "Justificativa curta",
-              "title": "Rationale"
+              "description": "Indique o principal motivo técnico para selecionar esta alternativa.",
+              "title": "Motivo Da Escolha"
             }
           },
           "required": [
@@ -80,7 +60,7 @@
             "componente",
             "grupo_funcional_id",
             "grupo_funcional_label",
-            "rationale"
+            "motivo_da_escolha"
           ],
           "title": "ClassComponentResolutionCandidate",
           "type": "object",
@@ -95,10 +75,96 @@
           },
           "title": "Component Candidates",
           "type": "array"
+        },
+        "diagnostico": {
+          "additionalProperties": false,
+          "properties": {
+            "motivo_da_selecao_vazia": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Se nenhuma alternativa foi selecionada, indique o principal motivo. Caso contrário, retorne null.",
+              "title": "Motivo Da Selecao Vazia"
+            },
+            "informacoes_ausentes": {
+              "description": "Liste apenas as informações técnicas ausentes que limitaram a decisão. Se nenhuma foi identificada, use [].",
+              "items": {
+                "type": "string"
+              },
+              "title": "Informacoes Ausentes",
+              "type": "array"
+            },
+            "motivos_de_nao_selecao": {
+              "description": "Registre as alternativas que você considerou e deixou de selecionar quando houver um motivo técnico identificável. Agrupe as que compartilham o mesmo motivo. Se não houver nenhuma, use [].",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "referencias": {
+                    "description": "Identificadores exatos das alternativas que compartilham o motivo",
+                    "items": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "title": "Referencias",
+                    "type": "array"
+                  },
+                  "categoria": {
+                    "enum": [
+                      "contradicao_tecnica",
+                      "objeto_ou_atividade_divergente",
+                      "informacao_insuficiente",
+                      "igualmente_compativeis",
+                      "menos_diretamente_sustentada",
+                      "outro",
+                      "nao_individualizada"
+                    ],
+                    "title": "Categoria",
+                    "type": "string"
+                  },
+                  "motivo": {
+                    "title": "Motivo",
+                    "type": "string"
+                  },
+                  "evidencias": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Evidencias",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "referencias",
+                  "categoria",
+                  "motivo",
+                  "evidencias"
+                ],
+                "title": "AlternativeAssessment",
+                "type": "object"
+              },
+              "title": "Motivos De Nao Selecao",
+              "type": "array"
+            }
+          },
+          "required": [
+            "motivo_da_selecao_vazia",
+            "informacoes_ausentes",
+            "motivos_de_nao_selecao"
+          ],
+          "title": "SelectionDiagnostic",
+          "type": "object"
         }
       },
       "required": [
-        "component_candidates"
+        "component_candidates",
+        "diagnostico"
       ],
       "title": "ClassComponentResolutionResult",
       "type": "object",

@@ -36,3 +36,7 @@ Não omita justification.
 Retorne somente o objeto JSON final.
 Não escreva raciocínio, análise, markdown, comentários ou texto fora do JSON.
 Cada justification deve ter no máximo 2 frases curtas.
+
+REGISTRO DIAGNÓSTICO
+
+Preencha candidates conforme os critérios de seleção acima. Em justificativa_geral, explique a decisão em até duas frases. Se selecionar uma composição, indique a principal informação técnica que sustentou a escolha. Em caso de abstenção, indique o principal motivo da abstenção.

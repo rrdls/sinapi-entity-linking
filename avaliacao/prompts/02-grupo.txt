@@ -20,7 +20,7 @@ REGRAS
 10. Quando o texto nomear explicitamente o componente técnico principal do item, e esse componente aparecer nos componentes_associados de um grupo funcional listado, trate isso como evidência objetiva de compatibilidade do grupo, desde que não haja contradição com o label, escopo ou cadernos_associados.
 11. Não retorne groups=[] apenas porque o texto omite aplicação, local de instalação ou contexto executivo, quando o núcleo técnico principal do texto estiver coberto por componentes_associados de algum grupo listado.
 12. Em trecho, copie a frase ou expressão que sustenta o grupo funcional.
-13. Em rationale, explique em uma frase curta por que o texto pertence ao grupo.
+13. Em motivo_da_escolha, explique em uma frase curta por que o texto pertence ao grupo.
 14. Quando o contexto trouxer exemplos de serviços, use essa evidência do catálogo para interpretar o alcance do grupo. Não substitua a organização efetivamente apresentada por uma classificação genérica de memória. Os exemplos não restringem o grupo aos serviços exemplificados.
 15. A referência catalogo_tipos complementa os exemplos com os tipos efetivamente cadastrados. Quando uma descrição de tipo identifica o sistema técnico citado no texto, use esse vínculo específico com o grupo. Não substitua essa correspondência por outro grupo que apenas compartilhe uma palavra genérica.
 
@@ -34,6 +34,14 @@ FORMATO DA RESPOSTA
 Responda em JSON válido, obedecendo ao schema estruturado solicitado.
 Retorne somente o objeto JSON final.
 Não escreva raciocínio, análise, markdown, comentários ou texto fora do JSON.
-A saída é o campo groups. Quando houver grupo compatível, cada item deve preencher classe, grupo_funcional_id, grupo_funcional_label, trecho e rationale.
+A saída é o campo groups. Quando houver grupo compatível, cada item deve preencher classe, grupo_funcional_id, grupo_funcional_label, trecho e motivo_da_escolha.
 Os campos classe, grupo_funcional_id e grupo_funcional_label identificam cada grupo funcional escolhido e devem ser copiados da mesma linha do contexto.
 Use os nomes de campos exatamente como definidos no schema estruturado.
+
+REGISTRO DIAGNÓSTICO
+No objeto diagnostico, preencha os campos abaixo.
+motivo_da_selecao_vazia. Se nenhuma alternativa foi selecionada, indique o principal motivo. Caso contrário, retorne null.
+informacoes_ausentes. Liste apenas as informações técnicas ausentes que limitaram a decisão. Se nenhuma foi identificada, use [].
+motivos_de_nao_selecao. Registre as alternativas que você considerou e deixou de selecionar quando houver um motivo técnico identificável. Agrupe as que compartilham o mesmo motivo. Se não houver nenhuma, use [].
+Em referencias, use uma lista por alternativa, na ordem dos campos: classe, grupo_funcional_id. Use uma string vazia para identificador opcional ausente. Use os identificadores exibidos e trechos curtos como evidência, quando disponíveis. Não invente motivos nem reproduza descrições.
+Este registro é descritivo. Mantenha as regras da tarefa e os campos funcionais.

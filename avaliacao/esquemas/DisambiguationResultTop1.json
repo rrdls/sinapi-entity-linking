@@ -7,10 +7,6 @@
           "properties": {
             "code": {
               "description": "Código SINAPI do ServiçoSinapi escolhido",
-              "enum": [
-                "106018",
-                "106019"
-              ],
               "title": "Code",
               "type": "string"
             },
@@ -44,10 +40,15 @@
           "maxItems": 1,
           "title": "Candidates",
           "type": "array"
+        },
+        "justificativa_geral": {
+          "title": "Justificativa Geral",
+          "type": "string"
         }
       },
       "required": [
-        "candidates"
+        "candidates",
+        "justificativa_geral"
       ],
       "title": "DisambiguationResultTop1",
       "type": "object",

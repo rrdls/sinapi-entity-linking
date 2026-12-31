@@ -7,19 +7,6 @@
           "properties": {
             "codigo": {
               "description": "Código da classe SINAPI, por exemplo PARE ou FUES",
-              "enum": [
-                "COBE",
-                "DROP",
-                "ESQV",
-                "IMPE",
-                "INEL",
-                "INHI",
-                "PARE",
-                "PAVI",
-                "PINT",
-                "PISO",
-                "REVE"
-              ],
               "title": "Codigo",
               "type": "string"
             },
@@ -40,7 +27,7 @@
               "title": "Trecho",
               "type": "string"
             },
-            "rationale": {
+            "motivo_da_escolha": {
               "anyOf": [
                 {
                   "type": "string"
@@ -49,15 +36,15 @@
                   "type": "null"
                 }
               ],
-              "description": "Justificativa curta",
-              "title": "Rationale"
+              "description": "Indique o principal motivo técnico para selecionar esta alternativa.",
+              "title": "Motivo Da Escolha"
             }
           },
           "required": [
             "codigo",
             "descricao",
             "trecho",
-            "rationale"
+            "motivo_da_escolha"
           ],
           "title": "SinapiClassCandidate",
           "type": "object",
@@ -72,10 +59,96 @@
           },
           "title": "Classes",
           "type": "array"
+        },
+        "diagnostico": {
+          "additionalProperties": false,
+          "properties": {
+            "motivo_da_selecao_vazia": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Se nenhuma alternativa foi selecionada, indique o principal motivo. Caso contrário, retorne null.",
+              "title": "Motivo Da Selecao Vazia"
+            },
+            "informacoes_ausentes": {
+              "description": "Liste apenas as informações técnicas ausentes que limitaram a decisão. Se nenhuma foi identificada, use [].",
+              "items": {
+                "type": "string"
+              },
+              "title": "Informacoes Ausentes",
+              "type": "array"
+            },
+            "motivos_de_nao_selecao": {
+              "description": "Registre as alternativas que você considerou e deixou de selecionar quando houver um motivo técnico identificável. Agrupe as que compartilham o mesmo motivo. Se não houver nenhuma, use [].",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "referencias": {
+                    "description": "Identificadores exatos das alternativas que compartilham o motivo",
+                    "items": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "title": "Referencias",
+                    "type": "array"
+                  },
+                  "categoria": {
+                    "enum": [
+                      "contradicao_tecnica",
+                      "objeto_ou_atividade_divergente",
+                      "informacao_insuficiente",
+                      "igualmente_compativeis",
+                      "menos_diretamente_sustentada",
+                      "outro",
+                      "nao_individualizada"
+                    ],
+                    "title": "Categoria",
+                    "type": "string"
+                  },
+                  "motivo": {
+                    "title": "Motivo",
+                    "type": "string"
+                  },
+                  "evidencias": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Evidencias",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "referencias",
+                  "categoria",
+                  "motivo",
+                  "evidencias"
+                ],
+                "title": "AlternativeAssessment",
+                "type": "object"
+              },
+              "title": "Motivos De Nao Selecao",
+              "type": "array"
+            }
+          },
+          "required": [
+            "motivo_da_selecao_vazia",
+            "informacoes_ausentes",
+            "motivos_de_nao_selecao"
+          ],
+          "title": "SelectionDiagnostic",
+          "type": "object"
         }
       },
       "required": [
-        "classes"
+        "classes",
+        "diagnostico"
       ],
       "title": "SinapiClassClassificationResult",
       "type": "object",
